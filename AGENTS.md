@@ -696,6 +696,26 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   screenshots/browser interaction remain unavailable, so the mobile drawer and touch behaviour were
   verified only from source and build output.
 
+- Task 27 checkpoint A: the isolated V3 preview engine is `pipeline/v3_recommendations.py` under
+  `v3-recommendations-v1`. Its literal automatic pool has 48 Tier-A and 35 Tier-B production ids;
+  all nine HT/FT outcomes, all 11 existing HT goal ranges, standard FT goal lines, result/double
+  chance, BTTS and FT team goals are core. Basic combos include `HTFT_AND_GOALS:1-1&2+`,
+  `RESULT_AND_GOALS:1&0-2`, `DC_AND_GOALS:X2&2+`, `HTFT_COMBO:X-1&ng`, `HTFT_DC:1X-X2` and
+  `HALF_GOAL_COMBOS:I1+&II1+`. There is no production HT-result+HT-goals family; result/DC+BTTS
+  and BTTS+total-goals are Task-17 research-only and remain inactive. Winning margins, correct score,
+  unspecified combinations and research ids are not automatic, but remain available to the later
+  unrestricted explorer. Daily selection reuses Daily-best-v1 after the pool filter, including actual
+  odds >=1.20, the 1.70-2.30 band and the 12-unique-fixture cap. Tickets reuse ticket-construction-v3
+  per ticket; expanded production markets are attempted only when that ticket has no Tier-A/B
+  construction and are labelled `expanded-market fallback — no Tier-A/B construction available`.
+  The required synthetic Around-3 contrast selects Tier-A home win + BTTS, combined pc 0.3472 and
+  actual odds 2.88, never Celtic 3+ or Feyenoord 2+ while that core construction exists. Deterministic
+  explanations use only row evidence and descriptive sidecars, include applicable n and unavailable
+  states, and label history as not calibrated chances. Actual-price previews are private output only;
+  `policy_document()` is price-free. No market registry, model, calibration, proposal, settlement or
+  forward-record file changed. Focused tests: `tests/test_v3_recommendations.py`; related Daily-best,
+  proposal and research-market suites also pass.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
