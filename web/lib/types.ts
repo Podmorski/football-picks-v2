@@ -909,3 +909,125 @@ export type DailyBestRecordFile = {
   prices_published: boolean;
 };
 
+// V3 previews are generated from frozen private snapshots and embedded only in
+// priced builds. These types do not make the preview a forward record.
+export type V3Evidence = {
+  summary: string[];
+  unavailable: string[];
+  venue: Record<string, {
+    n: number;
+    ht?: DescriptiveResultFrequency;
+    htft?: DescriptiveHTFTFrequency;
+    streaks?: DescriptiveStreaks;
+    [key: string]: unknown;
+  }>;
+  h2h_n: number | null;
+  note: string;
+};
+
+export type V3Candidate = {
+  d: string;
+  h: string;
+  a: string;
+  k?: string | null;
+  m: string;
+  pc: number;
+  fair: number;
+  odds: number;
+  group: string;
+  tier: 'A' | 'B' | null;
+  category: 'Core' | 'Combo' | 'Expanded';
+  plain: string;
+  parts: string[];
+  model_ev: number;
+  break_even: number;
+  reason: string;
+  evidence: V3Evidence;
+};
+
+export type V3DailyPreview = {
+  label: string;
+  policy_version: string;
+  band: { low: number; high: number };
+  min_odds: number;
+  limit: number;
+  rows: V3Candidate[];
+  candidates: V3Candidate[];
+  eligible_fixtures: number;
+  in_band_fixtures: number;
+  outside_count: number;
+  rejected: number;
+};
+
+export type V3TicketConstruction = {
+  policy: string;
+  constructor_policy: string;
+  market_pool: 'tier_a_b' | 'expanded';
+  band: string;
+  band_message: string;
+  band_low: number | null;
+  band_high: number | null;
+  floor: number | null;
+  achieved_odds?: number;
+  individual_price_tier: string;
+  individual_price_min: number;
+  individual_floor_relaxed: boolean;
+  individual_floor_message: string;
+  overlap_relaxed: boolean;
+  overlap_message: string;
+  overlap_level: string;
+  expanded_market_attempted: boolean;
+  expanded_market_fallback: boolean;
+  expanded_market_message: string;
+  method?: string;
+  exact?: boolean;
+  note?: string;
+  [key: string]: unknown;
+};
+
+export type V3TicketPreview = {
+  type: 'best2' | 'around3' | 'around5';
+  label: string;
+  status: 'available' | 'unavailable';
+  reason: string;
+  legs: V3Candidate[];
+  combined_probability: number | null;
+  combined_odds: number | null;
+  model_ev?: number;
+  construction: V3TicketConstruction;
+  allocation: { state: 'preview_only' | 'unbet' };
+  preview_label: string;
+};
+
+export type V3PreviewRound = {
+  schema_version: number;
+  policy_version: string;
+  label: string;
+  round_date: string;
+  snapshot_identity: { round_date: string | null; fetched_at: string | null };
+  policy: Record<string, unknown>;
+  daily: V3DailyPreview;
+  tickets: V3TicketPreview[];
+};
+
+export type V3PreviewPrivateFile = { rounds: V3PreviewRound[] };
+
+export type V3PriceFixture = {
+  div: string;
+  home: string;
+  away: string;
+  kickoff: string | null;
+  prices: Record<string, number>;
+  fetched_at?: string;
+};
+
+export type V3PriceSnapshot = {
+  round_date: string;
+  fetched_at: string;
+  fixtures: V3PriceFixture[];
+  started_not_priced?: { div: string; home: string; away: string; kickoff?: string | null }[];
+  unmatched_fixtures?: { div: string; home: string; away: string; kickoff?: string | null }[];
+};
+
+export type V3PricesFile = { rounds: V3PriceSnapshot[] };
+

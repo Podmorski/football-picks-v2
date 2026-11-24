@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from ..config import ROOT_DIR
-from .. import alerts, daily_best, proposed_tickets, ranking
+from .. import alerts, daily_best, proposed_tickets, ranking, v3_recommendations
 from . import client, record, snapshot, vetted_record
 
 PICKS_DIR = ROOT_DIR / "picks"
@@ -186,6 +186,13 @@ def main(argv=None) -> int:
             print(f"ERROR: {exc}")
             finish(False, f"daily-best readiness: {exc}")
             return 4
+        descriptive = _load_json(
+            ROOT_DIR / "web" / "public" / "data" / "descriptive" / f"{round_date.isoformat()}.json", None,
+        )
+        preview = v3_recommendations.write_preview(
+            prices_dir / "v3" / f"{round_date.isoformat()}.json", document, frozen_snapshot, descriptive,
+        )
+        print(f"V3 preview: {len(preview['daily']['rows'])} daily row(s), 3 ticket preview(s); no extra requests")
 
     aggregate = record.aggregate(_all_rounds(), snapshots)
     _write_json(prices_dir / "record.json", aggregate)

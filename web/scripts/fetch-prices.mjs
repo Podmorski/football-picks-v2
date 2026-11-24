@@ -10,10 +10,11 @@ const VETTED_OUT = join(DATA, 'mozzart-vetted-record.json');
 const STATUS_OUT = join(DATA, 'mozzart-status.json');
 const PROPOSALS_OUT = join(DATA, 'proposed-tickets-private.json');
 const DAILY_BEST_OUT = join(DATA, 'daily-best-private.json');
+const V3_PREVIEW_OUT = join(DATA, 'v3-preview-private.json');
 const PROPOSAL_ACTIVATION_DATE = '2026-11-24';
 
 function clean() {
-  for (const path of [PRICES_OUT, RECORD_OUT, VETTED_OUT, STATUS_OUT, PROPOSALS_OUT, DAILY_BEST_OUT]) {
+  for (const path of [PRICES_OUT, RECORD_OUT, VETTED_OUT, STATUS_OUT, PROPOSALS_OUT, DAILY_BEST_OUT, V3_PREVIEW_OUT]) {
     try {
       if (existsSync(path)) rmSync(path);
     } catch {
@@ -120,6 +121,14 @@ try {
     );
   }
   writeFileSync(DAILY_BEST_OUT, JSON.stringify({ activation: dailyBestActivation, rounds: dailyBest }));
+  const v3PreviewDir = join(cloneDir, 'v3');
+  const v3Previews = existsSync(v3PreviewDir)
+    ? readdirSync(v3PreviewDir)
+        .filter((name) => name.endsWith('.json'))
+        .sort()
+        .map((name) => JSON.parse(readFileSync(join(v3PreviewDir, name), 'utf8')))
+    : [];
+  writeFileSync(V3_PREVIEW_OUT, JSON.stringify({ rounds: v3Previews }));
   const recordPath = join(cloneDir, 'record.json');
   if (existsSync(recordPath)) writeFileSync(RECORD_OUT, readFileSync(recordPath));
   const vettedPath = join(cloneDir, 'vetted-record.json');
@@ -159,7 +168,8 @@ try {
   );
   console.log(
     'prices: embedded ' + rounds.length + ' round snapshot(s), ' + proposals.length +
-    ' proposal round(s) and ' + dailyBest.length + ' frozen Daily best round(s)',
+    ' proposal round(s), ' + dailyBest.length + ' frozen Daily best round(s) and ' +
+    v3Previews.length + ' V3 preview round(s)',
   );
 } catch (error) {
   clean();

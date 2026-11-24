@@ -716,6 +716,27 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   forward-record file changed. Focused tests: `tests/test_v3_recommendations.py`; related Daily-best,
   proposal and research-market suites also pass.
 
+- Task 27 checkpoint B: `/v3`, `/v3/markets`, `/v3/tickets` and `/v3/performance` are an isolated
+  preview application with a Football Picks V3 / Preview shell, accessible Radix mobile navigation,
+  legacy-v2/Report links and the existing footer. The routes do not import VettedList or Picker. The
+  existing price CLI writes deterministic private `v3/YYYY-MM-DD.json` previews from an existing
+  frozen snapshot with no additional provider requests; `fetch-prices.mjs` optionally embeds them as
+  gitignored `v3-preview-private.json`. Public/unpriced builds remove that file and show explicit
+  unpriced or missing-snapshot states. Daily supports round/league/actual-band/Reset, neutral Core or
+  Combo cards, pc/fair/actual/break-even/model-EV arithmetic, deterministic reasons, full evidence and
+  MatchStats. Tickets preserve all price-tier, band, overlap, bounded-DP and expanded-market labels;
+  unavailable allocations are unbet and no MEL stake or retrospective profit appears. Markets uses
+  the complete production catalogue, including correct score and margins, with zero-count selectable
+  options, every exact-market row (including unpriced/started), optional refinements and separate
+  no-fixture/fetch-failure/HT-missing/started/unpriced states. Performance reads only the existing
+  public Daily-best, forward-ticket, validation, calibration, data-health and legacy-research files;
+  it creates no V3 cohort and labels unpublished group expectations, extra odds bands, proposal
+  snapshot ids and intervals unavailable. V3 is not cut over and requires owner review before any
+  activation or forward-record use. Validation: 460 pytest tests passing; `npx tsc --noEmit` clean;
+  `npm run build` green with 54 static pages. The unpriced export has no V3/private Mozzart price
+  file. Local browser interaction/screenshots remain unavailable under the existing system-library
+  restriction.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
