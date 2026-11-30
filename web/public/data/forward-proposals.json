@@ -2,19 +2,23 @@
  "activation_date": "2026-11-24",
  "construction_version": "ticket-construction-v3",
  "counts": {
-  "available": 0,
+  "available": 6,
   "bands": {
+   "no_band": 2,
+   "preferred": 4,
    "unavailable": 3
   },
   "individual_floor_relaxed": 0,
-  "negative_model_ev": 0,
-  "negative_model_ev_share": null,
-  "overlap_relaxed": 0,
-  "search_methods": {},
-  "tickets": 3,
+  "negative_model_ev": 1,
+  "negative_model_ev_share": 0.166667,
+  "overlap_relaxed": 2,
+  "search_methods": {
+   "bounded_dp": 6
+  },
+  "tickets": 9,
   "unavailable": 3
  },
- "eligible_round": null,
+ "eligible_round": "2026-11-28",
  "errors": [],
  "evaluation": {
   "construction_version": "ticket-construction-v3",
@@ -29,106 +33,118 @@
  "legacy_rounds": 0,
  "policy_version": "mel-v1",
  "price_coverage": {
-  "fixtures": 121,
-  "priced_fixtures": 121,
-  "priced_markets": 20064,
-  "snapshot_rounds": 3,
-  "started_not_priced": 45,
-  "unmatched_fixtures": 31
+  "fixtures": 221,
+  "priced_fixtures": 221,
+  "priced_markets": 36626,
+  "snapshot_rounds": 5,
+  "started_not_priced": 86,
+  "unmatched_fixtures": 40
  },
  "results": {
   "counts": {
    "legacy_rounds": 0,
    "pending": 0,
-   "rounds": 1,
-   "settled": 0,
-   "tickets": 3,
+   "rounds": 3,
+   "settled": 6,
+   "tickets": 9,
    "unavailable": 3,
    "unpriced": 0,
    "void": 0
   },
   "flat": {
-   "ci_rounds": 0,
-   "net": 0.0,
+   "ci_rounds": 2,
+   "net": -46.5641,
    "return_ci": [
     null,
     null
    ],
-   "returned": 0.0,
-   "roi": null,
-   "staked": 0.0
+   "returned": 153.4359,
+   "roi": -0.23282,
+   "staked": 200.0
   },
-  "has_settled_data": false,
+  "has_settled_data": true,
   "mel": {
-   "bankroll": 1000.0,
-   "ci_rounds": 0,
+   "bankroll": 1021.5453,
+   "ci_rounds": 1,
    "current_drawdown": 0.0,
    "initial_bankroll": 1000.0,
    "maximum_drawdown": 0.0,
-   "net": 0.0,
-   "peak": 1000.0,
+   "net": 21.5453,
+   "peak": 1021.5453,
    "return_ci": [
     null,
     null
    ],
-   "returned": 0.0,
-   "roi": null,
+   "returned": 41.5453,
+   "roi": 1.077265,
    "series": [
     {
      "bankroll": 1000.0,
      "round_date": "2026-11-24",
      "terminal": true,
      "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 1000.0,
+     "round_date": "2026-11-28",
+     "terminal": true,
+     "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 1021.5453,
+     "round_date": "2026-11-29",
+     "terminal": true,
+     "unresolved_exposure": 0.0
     }
    ],
-   "staked": 0.0,
+   "staked": 20.0,
    "unresolved_exposure": 0.0
   },
   "note": "Forward frozen-price paper results. Not an executable-return or profit claim.",
   "source": "proposed-tickets-record.json",
   "types": {
    "around3": {
-    "flat_returned": 0.0,
-    "flat_staked": 0.0,
-    "landed": 0,
-    "lost": 0,
-    "mel_returned": 0.0,
-    "mel_staked": 0.0,
+    "flat_returned": 81.4359,
+    "flat_staked": 60.0,
+    "landed": 1,
+    "lost": 1,
+    "mel_returned": 27.145300000000002,
+    "mel_staked": 10.0,
     "pending": 0,
-    "settled": 0,
-    "tickets": 1,
+    "settled": 2,
+    "tickets": 3,
     "unavailable": 1,
     "void": 0
    },
    "around5": {
     "flat_returned": 0.0,
-    "flat_staked": 0.0,
+    "flat_staked": 40.0,
     "landed": 0,
-    "lost": 0,
+    "lost": 2,
     "mel_returned": 0.0,
     "mel_staked": 0.0,
     "pending": 0,
-    "settled": 0,
-    "tickets": 1,
+    "settled": 2,
+    "tickets": 3,
     "unavailable": 1,
     "void": 0
    },
    "best2": {
-    "flat_returned": 0.0,
-    "flat_staked": 0.0,
-    "landed": 0,
-    "lost": 0,
-    "mel_returned": 0.0,
-    "mel_staked": 0.0,
+    "flat_returned": 72.0,
+    "flat_staked": 100.0,
+    "landed": 1,
+    "lost": 1,
+    "mel_returned": 14.399999999999999,
+    "mel_staked": 10.0,
     "pending": 0,
-    "settled": 0,
-    "tickets": 1,
+    "settled": 2,
+    "tickets": 3,
     "unavailable": 1,
     "void": 0
    }
   }
  },
- "rounds_with_proposals": 1,
+ "rounds_with_proposals": 3,
  "schema_version": 1,
- "state": "awaiting first eligible published round with fixtures and a usable snapshot"
+ "state": "frozen proposals available"
 }

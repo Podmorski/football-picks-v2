@@ -8,74 +8,74 @@
  "counts": {
   "legacy_rounds": 0,
   "pending": 0,
-  "pending_frequency": null,
-  "rounds": 1,
-  "terminal_rounds": 1,
-  "tickets": 0,
+  "pending_frequency": 0.0,
+  "rounds": 3,
+  "terminal_rounds": 3,
+  "tickets": 6,
   "void": 0,
-  "void_frequency": null
+  "void_frequency": 0.0
  },
  "evaluation_id": "ticket-construction-v3+mel-v1",
  "evidence": {
   "inconclusive": false,
-  "lower_95_log_growth": null,
-  "n_star": null,
+  "lower_95_log_growth": 0.0,
+  "n_star": 3,
   "no_early_efficacy_stopping": true,
   "positive": false,
   "rule": "positive growth requires at least N* settled playable rounds and a whole-round-bootstrap lower 95% bound above zero",
-  "settled_playable_rounds": 1
+  "settled_playable_rounds": 3
  },
  "exploratory": {
   "fixed_fractional": {
-   "maximum_drawdown": 0.0,
-   "roi": null,
-   "terminal_rounds": 1
+   "maximum_drawdown": 0.1,
+   "roi": -0.23282,
+   "terminal_rounds": 3
   },
   "martingale_capped": {
-   "maximum_drawdown": 0.0,
-   "roi": null,
-   "terminal_rounds": 1
+   "maximum_drawdown": 0.001,
+   "roi": -0.23282,
+   "terminal_rounds": 3
   },
   "martingale_uncapped": {
-   "maximum_drawdown": 0.0,
-   "roi": null,
-   "terminal_rounds": 1
+   "maximum_drawdown": 0.001,
+   "roi": -0.23282,
+   "terminal_rounds": 3
   },
   "minimum_variance": {
-   "maximum_drawdown": 0.0,
-   "roi": null,
-   "terminal_rounds": 1
+   "maximum_drawdown": 0.02,
+   "roi": -0.124919,
+   "terminal_rounds": 3
   },
   "no_forced_kelly": {
-   "maximum_drawdown": 0.0,
-   "roi": null,
-   "terminal_rounds": 1
+   "maximum_drawdown": 0.0025,
+   "roi": -1.0,
+   "terminal_rounds": 3
   },
   "probability_weighted": {
-   "maximum_drawdown": 0.0,
-   "roi": null,
-   "terminal_rounds": 1
+   "maximum_drawdown": 0.02,
+   "roi": -0.207016,
+   "terminal_rounds": 3
   }
  },
  "exposure": {
   "by_type_mel_stake": {
-   "around3": 0.0,
+   "around3": 10.0,
    "around5": 0.0,
-   "best2": 0.0
+   "best2": 10.0
   },
-  "fixtures": 0,
-  "shared_leg_instances": 0,
-  "shared_leg_tickets": 0
+  "fixtures": 10,
+  "shared_leg_instances": 2,
+  "shared_leg_tickets": 3
  },
  "fallbacks": {
-  "any_fallback_tickets": 0,
-  "bounded_dp": 0,
-  "fallback_frequency": null,
+  "any_fallback_tickets": 2,
+  "bounded_dp": 6,
+  "fallback_frequency": 0.333333,
   "individual_floor_relaxed": 0,
-  "negative_model_ev": 0,
-  "negative_model_ev_share": null,
+  "negative_model_ev": 1,
+  "negative_model_ev_share": 0.166667,
   "outside_preferred_band": 0,
-  "overlap_relaxed": 0
+  "overlap_relaxed": 2
  },
  "multiple_comparisons": "exploratory policies and splits are descriptive; do not select the best observed return",
  "notes": [
@@ -89,78 +89,87 @@
  ],
  "policy_version": "mel-v1",
  "power": {
-  "n_star": null,
-  "reason": "fewer than two settled playable rounds; N* is not estimated"
+  "alpha_one_sided": 0.05,
+  "meaningful_log_growth": 0.01980263,
+  "n_star": 3,
+  "observed_rounds": 3,
+  "observed_sd": 0.012307,
+  "power": 0.8,
+  "source": "simulated from observed round log-growth dispersion; not a guarantee"
  },
  "primary": {
   "flat": {
-   "bankroll": 1000.0,
+   "bankroll": 953.4359,
    "bootstrap": {
     "log_growth_ci": [
-     null,
-     null
+     -0.118892,
+     0.049562
     ],
     "max_drawdown_ci": [
-     null,
-     null
+     0.0,
+     0.3
     ],
-    "mean_log_growth": null,
+    "mean_log_growth": -0.016971,
     "roi_ci": [
-     null,
-     null
+     -1.0,
+     0.534359
     ],
-    "rounds": 1,
+    "rounds": 3,
     "unresolved_exposure_ci": [
-     null,
-     null
+     0.0,
+     0.0
     ]
    },
-   "losing_round_frequency": 0.0,
-   "maximum_drawdown": 0.0,
-   "net": 0.0,
+   "losing_round_frequency": 0.333333,
+   "maximum_drawdown": 0.1,
+   "net": -46.5641,
    "peak": 1000.0,
-   "returned": 0.0,
-   "roi": null,
+   "returned": 153.4359,
+   "roi": -0.23282,
    "round_log_growth": [
-    0.0
+    0.0,
+    -0.1053605157,
+    0.0576774334
    ],
-   "staked": 0.0,
-   "terminal_rounds": 1,
+   "staked": 200.0,
+   "terminal_rounds": 3,
    "unresolved_exposure": 0.0
   },
   "mel": {
-   "bankroll": 1000.0,
+   "bankroll": 1021.5453,
    "bootstrap": {
     "log_growth_ci": [
-     null,
-     null
+     0.0,
+     0.020878
     ],
     "max_drawdown_ci": [
-     null,
-     null
+     0.0,
+     0.0
     ],
-    "mean_log_growth": null,
+    "mean_log_growth": 0.007238,
     "roi_ci": [
-     null,
-     null
+     0.0,
+     1.077265
     ],
-    "rounds": 1,
+    "rounds": 3,
     "unresolved_exposure_ci": [
-     null,
-     null
+     0.0,
+     0.0
     ]
    },
    "losing_round_frequency": 0.0,
    "maximum_drawdown": 0.0,
-   "net": 0.0,
-   "peak": 1000.0,
-   "returned": 0.0,
-   "roi": null,
+   "net": 21.5453,
+   "peak": 1021.5453,
+   "returned": 41.5453,
+   "roi": 1.077265,
    "round_log_growth": [
-    0.0
+    0.0,
+    0.0,
+    0.0213164808
    ],
-   "staked": 0.0,
-   "terminal_rounds": 1,
+   "staked": 20.0,
+   "terminal_rounds": 3,
    "unresolved_exposure": 0.0
   }
  },
@@ -188,7 +197,7 @@
   "identity_failure": false,
   "maximum_drawdown": 0.0,
   "owner_loss_budget": null,
-  "ruin_upper_95": null,
+  "ruin_upper_95": 0.0,
   "stop_adaptive": false
  },
  "schema_version": 1,

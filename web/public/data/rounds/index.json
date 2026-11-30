@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T03:13:26+00:00",
+ "generated_at": "2026-11-30T18:57:09+00:00",
  "rounds": [
   {
    "date": "2026-11-14",
@@ -56,27 +56,27 @@
   {
    "date": "2026-11-28",
    "fixtures": 99,
-   "hits": 0,
+   "hits": 5815,
    "kind": "round",
    "label": "Saturday 28 Nov",
    "leagues": 18,
    "picks": 17622,
    "rows": 17622,
    "settled": false,
-   "settled_count": 0,
+   "settled_count": 17444,
    "weekday": "Saturday"
   },
   {
    "date": "2026-11-29",
    "fixtures": 51,
-   "hits": 0,
+   "hits": 3005,
    "kind": "round",
    "label": "Sunday 29 Nov",
    "leagues": 15,
    "picks": 9078,
    "rows": 9078,
-   "settled": false,
-   "settled_count": 0,
+   "settled": true,
+   "settled_count": 9078,
    "weekday": "Sunday"
   }
  ]

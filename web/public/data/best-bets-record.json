@@ -1,11 +1,11 @@
 {
  "cumulative": {
-  "expected": 197.8961,
-  "landed": 196,
-  "lost": 45,
+  "expected": 320.2288,
+  "landed": 320,
+  "lost": 70,
   "passing": 395,
-  "pending": 152,
-  "settled": 241,
+  "pending": 3,
+  "settled": 390,
   "void": 2
  },
  "min_fair": 1.2,
@@ -61,26 +61,26 @@
   },
   {
    "date": "2026-11-28",
-   "expected": 0,
+   "expected": 80.5373,
    "kind": "round",
    "label": "Saturday 28 Nov",
-   "landed": 0,
-   "lost": 0,
+   "landed": 82,
+   "lost": 16,
    "passing": 99,
-   "pending": 99,
-   "settled": 0,
+   "pending": 1,
+   "settled": 98,
    "void": 0
   },
   {
    "date": "2026-11-29",
-   "expected": 0,
+   "expected": 41.7954,
    "kind": "round",
    "label": "Sunday 29 Nov",
-   "landed": 0,
-   "lost": 0,
+   "landed": 42,
+   "lost": 9,
    "passing": 51,
-   "pending": 51,
-   "settled": 0,
+   "pending": 0,
+   "settled": 51,
    "void": 0
   }
  ]

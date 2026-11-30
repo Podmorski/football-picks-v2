@@ -1,37 +1,37 @@
 {
  "bands": {
   "2-3": {
-   "bets": 4,
+   "bets": 9,
    "ci": [
     -1.0,
-    0.075
+    -0.09
    ],
-   "landed": 1,
-   "needed": 1.6649,
-   "profit": -1.85,
-   "return": -0.4625
+   "landed": 2,
+   "needed": 3.5976,
+   "profit": -4.2,
+   "return": -0.4667
   },
   "3-6": {
-   "bets": 7,
+   "bets": 14,
    "ci": [
     -1.0,
-    -1.0
+    0.1294
    ],
-   "landed": 0,
-   "needed": 1.7852,
-   "profit": -7.0,
-   "return": -1.0
+   "landed": 2,
+   "needed": 3.739,
+   "profit": -7.6,
+   "return": -0.5429
   },
   "<2": {
-   "bets": 1,
+   "bets": 3,
    "ci": [
     -1.0,
-    -1.0
+    0.65
    ],
-   "landed": 0,
-   "needed": 0.5051,
-   "profit": -1.0,
-   "return": -1.0
+   "landed": 2,
+   "needed": 1.7563,
+   "profit": 0.2,
+   "return": 0.0667
   }
  },
  "bootstrap": {
@@ -40,15 +40,15 @@
   "unit": "round date"
  },
  "cumulative": {
-  "bets": 12,
+  "bets": 26,
   "ci": [
-   -1.0,
-   -0.7312
+   -0.8925,
+   -0.0647
   ],
-  "landed": 1,
-  "needed": 3.9552,
-  "profit": -9.85,
-  "return": -0.8208
+  "landed": 6,
+  "needed": 9.0929,
+  "profit": -11.6,
+  "return": -0.4462
  },
  "groups": {
   "BTTS": {
@@ -62,27 +62,38 @@
    "profit": -1.0,
    "return": -1.0
   },
-  "Goals": {
-   "bets": 2,
+  "Combos": {
+   "bets": 1,
    "ci": [
     -1.0,
     -1.0
    ],
    "landed": 0,
-   "needed": 0.6971,
-   "profit": -2.0,
+   "needed": 0.2857,
+   "profit": -1.0,
    "return": -1.0
   },
-  "HT/FT": {
-   "bets": 3,
+  "Goals": {
+   "bets": 5,
    "ci": [
     -1.0,
-    1.15
+    0.65
    ],
-   "landed": 1,
-   "needed": 1.2803,
-   "profit": -0.85,
-   "return": -0.2833
+   "landed": 2,
+   "needed": 1.9331,
+   "profit": -0.15,
+   "return": -0.03
+  },
+  "HT/FT": {
+   "bets": 8,
+   "ci": [
+    -1.0,
+    0.6125
+   ],
+   "landed": 3,
+   "needed": 2.9193,
+   "profit": 0.0,
+   "return": 0.0
   },
   "Half-time": {
    "bets": 4,
@@ -95,16 +106,27 @@
    "profit": -4.0,
    "return": -1.0
   },
-  "Team goals": {
-   "bets": 2,
+  "Result & double chance": {
+   "bets": 3,
    "ci": [
     -1.0,
     -1.0
    ],
    "landed": 0,
-   "needed": 0.7323,
-   "profit": -2.0,
+   "needed": 1.1779,
+   "profit": -3.0,
    "return": -1.0
+  },
+  "Team goals": {
+   "bets": 4,
+   "ci": [
+    -1.0,
+    0.55
+   ],
+   "landed": 1,
+   "needed": 1.5313,
+   "profit": -2.45,
+   "return": -0.6125
   }
  },
  "note": "Settled rounds only. Value = Mozzart >= min play, team records and agreement pass, fair <= 6, one per match by highest edge; flat 1 unit at the Mozzart price.",
@@ -116,6 +138,14 @@
   {
    "date": "2026-11-22",
    "profit": -9.85
+  },
+  {
+   "date": "2026-11-28",
+   "profit": -9.25
+  },
+  {
+   "date": "2026-11-29",
+   "profit": -11.6
   }
  ],
  "rounds": [
@@ -147,6 +177,36 @@
     "needed": 1.303,
     "profit": -4.0,
     "return": -1.0
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "label": "Saturday 28 Nov",
+   "summary": {
+    "bets": 10,
+    "ci": [
+     0.06,
+     0.06
+    ],
+    "landed": 4,
+    "needed": 3.699,
+    "profit": 0.6,
+    "return": 0.06
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "label": "Sunday 29 Nov",
+   "summary": {
+    "bets": 4,
+    "ci": [
+     -0.5875,
+     -0.5875
+    ],
+    "landed": 1,
+    "needed": 1.4387,
+    "profit": -2.35,
+    "return": -0.5875
    }
   }
  ]

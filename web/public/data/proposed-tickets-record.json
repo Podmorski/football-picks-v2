@@ -1,153 +1,225 @@
 {
  "benchmarks": {
   "fixed_fractional": {
-   "bankroll": 1000.0,
-   "ci_rounds": 0,
-   "current_drawdown": 0.0,
+   "bankroll": 953.4359,
+   "ci_rounds": 2,
+   "current_drawdown": 0.046564,
    "initial_bankroll": 1000.0,
-   "maximum_drawdown": 0.0,
-   "net": 0.0,
+   "maximum_drawdown": 0.1,
+   "net": -46.5641,
    "peak": 1000.0,
    "return_ci": [
     null,
     null
    ],
-   "returned": 0.0,
-   "roi": null,
+   "returned": 153.4359,
+   "roi": -0.23282,
    "series": [
     {
      "bankroll": 1000.0,
      "round_date": "2026-11-24",
      "terminal": true,
      "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 900.0,
+     "round_date": "2026-11-28",
+     "terminal": true,
+     "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 953.4359,
+     "round_date": "2026-11-29",
+     "terminal": true,
+     "unresolved_exposure": 0.0
     }
    ],
-   "staked": 0.0,
+   "staked": 200.0,
    "unresolved_exposure": 0.0
   },
   "martingale_capped": {
-   "bankroll": 1000.0,
-   "ci_rounds": 0,
-   "current_drawdown": 0.0,
+   "bankroll": 999.5344,
+   "ci_rounds": 2,
+   "current_drawdown": 0.000466,
    "initial_bankroll": 1000.0,
-   "maximum_drawdown": 0.0,
-   "net": 0.0,
+   "maximum_drawdown": 0.001,
+   "net": -0.4656,
    "peak": 1000.0,
    "return_ci": [
     null,
     null
    ],
-   "returned": 0.0,
-   "roi": null,
+   "returned": 1.5344,
+   "roi": -0.23282,
    "series": [
     {
      "bankroll": 1000.0,
      "round_date": "2026-11-24",
      "terminal": true,
      "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 999.0,
+     "round_date": "2026-11-28",
+     "terminal": true,
+     "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 999.5344,
+     "round_date": "2026-11-29",
+     "terminal": true,
+     "unresolved_exposure": 0.0
     }
    ],
-   "staked": 0.0,
+   "staked": 2.0,
    "unresolved_exposure": 0.0
   },
   "martingale_uncapped": {
-   "bankroll": 1000.0,
-   "ci_rounds": 0,
-   "current_drawdown": 0.0,
+   "bankroll": 999.5344,
+   "ci_rounds": 2,
+   "current_drawdown": 0.000466,
    "initial_bankroll": 1000.0,
-   "maximum_drawdown": 0.0,
-   "net": 0.0,
+   "maximum_drawdown": 0.001,
+   "net": -0.4656,
    "peak": 1000.0,
    "return_ci": [
     null,
     null
    ],
-   "returned": 0.0,
-   "roi": null,
+   "returned": 1.5344,
+   "roi": -0.23282,
    "series": [
     {
      "bankroll": 1000.0,
      "round_date": "2026-11-24",
      "terminal": true,
      "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 999.0,
+     "round_date": "2026-11-28",
+     "terminal": true,
+     "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 999.5344,
+     "round_date": "2026-11-29",
+     "terminal": true,
+     "unresolved_exposure": 0.0
     }
    ],
-   "staked": 0.0,
+   "staked": 2.0,
    "unresolved_exposure": 0.0
   },
   "minimum_variance": {
-   "bankroll": 1000.0,
-   "ci_rounds": 0,
-   "current_drawdown": 0.0,
+   "bankroll": 995.0033,
+   "ci_rounds": 2,
+   "current_drawdown": 0.004997,
    "initial_bankroll": 1000.0,
-   "maximum_drawdown": 0.0,
-   "net": 0.0,
+   "maximum_drawdown": 0.02,
+   "net": -4.9967,
    "peak": 1000.0,
    "return_ci": [
     null,
     null
    ],
-   "returned": 0.0,
-   "roi": null,
+   "returned": 35.0033,
+   "roi": -0.124919,
    "series": [
     {
      "bankroll": 1000.0,
      "round_date": "2026-11-24",
      "terminal": true,
      "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 980.0,
+     "round_date": "2026-11-28",
+     "terminal": true,
+     "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 995.0033,
+     "round_date": "2026-11-29",
+     "terminal": true,
+     "unresolved_exposure": 0.0
     }
    ],
-   "staked": 0.0,
+   "staked": 40.0,
    "unresolved_exposure": 0.0
   },
   "no_forced_kelly": {
-   "bankroll": 1000.0,
-   "ci_rounds": 0,
-   "current_drawdown": 0.0,
+   "bankroll": 997.5,
+   "ci_rounds": 1,
+   "current_drawdown": 0.0025,
    "initial_bankroll": 1000.0,
-   "maximum_drawdown": 0.0,
-   "net": 0.0,
+   "maximum_drawdown": 0.0025,
+   "net": -2.5,
    "peak": 1000.0,
    "return_ci": [
     null,
     null
    ],
    "returned": 0.0,
-   "roi": null,
+   "roi": -1.0,
    "series": [
     {
      "bankroll": 1000.0,
      "round_date": "2026-11-24",
      "terminal": true,
      "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 997.5,
+     "round_date": "2026-11-28",
+     "terminal": true,
+     "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 997.5,
+     "round_date": "2026-11-29",
+     "terminal": true,
+     "unresolved_exposure": 0.0
     }
    ],
-   "staked": 0.0,
+   "staked": 2.5,
    "unresolved_exposure": 0.0
   },
   "probability_weighted": {
-   "bankroll": 1000.0,
-   "ci_rounds": 0,
-   "current_drawdown": 0.0,
+   "bankroll": 991.7193,
+   "ci_rounds": 2,
+   "current_drawdown": 0.008281,
    "initial_bankroll": 1000.0,
-   "maximum_drawdown": 0.0,
-   "net": 0.0,
+   "maximum_drawdown": 0.02,
+   "net": -8.2807,
    "peak": 1000.0,
    "return_ci": [
     null,
     null
    ],
-   "returned": 0.0,
-   "roi": null,
+   "returned": 31.7193,
+   "roi": -0.207016,
    "series": [
     {
      "bankroll": 1000.0,
      "round_date": "2026-11-24",
      "terminal": true,
      "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 980.0,
+     "round_date": "2026-11-28",
+     "terminal": true,
+     "unresolved_exposure": 0.0
+    },
+    {
+     "bankroll": 991.7193,
+     "round_date": "2026-11-29",
+     "terminal": true,
+     "unresolved_exposure": 0.0
     }
    ],
-   "staked": 0.0,
+   "staked": 40.0,
    "unresolved_exposure": 0.0
   }
  },
@@ -155,48 +227,60 @@
  "counts": {
   "legacy_rounds": 0,
   "pending": 0,
-  "rounds": 1,
-  "settled": 0,
-  "tickets": 3,
+  "rounds": 3,
+  "settled": 6,
+  "tickets": 9,
   "unavailable": 3,
   "unpriced": 0,
   "void": 0
  },
  "evaluation_id": "ticket-construction-v3+mel-v1",
  "flat": {
-  "ci_rounds": 0,
-  "net": 0.0,
+  "ci_rounds": 2,
+  "net": -46.5641,
   "return_ci": [
    null,
    null
   ],
-  "returned": 0.0,
-  "roi": null,
-  "staked": 0.0
+  "returned": 153.4359,
+  "roi": -0.23282,
+  "staked": 200.0
  },
  "mel": {
-  "bankroll": 1000.0,
-  "ci_rounds": 0,
+  "bankroll": 1021.5453,
+  "ci_rounds": 1,
   "current_drawdown": 0.0,
   "initial_bankroll": 1000.0,
   "maximum_drawdown": 0.0,
-  "net": 0.0,
-  "peak": 1000.0,
+  "net": 21.5453,
+  "peak": 1021.5453,
   "return_ci": [
    null,
    null
   ],
-  "returned": 0.0,
-  "roi": null,
+  "returned": 41.5453,
+  "roi": 1.077265,
   "series": [
    {
     "bankroll": 1000.0,
     "round_date": "2026-11-24",
     "terminal": true,
     "unresolved_exposure": 0.0
+   },
+   {
+    "bankroll": 1000.0,
+    "round_date": "2026-11-28",
+    "terminal": true,
+    "unresolved_exposure": 0.0
+   },
+   {
+    "bankroll": 1021.5453,
+    "round_date": "2026-11-29",
+    "terminal": true,
+    "unresolved_exposure": 0.0
    }
   ],
-  "staked": 0.0,
+  "staked": 20.0,
   "unresolved_exposure": 0.0
  },
  "note": "Paper ledger for ticket-construction-v3 only. Flat is 50/30/20; MEL-v1 is mandatory-exposure expected-log allocation; other policies are diagnostics. Bankroll advances once per fully terminal round. v2/v3 records are never pooled. Not a profit guarantee.",
@@ -216,46 +300,76 @@
    "terminal": true,
    "unavailable": 3,
    "void": 0
+  },
+  {
+   "available": 3,
+   "flat_net": -100.0,
+   "flat_returned": 0.0,
+   "flat_staked": 100.0,
+   "mel_net": 0.0,
+   "mel_returned": 0.0,
+   "mel_staked": 0.0,
+   "pending": 0,
+   "round_date": "2026-11-28",
+   "settled": 3,
+   "terminal": true,
+   "unavailable": 0,
+   "void": 0
+  },
+  {
+   "available": 3,
+   "flat_net": 53.4359,
+   "flat_returned": 153.4359,
+   "flat_staked": 100.0,
+   "mel_net": 21.5453,
+   "mel_returned": 41.5453,
+   "mel_staked": 20.0,
+   "pending": 0,
+   "round_date": "2026-11-29",
+   "settled": 3,
+   "terminal": true,
+   "unavailable": 0,
+   "void": 0
   }
  ],
  "schema_version": 3,
  "types": {
   "around3": {
-   "flat_returned": 0.0,
-   "flat_staked": 0.0,
-   "landed": 0,
-   "lost": 0,
-   "mel_returned": 0.0,
-   "mel_staked": 0.0,
+   "flat_returned": 81.4359,
+   "flat_staked": 60.0,
+   "landed": 1,
+   "lost": 1,
+   "mel_returned": 27.145300000000002,
+   "mel_staked": 10.0,
    "pending": 0,
-   "settled": 0,
-   "tickets": 1,
+   "settled": 2,
+   "tickets": 3,
    "unavailable": 1,
    "void": 0
   },
   "around5": {
    "flat_returned": 0.0,
-   "flat_staked": 0.0,
+   "flat_staked": 40.0,
    "landed": 0,
-   "lost": 0,
+   "lost": 2,
    "mel_returned": 0.0,
    "mel_staked": 0.0,
    "pending": 0,
-   "settled": 0,
-   "tickets": 1,
+   "settled": 2,
+   "tickets": 3,
    "unavailable": 1,
    "void": 0
   },
   "best2": {
-   "flat_returned": 0.0,
-   "flat_staked": 0.0,
-   "landed": 0,
-   "lost": 0,
-   "mel_returned": 0.0,
-   "mel_staked": 0.0,
+   "flat_returned": 72.0,
+   "flat_staked": 100.0,
+   "landed": 1,
+   "lost": 1,
+   "mel_returned": 14.399999999999999,
+   "mel_staked": 10.0,
    "pending": 0,
-   "settled": 0,
-   "tickets": 1,
+   "settled": 2,
+   "tickets": 3,
    "unavailable": 1,
    "void": 0
   }

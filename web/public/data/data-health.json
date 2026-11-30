@@ -1,5 +1,5 @@
 {
- "latest_football_data_result_date": "2026-11-27",
+ "latest_football_data_result_date": "2026-11-29",
  "schema_version": 1,
  "unsettled_rounds": [
   {
@@ -13,7 +13,7 @@
    "fixtures": 122,
    "kind": "round",
    "label": "Saturday 21 Nov",
-   "next_retry": "Sat 05:00 UTC",
+   "next_retry": "Tue 10:00 UTC",
    "pending_fixtures": 2,
    "pending_reasons": {
     "ambiguous_fixtures": 0,
@@ -45,74 +45,34 @@
     "ambiguous": 0,
     "attempted": false,
     "reason": "no cached next-day attempt (outside the fallback window or not requested)",
-    "unmatched": 99
+    "unmatched": 1
    },
    "fixtures": 99,
    "kind": "round",
    "label": "Saturday 28 Nov",
-   "next_retry": "Sat 05:00 UTC",
-   "pending_fixtures": 99,
+   "next_retry": "Tue 10:00 UTC",
+   "pending_fixtures": 1,
    "pending_reasons": {
     "ambiguous_fixtures": 0,
-    "source_pending_fixtures": 99,
+    "source_pending_fixtures": 1,
     "source_pending_sample": [
-     "AFC Wimbledon v Barnsley",
-     "Aberdeen v Dundee",
-     "Academico Viseu v Alverca"
+     "Harrogate v Yeovil"
     ],
-    "unmatched_fixtures": 99
+    "unmatched_fixtures": 1
    },
    "rows": {
-    "pending": 17622,
-    "settled": 0,
+    "pending": 178,
+    "settled": 17444,
     "total": 17622
    },
-   "settled_fixtures": 0,
+   "settled_fixtures": 98,
    "sources": {
     "api_football_fixtures": 0,
     "api_football_rows": 0,
-    "football_data_fixtures": 0,
-    "football_data_rows": 0,
-    "unknown_fixtures": 99,
-    "unknown_rows": 17622
-   }
-  },
-  {
-   "date": "2026-11-29",
-   "fallback": {
-    "ambiguous": 0,
-    "attempted": false,
-    "reason": "no cached next-day attempt (outside the fallback window or not requested)",
-    "unmatched": 51
-   },
-   "fixtures": 51,
-   "kind": "round",
-   "label": "Sunday 29 Nov",
-   "next_retry": "Sat 05:00 UTC",
-   "pending_fixtures": 51,
-   "pending_reasons": {
-    "ambiguous_fixtures": 0,
-    "source_pending_fixtures": 51,
-    "source_pending_sample": [
-     "AEK v PAOK",
-     "Almeria v Sp Gijon",
-     "Antwerp v Anderlecht"
-    ],
-    "unmatched_fixtures": 51
-   },
-   "rows": {
-    "pending": 9078,
-    "settled": 0,
-    "total": 9078
-   },
-   "settled_fixtures": 0,
-   "sources": {
-    "api_football_fixtures": 0,
-    "api_football_rows": 0,
-    "football_data_fixtures": 0,
-    "football_data_rows": 0,
-    "unknown_fixtures": 51,
-    "unknown_rows": 9078
+    "football_data_fixtures": 98,
+    "football_data_rows": 17444,
+    "unknown_fixtures": 1,
+    "unknown_rows": 178
    }
   }
  ]
