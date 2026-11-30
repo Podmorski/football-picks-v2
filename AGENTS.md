@@ -737,6 +737,25 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   file. Local browser interaction/screenshots remain unavailable under the existing system-library
   restriction.
 
+- Task 28 release verification and Update-data incident: the owner removed only `Tue 12:30-18:00`
+  from the push guards; Tuesday publishing/settlement/price schedules and the Friday/weekend guards
+  are unchanged. Failed Update-data run `46482378699` stopped at Settle proposals and rebuild public
+  aggregate with `missing required frozen proposal file for snapshot round(s): 2026-11-28, 2026-11-29`.
+  Price run `46293640074` showed the root cause: `minimum_variance` raised on SLSQP's `Positive
+  directional derivative for linesearch`, so no proposal file was frozen. The failed run used `936e4bc`
+  and contained no V3 code. Fix `cef1597` accepts an unsuccessful minimum-variance result only when
+  its total and every bound are feasible, records `solver_warning` and the solver message in scenario
+  metadata, and still raises on infeasible results. MEL-v1, readiness checks and alerts are unchanged.
+  Private commit `5ff5395` froze the missing 28/29 Nov artifacts through the existing snapshot-only
+  CLI with no provider request. Update-data rerun `46489061456` succeeded and produced the preserved
+  `1f6c948 data: update`. Final V3 commits are `bc0eb6f` and `7747fdf` (rebased equivalents of
+  `67dcc7f` and `2057e72`); `7747fdf` is the deployed application commit. Validation: focused 43 tests,
+  full 463 pytest tests, clean TypeScript and 54 static pages; the unpriced export has no private
+  prices and no unexpected public prediction/forward-record changes. CI run `46493425363` succeeded.
+  Vercel deployment `dpl_3bFAvgTdE3YF2BmJtSYEhfexwBwu` is Ready and aliases
+  `https://football-picks-v2.vercel.app`; `/v3`, `/v3/markets`, `/v3/tickets` and `/v3/performance`
+  each return HTTP 302. No outcome-blind replay was started.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
