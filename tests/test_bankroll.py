@@ -5,6 +5,7 @@ import json
 import math
 import random
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -176,3 +177,31 @@ def test_minimum_variance_handles_duplicate_tickets_without_pseudoinverse() -> N
     stakes, meta = bankroll.minimum_variance([first, duplicate], state(), outcomes)
     assert sum(stakes) == pytest.approx(20.0, abs=1e-6)
     assert meta["status"] == "ok"
+    assert meta["optimal"] is True
+
+
+def test_minimum_variance_feasible_solver_warning_is_explicit(monkeypatch: pytest.MonkeyPatch) -> None:
+    first = proposal("best2", [leg("A", "M1", 0.6, 2.0)], 0.6, 2.0)
+    second = proposal("around3", [leg("C", "M2", 0.5, 2.0)], 0.5, 2.0)
+    outcomes, _meta = bankroll.scenarios([first, second])
+    monkeypatch.setattr(bankroll, "minimize", lambda *_args, **_kwargs: SimpleNamespace(
+        success=False, message="Positive directional derivative for linesearch",
+        x=[10.0, 10.0], nit=21,
+    ))
+    stakes, meta = bankroll.minimum_variance([first, second], state(), outcomes)
+    assert sum(stakes) == pytest.approx(20.0)
+    assert meta["status"] == "solver_warning"
+    assert meta["optimal"] is False
+    assert meta["message"] == "Positive directional derivative for linesearch"
+
+
+def test_minimum_variance_infeasible_solver_result_still_fails(monkeypatch: pytest.MonkeyPatch) -> None:
+    first = proposal("best2", [leg("A", "M1", 0.6, 2.0)], 0.6, 2.0)
+    second = proposal("around3", [leg("C", "M2", 0.5, 2.0)], 0.5, 2.0)
+    outcomes, _meta = bankroll.scenarios([first, second])
+    monkeypatch.setattr(bankroll, "minimize", lambda *_args, **_kwargs: SimpleNamespace(
+        success=False, message="Positive directional derivative for linesearch",
+        x=[9.0, 9.0], nit=21,
+    ))
+    with pytest.raises(RuntimeError, match="minimum-variance allocation failed"):
+        bankroll.minimum_variance([first, second], state(), outcomes)

@@ -258,7 +258,8 @@ def build_proposals(
     available = [proposal for proposal in proposals if proposal.get("status") == "available"]
     fixed_total, fixed_stakes = bankroll.fixed_fractional(state["available"], len(available))
     probability_stakes = bankroll.probability_weighted(proposals, state["mel_total_stake"])
-    variance_stakes, _variance_meta = bankroll.minimum_variance(proposals, state, outcomes)
+    variance_stakes, variance_meta = bankroll.minimum_variance(proposals, state, outcomes)
+    scenario_meta["minimum_variance"] = variance_meta
     kelly_total, kelly_stakes, _kelly_meta = bankroll.no_forced_kelly(proposals, state, outcomes)
     martingale_multiplier = float((state.get("martingale") or {}).get("multiplier", 1.0))
     shares = bankroll._shares(len(available))

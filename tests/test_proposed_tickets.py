@@ -219,6 +219,22 @@ def test_tickets_never_reuse_a_fixture_inside_one_ticket() -> None:
         assert all(leg["odds"] > 1.0 for leg in proposal["legs"])
 
 
+def test_minimum_variance_solver_warning_is_frozen_in_scenario_metadata(monkeypatch: pytest.MonkeyPatch) -> None:
+    warning = {
+        "status": "solver_warning", "method": "SLSQP", "iterations": 21,
+        "optimal": False, "message": "Positive directional derivative for linesearch",
+    }
+    monkeypatch.setattr(
+        proposals.bankroll, "minimum_variance",
+        lambda _proposals, _state, _outcomes: ([10.0, 10.0], warning),
+    )
+    payload = build(
+        [row("RESULT:1", "A", "B", 0.70), row("BTTS:GG", "C", "D", 0.60)],
+        [fixture("A", "B", {"RESULT:1": 1.50}), fixture("C", "D", {"BTTS:GG": 1.80})],
+    )
+    assert payload["policy"]["scenarios"]["minimum_variance"] == warning
+
+
 def test_overlap_prefers_disjoint_then_exact_shared_legs() -> None:
     rows = [row("M", "A", "B", 0.40), row("M", "C", "D", 0.40)]
     fixtures = [fixture("A", "B", {"M": 2.50}), fixture("C", "D", {"M": 2.50})]

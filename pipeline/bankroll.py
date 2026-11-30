@@ -266,9 +266,18 @@ def minimum_variance(proposals: list[dict], state: dict, outcomes: list[dict]) -
                       constraints=[{"type": "eq", "fun": lambda stakes: float(np.sum(stakes) - S)}],
                       options={"maxiter": 1000, "ftol": 1e-14})
     stakes = [float(value) for value in result.x]
-    if not result.success or abs(sum(stakes) - S) > 1e-6:
+    feasible = (
+        abs(sum(stakes) - S) <= 1e-6
+        and all(-1e-9 <= value <= cap + 1e-9 for value in stakes)
+    )
+    if not feasible:
         raise RuntimeError(f"minimum-variance allocation failed: {result.message}")
-    return stakes, {"status": "ok", "method": "SLSQP", "iterations": int(result.nit)}
+    return stakes, {
+        "status": "ok" if result.success else "solver_warning",
+        "method": "SLSQP", "iterations": int(result.nit),
+        "optimal": bool(result.success),
+        "message": "" if result.success else str(result.message),
+    }
 
 
 def no_forced_kelly(proposals: list[dict], state: dict, outcomes: list[dict]) -> tuple[float, list[float], dict]:
