@@ -36,7 +36,7 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
 
 ## Timing guards (no pushes)
 
-- Sat/Sun 04:30-10:00, Tue 12:30-18:00, Fri 14:30-21:30 UTC. The step-0 price dispatches are exempt.
+- Sat/Sun 04:30-10:00, Fri 14:30-21:30 UTC. The step-0 price dispatches are exempt.
 
 ## Hard rules
 
