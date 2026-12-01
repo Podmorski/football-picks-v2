@@ -142,7 +142,7 @@ def test_performance_reads_existing_forward_records() -> None:
     ):
         assert loader in page
     assert "loadV3Proposals" in component and "loadV3ForwardValidation" in component
-    assert "Picks" in component and "Tickets" in component and "Research and technical details" in component
+    assert "Adaptive bankroll" in component and "Daily picks" in component and "Research and technical details" in component
     assert "Data is up to date" in component
     assert "Football Picks V3" not in page and "Football Picks V3" not in component
 

@@ -951,6 +951,37 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   `https://football-picks-v2.vercel.app`. Production probe: unauthenticated `/v3/` and
   `/v3/performance/` → 307 to `/login/?next=...`, `/login/` 200, `/data/markets.json` 307.
 
+- Task 36 (1 Dec): simplified round selector and funded-run Performance meaning.
+  Daily, Markets and Tickets use one plain round `<select>` in the shared top bar; the previous/next
+  arrows, phase badge, info button and duplicated round metadata are removed. `?round=` persistence is
+  unchanged. "When picks update" moved to a small text disclosure under the Daily heading. Performance
+  has no round selector and no selected-round detail section.
+  **Funded definitions:** a funded ticket has actual stake > 0 in the selected ledger; a funded leg
+  belongs to a funded ticket; a funded settled round has actual stake > 0 and its funded tickets are
+  terminal. Primary funded win rates exclude zero-stake proposals from every denominator. All-proposal
+  outcomes stay in "Research and technical details" for selection analysis (including zero-stake
+  results); they are never used for the funded rates.
+  Current ledger: **only 29 Nov is funded**; 24 Nov has no available proposal and 28 Nov has zero
+  adaptive stake (unsupported same-fixture dependence). Funded tickets **2/2 landed** (100%); funded
+  legs **5/5 landed** (100%); all-proposal tickets 2/6 landed (33.3%) and all-proposal legs 8/12
+  (66.7%) remain research-only. The summary reports **1 funded round**, not 3 settled rounds.
+  Bankroll 1021.55, staked 20.00, returned 41.55, net +21.55 and ROI +107.7% are unchanged.
+  Performance header is four cards (current bankroll, total profit, funded ticket record, current
+  risk); Available appears only in the Bank details disclosure. The visible MEL-v1 label and technical
+  risk-reference panel are removed; a plain current-risk sentence and a "How staking changes with
+  losses" disclosure remain. The funded-round history has only funded rounds (Round, Funded ticket
+  record, Funded leg record, Staked, Returned, Net, Bankroll after), with exposure/drawdown in each
+  row's expanded details. Rounds without funded bets are a collapsed list with the available reason and
+  are not counted. The bankroll chart is hidden below 5 funded rounds or below a 1.00 bankroll change.
+  Tabs are Adaptive bankroll (default) and Daily picks; data health is one compact
+  "N rounds have missing results" disclosure. `fundedTicketRows`, `isFundedStake` and
+  `fundedLegCountsForRound` live in `web/lib/v3/forward.ts`; `shouldShowFundedChart` lives in
+  `web/lib/v3/schedule.ts`. No recommendation, ticket construction, MEL formula, settlement or auth
+  logic changed. Validation: 505 pytest tests, clean TypeScript, 57-route build. Prerendered
+  Performance HTML shows one funded round (29 Nov), the 2/2-funded calculation in the priced/hydrated
+  build, and the compact line. In an unpriced build the private proposals are absent, so the Funded
+  ticket record card shows "Unavailable" while the aggregate funded-round history remains.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate

@@ -113,13 +113,16 @@ def test_tickets_use_tracked_proposals_and_never_preview_bankroll() -> None:
     assert "loadV3Previews" not in tickets and "V3TicketPreview" not in tickets
 
 
-def test_performance_is_compact_forward_overview_with_real_charts_only() -> None:
+def test_performance_is_compact_forward_overview_with_funded_summary() -> None:
     source = read("web/components/v3/PerformanceOverview.tsx")
-    for label in ("Picks", "Tickets", "Current bankroll", "Net units", "ROI", "Win rate", "Pending exposure"):
+    for label in (
+        "Adaptive bankroll", "Daily picks", "Current bankroll", "Total profit", "Funded ticket record",
+        "Current risk", "Funded round history", "Rounds without funded bets", "Research and technical details",
+        "Data is up to date",
+    ):
         assert label in source
-    assert "Data is up to date" in source
-    assert "Research and technical details" in source
-    assert "picksSeries.length >= 2" in source and "ticketSeries.length >= 2" in source
-    assert "Retrospective reconstructions" in source
+    assert "shouldShowFundedChart" in source
+    assert "All-proposal ticket outcomes" in source
     assert "loadV3Proposals" in source and "ticketRows" in source
     assert "V3 preview" not in source
+    assert "picksSeries" not in source and "ticketSeries" not in source

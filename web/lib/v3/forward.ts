@@ -81,6 +81,15 @@ export function ticketStake(ticket: ProposedTicket, ledger: LedgerKey): number {
   return Number(ticket.policies?.mel?.stake ?? ticket.mel?.stake ?? 0);
 }
 
+/** A funded ticket has an actual positive stake in the selected ledger. */
+export function isFundedStake(stake: number): boolean {
+  return Number.isFinite(stake) && stake > 1e-9;
+}
+
+export function fundedTicketRows(rows: TicketLedgerRow[]): TicketLedgerRow[] {
+  return rows.filter((row) => isFundedStake(row.stake));
+}
+
 export function ticketReturn(
   ticket: ProposedTicket,
   index: Map<string, OutcomeRow> | undefined,
@@ -171,6 +180,29 @@ export function legCountsForRound(
       seen.set(`${leg.d}|${leg.h}|${leg.a}|${leg.m}`, result?.status ?? 'pending');
     }
   }
+  return legCountsFromStatuses(seen);
+}
+
+/** Unique-leg outcomes for the funded tickets of one round only. */
+export function fundedLegCountsForRound(
+  round: ProposalRound,
+  index: Map<string, OutcomeRow> | undefined,
+  isPastRound: boolean,
+  ledger: LedgerKey,
+): LegCounts {
+  const seen = new Map<string, string>();
+  for (const ticket of round.proposals) {
+    if (ticket.status !== 'available') continue;
+    if (!isFundedStake(ticketStake(ticket, ledger))) continue;
+    for (const leg of ticket.legs) {
+      const result = displayResultFor(leg, index ?? new Map(), isPastRound);
+      seen.set(`${leg.d}|${leg.h}|${leg.a}|${leg.m}`, result?.status ?? 'pending');
+    }
+  }
+  return legCountsFromStatuses(seen);
+}
+
+function legCountsFromStatuses(seen: Map<string, string>): LegCounts {
   const counts = { landed: 0, lost: 0, void: 0, pending: 0 };
   for (const status of seen.values()) counts[status as keyof typeof counts] += 1;
   const settled = counts.landed + counts.lost;

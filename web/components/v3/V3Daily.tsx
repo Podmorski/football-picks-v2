@@ -10,6 +10,7 @@ import { DEFAULT_BAND, parseBand, selectDaily, visibleDailyRows } from '@/lib/da
 import { chooseDailyRound } from '@/lib/v3/dailyRound';
 import { loadV3Previews, loadV3Round, type V3RoundData } from '@/lib/v3/data';
 import { useRoundNav } from '@/components/dashboard/roundNav';
+import { nextScheduledInfo, SCHEDULE_FACTS } from '@/lib/v3/schedule';
 import { useRoundParam } from '@/lib/v3/useParam';
 import { buildOutcomeIndex, displayResultFor, hasAvailableResults } from '@/lib/v3/results';
 import type { V3LeagueOption, V3RoundOption } from '@/lib/v3/rounds';
@@ -54,17 +55,11 @@ export default function V3Daily({
   );
   const roundOptionsByDate = useMemo(() => new Map(roundOptions.map((round) => [round.date, round])), [roundOptions]);
   const navRounds = useMemo(
-    () => previewRounds.map((round) => {
-      const option = roundOptionsByDate.get(round.round_date);
-      return {
-        date: round.round_date,
-        label: option?.label ?? round.label ?? round.round_date,
-        kind: option?.kind ?? 'round',
-        settled: option?.settled ?? round.round_date < todayDate,
-        fixtures: option?.fixtures,
-      };
-    }),
-    [previewRounds, roundOptionsByDate, todayDate],
+    () => previewRounds.map((round) => ({
+      date: round.round_date,
+      label: roundOptionsByDate.get(round.round_date)?.label ?? round.label ?? round.round_date,
+    })),
+    [previewRounds, roundOptionsByDate],
   );
   const round = useRoundParam(
     'round',
@@ -77,10 +72,8 @@ export default function V3Daily({
   useRoundNav(previewState.status === 'ready' ? {
     surface: 'daily',
     rounds: navRounds,
-    schedule: roundOptions,
     value: activeDate,
     onChange: round.setValue,
-    todayDate,
   } : null);
 
   useEffect(() => {
@@ -111,6 +104,7 @@ export default function V3Daily({
   const showRoundPending = isPastRound && roundState.status === 'ready'
     && roundState.data.fixtures > 0 && !resultsAvailable;
   const activeLabel = roundOptionsByDate.get(activeDate)?.label ?? selectedPreview?.label ?? activeDate;
+  const nextRound = nextScheduledInfo(todayDate, roundOptions);
 
   let content: React.ReactNode;
   if (previewState.status === 'loading') {
@@ -168,6 +162,15 @@ export default function V3Daily({
             candidate in the selected band wins; otherwise the nearest-band candidate is used. No vetting, 58% or
             positive-EV gate is applied.
           </p>
+        </details>
+        <details className="max-w-3xl text-xs text-muted-foreground">
+          <summary className="inline-flex min-h-8 cursor-pointer items-center font-medium underline decoration-border underline-offset-4">When picks update</summary>
+          <div className="mt-1 space-y-2 pb-1">
+            <p><span className="font-medium text-foreground">{nextRound.label}</span> — {nextRound.state}</p>
+            <ul className="list-disc space-y-1 pl-4">
+              {SCHEDULE_FACTS.map((fact) => <li key={fact}>{fact}</li>)}
+            </ul>
+          </div>
         </details>
       </header>
 

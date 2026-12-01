@@ -118,9 +118,7 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-base font-medium">{pageTitle(pathname)}</h1>
           </div>
-          <div className="order-last w-full sm:order-none sm:ml-auto sm:w-auto">
-            <RoundNavigator fallbackLabel={roundLabel} />
-          </div>
+          <RoundNavigator />
           <ThemeToggle />
         </header>
         <main className="min-w-0 flex-1">

@@ -147,25 +147,17 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
     return state.proposals.rounds.find((item) => item.round_date === round.value) ?? null;
   }, [state, round.value]);
   const navRounds = useMemo(
-    () => roundDates.map((date) => {
-      const option = roundOptionsByDate.get(date);
-      return {
-        date,
-        label: option?.label ?? date,
-        kind: option?.kind ?? 'round',
-        settled: option?.settled ?? date < todayDate,
-        fixtures: option?.fixtures,
-      };
-    }),
-    [roundDates, roundOptionsByDate, todayDate],
+    () => roundDates.map((date) => ({
+      date,
+      label: roundOptionsByDate.get(date)?.label ?? date,
+    })),
+    [roundDates, roundOptionsByDate],
   );
   useRoundNav(state.status === 'ready' ? {
     surface: 'tickets',
     rounds: navRounds,
-    schedule: roundOptions,
     value: round.value,
     onChange: round.setValue,
-    todayDate,
   } : null);
   const indexes = useMemo(
     () => state.status === 'ready' ? outcomeIndexes(state.rounds) : new Map(),

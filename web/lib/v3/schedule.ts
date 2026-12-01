@@ -118,6 +118,16 @@ export function melRisk(drawdown: number): MelRisk {
 export const RISK_REFERENCE =
   'MEL-v1 reference: 2.00% of available bankroll at 0% drawdown, 1.125% at 10%, 0.25% at 20%+.';
 
+// The funded-bankroll chart is withheld until the record is long enough to read
+// and the bankroll has actually moved. These are presentation thresholds only.
+export const FUNDED_ROUND_CHART_MIN = 5;
+export const MEANINGFUL_BANKROLL_CHANGE = 1.0;
+
+export function shouldShowFundedChart(fundedRounds: number, bankroll: number, initialBankroll: number): boolean {
+  return fundedRounds >= FUNDED_ROUND_CHART_MIN
+    && Math.abs(bankroll - initialBankroll) >= MEANINGFUL_BANKROLL_CHANGE;
+}
+
 export const SCHEDULE_FACTS: readonly string[] = [
   'Rounds are Tuesday, Saturday and Sunday.',
   'Tuesday publishing: 10:00, 14:00 and 16:00 UTC; prices 13:00–17:30 UTC.',

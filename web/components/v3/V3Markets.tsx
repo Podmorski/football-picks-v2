@@ -102,11 +102,9 @@ export default function V3Markets({
   const activeLabel = roundOptions.find((item) => item.date === activeDate)?.label ?? activeDate;
   useRoundNav({
     surface: 'markets',
-    rounds: roundOptions,
-    schedule: roundOptions,
+    rounds: roundOptions.map((item) => ({ date: item.date, label: item.label })),
     value: activeDate,
     onChange: round.setValue,
-    todayDate,
   });
   const [roundState, setRoundState] = useState<LoadState<V3RoundData>>({ status: 'loading' });
   const [marketState, setMarketState] = useState<LoadState<Record<string, MarketMeta>>>({ status: 'loading' });
