@@ -45,22 +45,29 @@ jobs:
 
       - name: Prepare local screens auth
         run: |
-          echo "APP_USERNAME=screens-$GITHUB_RUN_ID" >> "$GITHUB_ENV"
-          echo "SCREENS_USERNAME=screens-$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+          USERNAME="screens-$GITHUB_RUN_ID"
           PASSWORD=$(openssl rand -hex 24)
+          SESSION_SECRET=$(openssl rand -hex 32)
+          echo "::add-mask::$USERNAME"
+          echo "::add-mask::$PASSWORD"
+          echo "::add-mask::$SESSION_SECRET"
+          echo "APP_USERNAME=$USERNAME" >> "$GITHUB_ENV"
+          echo "SCREENS_USERNAME=$USERNAME" >> "$GITHUB_ENV"
           echo "APP_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
           echo "SCREENS_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
-          echo "APP_SESSION_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "APP_SESSION_SECRET=$SESSION_SECRET" >> "$GITHUB_ENV"
 
       - name: Serve and capture
         run: |
           npm run start -- -p 4173 > /tmp/screens-server.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
+          READY=false
           for attempt in $(seq 1 30); do
-            curl -fsS http://127.0.0.1:4173/login/ >/dev/null && break
+            if curl -fsS http://127.0.0.1:4173/login/ >/dev/null; then READY=true; break; fi
             sleep 1
           done
+          if [ "$READY" != "true" ]; then cat /tmp/screens-server.log; exit 1; fi
           node scripts/screens.mjs
         working-directory: web
 

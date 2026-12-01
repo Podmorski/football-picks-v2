@@ -11,7 +11,7 @@ if (!username || !password) throw new Error('SCREENS_USERNAME and SCREENS_PASSWO
 mkdirSync(out, { recursive: true });
 
 async function signIn(page) {
-  await page.goto(`${base}/login/`, { waitUntil: 'networkidle' });
+  await page.goto(`${base}/login/`, { waitUntil: 'domcontentloaded' });
   await page.getByLabel('Username').fill(username);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
@@ -41,7 +41,7 @@ try {
     const page = await context.newPage();
     await signIn(page);
     for (const [name, path, open] of pages) {
-      await page.goto(base + path, { waitUntil: 'networkidle' });
+      await page.goto(base + path, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(1500);
       if (open) {
         const button = page.locator('[aria-label="Details"]').first();
