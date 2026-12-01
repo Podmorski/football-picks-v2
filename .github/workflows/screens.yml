@@ -43,13 +43,22 @@ jobs:
         run: npm run build
         working-directory: web
 
+      - name: Prepare local screens auth
+        run: |
+          echo "APP_USERNAME=screens-$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+          echo "SCREENS_USERNAME=screens-$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+          PASSWORD=$(openssl rand -hex 24)
+          echo "APP_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          echo "SCREENS_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          echo "APP_SESSION_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+
       - name: Serve and capture
         run: |
-          python3 -m http.server 4173 --directory out &
+          npm run start -- -p 4173 > /tmp/screens-server.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
-          for attempt in $(seq 1 20); do
-            curl -fsS http://127.0.0.1:4173/ >/dev/null && break
+          for attempt in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4173/login/ >/dev/null && break
             sleep 1
           done
           node scripts/screens.mjs

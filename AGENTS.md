@@ -13,7 +13,8 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
 ## Locations
 
 - Repo: `/home/nikola/code/Work/football-picks-v2` (GitHub `Podmorski/football-picks-v2`, PUBLIC, `main`).
-- Python venv: `/home/nikola/.venvs/picks-v2` (Python 3.12). Node 24. Next.js app in `web/` (static export).
+- Python venv: `/home/nikola/.venvs/picks-v2` (Python 3.12). Node 24. Next.js app in `web/` (server mode;
+  ordinary pages are statically prerendered).
 - Live: https://football-picks-v2.vercel.app — Vercel project `football-picks-v2`, Root Directory `web`,
   GitHub connected (push to `main` deploys). Repo secret `VERCEL_DEPLOY_HOOK`: `update.yml` POSTs it
   after a data commit by `github-actions[bot]`. Never print secrets or tokens.
@@ -81,7 +82,7 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
    settled by `run_model.py`; future rounds carry every market. The already-published 21/22 Nov
    rounds are never edited; their all-market companions are `picks/<date>.full.json`, verified on the
    model fields (19,076/19,076 and 6,810/6,810 identical, 0 different).
-6. **Site** — `web/` (Next.js static export) reads `web/public/data/*.json`. Best bets has two modes:
+6. **Site** — `web/` (Next.js server mode with static page prerendering) reads `web/public/data/*.json`. Best bets has two modes:
    **Daily best** (bet = Any) is a curated list of up to 12 unique fixtures with an actual frozen Mozzart
    price, actual odds ≥ 1.20, 0 < `pc` < 1 (from `row.pc ?? row.p`) and no correct score. It prefers the
    selected actual-odds band (`?band=`; default `1.70-2.30`, also `1.20-1.69`, `2.31-4.00`, `4.01+` and
@@ -109,7 +110,8 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
    reports < 60 left. At build time `web/scripts/fetch-prices.mjs` clones the private repo over SSH
    (deploy key in Vercel env `PRICES_SSH_KEY`, `PRICED=1` in Production) and writes the gitignored
    `mozzart-prices.json` / `mozzart-record.json`. Prices are never committed to the public repo.
-   Production is protected by Vercel Authentication (`ssoProtection: all`).
+   The app has its own server-side login gate; Vercel Authentication remains an independent rollout
+   safeguard until the owner supplies the three auth environment variables and verifies the custom gate.
 
 ## Schedule (update.yml, UTC)
 
@@ -756,6 +758,26 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   `https://football-picks-v2.vercel.app`; `/v3`, `/v3/markets`, `/v3/tickets` and `/v3/performance`
   each return HTTP 302. No outcome-blind replay was started.
 
+- Task 29 authentication: `output: 'export'` was removed because request-time access control requires
+  server mode. Ordinary pages remain statically prerendered; `web/proxy.ts` (Next 16 proxy convention)
+  gates every app, API and `/data/*` request except `/login`, `/api/login`, `/api/logout`, `favicon.ico`,
+  `icon.svg` and framework static assets. Unauthenticated requests redirect to
+  `/login/?next=<safe-internal-path>`; unsafe/absolute/protocol-relative/backslash next paths fall back
+  to `/v3`. `/api/login` validates the owner-supplied credential server-side with SHA-256 plus
+  `timingSafeEqual`, returns only “Invalid username or password.” on failure, and signs an expiring
+  session with HMAC-SHA-256. The cookie is `HttpOnly`, `Secure` in production, `SameSite=Lax`, path `/`,
+  and expires after seven days; it contains only version/account/timestamps. `/api/logout` clears it.
+  The public splash is `/login`; app chrome is hidden there. `screens.yml` now runs `next start` and
+  signs into a run-local synthetic account, never committed credentials. The owner explicitly accepts
+  the weak single-account credential risk. Required Production variables are `APP_USERNAME`,
+  `APP_PASSWORD` and `APP_SESSION_SECRET` (at least 32 characters, cryptographically random); values
+  must never be committed or logged. They are currently absent, so Vercel Authentication was not
+  disabled and this implementation was not released. Logout is stateless cookie clearing; a copied
+  valid session remains usable until its seven-day expiry. Validation: 8 focused auth tests, 471 full
+  pytest tests, clean TypeScript, 57-route server build, and a local built-server HTTP probe covering
+  redirect, invalid/valid login, cookie flags, tampered cookie, protected data, static assets and
+  logout. No V3 selection, ticket, model, market, proposal or forward-record code changed.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
@@ -793,6 +815,10 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
 - **Recalibration**: `picker.json` and `combo.json` are recomputed once and committed. The combo
   backtest optimises one ticket per round date across all divisions playing that date. `type_backtest.json`
   is static too: regenerate it after recalibration so `/report` matches the live factors.
+- **Authentication rollout blocker**: Production has no `APP_USERNAME`, `APP_PASSWORD` or
+  `APP_SESSION_SECRET`, so the custom login cannot be released without locking out access. Owner must
+  add all three in the football-picks-v2 Vercel project (Production), redeploy, verify custom login,
+  then disable Vercel Authentication for that project only. Never commit the values.
 - **Screenshots**: public `screens` artifacts are unpriced; priced screenshots are artifact-only in
   the private repo's `screens.yml`. Locally Playwright remains blocked by the four missing system
   libraries.

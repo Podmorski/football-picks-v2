@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const SECONDARY = [
   { href: '/value', label: 'Value bets' },
@@ -10,6 +13,8 @@ const SECONDARY = [
 ];
 
 export default function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname === '/login' || pathname === '/login/') return null;
   return (
     <footer className="border-t border-border bg-card/40">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-start sm:justify-between">

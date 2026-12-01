@@ -34,6 +34,7 @@ const linkClass =
 export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  if (pathname === '/login' || pathname === '/login/') return null;
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
@@ -64,6 +65,9 @@ export default function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
+          <form action="/api/logout/" method="post" className="hidden md:block">
+            <button type="submit" className="inline-flex min-h-9 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Sign out</button>
+          </form>
           <ThemeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -105,6 +109,9 @@ export default function SiteHeader() {
                     {link.label}
                   </Link>
                 ))}
+                <form action="/api/logout/" method="post" className="mt-2 border-t border-border pt-3">
+                  <button type="submit" className="flex min-h-11 w-full items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">Sign out</button>
+                </form>
               </nav>
             </SheetContent>
           </Sheet>

@@ -1,8 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Fully static: the JSON is read at build time, nothing runs at request time.
-  output: 'export',
+  // Server-capable output is required for the request-time auth proxy and login
+  // endpoints. Ordinary pages remain statically prerendered.
   trailingSlash: true,
   images: { unoptimized: true },
 };
