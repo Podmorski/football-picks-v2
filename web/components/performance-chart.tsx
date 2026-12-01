@@ -22,7 +22,7 @@ export default function PerformanceChart({
 
   return (
     <figure className={cn('rounded-2xl border border-border bg-card p-4', className)} role="img" aria-label={ariaLabel}>
-      <div className="h-56 w-full text-primary">
+      <div className="h-56 w-full text-chart-2">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid stroke="currentColor" strokeOpacity={0.14} strokeDasharray="3 3" vertical={false} />

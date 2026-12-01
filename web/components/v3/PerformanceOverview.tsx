@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 
+import MetricCard from '@/components/dashboard/MetricCard';
 import PerformanceChart from '@/components/performance-chart';
-import { V3Metric, pct, signedPct } from '@/components/v3/RecommendationCard';
+import { pct, signedPct } from '@/components/v3/RecommendationCard';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { loadV3ForwardValidation, loadV3Proposals, loadV3Round } from '@/lib/v3/data';
@@ -105,11 +106,11 @@ export default function PerformanceOverview({
 
       {state.status === 'error' ? <p role="alert" className="text-sm text-muted-foreground">Forward ticket data could not be loaded: {state.message}</p> : null}
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Current bankroll</p><p className="tabular mt-1 text-2xl font-semibold">{summary ? summary.bankroll.toFixed(2) : 'Unavailable'}</p></div>
-        <div className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Net units</p><p className="tabular mt-1 text-2xl font-semibold">{summary ? units(summary.net) : 'Unavailable'}</p></div>
-        <div className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">ROI</p><p className="mt-1 text-lg font-semibold">{summary ? (summary.terminalRounds === 0 ? 'No settled rounds yet' : signedPct(summary.roi)) : 'Unavailable'}</p></div>
-        <div className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Win rate</p><p className="mt-1 text-lg font-semibold">{counts.settled > 0 ? `${counts.landed}/${counts.settled} · ${pct(counts.winRate)}` : 'No settled tickets yet'}</p></div>
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <MetricCard label="Current bankroll" value={summary ? summary.bankroll.toFixed(2) : 'Unavailable'} />
+        <MetricCard label="Net units" value={summary ? units(summary.net) : 'Unavailable'} />
+        <MetricCard label="ROI" value={summary ? (summary.terminalRounds === 0 ? 'No settled rounds yet' : signedPct(summary.roi)) : 'Unavailable'} />
+        <MetricCard label="Win rate" value={counts.settled > 0 ? `${counts.landed}/${counts.settled} · ${pct(counts.winRate)}` : 'No settled tickets yet'} />
       </section>
       <p className="text-sm text-muted-foreground">
         Settled rounds / picks: {daily ? `${daily.cumulative.settled_rounds} / ${settledPicks}` : 'unavailable'} · Pending exposure: {summary ? summary.pendingExposure.toFixed(2) : 'unavailable'}.

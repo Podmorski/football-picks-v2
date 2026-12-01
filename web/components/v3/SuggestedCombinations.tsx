@@ -48,8 +48,8 @@ export default function SuggestedCombinations({
           const ticketResult = displayTicketResult(ticket.legs, outcomeIndex, isPastRound);
           const fallbacks = fallbackLines(ticket);
           return (
-            <Card key={ticket.type} className="min-w-0">
-              <CardHeader className="gap-2">
+            <Card key={ticket.type} className="min-w-0 gap-3 py-4">
+              <CardHeader className="gap-2 px-4">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-semibold">{LABELS[ticket.type] ?? ticket.label}</h3>
                   {ticketResult ? <Badge variant={ticketResult.variant}>{ticketResult.label}</Badge> : null}
@@ -62,7 +62,7 @@ export default function SuggestedCombinations({
                   </div>
                 ) : null}
               </CardHeader>
-              <CardContent className="space-y-3">
+              <CardContent className="space-y-3 px-4">
                 {ticket.status === 'unavailable' ? (
                   <p className="text-sm text-muted-foreground">{ticket.reason}</p>
                 ) : (

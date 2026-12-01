@@ -49,8 +49,8 @@ function Navigation({ pathname, collapsed = false, onNavigate }: { pathname: str
             aria-current={active(pathname, item.href) ? 'page' : undefined}
             title={collapsed ? item.label : undefined}
             className={cn(
-              'flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring',
-              active(pathname, item.href) ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+              'flex min-h-10 items-center gap-2 rounded-md p-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-sidebar-ring md:min-h-8',
+              active(pathname, item.href) ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground' : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
               collapsed && 'justify-center px-0',
             )}
           >
@@ -70,10 +70,10 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
 
   return (
     <div className="flex min-h-screen bg-muted/20">
-      <aside className={cn('sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-card md:flex', collapsed ? 'w-16' : 'w-60')}>
-        <div className={cn('flex h-14 items-center gap-2 border-b border-border px-3', collapsed && 'justify-center')}>
-          <Link href="/v3" className="flex items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-ring" title="Football Picks">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary/15 text-primary">
+      <aside className={cn('sticky top-0 hidden h-screen shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex', collapsed ? 'w-[3rem]' : 'w-64')}>
+        <div className={cn('flex h-12 items-center gap-2 border-b border-sidebar-border p-2', collapsed && 'justify-center')}>
+          <Link href="/v3" className="flex items-center gap-2 rounded-md p-1.5 focus-visible:ring-2 focus-visible:ring-sidebar-ring" title="Football Picks">
+            <span className="grid h-7 w-7 place-items-center rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">
               <Activity className="h-4 w-4" aria-hidden />
             </span>
             <span className={cn('text-sm font-semibold tracking-tight', collapsed && 'sr-only')}>Football Picks</span>
@@ -87,8 +87,8 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-background/90 px-3 backdrop-blur md:px-5">
-          <Button type="button" variant="ghost" size="icon" className="hidden md:inline-flex" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsed((value) => !value)}>
+        <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-1 border-b border-border bg-background/90 px-3 backdrop-blur lg:px-6">
+          <Button type="button" variant="ghost" size="icon" className="hidden h-8 w-8 md:inline-flex" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsed((value) => !value)}>
             {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
           </Button>
           <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -97,24 +97,24 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent title="Football Picks" description="Dashboard navigation">
+            <SheetContent title="Football Picks" description="Dashboard navigation" className="w-[18rem]">
               <Navigation pathname={pathname} onNavigate={() => setDrawerOpen(false)} />
               <div className="mt-auto border-t border-border pt-2"><SignOut /></div>
             </SheetContent>
           </Sheet>
           <div className="min-w-0">
-            <h1 className="truncate text-base font-semibold">{pageTitle(pathname)}</h1>
+            <h1 className="truncate text-base font-medium">{pageTitle(pathname)}</h1>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden />
+              <span className="h-1.5 w-1.5 rounded-full bg-foreground/50" aria-hidden />
               {roundLabel || 'No round'}
             </span>
             <ThemeToggle />
           </div>
         </header>
         <main className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-7xl space-y-5 p-4 md:p-6">{children}</div>
+          <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 p-4 lg:gap-6 lg:p-6">{children}</div>
         </main>
       </div>
     </div>

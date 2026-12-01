@@ -54,8 +54,8 @@ export default function RecommendationCard({
   provenance?: string | null;
 }) {
   return (
-    <Card className="min-w-0">
-      <CardHeader className="gap-2">
+    <Card className="min-w-0 gap-0 py-0">
+      <CardHeader className="gap-2 px-4 pb-0 pt-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">{leagueName}{candidate.k ? ` · ${candidate.k}` : ''}</p>
@@ -70,7 +70,7 @@ export default function RecommendationCard({
         </div>
         <h2 className="text-lg font-semibold leading-tight tracking-tight">{candidate.plain}</h2>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-3 p-4 pt-3">
         <CandidateMetrics candidate={candidate} />
         <p className="text-sm text-muted-foreground">{shortEvidence(candidate)}</p>
         <details className="rounded-lg border border-border px-3 py-1">

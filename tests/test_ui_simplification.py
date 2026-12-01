@@ -92,6 +92,17 @@ def test_footer_blocks_are_removed_from_every_page_and_agents_rule() -> None:
     assert 'Footer: "Data: football-data.co.uk"' not in agents
 
 
+def test_shadcn_light_tokens_are_default_and_dark_remains_available() -> None:
+    css = read("web/app/globals.css")
+    layout = read("web/app/layout.tsx")
+    assert "--radius: 0.625rem" in css
+    assert "--background: oklch(1 0 0)" in css
+    assert "--sidebar: oklch(0.985 0 0)" in css
+    assert "--border: oklch(1 0 0 / 10%)" in css
+    assert "var d=s==='dark'" in layout
+    assert "var d=s?s==='dark':true" not in layout
+
+
 def test_single_dashboard_shell_and_login_without_shell() -> None:
     app_frame = read("web/components/AppFrame.tsx")
     shell = read("web/components/DashboardShell.tsx")

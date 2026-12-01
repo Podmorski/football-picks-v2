@@ -40,8 +40,8 @@ function InspectionCard({
 }) {
   const fair = 1 / Math.max(row.pc, 0.0001);
   return (
-    <Card>
-      <CardHeader className="gap-2">
+    <Card className="gap-0 py-0">
+      <CardHeader className="gap-2 px-4 pb-0 pt-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs text-muted-foreground">{leagueName}{row.k ? ` · ${row.k}` : ''}</p>
@@ -58,7 +58,7 @@ function InspectionCard({
           <p className="font-medium">{meta?.plain ?? row.m}</p>
         </div>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-3 p-4 pt-3">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           <V3Metric label="Chance" value={pct(row.pc)} />
           <V3Metric label="Fair odds" value={fair.toFixed(2)} />

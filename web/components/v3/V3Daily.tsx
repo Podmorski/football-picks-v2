@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
+import MetricCard from '@/components/dashboard/MetricCard';
 import DailyTable from '@/components/v3/DailyTable';
 import RecommendationCard from '@/components/v3/RecommendationCard';
 import SuggestedCombinations from '@/components/v3/SuggestedCombinations';
@@ -134,15 +135,9 @@ export default function V3Daily({
       </header>
 
       {rows.length > 0 ? (
-        <section className="grid grid-cols-2 gap-3 sm:max-w-md">
-          <div className="rounded-xl border border-border bg-card p-3">
-            <p className="text-xs text-muted-foreground">Matches available</p>
-            <p className="tabular mt-1 text-2xl font-semibold">{selection.rows.length}</p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-3">
-            <p className="text-xs text-muted-foreground">Picks shown</p>
-            <p className="tabular mt-1 text-2xl font-semibold">{rows.length}</p>
-          </div>
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:max-w-xl">
+          <MetricCard label="Matches available" value={String(selection.rows.length)} />
+          <MetricCard label="Picks shown" value={String(rows.length)} />
         </section>
       ) : null}
 

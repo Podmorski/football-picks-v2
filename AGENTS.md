@@ -885,6 +885,22 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   TypeScript, 57-route build. No selection, model, market-selection, proposal constructor, bankroll
   formula, settlement, credential or auth change.
 
+- Task 34 faithful shadcn dashboard correction: the upstream example (`apps/v4/app/(app)/examples/dashboard`,
+  MIT Copyright 2023 shadcn) was inspected again and its neutral token system ported directly into
+  `web/app/globals.css`: white light background, black foreground/primary, neutral card/muted/border,
+  sidebar tokens, blue chart series, radius 0.625rem and the reference dark equivalents. Light is now the
+  default; dark remains via the existing theme control. `Card` and a new `ui/table` primitive follow the
+  reference radius/border/shadow and h-10/p-2 data-table density. The desktop sidebar uses 16rem/3rem
+  collapsed width with sidebar-accent active states; the mobile Sheet uses 18rem. The topbar is 12 units
+  high with compact title, round indicator and one theme control. Content uses a 1600px maximum with
+  p-4/lg:p-6 gaps. Section metrics use one shared MetricCard instead of nested bordered chips. Tickets
+  replaces its card stack with four SectionCards, a Flat/Adaptive Tabs control, a compact text summary
+  and one expandable data table. Daily and Markets use desktop data tables plus mobile rows/cards;
+  Performance uses four cards, one genuine forward chart, Tabs and compact tables. Research remains in
+  a collapsed disclosure. No dependency was added; `THIRD_PARTY_NOTICES.md` records the MIT source.
+  Full validation: 491 pytest tests, clean TypeScript, 57-route build. No data, selection, ticket,
+  bankroll, record or auth logic changed.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
