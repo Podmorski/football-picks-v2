@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Activity, Menu } from 'lucide-react';
 
 import ThemeToggle from '@/components/ThemeToggle';
+import V3Header from '@/components/v3/V3Header';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
@@ -35,6 +36,7 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   if (pathname === '/login' || pathname === '/login/') return null;
+  if (pathname === '/v3' || pathname.startsWith('/v3/')) return <V3Header pathname={pathname} />;
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">

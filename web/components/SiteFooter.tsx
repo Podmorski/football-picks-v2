@@ -9,6 +9,8 @@ const SECONDARY = [
   { href: '/rounds', label: 'Rounds' },
   { href: '/leagues', label: 'Leagues' },
   { href: '/record', label: 'Record' },
+  { href: '/tickets', label: 'Legacy tickets' },
+  { href: '/report', label: 'Report' },
   { href: '/how-it-works', label: 'How it works' },
 ];
 

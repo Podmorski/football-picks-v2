@@ -123,8 +123,9 @@ def test_value_distinguishes_loading_failure_unpriced_and_empty() -> None:
 
 
 def test_pages_use_active_client_round_meta() -> None:
+    root = read("web/app/page.tsx")
+    assert "redirect('/v3')" in root and "VettedList" not in root
     for rel, heading in (
-        ("web/app/page.tsx", "Best bets"),
         ("web/app/value/page.tsx", "Value bets"),
         ("web/app/explore/page.tsx", "Explore"),
     ):

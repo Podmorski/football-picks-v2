@@ -57,10 +57,9 @@ def test_a3_dropdowns_are_full_width_on_mobile() -> None:
 
 
 def test_a4_round_buttons_are_oldest_left_and_report_wording() -> None:
-    for rel in ("web/app/page.tsx", "web/app/explore/page.tsx"):
-        source = read(rel)
-        assert ".sort((a, b) => (a.date < b.date ? -1 : 1))" in source
-        assert ".slice(-6)" in source
+    source = read("web/app/explore/page.tsx")
+    assert ".sort((a, b) => (a.date < b.date ? -1 : 1))" in source
+    assert ".slice(-6)" in source
     report = read("web/app/report/page.tsx")
     assert "Walk-forward over 2019-20..2025-26" in report
     assert "Footnote: one pick per match, highest probability" in report

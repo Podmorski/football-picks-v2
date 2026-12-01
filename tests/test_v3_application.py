@@ -110,10 +110,11 @@ def test_v3_routes_are_independent_and_legacy_components_are_not_reused() -> Non
     assert "CORRECT_SCORE" not in explorer  # catalogue-driven: correct score is not filtered out
     assert "disabled=" not in explorer  # zero-count groups/markets remain selectable
     assert "Exact markets show every round row, including unpriced and started fixtures" in explorer
-    shell = read("web/components/v3/V3Shell.tsx")
-    for label in ("Football Picks V3", "Preview", "Daily", "Markets", "Tickets", "Performance", "Legacy v2", "Report"):
+    shell = read("web/components/v3/V3Header.tsx")
+    for label in ("Football Picks V3", "Daily", "Markets", "Tickets", "Performance"):
         assert label in shell
-    assert "SheetContent" in shell and "Open V3 menu" in shell
+    assert "Preview" not in shell and "Legacy v2" not in shell and "label: 'Report'" not in shell
+    assert "SheetContent" in shell and "Open V3 menu" in shell and "ThemeToggle" in shell
 
 
 def test_private_preview_path_is_gitignored_and_preload_is_optional() -> None:

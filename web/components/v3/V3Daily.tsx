@@ -120,13 +120,15 @@ export default function V3Daily({
   return (
     <div className="space-y-5">
       <header className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">V3 preview — not part of the forward performance record</p>
         <h1 className="text-2xl font-semibold tracking-tight">Daily recommendations</h1>
-        <p className="max-w-3xl text-sm text-muted-foreground">
-          Core and basic-combination plays from an actual frozen pre-match snapshot. Per fixture, the highest-pc
-          candidate in the selected band wins; otherwise the nearest-band candidate is used. No vetting, 58% or
-          positive-EV gate is applied.
-        </p>
+        <details className="max-w-3xl rounded-lg border border-border px-3 py-1 text-sm">
+          <summary className="flex min-h-10 cursor-pointer items-center font-medium">How recommendations work</summary>
+          <p className="pb-3 pt-1 text-muted-foreground">
+            Core and basic-combination plays from an actual frozen pre-match snapshot. Per fixture, the highest-pc
+            candidate in the selected band wins; otherwise the nearest-band candidate is used. No vetting, 58% or
+            positive-EV gate is applied.
+          </p>
+        </details>
       </header>
 
       <Card className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
@@ -158,7 +160,7 @@ export default function V3Daily({
       ) : null}
       {preview ? (
         <p className="text-xs text-muted-foreground">
-          Snapshot {preview.snapshot_identity.round_date ?? activeDate} · frozen {preview.snapshot_identity.fetched_at ?? 'time unavailable'} · {preview.policy_version}
+          Snapshot {preview.snapshot_identity.round_date ?? activeDate} · frozen {preview.snapshot_identity.fetched_at ?? 'time unavailable'} · {preview.policy_version} · V3 preview selections are not included in the forward record yet.
         </p>
       ) : null}
       {content}
