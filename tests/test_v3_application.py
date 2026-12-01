@@ -133,21 +133,18 @@ def test_private_preview_path_is_gitignored_and_preload_is_optional() -> None:
     assert "missingV3" not in preload and "fetch_events" not in preload
 
 
-def test_performance_reads_existing_public_records_and_has_no_v3_cohort() -> None:
-    source = read("web/app/v3/performance/page.tsx")
+def test_performance_reads_existing_forward_records() -> None:
+    page = read("web/app/v3/performance/page.tsx")
+    component = read("web/components/v3/PerformanceOverview.tsx")
     for loader in (
-        "readDailyBestRecord", "readForwardProposals", "readForwardValidation",
-        "readPreregistration", "readRecord", "readDataHealth", "readBestBetsRecord", "readTypeBacktest",
+        "readDailyBestRecord", "readProposalRecord", "readDataHealth",
+        "readPreregistration", "readBestBetsRecord", "readTypeBacktest",
     ):
-        assert loader in source
-    assert "readV3" not in source and "v3-preview-private" not in source
-    assert "Preview selections are excluded" in source
-    assert "no separate preview cohort" in source
-    assert "Actual-price ROI" in source and "fair-odds accounting" in source
-    assert "Snapshot identity unavailable" in source
-    assert "additional actual-odds-band breakdowns are not published" in source
-    assert "Retrospective example rounds were generated after their fixtures" in source
-    assert "preview performance" in source
+        assert loader in page
+    assert "loadV3Proposals" in component and "loadV3ForwardValidation" in component
+    assert "Picks" in component and "Tickets" in component and "Research and technical details" in component
+    assert "Data is up to date" in component
+    assert "Football Picks V3" not in page and "Football Picks V3" not in component
 
 
 def test_no_v3_generated_public_prices_or_forward_record_writer() -> None:

@@ -1,5 +1,5 @@
 import { decodeRankRows } from '@/lib/dailyBest';
-import type { MarketMeta, RankFile, RankRow, V3PreviewPrivateFile, V3PricesFile, V3PriceSnapshot } from '@/lib/types';
+import type { ForwardValidationFile, MarketMeta, PrivateProposalsFile, ProposalRecordFile, RankFile, RankRow, V3PreviewPrivateFile, V3PricesFile, V3PriceSnapshot } from '@/lib/types';
 
 export type V3RoundData = { rows: RankRow[]; fixtures: number };
 
@@ -42,6 +42,27 @@ export async function loadV3Prices(): Promise<V3PricesFile | null> {
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`price request failed: ${response.status}`);
   return await response.json() as V3PricesFile;
+}
+
+export async function loadV3Proposals(): Promise<PrivateProposalsFile | null> {
+  const response = await fetch('/data/proposed-tickets-private.json');
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`forward proposal request failed: ${response.status}`);
+  return await response.json() as PrivateProposalsFile;
+}
+
+export async function loadV3ProposalRecord(): Promise<ProposalRecordFile | null> {
+  const response = await fetch('/data/proposed-tickets-record.json');
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`proposal record request failed: ${response.status}`);
+  return await response.json() as ProposalRecordFile;
+}
+
+export async function loadV3ForwardValidation(): Promise<ForwardValidationFile | null> {
+  const response = await fetch('/data/forward-validation.json');
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`forward validation request failed: ${response.status}`);
+  return await response.json() as ForwardValidationFile;
 }
 
 export async function loadV3Previews(): Promise<V3PreviewPrivateFile | null> {

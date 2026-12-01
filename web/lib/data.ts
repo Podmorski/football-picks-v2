@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { BestBetsRecordFile, DailyBestPrivateFile, DailyBestRecordFile, DataHealthFile, ForwardProposalsFile, ForwardValidationFile, LeagueFile, LeagueIndex, ModelFile, MozzartStatusFile, MozzartVettedRecordFile, PreregistrationFile, RankRow, RecordFile, RoundDocument, RoundIndexRow, TypeBacktestFile, ValueRecordFile } from './types';
+import type { BestBetsRecordFile, DailyBestPrivateFile, DailyBestRecordFile, DataHealthFile, ForwardProposalsFile, ForwardValidationFile, LeagueFile, LeagueIndex, ModelFile, MozzartStatusFile, MozzartVettedRecordFile, PreregistrationFile, ProposalRecordFile, RankRow, RecordFile, RoundDocument, RoundIndexRow, TypeBacktestFile, ValueRecordFile } from './types';
 
 // The pipeline writes here; Next serves the same files statically. Reads happen at build time.
 const DATA_DIR = path.join(process.cwd(), 'public', 'data');
@@ -139,4 +139,9 @@ export function readPreregistration(): PreregistrationFile | null {
 export function readForwardValidation(): ForwardValidationFile | null {
   const file = path.join(DATA_DIR, 'forward-validation.json');
   return fs.existsSync(file) ? readJson<ForwardValidationFile>('forward-validation.json') : null;
+}
+
+export function readProposalRecord(): ProposalRecordFile | null {
+  const file = path.join(DATA_DIR, 'proposed-tickets-record.json');
+  return fs.existsSync(file) ? readJson<ProposalRecordFile>('proposed-tickets-record.json') : null;
 }

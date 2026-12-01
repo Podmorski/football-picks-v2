@@ -3,5 +3,5 @@ import { v3PageProps } from '@/lib/v3/rounds';
 
 export default function V3TicketsPage() {
   const props = v3PageProps();
-  return <V3Tickets defaultDate={props.defaultDate} roundOptions={props.roundOptions} />;
+  return <V3Tickets todayDate={props.todayDate} roundOptions={props.roundOptions} />;
 }

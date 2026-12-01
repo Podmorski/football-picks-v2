@@ -841,6 +841,22 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   market selection, proposal construction, bankroll, settlement or auth code changed. Focused UI/engine
   tests pass; Commit B will cover forward tickets, bank summary and Performance.
 
+- Task 32 Commit B simplified Tickets and Performance: Tickets now shows the latest tracked forward-proposal
+  round first, with only that proposal set's legs, combined probability/odds, allocation and outcomes. A
+  compact top summary switches between the separate Flat and Adaptive forward ledgers and shows bankroll,
+  available bankroll, staked, returned, net, ROI, ticket/leg win rates, exposure and drawdowns. Ticket
+  and leg rates exclude pending; void uses existing settlement arithmetic. Daily's preview suggestions are
+  explicitly separate and never receive a bankroll or forward ledger. Performance is a compact forward
+  overview with six summary metrics, Data health, Picks and Tickets tabs, the Daily-best expected/landed
+  calibration sentence, and charts only for genuine forward series with at least two points. Legacy
+  cohorts, backtests, pre-registration, solver/version metadata and reconstruction/replay explanations
+  live in a collapsed “Research and technical details” section. Public `web/public/data` files remain the
+  source; no forward-record calculation changed. Focused accounting tests pin Flat/Adaptive separation,
+  ticket/leg win rates, pending/void semantics, matching public aggregates and absence of preview-ledger
+  mixing. Private previews were regenerated from existing snapshots only (no provider request) for the
+  new 2.50–4.00 and 4.00+ profiles. Validation: 488 full pytest tests, clean TypeScript, 57-route build;
+  no model, probability, market-selection, proposal constructor, bankroll formula or auth change.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
