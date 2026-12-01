@@ -904,8 +904,9 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
 - Task 34 release: the shadcn visual correction is committed as `c5df2a2` (release verification task;
   the visual work was present uncommitted from the interrupted worker and was preserved unchanged). CI
   run `46730381303` and Screens run `46730623627` succeeded. Vercel deployment
-  `dpl_7M1GcggwryYaZn277djogD2vDKnH` is Ready at commit `c5df2a2` and owns the production alias
-  `https://football-picks-v2.vercel.app`. Production probe: unauthenticated `/v3/` → 307 to
+  `dpl_7M1GcggwryYaZn277djogD2vDKnH` is Ready at commit `c5df2a2`; the documentation commit `5777e4e`
+  followed and the production alias serves the latest Ready deployment of that identical application
+  code at `https://football-picks-v2.vercel.app`. Production probe: unauthenticated `/v3/` → 307 to
   `/login/?next=%2Fv3%2F`, `/login/` 200, `/data/markets.json` 307. Light shadcn tokens are the
   default with dark still available via the theme control.
 
