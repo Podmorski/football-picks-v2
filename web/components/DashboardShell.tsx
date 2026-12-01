@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Activity, CalendarDays, Gauge, LineChart, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
 
+import { RoundNavProvider, RoundNavigator } from '@/components/dashboard/roundNav';
 import ThemeToggle from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -37,6 +38,17 @@ function SignOut() {
 }
 
 function Navigation({ pathname, collapsed = false, onNavigate }: { pathname: string; collapsed?: boolean; onNavigate?: () => void }) {
+  const router = useRouter();
+
+  function follow(event: React.MouseEvent, href: string) {
+    if (typeof window === 'undefined') return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const round = new URLSearchParams(window.location.search).get('round');
+    if (!round) return;
+    event.preventDefault();
+    router.push(`${href}?round=${encodeURIComponent(round)}`);
+  }
+
   return (
     <nav aria-label="Dashboard navigation" className="space-y-1 px-2">
       {NAV.map((item) => {
@@ -45,7 +57,7 @@ function Navigation({ pathname, collapsed = false, onNavigate }: { pathname: str
           <Link
             key={item.href}
             href={item.href}
-            onClick={onNavigate}
+            onClick={(event) => { onNavigate?.(); follow(event, item.href); }}
             aria-current={active(pathname, item.href) ? 'page' : undefined}
             title={collapsed ? item.label : undefined}
             className={cn(
@@ -69,7 +81,8 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-muted/20">
+    <RoundNavProvider>
+      <div className="flex min-h-screen bg-muted/20">
       <aside className={cn('sticky top-0 hidden h-screen shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex', collapsed ? 'w-[3rem]' : 'w-64')}>
         <div className={cn('flex h-12 items-center gap-2 border-b border-sidebar-border p-2', collapsed && 'justify-center')}>
           <Link href="/v3" className="flex items-center gap-2 rounded-md p-1.5 focus-visible:ring-2 focus-visible:ring-sidebar-ring" title="Football Picks">
@@ -87,7 +100,7 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-1 border-b border-border bg-background/90 px-3 backdrop-blur lg:px-6">
+        <header className="sticky top-0 z-30 flex min-h-12 shrink-0 flex-wrap items-center gap-1 border-b border-border bg-background/90 px-3 py-1 backdrop-blur lg:px-6">
           <Button type="button" variant="ghost" size="icon" className="hidden h-8 w-8 md:inline-flex" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsed((value) => !value)}>
             {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
           </Button>
@@ -102,21 +115,19 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
               <div className="mt-auto border-t border-border pt-2"><SignOut /></div>
             </SheetContent>
           </Sheet>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h1 className="truncate text-base font-medium">{pageTitle(pathname)}</h1>
           </div>
-          <div className="ml-auto flex items-center gap-2">
-            <span className="hidden items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-foreground/50" aria-hidden />
-              {roundLabel || 'No round'}
-            </span>
-            <ThemeToggle />
+          <div className="order-last w-full sm:order-none sm:ml-auto sm:w-auto">
+            <RoundNavigator fallbackLabel={roundLabel} />
           </div>
+          <ThemeToggle />
         </header>
         <main className="min-w-0 flex-1">
           <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 p-4 lg:gap-6 lg:p-6">{children}</div>
         </main>
       </div>
     </div>
+    </RoundNavProvider>
   );
 }

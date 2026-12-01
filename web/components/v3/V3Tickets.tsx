@@ -9,6 +9,9 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { loadV3ForwardValidation, loadV3Markets, loadV3Proposals, loadV3Round } from '@/lib/v3/data';
+import { useRoundNav } from '@/components/dashboard/roundNav';
+import { roundPhase } from '@/lib/v3/schedule';
+import { useRoundParam } from '@/lib/v3/useParam';
 import {
   ledgerSummary, legCounts, outcomeIndexes, ticketCounts, ticketReturn, ticketRows, ticketStake,
   type LedgerKey,
@@ -111,7 +114,7 @@ function ActiveTicketsTable({
   );
 }
 
-export default function V3Tickets({ todayDate, roundOptions }: { todayDate: string; roundOptions: { date: string; label: string }[] }) {
+export default function V3Tickets({ todayDate, roundOptions }: { todayDate: string; roundOptions: { date: string; label: string; kind: string; fixtures: number; settled: boolean }[] }) {
   const [ledger, setLedger] = useState<LedgerKey>('adaptive');
   const [state, setState] = useState<LoadState>({ status: 'loading' });
 
@@ -131,10 +134,39 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
     return () => { cancelled = true; };
   }, []);
 
+  const roundOptionsByDate = useMemo(() => new Map(roundOptions.map((round) => [round.date, round])), [roundOptions]);
+  const roundDates = useMemo(
+    () => state.status === 'ready' && state.proposals
+      ? state.proposals.rounds.map((round) => round.round_date).sort((a, b) => a.localeCompare(b))
+      : [],
+    [state],
+  );
+  const round = useRoundParam('round', roundDates, roundDates.at(-1) ?? '', state.status === 'ready');
   const activeRound = useMemo(() => {
     if (state.status !== 'ready' || !state.proposals) return null;
-    return [...state.proposals.rounds].sort((a, b) => b.round_date.localeCompare(a.round_date))[0] ?? null;
-  }, [state]);
+    return state.proposals.rounds.find((item) => item.round_date === round.value) ?? null;
+  }, [state, round.value]);
+  const navRounds = useMemo(
+    () => roundDates.map((date) => {
+      const option = roundOptionsByDate.get(date);
+      return {
+        date,
+        label: option?.label ?? date,
+        kind: option?.kind ?? 'round',
+        settled: option?.settled ?? date < todayDate,
+        fixtures: option?.fixtures,
+      };
+    }),
+    [roundDates, roundOptionsByDate, todayDate],
+  );
+  useRoundNav(state.status === 'ready' ? {
+    surface: 'tickets',
+    rounds: navRounds,
+    schedule: roundOptions,
+    value: round.value,
+    onChange: round.setValue,
+    todayDate,
+  } : null);
   const indexes = useMemo(
     () => state.status === 'ready' ? outcomeIndexes(state.rounds) : new Map(),
     [state],
@@ -156,15 +188,29 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
     ? ledgerSummary(state.validation, ledger)
     : null;
   const activeLabel = activeRound
-    ? roundOptions.find((round) => round.date === activeRound.round_date)?.label ?? activeRound.round_date
+    ? roundOptionsByDate.get(activeRound.round_date)?.label ?? activeRound.round_date
     : '';
+  const activeLatest = Boolean(activeRound && activeRound.round_date === roundDates.at(-1));
+  const activePhase = activeRound
+    ? roundPhase(activeRound.round_date, todayDate, roundOptionsByDate.get(activeRound.round_date)?.settled ?? activeRound.round_date < todayDate)
+    : null;
+  const activeIndex = activeRound ? indexes.get(activeRound.round_date) ?? new Map() : new Map();
+  const activeIsPast = Boolean(activeRound && activeRound.round_date < todayDate);
+  const activePendingExposure = activeRound
+    ? activeRound.proposals
+        .filter((ticket) => ticket.status === 'available')
+        .reduce((total, ticket) => {
+          const stake = ticketStake(ticket, ledger);
+          const outcome = ticketReturn(ticket, activeIndex, activeIsPast, stake);
+          return activeIsPast && (outcome.result === null || outcome.result.status === 'pending') ? total + stake : total;
+        }, 0)
+    : 0;
 
   if (state.status === 'loading') return <p role="status" className="text-sm text-muted-foreground">Loading tracked tickets.</p>;
   if (state.status === 'error') return <p role="alert" className="text-sm text-muted-foreground">Tracked ticket data could not be loaded: {state.message}</p>;
   if (!state.proposals) return <p className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">Tracked forward tickets are unavailable in this build.</p>;
   if (!activeRound) return <p className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">No tracked forward proposal rounds are available.</p>;
 
-  const activeIndex = indexes.get(activeRound.round_date) ?? new Map();
   return (
     <div className="space-y-5">
       <header className="space-y-2">
@@ -172,10 +218,16 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
         <p className="max-w-3xl text-sm text-muted-foreground">Tracked forward proposals and their ledger. Suggested combinations on <Link href="/v3" className="underline underline-offset-4">Daily</Link> are separate previews and have no bankroll attached.</p>
       </header>
 
+      {round.unavailable ? (
+        <p className="rounded-lg border border-border bg-muted/25 px-3 py-2 text-sm text-muted-foreground">
+          That round is not in the tracked proposal set. Showing {activeLabel || 'the latest tracked round'} instead.
+        </p>
+      ) : null}
+
       {summary ? (
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold">Forward bank summary</h2>
+            <h2 className="font-semibold">Forward bank summary <span className="text-sm font-normal text-muted-foreground">· current overall ledger</span></h2>
             <Tabs value={ledger} onValueChange={(value) => setLedger(value as LedgerKey)}>
               <TabsList aria-label="Ledger">
                 <TabsTrigger value="flat">Flat</TabsTrigger>
@@ -204,7 +256,22 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
       )}
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">Active tracked tickets</h2>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">Tickets — {activeLabel}</h2>
+            <p className="max-w-2xl text-sm text-muted-foreground">
+              {activeLatest
+                ? 'Latest tracked round. The bank summary above is the current overall ledger.'
+                : 'Viewing a past tracked round. The bank summary above is the current overall ledger, not this round.'}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {activePhase ? <Badge variant="secondary">{activePhase}</Badge> : null}
+            {activePendingExposure > 0 ? (
+              <span className="text-xs text-muted-foreground">Pending exposure <strong className="tabular text-foreground">{activePendingExposure.toFixed(2)}</strong></span>
+            ) : null}
+          </div>
+        </div>
         <ActiveTicketsTable tickets={activeRound.proposals} date={activeRound.round_date} todayDate={todayDate} activeIndex={activeIndex} ledger={ledger} markets={state.markets} />
       </section>
     </div>

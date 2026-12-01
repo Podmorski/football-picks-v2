@@ -3,6 +3,7 @@ import type {
   ForwardValidationSeries,
   PrivateProposalsFile,
   ProposedTicket,
+  ProposalRound,
   RankRow,
 } from '@/lib/types';
 import { buildOutcomeIndex, displayResultFor, displayTicketResult, type DisplayResult, type OutcomeRow } from './results.ts';
@@ -19,6 +20,7 @@ export type LedgerSummary = {
   pendingExposure: number;
   currentDrawdown: number;
   maximumDrawdown: number;
+  peak: number;
   terminalRounds: number;
 };
 
@@ -63,6 +65,7 @@ export function ledgerSummary(validation: ForwardValidationFile, ledger: LedgerK
     pendingExposure: exposure,
     currentDrawdown: series.peak > 0 ? (series.peak - series.bankroll) / series.peak : 0,
     maximumDrawdown: series.maximum_drawdown,
+    peak: series.peak,
     terminalRounds: series.terminal_rounds,
   };
 }
@@ -141,16 +144,31 @@ export function legCounts(
   indexes: Map<string, Map<string, OutcomeRow>>,
   todayDate: string,
 ): LegCounts {
-  const seen = new Map<string, string>();
+  const counts = { landed: 0, lost: 0, void: 0, pending: 0 };
   for (const round of proposals.rounds) {
-    const isPast = round.round_date < todayDate;
-    if (!isPast) continue;
-    for (const ticket of round.proposals) {
-      if (ticket.status !== 'available') continue;
-      for (const leg of ticket.legs) {
-        const result = displayResultFor(leg, indexes.get(round.round_date) ?? new Map(), true);
-        seen.set(`${round.round_date}|${leg.d}|${leg.h}|${leg.a}|${leg.m}`, result?.status ?? 'pending');
-      }
+    if (!(round.round_date < todayDate)) continue;
+    const roundCounts = legCountsForRound(round, indexes.get(round.round_date), true);
+    counts.landed += roundCounts.landed;
+    counts.lost += roundCounts.lost;
+    counts.void += roundCounts.void;
+    counts.pending += roundCounts.pending;
+  }
+  const settled = counts.landed + counts.lost;
+  return { ...counts, settled, winRate: settled > 0 ? counts.landed / settled : null };
+}
+
+/** Unique-leg outcomes for one proposal round, using the same settlement rules. */
+export function legCountsForRound(
+  round: ProposalRound,
+  index: Map<string, OutcomeRow> | undefined,
+  isPastRound: boolean,
+): LegCounts {
+  const seen = new Map<string, string>();
+  for (const ticket of round.proposals) {
+    if (ticket.status !== 'available') continue;
+    for (const leg of ticket.legs) {
+      const result = displayResultFor(leg, index ?? new Map(), isPastRound);
+      seen.set(`${leg.d}|${leg.h}|${leg.a}|${leg.m}`, result?.status ?? 'pending');
     }
   }
   const counts = { landed: 0, lost: 0, void: 0, pending: 0 };

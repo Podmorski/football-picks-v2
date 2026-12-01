@@ -1,7 +1,7 @@
 import { readIndex, readRoundIndex } from '@/lib/data';
 
 export type V3LeagueOption = { code: string; name: string; country: string; ftOnly: boolean };
-export type V3RoundOption = { date: string; label: string; kind: string; fixtures: number };
+export type V3RoundOption = { date: string; label: string; kind: string; fixtures: number; settled: boolean };
 export type V3PageProps = {
   defaultDate: string;
   defaultKind: string;
@@ -40,6 +40,7 @@ export function v3PageProps(): V3PageProps {
       label: round.label,
       kind: round.kind,
       fixtures: Number(round.fixtures ?? 0),
+      settled: Boolean(round.settled),
     }))
     .sort((a, b) => a.date.localeCompare(b.date));
   const next = nextRoundDate(new Date()).toISOString().slice(0, 10);

@@ -1,4 +1,5 @@
 import PerformanceOverview from '@/components/v3/PerformanceOverview';
+import { v3PageProps } from '@/lib/v3/rounds';
 import {
   readBestBetsRecord,
   readDailyBestRecord,
@@ -9,6 +10,7 @@ import {
 } from '@/lib/data';
 
 export default function V3PerformancePage() {
+  const props = v3PageProps();
   return (
     <PerformanceOverview
       daily={readDailyBestRecord()}
@@ -17,7 +19,8 @@ export default function V3PerformancePage() {
       preregistration={readPreregistration()}
       legacy={readBestBetsRecord()}
       typeBacktest={readTypeBacktest()}
-      todayDate={new Date().toISOString().slice(0, 10)}
+      todayDate={props.todayDate}
+      roundOptions={props.roundOptions}
     />
   );
 }

@@ -910,6 +910,41 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   `/login/?next=%2Fv3%2F`, `/login/` 200, `/data/markets.json` 307. Light shadcn tokens are the
   default with dark still available via the theme control.
 
+- Task 35 (1 Dec): shared round navigation and Adaptive-only Performance.
+  `web/components/dashboard/roundNav.tsx` adds `RoundNavProvider` + `RoundNavigator`, rendered in the
+  shadcn top bar by `DashboardShell`: previous/next arrows, a round `<select>`, a Past/Current/Upcoming/
+  Completed badge, and a "When picks update" Sheet. Selection is `?round=YYYY-MM-DD`; once a surface
+  knows its rounds the default is written to the URL, tab links carry the current round, and browser
+  back/forward re-reads it. A requested date that is not available on a surface shows an unavailable
+  note and falls back to that surface's own default. Available rounds are real per surface: Daily =
+  embedded V3 preview rounds with recommendations (28 and 29 Nov), Markets = indexed rounds (14, 21,
+  22, 24, 28 and 29 Nov), Tickets = tracked proposal rounds (24, 28 and 29 Nov), Performance = Adaptive
+  ledger rounds (24, 28 and 29 Nov). No future date is offered as a round; the disclosure reports the
+  next scheduled Tue/Sat/Sun date and "Awaiting fixtures — no published round yet" when the index has
+  none. On 1 Dec, 29 Nov → previous 28 Nov works and next is disabled because no later round is
+  published; the disclosure names 1 Dec as awaiting fixtures. `web/lib/v3/schedule.ts` holds the pure
+  next-scheduled, phase and MEL-risk helpers; `useRoundParam` in `web/lib/v3/useParam.ts` validates and
+  persists the round.
+  Daily stays selector-free (the navigator is global). Selecting a round uses that preview's
+  recommendation identities and reads Landed/Lost/Pending/Void plus scores from that round's files;
+  `selectDaily`, the 12-unique cap and `chooseDailyRound` defaults are unchanged. Tickets can inspect
+  every tracked proposal round: the current overall bank summary stays above and is labelled as the
+  overall ledger, with a "Viewing a past tracked round" note, a phase badge and the selected round's
+  pending exposure. Performance is Adaptive-only in the primary view (no Flat/Adaptive switch). Its top
+  summary shows current bankroll, available after unresolved exposure, net units, ROI with settled
+  rounds and staked, pending exposure, current and maximum drawdown, winning tickets and legs with
+  denominators, settled rounds and total staked. A complete Adaptive round-history table covers every
+  ledger round with ticket/leg records, staked, returned, net, ROI, bankroll after the round, exposure
+  and drawdown; the navigator selection opens that round's detail while the full history stays visible.
+  Flat remains only in "Research and technical details". The MEL-v1 risk indicator mirrors
+  `pipeline/bankroll.py` (Standard 2.00% at 0% drawdown, Reduced 1.125% at 10%, Minimum 0.25% at 20%+)
+  and states the current drawdown and capped exposure percentage without a profitability claim.
+  `legCountsForRound` in `web/lib/v3/forward.ts` reuses the existing settlement helpers and
+  `ledgerSummary` now also exposes `peak`; no selection, recommendation, ticket-construction, MEL
+  formula, settlement, record or auth logic changed. Validation: 501 pytest tests, clean TypeScript,
+  57-route build. Prerendered Performance HTML shows the three Adaptive rounds (24/28/29 Nov) and the
+  Standard-risk line. Local priced screenshots remain unavailable.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate

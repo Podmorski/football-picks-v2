@@ -10,8 +10,9 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { selectGroupRows, selectMarketRows, type OddsCandidate } from '@/lib/dailyBest';
 import { actualOdds, loadV3Markets, loadV3Prices, loadV3Round, startedFixtures, v3Snapshot, type V3RoundData } from '@/lib/v3/data';
 import { buildOutcomeIndex, displayResultFor, type DisplayResult } from '@/lib/v3/results';
+import { useRoundNav } from '@/components/dashboard/roundNav';
 import { qualifies, marketEmptyMessage, priceStateMessage, rowHistoryReason } from '@/lib/v3/markets';
-import { useV3Param } from '@/lib/v3/useParam';
+import { useRoundParam, useV3Param } from '@/lib/v3/useParam';
 import type { V3LeagueOption, V3RoundOption } from '@/lib/v3/rounds';
 import type { MarketMeta, RankRow, V3PricesFile, V3PriceSnapshot } from '@/lib/types';
 
@@ -93,11 +94,20 @@ export default function V3Markets({
   leagueOptions: V3LeagueOption[];
   roundOptions: V3RoundOption[];
 }) {
-  const [roundParam, setRound] = useV3Param('round', defaultDate);
   const [league, setLeague] = useV3Param('league', 'all');
   const [group, setGroup] = useV3Param('group', 'Result & double chance');
   const [market, setMarket] = useV3Param('market', 'all');
-  const activeDate = /^\d{4}-\d{2}-\d{2}$/.test(roundParam) ? roundParam : defaultDate;
+  const round = useRoundParam('round', roundOptions.map((item) => item.date), defaultDate, true);
+  const activeDate = round.value;
+  const activeLabel = roundOptions.find((item) => item.date === activeDate)?.label ?? activeDate;
+  useRoundNav({
+    surface: 'markets',
+    rounds: roundOptions,
+    schedule: roundOptions,
+    value: activeDate,
+    onChange: round.setValue,
+    todayDate,
+  });
   const [roundState, setRoundState] = useState<LoadState<V3RoundData>>({ status: 'loading' });
   const [marketState, setMarketState] = useState<LoadState<Record<string, MarketMeta>>>({ status: 'loading' });
   const [priceState, setPriceState] = useState<LoadState<V3PricesFile | null>>({ status: 'loading' });
@@ -207,13 +217,7 @@ export default function V3Markets({
         </p>
       </header>
 
-      <Card className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
-        <label className="grid gap-1 text-xs font-medium text-muted-foreground">Round
-          <select aria-label="Round" className={CONTROL} value={activeDate} onChange={(event) => setRound(event.target.value)}>
-            {!activeDate ? <option value="">No rounds available</option> : null}
-            {roundOptions.map((round) => <option key={round.date} value={round.date}>{round.label}</option>)}
-          </select>
-        </label>
+      <Card className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3 lg:items-end">
         <label className="grid gap-1 text-xs font-medium text-muted-foreground">League
           <select aria-label="League" className={CONTROL} value={league} onChange={(event) => setLeague(event.target.value)}>
             <option value="all">All leagues</option>
@@ -234,6 +238,11 @@ export default function V3Markets({
         </label>
       </Card>
 
+      {round.unavailable ? (
+        <p className="rounded-lg border border-border bg-muted/25 px-3 py-2 text-sm text-muted-foreground">
+          That round is not available on Markets. Showing {activeLabel || 'the default round'} instead.
+        </p>
+      ) : null}
       {priceMessage ? <p className="rounded-lg border border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">{priceMessage}</p> : null}
       {failed ? (
         <p role="alert" className="text-xs text-muted-foreground">

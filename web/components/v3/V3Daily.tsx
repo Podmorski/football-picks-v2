@@ -9,6 +9,8 @@ import SuggestedCombinations from '@/components/v3/SuggestedCombinations';
 import { DEFAULT_BAND, parseBand, selectDaily, visibleDailyRows } from '@/lib/dailyBest';
 import { chooseDailyRound } from '@/lib/v3/dailyRound';
 import { loadV3Previews, loadV3Round, type V3RoundData } from '@/lib/v3/data';
+import { useRoundNav } from '@/components/dashboard/roundNav';
+import { useRoundParam } from '@/lib/v3/useParam';
 import { buildOutcomeIndex, displayResultFor, hasAvailableResults } from '@/lib/v3/results';
 import type { V3LeagueOption, V3RoundOption } from '@/lib/v3/rounds';
 import type { V3PreviewPrivateFile } from '@/lib/types';
@@ -44,7 +46,42 @@ export default function V3Daily({
       : null,
     [previewState, todayDate],
   );
-  const activeDate = preview?.round_date ?? '';
+  const previewRounds = useMemo(
+    () => (previewState.status === 'ready' ? previewState.data?.rounds ?? [] : [])
+      .filter((round) => (round.daily.rows?.length ?? 0) > 0)
+      .sort((a, b) => a.round_date.localeCompare(b.round_date)),
+    [previewState],
+  );
+  const roundOptionsByDate = useMemo(() => new Map(roundOptions.map((round) => [round.date, round])), [roundOptions]);
+  const navRounds = useMemo(
+    () => previewRounds.map((round) => {
+      const option = roundOptionsByDate.get(round.round_date);
+      return {
+        date: round.round_date,
+        label: option?.label ?? round.label ?? round.round_date,
+        kind: option?.kind ?? 'round',
+        settled: option?.settled ?? round.round_date < todayDate,
+        fixtures: option?.fixtures,
+      };
+    }),
+    [previewRounds, roundOptionsByDate, todayDate],
+  );
+  const round = useRoundParam(
+    'round',
+    previewRounds.map((item) => item.round_date),
+    preview?.round_date ?? '',
+    previewState.status === 'ready',
+  );
+  const activeDate = round.value;
+  const selectedPreview = previewRounds.find((item) => item.round_date === activeDate) ?? null;
+  useRoundNav(previewState.status === 'ready' ? {
+    surface: 'daily',
+    rounds: navRounds,
+    schedule: roundOptions,
+    value: activeDate,
+    onChange: round.setValue,
+    todayDate,
+  } : null);
 
   useEffect(() => {
     let cancelled = false;
@@ -61,8 +98,8 @@ export default function V3Daily({
 
   const leagueNames = useMemo(() => new Map(leagueOptions.map((item) => [item.code, item.name])), [leagueOptions]);
   const selection = useMemo(
-    () => selectDaily(preview?.daily.candidates ?? [], parseBand(DEFAULT_BAND)),
-    [preview],
+    () => selectDaily(selectedPreview?.daily.candidates ?? [], parseBand(DEFAULT_BAND)),
+    [selectedPreview],
   );
   const rows = visibleDailyRows(selection, false);
   const isPastRound = Boolean(activeDate && activeDate < todayDate);
@@ -73,7 +110,7 @@ export default function V3Daily({
   const resultsAvailable = roundState.status === 'ready' && hasAvailableResults(roundState.data.rows);
   const showRoundPending = isPastRound && roundState.status === 'ready'
     && roundState.data.fixtures > 0 && !resultsAvailable;
-  const activeLabel = roundOptions.find((round) => round.date === activeDate)?.label ?? activeDate;
+  const activeLabel = roundOptionsByDate.get(activeDate)?.label ?? selectedPreview?.label ?? activeDate;
 
   let content: React.ReactNode;
   if (previewState.status === 'loading') {
@@ -84,7 +121,7 @@ export default function V3Daily({
     content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">Unpriced build: the private preview is not embedded. No actual price is inferred.</p>;
   } else if (roundState.status === 'ready' && roundState.data.fixtures === 0) {
     content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">No fixtures are available for this round.</p>;
-  } else if (!preview) {
+  } else if (!selectedPreview) {
     content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">No recommendations are available for a current or completed round.</p>;
   } else if (rows.length === 0) {
     content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">No eligible recommendations meet the actual-price floor for this round. No filler is added.</p>;
@@ -98,7 +135,7 @@ export default function V3Daily({
             leagueNames={leagueNames}
             outcomeIndex={outcomeIndex}
             isPastRound={isPastRound}
-            provenance={preview ? `Snapshot frozen ${preview.snapshot_identity.fetched_at ?? 'time unavailable'} · round ${preview.snapshot_identity.round_date ?? activeDate}` : null}
+            provenance={selectedPreview ? `Snapshot frozen ${selectedPreview.snapshot_identity.fetched_at ?? 'time unavailable'} · round ${selectedPreview.snapshot_identity.round_date ?? activeDate}` : null}
           />
         </div>
         <div className="grid gap-4 lg:hidden">
@@ -109,7 +146,7 @@ export default function V3Daily({
               candidate={candidate}
               leagueName={leagueNames.get(candidate.d) ?? candidate.d}
               result={displayResultFor(candidate, outcomeIndex, isPastRound)}
-              provenance={preview ? `Snapshot frozen ${preview.snapshot_identity.fetched_at ?? 'time unavailable'} · round ${preview.snapshot_identity.round_date ?? activeDate}` : null}
+              provenance={selectedPreview ? `Snapshot frozen ${selectedPreview.snapshot_identity.fetched_at ?? 'time unavailable'} · round ${selectedPreview.snapshot_identity.round_date ?? activeDate}` : null}
             />
           ))}
         </div>
@@ -141,6 +178,11 @@ export default function V3Daily({
         </section>
       ) : null}
 
+      {round.unavailable && previewState.status === 'ready' && previewState.data !== null ? (
+        <p className="rounded-lg border border-border bg-muted/25 px-3 py-2 text-sm text-muted-foreground">
+          That round is not available on Daily. Showing {activeLabel || 'the default round'} instead.
+        </p>
+      ) : null}
       {roundState.status === 'error' ? (
         <p role="alert" className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-muted-foreground">Round data fetch failure: {roundState.message}. The frozen preview remains shown when available.</p>
       ) : null}
@@ -150,9 +192,9 @@ export default function V3Daily({
         </p>
       ) : null}
       {content}
-      {preview ? (
+      {selectedPreview ? (
         <SuggestedCombinations
-          tickets={preview.tickets}
+          tickets={selectedPreview.tickets}
           outcomeIndex={outcomeIndex}
           isPastRound={isPastRound}
         />
