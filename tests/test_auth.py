@@ -153,17 +153,6 @@ def test_splash_copy_and_server_mode_boundary() -> None:
     assert "trailingSlash: true" in config
 
 
-def test_screenshot_flow_uses_server_mode_without_committed_credentials() -> None:
-    workflow = read(".github/workflows/screens.yml")
-    script = read("web/scripts/screens.mjs")
-    assert "npm run start -- -p 4173" in workflow
-    assert "python3 -m http.server" not in workflow
-    assert "openssl rand -hex" in workflow
-    assert "SCREENS_USERNAME" in workflow and "SCREENS_PASSWORD" in workflow
-    assert "signIn" in script and "/login/" in script
-    assert "admin/admin" not in workflow and "admin/admin" not in script
-
-
 def test_no_committed_credentials_or_session_secret() -> None:
     tracked = subprocess.run(
         ["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, encoding="utf-8", check=True,

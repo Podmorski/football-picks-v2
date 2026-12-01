@@ -31,9 +31,8 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
 - Vercel CLI deploys must run from the **repo root** (Root Directory is `web`); running from `web/`
   fails with "Root Directory web does not exist". Use `VERCEL_ORG_ID`/`VERCEL_PROJECT_ID` from
   `web/.vercel/project.json` when there is no root link.
-- Screenshots: Playwright with `--no-save` only, and only if `ldd` on chrome-headless-shell shows no
-  "not found" (currently libnspr4/libnss3/libnssutil3/libasound missing → skip). Screenshots go to
-  "/mnt/c/Users/Nikola/Desktop/Zed Backup/screens/", never into the repo.
+- Screenshots: screenshot capture is disabled and both screenshot workflows were removed. Do not
+  recreate Playwright capture scripts, workflows or screenshot artifacts.
 
 ## Timing guards (no pushes)
 
@@ -182,16 +181,10 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   `Picker.tsx` hash; the pin was updated because this task required the Explore label cleanup. The
   ticket calculator at the bottom of a page is treated as an opened detail surface and still shows
   combined Mozzart/payout.
-- Screenshots: the PUBLIC `screens.yml` builds WITHOUT prices and never checks out the private repo;
-  its `screens` artifact is unpriced (the Value page shows its unpriced empty state). Priced
-  screenshots run in the PRIVATE repo `Podmorski/football-picks-prices` workflow `screens.yml`: it
-  checks out the public repo read-only, builds with `PRICED=1` and `PRICES_LOCAL_DIR` (the private
-  checkout), captures the same pages including /value at 1280x800 and 390x844, and uploads the
-  `screens-priced` artifact with 3-day retention. Screenshots are never committed. Local Playwright is
-  still blocked by the four missing system libraries.
-- Privacy (21 Nov): all public `screens` artifacts were deleted (6, priced). The public workflow is
-  unpriced; the 34 public runs in the previous 24h and the full public git history contain no price
-  values or committed Mozzart price files. Priced screenshots are artifact-only in the private repo.
+- Screenshots (removed 1 Dec): screenshot capture is disabled. The public `screens.yml` and the
+  private priced-screens workflow were removed, every screenshot workflow run and artifact was
+  deleted, and no screenshot task or review requirement exists. Do not recreate Playwright capture
+  workflows, `web/scripts/screens.mjs`, `web/screens/`, or local screenshot output.
 - Task 8 (21 Nov): Correct score is hidden from the Best bets and Explore UI (dropdowns, lists,
   match views, tickets) but stays in `markets.py` / `markets.json` and Record history.
   `web/lib/vetted.ts` exposes `isHiddenMarketId` (prefix `CORRECT_SCORE:`) and both pickers filter it.
@@ -227,7 +220,7 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   `python -c "import json; from pathlib import Path; from pipeline.config import RAW_DIR, WEB_DATA_DIR, load_divisions, load_extras; from pipeline.run import cached_seasons; from pipeline.run_model import load_by_division; from pipeline.model import type_backtest; d=load_divisions(); by=load_by_division(RAW_DIR,d,load_extras(),cached_seasons(RAW_DIR)); f=json.loads((WEB_DATA_DIR/'picker.json').read_text())['season_factors']; type_backtest.write({l.code: by.get(l.code,[]) for l in d}, 365.0, WEB_DATA_DIR/'type_backtest.json', f)`.
   Explore keeps its M4/M5 picker behaviour; only the correct-score removal applies there.
 - Reporting: weekly reporting is automatic via `/report` (rebuilt by every `run_model` pass, including
-  the Monday settle); screenshots via `screens.yml` (artifact only, never committed).
+  the Monday settle); screenshot capture is disabled.
 - Cards/colours (21 Nov): Best bets cards and opened details have no check ticks or condition chips;
   Strong/Possible are neutral badges. Green is used only for Landed, red only for Lost, grey for
   Pending/Void (Best bets and Explore). The Value badge is amber; min play text is neutral.
@@ -768,8 +761,9 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   `timingSafeEqual`, returns only “Invalid username or password.” on failure, and signs an expiring
   session with HMAC-SHA-256. The cookie is `HttpOnly`, `Secure` in production, `SameSite=Lax`, path `/`,
   and expires after seven days; it contains only version/account/timestamps. `/api/logout` clears it.
-  The public splash is `/login`; app chrome is hidden there. `screens.yml` now runs `next start` and
-  signs into a run-local synthetic account, never committed credentials. The owner explicitly accepts
+  The public splash is `/login`; app chrome is hidden there. The since-removed `screens.yml` ran `next start`
+  and signed into a run-local synthetic account, never committed credentials (screenshot capture was
+  removed in Task 37). The owner explicitly accepts
   the weak single-account credential risk. Production variables `APP_USERNAME`, `APP_PASSWORD` and
   `APP_SESSION_SECRET` (at least 32 characters, cryptographically random) are configured as sensitive
   Vercel values; values must never be committed, logged or printed. Application commit `ad9ba5e` was
@@ -988,6 +982,16 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   `https://football-picks-v2.vercel.app`. Production probe: unauthenticated `/v3/` and
   `/v3/performance/` → 307 to `/login/?next=...`, `/login/` 200.
 
+- Task 37 (1 Dec): screenshot capture removed. The public `screens.yml` and the private
+  `priced-screens` workflow were disabled via GitHub controls, then deleted; `web/scripts/screens.mjs`,
+  the `web/screens/` ignore entry and the two screenshot-only tests were removed. All public Screens
+  runs (47) and artifacts (16 `screens`) and private priced-screens runs (2) and artifacts (0) were
+  deleted; both repos now report 0 screenshot runs and 0 screenshot artifacts. The local generated
+  screenshot directory `Zed Backup/screens/` (16 desktop/mobile PNGs) was deleted and the empty
+  directory removed; the parent backup directory was untouched. No application data, auth, prices,
+  CI/Prices/Update workflows or model/ticket code changed. Do not recreate screenshot workflows,
+  capture scripts, artifact paths or local screenshot output.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
@@ -1029,6 +1033,6 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   rate limiting, and sessions are stateless: logout clears the browser cookie but cannot revoke a
   copied token before its seven-day expiry. Vercel Authentication is disabled for football-picks-v2
   only; do not alter team-level protection or another project.
-- **Screenshots**: public `screens` artifacts are unpriced; priced screenshots are artifact-only in
-  the private repo's `screens.yml`. Locally Playwright remains blocked by the four missing system
-  libraries.
+- **Screenshots**: disabled and removed (1 Dec). Public and private screenshot workflows, runs and
+  artifacts were deleted; no screenshot capture path remains. Do not recreate capture workflows,
+  scripts, artifact paths or local screenshot output.

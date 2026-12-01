@@ -46,12 +46,3 @@ def test_run_model_wires_publication_and_settle_alerts() -> None:
 def test_prices_workflow_commits_the_private_store_on_failure() -> None:
     source = (ROOT / ".github" / "workflows" / "prices.yml").read_text(encoding="utf-8")
     assert "if: always()" in source
-
-
-def test_screens_workflow_exists_and_keeps_the_artifact_for_three_days() -> None:
-    source = (ROOT / ".github" / "workflows" / "screens.yml").read_text(encoding="utf-8")
-    assert "workflow_dispatch" in source
-    assert "workflow_run" in source
-    assert "npx playwright install --with-deps chromium" in source
-    assert "retention-days: 3" in source
-    assert "path: web/screens" in source
