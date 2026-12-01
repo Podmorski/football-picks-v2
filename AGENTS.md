@@ -982,6 +982,12 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   build, and the compact line. In an unpriced build the private proposals are absent, so the Funded
   ticket record card shows "Unavailable" while the aggregate funded-round history remains.
 
+- Task 36 release: commit `ea95ded`; CI run `46748712428` and Screens run `46748907332` succeeded.
+  Vercel deployment `dpl_Hha7S8mGNnfQcQVUL8JBcHh4F6W3` is Ready at `ea95ded`; the documentation commit
+  that follows serves the same application code through the production alias
+  `https://football-picks-v2.vercel.app`. Production probe: unauthenticated `/v3/` and
+  `/v3/performance/` → 307 to `/login/?next=...`, `/login/` 200.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
