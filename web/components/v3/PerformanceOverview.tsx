@@ -6,6 +6,7 @@ import Link from 'next/link';
 import PerformanceChart from '@/components/performance-chart';
 import { V3Metric, pct, signedPct } from '@/components/v3/RecommendationCard';
 import { Card } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { loadV3ForwardValidation, loadV3Proposals, loadV3Round } from '@/lib/v3/data';
 import { ledgerSummary, outcomeIndexes, ticketCounts, ticketRows, type LedgerKey } from '@/lib/v3/forward';
 import type {
@@ -104,44 +105,43 @@ export default function PerformanceOverview({
 
       {state.status === 'error' ? <p role="alert" className="text-sm text-muted-foreground">Forward ticket data could not be loaded: {state.message}</p> : null}
 
-      <section className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        <V3Metric label="Current bankroll" value={summary ? summary.bankroll.toFixed(2) : 'Unavailable'} />
-        <V3Metric label="Net units" value={summary ? units(summary.net) : 'Unavailable'} />
-        <V3Metric label="ROI" value={summary ? (summary.terminalRounds === 0 ? 'No settled rounds yet' : signedPct(summary.roi)) : 'Unavailable'} />
-        <V3Metric label="Win rate" value={counts.settled > 0 ? `${counts.landed}/${counts.settled} · ${pct(counts.winRate)}` : 'No settled tickets yet'} />
-        <V3Metric label="Settled rounds / picks" value={daily ? `${daily.cumulative.settled_rounds} / ${settledPicks}` : 'Unavailable'} />
-        <V3Metric label="Pending exposure" value={summary ? summary.pendingExposure.toFixed(2) : 'Unavailable'} />
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Current bankroll</p><p className="tabular mt-1 text-2xl font-semibold">{summary ? summary.bankroll.toFixed(2) : 'Unavailable'}</p></div>
+        <div className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Net units</p><p className="tabular mt-1 text-2xl font-semibold">{summary ? units(summary.net) : 'Unavailable'}</p></div>
+        <div className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">ROI</p><p className="mt-1 text-lg font-semibold">{summary ? (summary.terminalRounds === 0 ? 'No settled rounds yet' : signedPct(summary.roi)) : 'Unavailable'}</p></div>
+        <div className="rounded-xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Win rate</p><p className="mt-1 text-lg font-semibold">{counts.settled > 0 ? `${counts.landed}/${counts.settled} · ${pct(counts.winRate)}` : 'No settled tickets yet'}</p></div>
       </section>
+      <p className="text-sm text-muted-foreground">
+        Settled rounds / picks: {daily ? `${daily.cumulative.settled_rounds} / ${settledPicks}` : 'unavailable'} · Pending exposure: {summary ? summary.pendingExposure.toFixed(2) : 'unavailable'}.
+      </p>
       <p className="text-xs text-muted-foreground">Bankroll, net, ROI and exposure are the Adaptive forward-ticket ledger. Win rate is settled forward tickets. Settled rounds/picks are the separate Daily-best forward record.</p>
+
+      {ticketSeries.length >= 2 ? (
+        <PerformanceChart points={ticketSeries} ariaLabel="Forward ticket bankroll" valueLabel="Bankroll" />
+      ) : picksSeries.length >= 2 ? (
+        <PerformanceChart points={picksSeries} ariaLabel="Daily-best forward cumulative net units" valueLabel="Net units" />
+      ) : (
+        <p className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">No forward series has at least two points yet.</p>
+      )}
 
       <section>
         <h2 className="text-sm font-semibold">Data health</h2>
         <DataHealth health={health} />
       </section>
 
-      <div role="tablist" aria-label="Performance views" className="flex gap-1 border-b border-border">
-        {(['picks', 'tickets'] as const).map((name) => (
-          <button
-            key={name}
-            type="button"
-            role="tab"
-            aria-selected={tab === name}
-            onClick={() => setTab(name)}
-            className={tab === name ? 'border-b-2 border-primary px-4 py-2 text-sm font-medium text-primary' : 'px-4 py-2 text-sm text-muted-foreground'}
-          >
-            {name === 'picks' ? 'Picks' : 'Tickets'}
-          </button>
-        ))}
-      </div>
+      <Tabs value={tab} onValueChange={(value) => setTab(value as 'picks' | 'tickets')}>
+        <TabsList aria-label="Performance views">
+          <TabsTrigger value="picks">Picks</TabsTrigger>
+          <TabsTrigger value="tickets">Tickets</TabsTrigger>
+        </TabsList>
 
-      {tab === 'picks' ? (
+      <TabsContent value="picks">
         <section className="space-y-3">
           <p className="text-sm text-muted-foreground">
             {daily && settledPicks > 0
               ? `Expected ${(expectedRate! * 100).toFixed(1)}% to land; ${(landedRate! * 100).toFixed(1)}% landed over ${settledPicks} settled picks.`
               : 'No settled forward picks yet.'}
           </p>
-          {picksSeries.length >= 2 ? <PerformanceChart points={picksSeries} ariaLabel="Daily-best forward cumulative net units" valueLabel="Net units" /> : null}
           {daily && daily.rounds.length > 0 ? (
             <div className="overflow-x-auto rounded-2xl border border-border">
               <table className="w-full min-w-[48rem] text-sm">
@@ -160,9 +160,10 @@ export default function PerformanceOverview({
             </div>
           ) : <p className="text-sm text-muted-foreground">No settled forward picks yet.</p>}
         </section>
-      ) : (
+      </TabsContent>
+
+      <TabsContent value="tickets">
         <section className="space-y-3">
-          {ticketSeries.length >= 2 ? <PerformanceChart points={ticketSeries} ariaLabel="Forward ticket bankroll" valueLabel="Bankroll" /> : null}
           {rows.length > 0 ? (
             <div className="overflow-x-auto rounded-2xl border border-border">
               <table className="w-full min-w-[46rem] text-sm">
@@ -181,7 +182,8 @@ export default function PerformanceOverview({
             </div>
           ) : <p className="text-sm text-muted-foreground">Tracked forward tickets are unavailable in this build.</p>}
         </section>
-      )}
+      </TabsContent>
+      </Tabs>
 
       <details className="rounded-xl border border-border px-4 py-2 text-sm">
         <summary className="cursor-pointer font-medium">Research and technical details</summary>

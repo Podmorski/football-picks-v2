@@ -5,8 +5,8 @@ import Link from 'next/link';
 
 import { V3Metric, pct, signedPct } from '@/components/v3/RecommendationCard';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { loadV3ForwardValidation, loadV3Markets, loadV3Proposals, loadV3Round } from '@/lib/v3/data';
 import {
   ledgerSummary, legCounts, outcomeIndexes, ticketCounts, ticketReturn, ticketRows, ticketStake,
@@ -63,21 +63,24 @@ function TrackedTicket({
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
-        <ol className="space-y-2">
-          {ticket.legs.map((leg) => {
-            const legResult = displayResultFor(leg, activeIndex, isPastRound);
-            return (
-              <li key={`${leg.d}|${leg.h}|${leg.a}|${leg.m}`} className="flex items-start justify-between gap-2 border-b border-border/60 pb-2 last:border-0 last:pb-0">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium">{markets[leg.m]?.plain ?? 'Selected market'}</p>
-                  <p className="text-xs text-muted-foreground">{leg.h} v {leg.a}</p>
-                  <p className="tabular mt-1 text-xs text-muted-foreground">Chance {pct(leg.pc)} · Odds {leg.odds.toFixed(2)}</p>
-                </div>
-                {legResult ? <Badge variant={legResult.variant}>{legResult.label}</Badge> : null}
-              </li>
-            );
-          })}
-        </ol>
+        <details className="rounded-lg border border-border px-3 py-1">
+          <summary className="flex min-h-10 cursor-pointer items-center text-sm font-medium">View {ticket.legs.length} leg{ticket.legs.length === 1 ? '' : 's'}</summary>
+          <ol className="space-y-2 pb-3 pt-1">
+            {ticket.legs.map((leg) => {
+              const legResult = displayResultFor(leg, activeIndex, isPastRound);
+              return (
+                <li key={`${leg.d}|${leg.h}|${leg.a}|${leg.m}`} className="flex items-start justify-between gap-2 border-b border-border/60 pb-2 last:border-0 last:pb-0">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{markets[leg.m]?.plain ?? 'Selected market'}</p>
+                    <p className="text-xs text-muted-foreground">{leg.h} v {leg.a}</p>
+                    <p className="tabular mt-1 text-xs text-muted-foreground">Chance {pct(leg.pc)} · Odds {leg.odds.toFixed(2)}</p>
+                  </div>
+                  {legResult ? <Badge variant={legResult.variant}>{legResult.label}</Badge> : null}
+                </li>
+              );
+            })}
+          </ol>
+        </details>
         <details className="text-xs text-muted-foreground">
           <summary className="cursor-pointer font-medium underline decoration-border underline-offset-4">Technical details</summary>
           <div className="mt-1 space-y-1">
@@ -154,28 +157,31 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
       </header>
 
       {summary ? (
-        <section className="space-y-2 rounded-2xl border border-border bg-card p-4">
+        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold">Forward bank summary</h2>
-            <div className="flex gap-1">
-              <Button type="button" size="sm" variant={ledger === 'flat' ? 'default' : 'outline'} onClick={() => setLedger('flat')}>Flat</Button>
-              <Button type="button" size="sm" variant={ledger === 'adaptive' ? 'default' : 'outline'} onClick={() => setLedger('adaptive')}>Adaptive</Button>
-            </div>
+            <Tabs value={ledger} onValueChange={(value) => setLedger(value as LedgerKey)}>
+              <TabsList aria-label="Ledger">
+                <TabsTrigger value="flat">Flat</TabsTrigger>
+                <TabsTrigger value="adaptive">Adaptive</TabsTrigger>
+              </TabsList>
+            </Tabs>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-            <V3Metric label="Current bankroll" value={summary.bankroll.toFixed(2)} />
-            <V3Metric label="Available" value={summary.available.toFixed(2)} />
-            <V3Metric label="Staked" value={summary.staked.toFixed(2)} />
-            <V3Metric label="Returned" value={summary.returned.toFixed(2)} />
-            <V3Metric label="Net" value={summary.net.toFixed(2)} />
-            <V3Metric label="ROI" value={summary.terminalRounds === 0 ? 'No settled rounds yet' : pct(summary.roi)} />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="rounded-lg border border-border bg-muted/25 p-3"><p className="text-xs text-muted-foreground">Current bankroll</p><p className="tabular mt-1 text-2xl font-semibold">{summary.bankroll.toFixed(2)}</p></div>
+            <div className="rounded-lg border border-border bg-muted/25 p-3"><p className="text-xs text-muted-foreground">Available</p><p className="tabular mt-1 text-2xl font-semibold">{summary.available.toFixed(2)}</p></div>
+            <div className="rounded-lg border border-border bg-muted/25 p-3"><p className="text-xs text-muted-foreground">Net units</p><p className="tabular mt-1 text-2xl font-semibold">{summary.net.toFixed(2)}</p></div>
+            <div className="rounded-lg border border-border bg-muted/25 p-3"><p className="text-xs text-muted-foreground">ROI</p><p className="mt-1 text-lg font-semibold">{summary.terminalRounds === 0 ? 'No settled rounds yet' : pct(summary.roi)}</p></div>
           </div>
-          <p className="text-xs text-muted-foreground">
-            Winning tickets: {tickets.landed}/{tickets.settled}{tickets.winRate === null ? ' · no settled tickets' : ` (${pct(tickets.winRate)})`} ·
-            Winning legs: {legs.landed}/{legs.settled}{legs.winRate === null ? ' · no settled legs' : ` (${pct(legs.winRate)})`} ·
-            Current exposure: {summary.pendingExposure.toFixed(2)} ·
-            Drawdown: {pct(summary.currentDrawdown)} current / {pct(summary.maximumDrawdown)} maximum.
-          </p>
+          <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground sm:grid-cols-3 lg:grid-cols-6">
+            <span>Staked <strong className="tabular text-foreground">{summary.staked.toFixed(2)}</strong></span>
+            <span>Returned <strong className="tabular text-foreground">{summary.returned.toFixed(2)}</strong></span>
+            <span>Winning tickets <strong className="text-foreground">{tickets.landed}/{tickets.settled}</strong>{tickets.winRate === null ? '' : ` · ${pct(tickets.winRate)}`}</span>
+            <span>Winning legs <strong className="text-foreground">{legs.landed}/{legs.settled}</strong>{legs.winRate === null ? '' : ` · ${pct(legs.winRate)}`}</span>
+            <span>Exposure <strong className="tabular text-foreground">{summary.pendingExposure.toFixed(2)}</strong></span>
+            <span>Drawdown <strong className="text-foreground">{pct(summary.currentDrawdown)} / {pct(summary.maximumDrawdown)}</strong></span>
+          </div>
+          {tickets.settled === 0 ? <p className="text-xs text-muted-foreground">No settled rounds yet. ROI and win percentages are not reported.</p> : null}
         </section>
       ) : (
         <p className="rounded-2xl border border-dashed px-4 py-4 text-sm text-muted-foreground">No matching forward bank ledger is available for these tracked tickets.</p>

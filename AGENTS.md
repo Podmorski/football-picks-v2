@@ -873,6 +873,18 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   qualifying unpriced rows and results. Commit B will cover the final Tickets/Performance dashboard
   polish and full verification.
 
+- Task 33 Commit B shadcn Tickets and Performance: Tickets uses four metric cards (current bankroll,
+  available, net, ROI) plus a compact strip for staked/returned, winning tickets and legs, exposure and
+  drawdowns. The Flat/Adaptive control uses the existing small Tabs primitive and the two ledgers never
+  mix. Active tracked tickets show combined probability/odds, allocations, result and collapsible legs/
+  fallbacks. The bank summary reads the matching forward-validation ledger and proposal identities from
+  the private tracked-proposal preload; Daily previews remain explicitly separate with no bankroll.
+  Performance uses four top cards, secondary settled/picks and exposure text, one real forward series
+  chart, shadcn Picks/Tickets tabs, calibration summary, concise data health, and collapsed research/
+  technical details. Full validation after the shell and responsive tables: 490 pytest tests, clean
+  TypeScript, 57-route build. No selection, model, market-selection, proposal constructor, bankroll
+  formula, settlement, credential or auth change.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
