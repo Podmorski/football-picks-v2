@@ -769,14 +769,21 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   and expires after seven days; it contains only version/account/timestamps. `/api/logout` clears it.
   The public splash is `/login`; app chrome is hidden there. `screens.yml` now runs `next start` and
   signs into a run-local synthetic account, never committed credentials. The owner explicitly accepts
-  the weak single-account credential risk. Required Production variables are `APP_USERNAME`,
-  `APP_PASSWORD` and `APP_SESSION_SECRET` (at least 32 characters, cryptographically random); values
-  must never be committed or logged. They are currently absent, so Vercel Authentication was not
-  disabled and this implementation was not released. Logout is stateless cookie clearing; a copied
-  valid session remains usable until its seven-day expiry. Validation: 8 focused auth tests, 471 full
-  pytest tests, clean TypeScript, 57-route server build, and a local built-server HTTP probe covering
-  redirect, invalid/valid login, cookie flags, tampered cookie, protected data, static assets and
-  logout. No V3 selection, ticket, model, market, proposal or forward-record code changed.
+  the weak single-account credential risk. Production variables `APP_USERNAME`, `APP_PASSWORD` and
+  `APP_SESSION_SECRET` (at least 32 characters, cryptographically random) are configured as sensitive
+  Vercel values; values must never be committed, logged or printed. Application commit `ad9ba5e` was
+  released as Vercel deployment `dpl_FvcUcKRTZnjBvgXNMUtq1uui4EA2`; CI run `46686966352` passed and
+  the deployment is Ready at `https://football-picks-v2.vercel.app`. Vercel Authentication was then
+  disabled for football-picks-v2 only (`ssoProtection: null`); git-fork protection, bypass settings,
+  team settings and every other project were unchanged. Production verification: unauthenticated
+  `/v3/` redirects to `/login/?next=%2Fv3%2F`; `/login/` serves the custom splash; invalid credentials
+  return 401 without a cookie; the owner account returns 200 and opens the requested `/v3/markets/`;
+  the cookie is HttpOnly/Secure/SameSite=Lax with a seven-day expiry; `/data/markets.json` is 307
+  without the session and 200 with it; logout returns 303, clears the cookie and restores the 307
+  redirect. Logout is stateless cookie clearing; a copied valid session remains usable until its
+  seven-day expiry. Validation: 8 focused auth tests, 471 full pytest tests, clean TypeScript,
+  57-route server build, and both local and production HTTP auth probes. No V3 selection, ticket,
+  model, market, proposal or forward-record code changed.
 
 ## Open items
 
@@ -815,10 +822,10 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
 - **Recalibration**: `picker.json` and `combo.json` are recomputed once and committed. The combo
   backtest optimises one ticket per round date across all divisions playing that date. `type_backtest.json`
   is static too: regenerate it after recalibration so `/report` matches the live factors.
-- **Authentication rollout blocker**: Production has no `APP_USERNAME`, `APP_PASSWORD` or
-  `APP_SESSION_SECRET`, so the custom login cannot be released without locking out access. Owner must
-  add all three in the football-picks-v2 Vercel project (Production), redeploy, verify custom login,
-  then disable Vercel Authentication for that project only. Never commit the values.
+- **Authentication limitations**: the custom login uses one weak owner-chosen account with no MFA or
+  rate limiting, and sessions are stateless: logout clears the browser cookie but cannot revoke a
+  copied token before its seven-day expiry. Vercel Authentication is disabled for football-picks-v2
+  only; do not alter team-level protection or another project.
 - **Screenshots**: public `screens` artifacts are unpriced; priced screenshots are artifact-only in
   the private repo's `screens.yml`. Locally Playwright remains blocked by the four missing system
   libraries.
