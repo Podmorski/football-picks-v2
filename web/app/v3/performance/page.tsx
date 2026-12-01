@@ -50,7 +50,7 @@ function DailyRecord({ record }: { record: DailyBestRecordFile | null }) {
       <p className="max-w-3xl text-sm text-muted-foreground">
         Existing {record.rule_version} only. Frozen All-leagues actual-odds {record.band.low.toFixed(2)}–{record.band.high.toFixed(2)},
         one unit per pick. This is actual-price paper accounting, not fair-odds accounting or an executable-return claim.
-        V3 preview selections are excluded.
+        Preview selections are excluded.
       </p>
       <p className="text-xs text-muted-foreground">
         Marker {record.activation_marker} · activation {record.activation?.activated_round ?? 'not operational'} · frozen rounds {record.rounds.length}.
@@ -70,7 +70,7 @@ function DailyRecord({ record }: { record: DailyBestRecordFile | null }) {
         <p>Date-cluster interval gate: {total.interval_state}; 95% interval {interval(total.return_ci)}.</p>
       </div>
       {record.rounds.length === 0 ? (
-        <p className="rounded-2xl border border-dashed px-4 py-6 text-sm text-muted-foreground">No activated frozen Daily-best rounds are available. V3 previews do not fill this record.</p>
+        <p className="rounded-2xl border border-dashed px-4 py-6 text-sm text-muted-foreground">No activated frozen Daily-best rounds are available. Preview selections do not fill this record.</p>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-border">
           <table className="w-full min-w-[70rem] text-sm">
@@ -120,7 +120,7 @@ function ForwardRecord({ forward, validation, preregistration }: {
     <>
       <p className="max-w-3xl text-sm text-muted-foreground">
         Existing frozen {forward.construction_version} / {forward.policy_version} evaluation {forward.evaluation_id ?? 'identity unavailable'}.
-        Actual pre-match prices only. V3 ticket previews are not proposals and are excluded from this ledger.
+        Actual pre-match prices only. Ticket previews are not proposals and are excluded from this ledger.
       </p>
       <p className="text-xs text-muted-foreground">
         Activation {forward.activation_date} · state: {forward.state} · eligible round {forward.eligible_round ?? 'unavailable'} ·
@@ -148,7 +148,7 @@ function ForwardRecord({ forward, validation, preregistration }: {
         <p>Evidence: {validation.evidence.rule}; positive={String(validation.evidence.positive)}, inconclusive={String(validation.evidence.inconclusive)}.</p>
         <p>Safety: max drawdown {pct(validation.safety.maximum_drawdown)}; review={String(validation.safety.drawdown_review)}; stop adaptive={String(validation.safety.stop_adaptive)}.</p>
       </div>
-      <p className="text-xs text-muted-foreground">Fair-odds ROI is not substituted into this actual-price record. Exploratory policy returns remain descriptive and are not V3 results.</p>
+      <p className="text-xs text-muted-foreground">Fair-odds ROI is not substituted into this actual-price record. Exploratory policy returns remain descriptive and are not preview results.</p>
     </>
   );
 }
@@ -186,17 +186,17 @@ export default function V3PerformancePage() {
   return (
     <div className="space-y-7">
       <header className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Existing public records · no V3 performance cohort</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Existing public records · no separate preview cohort</p>
         <h1 className="text-2xl font-semibold tracking-tight">Performance and calibration</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">
           V3 Daily and ticket previews are explicitly excluded from every record below. Nothing on this page measures
-          or implies V3 preview performance. Actual-price paper ROI and fair-odds research accounting are separated.
+          or implies preview performance. Actual-price paper ROI and fair-odds research accounting are separated.
         </p>
       </header>
       <Section title="Current Daily-best forward actual-price record"><DailyRecord record={daily} /></Section>
       <Section title="Current forward-ticket record and validation"><ForwardRecord forward={forward} validation={validation} preregistration={preregistration} /></Section>
       <Section title="Calibration and reliability — existing walk-forward model record">
-        <p className="text-sm text-muted-foreground">Held-out seasons {model?.backtest.seasons[0] ?? 'unavailable'}–{model?.backtest.seasons.at(-1) ?? ''}; {model?.backtest.fixtures.toLocaleString('en-GB') ?? 'unavailable'} fixtures. These bins calibrate the shared model; they are not V3 preview outcomes.</p>
+        <p className="text-sm text-muted-foreground">Held-out seasons {model?.backtest.seasons[0] ?? 'unavailable'}–{model?.backtest.seasons.at(-1) ?? ''}; {model?.backtest.fixtures.toLocaleString('en-GB') ?? 'unavailable'} fixtures. These bins calibrate the shared model; they are not preview outcomes.</p>
         {calibration.length === 0 ? <p className="text-sm text-muted-foreground">Calibration bins unavailable.</p> : (
           <div className="overflow-x-auto rounded-2xl border border-border">
             <table className="w-full text-sm">
@@ -208,7 +208,7 @@ export default function V3PerformancePage() {
       </Section>
       <Section title="Data health and unavailable rounds"><DataHealth health={health} /></Section>
       <Section title="Legacy research and retrospective-example disclaimers">
-        <p className="text-sm text-muted-foreground">These cohorts are retained for research only. They do not measure Daily-best-v1, frozen forward tickets or any V3 preview.</p>
+        <p className="text-sm text-muted-foreground">These cohorts are retained for research only. They do not measure Daily-best-v1, frozen forward tickets or any preview selection.</p>
         {legacy ? (
           <Card className="p-4 text-sm">
             <h3 className="font-semibold">Legacy inclusive {pct(legacy.min_pc)} / fair-{legacy.min_fair?.toFixed(2) ?? '1.20'} cohort</h3>

@@ -28,10 +28,10 @@ export default function V3Header({ pathname }: { pathname: string }) {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary/15 text-primary">
             <Activity className="h-4 w-4" aria-hidden />
           </span>
-          <span className="text-sm font-semibold tracking-tight">Football Picks V3</span>
+          <span className="text-sm font-semibold tracking-tight">Football Picks</span>
         </Link>
 
-        <nav aria-label="V3 primary" className="ml-3 hidden items-center gap-1 md:flex">
+        <nav aria-label="Daily navigation" className="ml-3 hidden items-center gap-1 md:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -58,14 +58,14 @@ export default function V3Header({ pathname }: { pathname: string }) {
             <SheetTrigger asChild>
               <button
                 type="button"
-                aria-label="Open V3 menu"
+                aria-label="Open menu"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
               >
                 <Menu className="h-5 w-5" aria-hidden />
               </button>
             </SheetTrigger>
-            <SheetContent title="Football Picks V3" description="V3 navigation">
-              <nav aria-label="V3 mobile" className="flex flex-col gap-1">
+            <SheetContent title="Football Picks" description="Navigation">
+              <nav aria-label="Mobile" className="flex flex-col gap-1">
                 {NAV.map((item) => (
                   <Link
                     key={item.href}

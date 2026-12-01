@@ -208,7 +208,7 @@ export default function V3Markets({
         <p className="max-w-3xl text-sm text-muted-foreground">
           Every production market remains selectable, including correct score, winning margins and advanced
           combinations. Exact markets show every round row, including unpriced and started fixtures. There is no
-          Daily cap, preferred band, probability/vetting gate or V3 automatic whitelist here.
+          Daily cap, preferred band, probability/vetting gate or automatic whitelist here.
         </p>
       </header>
 

@@ -23,7 +23,7 @@ def test_daily_best_is_the_default_with_a_visible_band() -> None:
     assert "export const DAILY_LIMIT = 12;" in daily
     assert "export const DAILY_MIN_ODDS = 1.20;" in daily
     assert "export const DEFAULT_BAND = '1.70-2.30';" in daily
-    for label in ("1.70–2.30 — default", "1.20–1.69", "2.31–4.00", "4.01+", "All 1.20+"):
+    for label in ("1.70–2.30", "1.20–1.69", "2.31–4.00", "4.01+", "All 1.20+"):
         assert label in daily, label
     source = read("web/components/VettedList.tsx")
     assert "<option value=\"any\">Daily best</option>" in source

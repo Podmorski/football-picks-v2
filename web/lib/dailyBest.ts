@@ -19,7 +19,7 @@ export type BandSpec = {
 };
 
 export const BAND_OPTIONS: { token: string; label: string }[] = [
-  { token: '1.70-2.30', label: '1.70–2.30 — default' },
+  { token: '1.70-2.30', label: '1.70–2.30' },
   { token: '1.20-1.69', label: '1.20–1.69' },
   { token: '2.31-4.00', label: '2.31–4.00' },
   { token: '4.01+', label: '4.01+' },

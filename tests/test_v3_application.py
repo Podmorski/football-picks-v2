@@ -111,10 +111,11 @@ def test_v3_routes_are_independent_and_legacy_components_are_not_reused() -> Non
     assert "disabled=" not in explorer  # zero-count groups/markets remain selectable
     assert "Exact markets show every round row, including unpriced and started fixtures" in explorer
     shell = read("web/components/v3/V3Header.tsx")
-    for label in ("Football Picks V3", "Daily", "Markets", "Tickets", "Performance"):
+    for label in ("Football Picks", "Daily", "Markets", "Tickets", "Performance"):
         assert label in shell
-    assert "Preview" not in shell and "Legacy v2" not in shell and "label: 'Report'" not in shell
-    assert "SheetContent" in shell and "Open V3 menu" in shell and "ThemeToggle" in shell
+    assert "Football Picks V3" not in shell and "Preview" not in shell
+    assert "Legacy v2" not in shell and "label: 'Report'" not in shell
+    assert "SheetContent" in shell and "Open menu" in shell and "ThemeToggle" in shell
 
 
 def test_private_preview_path_is_gitignored_and_preload_is_optional() -> None:
@@ -136,13 +137,13 @@ def test_performance_reads_existing_public_records_and_has_no_v3_cohort() -> Non
     ):
         assert loader in source
     assert "readV3" not in source and "v3-preview-private" not in source
-    assert "V3 preview selections are excluded" in source
-    assert "no V3 performance cohort" in source
+    assert "Preview selections are excluded" in source
+    assert "no separate preview cohort" in source
     assert "Actual-price ROI" in source and "fair-odds accounting" in source
     assert "Snapshot identity unavailable" in source
     assert "additional actual-odds-band breakdowns are not published" in source
     assert "Retrospective example rounds were generated after their fixtures" in source
-    assert "V3 preview performance" in source
+    assert "preview performance" in source
 
 
 def test_no_v3_generated_public_prices_or_forward_record_writer() -> None:

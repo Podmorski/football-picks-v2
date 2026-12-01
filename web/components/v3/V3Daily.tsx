@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { BAND_OPTIONS, DEFAULT_BAND, parseBand, selectDaily, visibleDailyRows } from '@/lib/dailyBest';
 import { loadV3Previews, loadV3Round, type V3RoundData } from '@/lib/v3/data';
+import { buildOutcomeIndex, displayResultFor, hasAvailableResults } from '@/lib/v3/results';
 import { useV3Param } from '@/lib/v3/useParam';
 import type { V3LeagueOption, V3RoundOption } from '@/lib/v3/rounds';
 import type { V3PreviewPrivateFile } from '@/lib/types';
@@ -34,6 +35,11 @@ export default function V3Daily({
   const activeDate = /^\d{4}-\d{2}-\d{2}$/.test(roundParam) ? roundParam : defaultDate;
   const [previewState, setPreviewState] = useState<LoadState<V3PreviewPrivateFile | null>>({ status: 'loading' });
   const [roundState, setRoundState] = useState<LoadState<V3RoundData>>({ status: 'loading' });
+  const [today, setToday] = useState('');
+
+  useEffect(() => {
+    setToday(new Date().toISOString().slice(0, 10));
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -65,6 +71,14 @@ export default function V3Daily({
     return selectDaily(candidates, parseBand(band));
   }, [preview, league, band]);
   const rows = visibleDailyRows(selection, false);
+  const isPastRound = Boolean(today && activeDate && activeDate < today);
+  const outcomeIndex = useMemo(
+    () => buildOutcomeIndex(roundState.status === 'ready' ? roundState.data.rows : []),
+    [roundState],
+  );
+  const resultsAvailable = roundState.status === 'ready' && hasAvailableResults(roundState.data.rows);
+  const showRoundPending = isPastRound && roundState.status === 'ready'
+    && roundState.data.fixtures > 0 && !resultsAvailable;
   const rounds = roundOptions.some((round) => round.date === activeDate) || !activeDate
     ? roundOptions
     : [...roundOptions, { date: activeDate, label: activeDate, kind: 'round', fixtures: 0 }].sort((a, b) => a.date.localeCompare(b.date));
@@ -86,23 +100,21 @@ export default function V3Daily({
 
   let content: React.ReactNode;
   if (previewState.status === 'loading') {
-    content = <p role="status" className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">Loading V3 preview.</p>;
+    content = <p role="status" className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">Loading recommendations.</p>;
   } else if (previewState.status === 'error') {
     content = <p role="alert" className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">Preview data fetch failure: {previewState.message}</p>;
   } else if (previewState.data === null) {
-    content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">Unpriced build: the private V3 preview is not embedded. No actual price is inferred.</p>;
+    content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">Unpriced build: the private preview is not embedded. No actual price is inferred.</p>;
   } else if (roundState.status === 'ready' && roundState.data.fixtures === 0) {
     content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">No fixtures are available for this round.</p>;
   } else if (!preview) {
-    content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">No frozen price snapshot or V3 preview exists for this round. Explore all model rows in Markets.</p>;
+    content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">No frozen price snapshot or preview exists for this round. Explore all model rows in Markets.</p>;
   } else if (rows.length === 0) {
     content = <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">No unstarted Tier-A/B candidates meet the actual-price floor for this league and round. No filler is added.</p>;
   } else {
     content = (
       <>
-        <p className="text-xs text-muted-foreground">
-          Showing {rows.length} of {selection.rows.length} eligible unique fixtures · up to 12, without padding.
-        </p>
+        <p className="text-xs text-muted-foreground">{rows.length} of {selection.rows.length} matches</p>
         <div className="grid gap-4 lg:grid-cols-2">
           {rows.map((candidate) => (
             <RecommendationCard
@@ -110,6 +122,8 @@ export default function V3Daily({
               date={activeDate}
               candidate={candidate}
               leagueName={leagueNames.get(candidate.d) ?? candidate.d}
+              result={displayResultFor(candidate, outcomeIndex, isPastRound)}
+              provenance={preview ? `Snapshot frozen ${preview.snapshot_identity.fetched_at ?? 'time unavailable'} · round ${preview.snapshot_identity.round_date ?? activeDate}` : null}
             />
           ))}
         </div>
@@ -121,9 +135,9 @@ export default function V3Daily({
     <div className="space-y-5">
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold tracking-tight">Daily recommendations</h1>
-        <details className="max-w-3xl rounded-lg border border-border px-3 py-1 text-sm">
-          <summary className="flex min-h-10 cursor-pointer items-center font-medium">How recommendations work</summary>
-          <p className="pb-3 pt-1 text-muted-foreground">
+        <details className="max-w-3xl text-xs text-muted-foreground">
+          <summary className="inline-flex min-h-8 cursor-pointer items-center font-medium underline decoration-border underline-offset-4">How recommendations work</summary>
+          <p className="mt-1 pb-1">
             Core and basic-combination plays from an actual frozen pre-match snapshot. Per fixture, the highest-pc
             candidate in the selected band wins; otherwise the nearest-band candidate is used. No vetting, 58% or
             positive-EV gate is applied.
@@ -147,8 +161,8 @@ export default function V3Daily({
           </select>
         </label>
         <label className="grid gap-1 text-xs font-medium text-muted-foreground">
-          Actual odds band
-          <select aria-label="Actual odds band" className={CONTROL} value={parseBand(band).token} onChange={(event) => setBand(event.target.value)}>
+          Odds range
+          <select aria-label="Odds range" className={CONTROL} value={parseBand(band).token} onChange={(event) => setBand(event.target.value)}>
             {BAND_OPTIONS.map((option) => <option key={option.token} value={option.token}>{option.label}</option>)}
           </select>
         </label>
@@ -158,9 +172,9 @@ export default function V3Daily({
       {roundState.status === 'error' ? (
         <p role="alert" className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-muted-foreground">Round data fetch failure: {roundState.message}. The frozen preview remains shown when available.</p>
       ) : null}
-      {preview ? (
-        <p className="text-xs text-muted-foreground">
-          Snapshot {preview.snapshot_identity.round_date ?? activeDate} · frozen {preview.snapshot_identity.fetched_at ?? 'time unavailable'} · {preview.policy_version} · V3 preview selections are not included in the forward record yet.
+      {showRoundPending ? (
+        <p className="rounded-lg border border-border bg-muted/25 px-3 py-2 text-sm text-muted-foreground">
+          Results are still pending from the data provider.
         </p>
       ) : null}
       {content}

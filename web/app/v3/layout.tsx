@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Football Picks V3',
+  title: 'Football Picks',
   description: 'Core football recommendations, market inspection and ticket construction.',
 };
 

@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import EvidenceDetails from '@/components/v3/Evidence';
+import type { DisplayResult } from '@/lib/v3/results';
 import type { V3Candidate } from '@/lib/types';
 
 export function pct(value: number | null | undefined): string {
@@ -22,53 +23,64 @@ export function V3Metric({ label, value }: { label: string; value: string }) {
 
 export function CandidateMetrics({ candidate }: { candidate: V3Candidate }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-      <V3Metric label="Model pc" value={pct(candidate.pc)} />
-      <V3Metric label="Fair odds" value={candidate.fair.toFixed(2)} />
-      <V3Metric label="Actual odds" value={candidate.odds.toFixed(2)} />
-      <V3Metric label="Break-even" value={pct(candidate.break_even)} />
-      <V3Metric label="Model EV" value={signedPct(candidate.model_ev)} />
+    <div className="grid grid-cols-3 gap-2">
+      <V3Metric label="Chance" value={pct(candidate.pc)} />
+      <V3Metric label="Odds" value={candidate.odds.toFixed(2)} />
+      <V3Metric label="Model return" value={signedPct(candidate.model_ev)} />
     </div>
   );
+}
+
+function shortEvidence(candidate: V3Candidate): string {
+  const preferred = candidate.evidence.summary.find((line) => line.startsWith('Home venue'))
+    ?? candidate.evidence.summary[0]
+    ?? candidate.reason;
+  const cut = preferred.indexOf('. ');
+  const sentence = cut >= 0 ? preferred.slice(0, cut + 1) : preferred;
+  return sentence.length > 220 ? `${sentence.slice(0, 217)}…` : sentence;
 }
 
 export default function RecommendationCard({
   date,
   candidate,
   leagueName,
+  result,
+  provenance,
 }: {
   date: string;
   candidate: V3Candidate;
   leagueName: string;
+  result?: DisplayResult | null;
+  provenance?: string | null;
 }) {
   return (
     <Card className="min-w-0">
       <CardHeader className="gap-2">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">{leagueName} · {candidate.d}{candidate.k ? ` · ${candidate.k}` : ''}</p>
-            <h2 className="mt-0.5 text-lg font-semibold tracking-tight">{candidate.h} <span className="text-muted-foreground">v</span> {candidate.a}</h2>
+            <p className="text-xs text-muted-foreground">{leagueName}{candidate.k ? ` · ${candidate.k}` : ''}</p>
+            <p className="mt-0.5 text-sm font-medium text-foreground">{candidate.h} <span className="text-muted-foreground">v</span> {candidate.a}</p>
           </div>
-          <Badge variant="secondary">{candidate.category}</Badge>
+          {result ? (
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <Badge variant={result.variant}>{result.label}</Badge>
+              {result.score ? <span className="tabular text-xs text-muted-foreground">{result.score}</span> : null}
+            </div>
+          ) : null}
         </div>
-        <div>
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">Play</p>
-          <p className="mt-0.5 font-medium text-foreground">{candidate.plain}</p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">{candidate.m}</p>
-        </div>
+        <h2 className="text-lg font-semibold leading-tight tracking-tight">{candidate.plain}</h2>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-3">
         <CandidateMetrics candidate={candidate} />
-        {candidate.parts.length > 1 ? (
-          <p className="text-xs text-muted-foreground">{candidate.parts.join(' + ')}</p>
-        ) : null}
-        <div>
-          <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Deterministic reason</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{candidate.reason}</p>
-        </div>
+        <p className="text-sm text-muted-foreground">{shortEvidence(candidate)}</p>
         <details className="rounded-lg border border-border px-3 py-1">
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium">Full evidence and match history</summary>
-          <div className="pb-3 pt-1">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium">Why this pick</summary>
+          <div className="space-y-3 pb-3 pt-1">
+            <dl className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
+              <div><dt className="inline">Fair odds </dt><dd className="tabular inline text-foreground">{candidate.fair.toFixed(2)}</dd></div>
+              <div><dt className="inline">Break-even </dt><dd className="tabular inline text-foreground">{pct(candidate.break_even)}</dd></div>
+            </dl>
+            {provenance ? <p className="text-xs text-muted-foreground">{provenance}</p> : null}
             <EvidenceDetails date={date} candidate={candidate} />
           </div>
         </details>

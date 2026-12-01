@@ -33,7 +33,7 @@ def test_v3_routes_use_one_pathname_aware_header() -> None:
         assert removed not in v3_header
     assert v3_header.count("<ThemeToggle />") == 1
     assert v3_header.count("<SheetTrigger") == 1
-    assert v3_header.count('aria-label="Open V3 menu"') == 1
+    assert v3_header.count('aria-label="Open menu"') == 1
     assert 'action="/api/logout/"' in v3_header
     layout = read("web/app/v3/layout.tsx")
     assert "return children" in layout
@@ -52,8 +52,19 @@ def test_daily_preview_scaffolding_is_reduced_without_changing_mechanics() -> No
     daily = read("web/components/v3/V3Daily.tsx")
     assert "Daily recommendations" in daily
     assert "How recommendations work" in daily
-    assert "V3 preview selections are not included in the forward record yet." in daily
-    assert "V3 preview — not part of the forward performance record" not in daily
-    for control in ('aria-label="Round"', 'aria-label="League"', 'aria-label="Actual odds band"', ">Reset<"):
+    assert "V3 preview" not in daily and "v3-recommendations-v1" not in daily
+    assert "Snapshot {preview.snapshot_identity" not in daily
+    assert "of {selection.rows.length} matches" in daily
+    assert "Results are still pending from the data provider." in daily
+    assert "displayResultFor" in daily and "hasAvailableResults" in daily
+    for control in ('aria-label="Round"', 'aria-label="League"', 'aria-label="Odds range"', ">Reset<"):
         assert control in daily
     assert "selectDaily(" in daily and "visibleDailyRows(" in daily
+
+
+def test_main_card_uses_simplified_primary_values() -> None:
+    card = read("web/components/v3/RecommendationCard.tsx")
+    for label in ('label="Chance"', 'label="Odds"', 'label="Model return"', ">Why this pick<", "result.label", "result.score"):
+        assert label in card
+    for removed in ('label="Model pc"', 'label="Actual odds"', 'DETERMINISTIC REASON', "{candidate.m}", "{candidate.category}"):
+        assert removed not in card

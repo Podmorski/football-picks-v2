@@ -143,11 +143,11 @@ def test_splash_copy_and_server_mode_boundary() -> None:
     form = read("web/app/login/LoginForm.tsx")
     for text in (
         "Football stats app",
-        "Model-based football probabilities, HT/FT markets and combination tickets.",
         "Predictions are probabilities, not certainties. 18+ BeGambleAware.org",
         "Data: football-data.co.uk",
     ):
         assert text in page
+    assert "Model-based football probabilities" not in page
     assert 'autoComplete="username"' in form and 'autoComplete="current-password"' in form
     assert 'role="alert"' in form and "aria-live" in form
     assert "Signing in…" in form

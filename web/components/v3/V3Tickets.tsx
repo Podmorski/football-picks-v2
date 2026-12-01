@@ -120,15 +120,15 @@ export default function V3Tickets({ defaultDate, roundOptions }: { defaultDate: 
   let content: React.ReactNode;
   if (previewState.status === 'loading') content = <p role="status" className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">Loading ticket previews.</p>;
   else if (previewState.status === 'error') content = <p role="alert" className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">Preview data fetch failure: {previewState.message}</p>;
-  else if (previewState.data === null) content = <p className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">Unpriced build: private V3 ticket previews are not embedded. No prices or filler legs are inferred.</p>;
+  else if (previewState.data === null) content = <p className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">Unpriced build: private ticket previews are not embedded. No prices or filler legs are inferred.</p>;
   else if (roundState.status === 'ready' && roundState.data.fixtures === 0) content = <p className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">No fixtures are available for this round.</p>;
-  else if (!preview) content = <p className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">No frozen price snapshot or V3 preview exists for this round.</p>;
+  else if (!preview) content = <p className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">No frozen price snapshot or ticket preview exists for this round.</p>;
   else content = <div className="space-y-4">{tickets.map((ticket) => <TicketCard key={ticket.type} date={activeDate} ticket={ticket} />)}</div>;
 
   return (
     <div className="space-y-5">
       <header className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">V3 preview — not a frozen forward proposal or performance record.</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Preview only — not a frozen forward proposal or performance record.</p>
         <h1 className="text-2xl font-semibold tracking-tight">Ticket previews</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">
           High-probability, Around 3.00 and 5–10 constructions from the Tier-A/B pool. Expanded markets are used only
@@ -144,7 +144,7 @@ export default function V3Tickets({ defaultDate, roundOptions }: { defaultDate: 
         </select>
       </label>
       {roundState.status === 'error' ? <p role="alert" className="text-xs text-muted-foreground">Round data fetch failure: {roundState.message}. Frozen previews remain shown when available.</p> : null}
-      {preview ? <p className="text-xs text-muted-foreground">Snapshot frozen {preview.snapshot_identity.fetched_at ?? 'time unavailable'} · {preview.policy_version}</p> : null}
+      {preview ? <p className="text-xs text-muted-foreground">Snapshot frozen {preview.snapshot_identity.fetched_at ?? 'time unavailable'}</p> : null}
       {content}
     </div>
   );

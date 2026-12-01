@@ -17,10 +17,7 @@ export default function LoginPage() {
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/15 text-primary">
               <Activity className="h-5 w-5" aria-hidden />
             </span>
-            <div>
-              <h1 id="login-title" className="text-xl font-semibold tracking-tight">Football stats app</h1>
-              <p className="mt-1 text-sm text-muted-foreground">Model-based football probabilities, HT/FT markets and combination tickets.</p>
-            </div>
+            <h1 id="login-title" className="text-xl font-semibold tracking-tight">Football stats app</h1>
           </div>
           <LoginForm />
           <div className="mt-6 space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
