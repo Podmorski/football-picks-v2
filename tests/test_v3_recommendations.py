@@ -142,11 +142,13 @@ def test_high_probability_and_five_ten_specs_use_core_distinct_fixtures() -> Non
     ]
     tickets = v3.construct_ticket_previews(menu)
     best = by_type(tickets, "best2")
+    assert best["label"] == "High-probability"
     assert 2 <= len(best["legs"]) <= 3
     assert best["construction"]["band"] == "no_band"
     combo = by_type(tickets, "around5")
+    assert combo["label"] == "4.00+ multi-bet"
     assert 3 <= len(combo["legs"]) <= 5
-    assert 5.00 <= combo["combined_odds"] <= 10.00
+    assert combo["combined_odds"] >= 4.00
     assert combo["construction"]["band"] == "preferred"
     for ticket in tickets:
         keys = {(item["d"], item["h"], item["a"]) for item in ticket["legs"]}
@@ -174,15 +176,23 @@ def test_individual_price_tiers_and_unavailable_allocation_are_visible() -> None
 
 
 def test_combined_odds_band_fallbacks_and_bounded_dp_are_disclosed(monkeypatch: pytest.MonkeyPatch) -> None:
-    outside = by_type(v3.construct_ticket_previews([leg("A", "RESULT:1", 0.6, 2.50)]), "around3")
+    outside = by_type(v3.construct_ticket_previews([leg("A", "RESULT:1", 0.6, 2.00)]), "around3")
     assert outside["construction"]["band"] == "outside"
-    assert outside["construction"]["band_message"] == "outside preferred band"
-    below = by_type(v3.construct_ticket_previews([
+    assert outside["construction"]["band_message"] == "outside preferred range"
+    assert outside["label"] == "2.50–4.00 combo"
+    compliant = by_type(v3.construct_ticket_previews([
+        leg("A", "RESULT:1", 0.6, 2.00), leg("B", "RESULT:1", 0.6, 2.00),
+    ]), "around3")
+    assert compliant["construction"]["band"] == "preferred"
+    assert 2.50 <= compliant["combined_odds"] <= 4.00
+    unavailable = by_type(v3.construct_ticket_previews([
         leg("A", "RESULT:1", 0.8, 1.20, "AA"), leg("B", "RESULT:1", 0.8, 1.20, "BB"),
         leg("C", "RESULT:1", 0.8, 1.20, "CC"),
     ]), "around5")
-    assert below["construction"]["band"] == "below_floor"
-    assert below["combined_odds"] == pytest.approx(1.728)
+    assert unavailable["status"] == "unavailable"
+    assert unavailable["reason"] == "unavailable — no compliant 4.00+ combination from the eligible priced pool"
+    assert unavailable["legs"] == []
+    assert unavailable["label"] == "4.00+ multi-bet"
     monkeypatch.setattr(ticket_construction, "EXACT_COMBINATION_CAP", 0)
     bounded = by_type(v3.construct_ticket_previews([
         leg("A", "RESULT:1", 0.8, 1.50, "AA"), leg("B", "RESULT:1", 0.8, 1.60, "BB"),

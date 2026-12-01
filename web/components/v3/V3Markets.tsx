@@ -5,19 +5,10 @@ import { useEffect, useMemo, useState } from 'react';
 import MatchStats from '@/components/MatchStats';
 import { V3Metric, pct, signedPct } from '@/components/v3/RecommendationCard';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import {
-  REFINEMENTS,
-  applyRefinement,
-  parseRefinement,
-  selectGroupRows,
-  selectMarketRows,
-  type OddsCandidate,
-  type Refinement,
-} from '@/lib/dailyBest';
+import { selectGroupRows, selectMarketRows, type OddsCandidate } from '@/lib/dailyBest';
 import { actualOdds, loadV3Markets, loadV3Prices, loadV3Round, startedFixtures, v3Snapshot, type V3RoundData } from '@/lib/v3/data';
-import { MARKET_EMPTY, marketEmptyMessage, priceStateMessage, rowHistoryReason } from '@/lib/v3/markets';
+import { qualifies, marketEmptyMessage, priceStateMessage, rowHistoryReason } from '@/lib/v3/markets';
 import { useV3Param } from '@/lib/v3/useParam';
 import type { V3LeagueOption, V3RoundOption } from '@/lib/v3/rounds';
 import type { MarketMeta, RankRow, V3PricesFile, V3PriceSnapshot } from '@/lib/types';
@@ -56,16 +47,15 @@ function InspectionCard({
         </div>
         <div>
           <p className="font-medium">{meta?.plain ?? row.m}</p>
-          <p className="text-xs text-muted-foreground">{row.m}</p>
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-          <V3Metric label="Model pc" value={pct(row.pc)} />
+          <V3Metric label="Chance" value={pct(row.pc)} />
           <V3Metric label="Fair odds" value={fair.toFixed(2)} />
           <V3Metric label="Actual odds" value={row.odds?.toFixed(2) ?? 'Unavailable'} />
           <V3Metric label="Break-even" value={row.odds ? pct(1 / row.odds) : 'Unavailable'} />
-          <V3Metric label="Model EV" value={row.odds ? signedPct(row.pc * row.odds - 1) : 'Unavailable'} />
+          <V3Metric label="Model return" value={row.odds ? signedPct(row.pc * row.odds - 1) : 'Unavailable'} />
         </div>
         {started ? <p className="rounded-lg border border-border bg-muted/25 px-3 py-2 text-xs text-muted-foreground">Fixture started before the frozen price pass; the row remains inspectable without an inferred price.</p> : null}
         {htMissing ? <p className="rounded-lg border border-border bg-muted/25 px-3 py-2 text-xs text-muted-foreground">HT data missing for this division; HT-dependent history is unavailable, not a zero chance.</p> : null}
@@ -96,9 +86,7 @@ export default function V3Markets({
   const [league, setLeague] = useV3Param('league', 'all');
   const [group, setGroup] = useV3Param('group', 'Result & double chance');
   const [market, setMarket] = useV3Param('market', 'all');
-  const [refineParam, setRefine] = useV3Param('refine', 'all');
   const activeDate = /^\d{4}-\d{2}-\d{2}$/.test(roundParam) ? roundParam : defaultDate;
-  const refinement: Refinement = parseRefinement(refineParam);
   const [roundState, setRoundState] = useState<LoadState<V3RoundData>>({ status: 'loading' });
   const [marketState, setMarketState] = useState<LoadState<Record<string, MarketMeta>>>({ status: 'loading' });
   const [priceState, setPriceState] = useState<LoadState<V3PricesFile | null>>({ status: 'loading' });
@@ -157,20 +145,22 @@ export default function V3Markets({
     return counts;
   }, [leagueRows, markets]);
 
-  const baseRows = useMemo(() => {
+  const selectedRows = useMemo(() => {
     const candidates: ExplorerRow[] = leagueRows.map((row) => ({
       ...row,
       pc: row.pc ?? row.p,
       odds: actualOdds(snapshot, row),
     }));
-    const selected = market !== 'all'
+    return market !== 'all'
       ? candidates.filter((row) => row.m === market)
       : group === 'all'
         ? candidates
         : candidates.filter((row) => markets[row.m]?.group === group);
-    return market !== 'all' ? selectMarketRows(selected) : selectGroupRows(selected);
   }, [leagueRows, snapshot, market, group, markets]);
-  const refined = applyRefinement(baseRows, refinement);
+  const baseRows = useMemo(() => {
+    const qualified = selectedRows.filter(qualifies);
+    return market !== 'all' ? selectMarketRows(qualified) : selectGroupRows(qualified);
+  }, [selectedRows, market]);
   const activeMeta = market !== 'all' ? markets[market] : undefined;
   const selectedLeague = leagueOptions.find((item) => item.code === league);
   const htMissing = Boolean(
@@ -180,9 +170,8 @@ export default function V3Markets({
   const emptyMessage = marketEmptyMessage({
     failed,
     fixtures: roundState.status === 'ready' ? roundState.data.fixtures : -1,
+    rawCount: selectedRows.length,
     baseCount: baseRows.length,
-    visibleCount: refined.rows.length,
-    refined: refinement !== 'all',
     htMissing,
   });
   const priceMessage = priceState.status === 'loading'
@@ -192,13 +181,6 @@ export default function V3Markets({
     .filter((item) => group === 'all' || item.group === group)
     .sort((a, b) => a.group.localeCompare(b.group) || a.plain.localeCompare(b.plain) || a.id.localeCompare(b.id));
 
-  function reset() {
-    setRound(defaultDate);
-    setLeague('all');
-    setGroup('Result & double chance');
-    setMarket('all');
-    setRefine('all');
-  }
 
   return (
     <div className="space-y-5">
@@ -206,13 +188,12 @@ export default function V3Markets({
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Unrestricted production-market inspection</p>
         <h1 className="text-2xl font-semibold tracking-tight">Markets</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          Every production market remains selectable, including correct score, winning margins and advanced
-          combinations. Exact markets show every round row, including unpriced and started fixtures. There is no
-          Daily cap, preferred band, probability/vetting gate or automatic whitelist here.
+          Production markets above 58% model probability. Exact markets include unpriced qualifying fixtures;
+          advanced markets remain available.
         </p>
       </header>
 
-      <Card className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:items-end">
+      <Card className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
         <label className="grid gap-1 text-xs font-medium text-muted-foreground">Round
           <select aria-label="Round" className={CONTROL} value={activeDate} onChange={(event) => setRound(event.target.value)}>
             {!activeDate ? <option value="">No rounds available</option> : null}
@@ -234,15 +215,9 @@ export default function V3Markets({
         <label className="grid gap-1 text-xs font-medium text-muted-foreground">Exact market
           <select aria-label="Exact market" className={CONTROL} value={market} onChange={(event) => setMarket(event.target.value)}>
             <option value="all">All markets in group</option>
-            {exactOptions.map((item) => <option key={item.id} value={item.id}>{item.plain} · {item.id} ({marketCounts.get(item.id) ?? 0})</option>)}
+            {exactOptions.map((item) => <option key={item.id} value={item.id}>{item.plain} ({marketCounts.get(item.id) ?? 0})</option>)}
           </select>
         </label>
-        <label className="grid gap-1 text-xs font-medium text-muted-foreground">Refinement
-          <select aria-label="Refinement" className={CONTROL} value={refinement} onChange={(event) => setRefine(event.target.value)}>
-            {REFINEMENTS.map((item) => <option key={item.token} value={item.token}>{item.label}</option>)}
-          </select>
-        </label>
-        <Button type="button" variant="outline" onClick={reset}>Reset</Button>
       </Card>
 
       {priceMessage ? <p className="rounded-lg border border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">{priceMessage}</p> : null}
@@ -252,25 +227,18 @@ export default function V3Markets({
           {marketState.status === 'error' ? `Catalogue: ${marketState.message}.` : ''}
         </p>
       ) : null}
-      {refined.hidden > 0 ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border px-3 py-2 text-xs text-muted-foreground">
-          <span>{refined.hidden} row{refined.hidden === 1 ? '' : 's'} hidden by the explicit refinement.</span>
-          <Button type="button" variant="outline" size="sm" onClick={() => setRefine('all')}>Show all</Button>
-        </div>
-      ) : null}
 
       {roundState.status === 'loading' || marketState.status === 'loading' ? (
         <p role="status" className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">Loading unrestricted market rows.</p>
       ) : emptyMessage ? (
         <div className="rounded-2xl border border-dashed px-4 py-8 text-sm text-muted-foreground">
           <p>{emptyMessage}</p>
-          {emptyMessage === MARKET_EMPTY.refinement ? <Button className="mt-3" type="button" variant="outline" onClick={() => setRefine('all')}>Show all {baseRows.length} rows</Button> : null}
         </div>
       ) : (
         <>
-          <p className="text-xs text-muted-foreground">Showing {refined.rows.length} rows · no cap · {market === 'all' ? 'one highest-pc row per fixture in the group view' : 'every eligible fixture for the exact market'}.</p>
+          <p className="text-xs text-muted-foreground">{baseRows.length} match{baseRows.length === 1 ? '' : 'es'} above 58%</p>
           <div className="space-y-3">
-            {refined.rows.map((row) => (
+            {baseRows.map((row) => (
               <InspectionCard
                 key={`${row.d}|${row.h}|${row.a}|${row.m}`}
                 date={activeDate}

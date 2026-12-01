@@ -18,12 +18,12 @@ MARKETS_TS = (ROOT / "web" / "lib" / "v3" / "markets.ts").resolve().as_uri()
 NODE_SCRIPT = r"""
 const m = await import(process.env.V3_MARKETS_TS);
 const out = {
-  failed: m.marketEmptyMessage({failed:true,fixtures:0,baseCount:0,visibleCount:0,refined:false,htMissing:false}),
-  fixtures: m.marketEmptyMessage({failed:false,fixtures:0,baseCount:0,visibleCount:0,refined:false,htMissing:false}),
-  ht: m.marketEmptyMessage({failed:false,fixtures:2,baseCount:0,visibleCount:0,refined:false,htMissing:true}),
-  refinement: m.marketEmptyMessage({failed:false,fixtures:2,baseCount:3,visibleCount:0,refined:true,htMissing:false}),
-  selection: m.marketEmptyMessage({failed:false,fixtures:2,baseCount:0,visibleCount:0,refined:false,htMissing:false}),
-  visible: m.marketEmptyMessage({failed:false,fixtures:2,baseCount:3,visibleCount:3,refined:false,htMissing:false}),
+  failed: m.marketEmptyMessage({failed:true,fixtures:0,rawCount:0,baseCount:0,htMissing:false}),
+  fixtures: m.marketEmptyMessage({failed:false,fixtures:0,rawCount:0,baseCount:0,htMissing:false}),
+  ht: m.marketEmptyMessage({failed:false,fixtures:2,rawCount:0,baseCount:0,htMissing:true}),
+  threshold: m.marketEmptyMessage({failed:false,fixtures:2,rawCount:3,baseCount:0,htMissing:false}),
+  selection: m.marketEmptyMessage({failed:false,fixtures:2,rawCount:0,baseCount:0,htMissing:false}),
+  visible: m.marketEmptyMessage({failed:false,fixtures:2,rawCount:3,baseCount:3,htMissing:false}),
   unpriced: m.priceStateMessage('ready',true,false),
   snapshot: m.priceStateMessage('ready',false,false),
   priceError: m.priceStateMessage('error',false,false),
@@ -31,6 +31,7 @@ const out = {
   started: m.PRICE_EMPTY.started,
   history: m.rowHistoryReason({lr:0.5,ln:100,hr:0.6,hn:10,ar:0.4,an:5}),
   missing: m.rowHistoryReason({lr:0,ln:0,hr:0,hn:0,ar:0,an:0}),
+  thresholdStrict: [0.58, 0.5801, 0.57].map((pc) => m.qualifies({pc})),
 };
 console.log(JSON.stringify(out));
 """
@@ -53,8 +54,8 @@ def test_empty_states_are_explicit_and_never_fake_zero_probability() -> None:
     assert out["failed"] == "Data fetch failure. The round or market catalogue could not be loaded."
     assert out["fixtures"] == "No fixtures are available for this round."
     assert "HT data is missing" in out["ht"]
-    assert "explicit user refinement" in out["refinement"]
-    assert "not a zero probability or a hidden vetting failure" in out["selection"]
+    assert out["threshold"] == "No candidates above 58% for this selection."
+    assert out["selection"] == "No rows exist for this market selection in the round data."
     assert out["visible"] is None
     assert "Unpriced build" in out["unpriced"]
     assert "No frozen price snapshot" in out["snapshot"]
@@ -63,6 +64,7 @@ def test_empty_states_are_explicit_and_never_fake_zero_probability() -> None:
     assert "Fixture started" in out["started"]
     assert out["history"] == "League historical rate 50.0% (n=100); Home-at-home historical rate 60.0% (n=10); Away-at-away historical rate 40.0% (n=5)."
     assert "unavailable" in out["missing"] and "0.0%" not in out["missing"]
+    assert out["thresholdStrict"] == [False, True, False]
 
 
 def test_existing_snapshot_generates_private_v3_preview_without_requests(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -109,7 +111,9 @@ def test_v3_routes_are_independent_and_legacy_components_are_not_reused() -> Non
     assert "evaluateTypeCandidate" not in explorer and "isHiddenMarketId" not in explorer
     assert "CORRECT_SCORE" not in explorer  # catalogue-driven: correct score is not filtered out
     assert "disabled=" not in explorer  # zero-count groups/markets remain selectable
-    assert "Exact markets show every round row, including unpriced and started fixtures" in explorer
+    assert "Exact markets include unpriced qualifying fixtures" in explorer
+    assert "Refinement" not in explorer and "applyRefinement" not in explorer
+    assert "No candidates above 58% for this selection." in read("web/lib/v3/markets.ts")
     shell = read("web/components/v3/V3Header.tsx")
     for label in ("Football Picks", "Daily", "Markets", "Tickets", "Performance"):
         assert label in shell

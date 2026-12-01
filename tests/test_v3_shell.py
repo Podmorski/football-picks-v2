@@ -48,18 +48,22 @@ def test_login_has_no_app_header_and_legacy_links_remain_in_footer() -> None:
         assert f"href: '{href}'" in footer
 
 
-def test_daily_preview_scaffolding_is_reduced_without_changing_mechanics() -> None:
+def test_daily_has_no_selectors_and_keeps_default_selection_mechanics() -> None:
     daily = read("web/components/v3/V3Daily.tsx")
-    assert "Daily recommendations" in daily
+    assert "Best bets" in daily
     assert "How recommendations work" in daily
     assert "V3 preview" not in daily and "v3-recommendations-v1" not in daily
     assert "Snapshot {preview.snapshot_identity" not in daily
     assert "of {selection.rows.length} matches" in daily
     assert "Results are still pending from the data provider." in daily
     assert "displayResultFor" in daily and "hasAvailableResults" in daily
-    for control in ('aria-label="Round"', 'aria-label="League"', 'aria-label="Odds range"', ">Reset<"):
-        assert control in daily
+    assert "SuggestedCombinations" in daily
+    for removed in ('aria-label="Round"', 'aria-label="League"', 'aria-label="Odds range"', ">Reset<", "<select"):
+        assert removed not in daily
     assert "selectDaily(" in daily and "visibleDailyRows(" in daily
+    assert "chooseDailyRound" in daily
+    assert "round_date >= todayDate" in read("web/lib/v3/dailyRound.ts")
+    assert "round_date < todayDate" in read("web/lib/v3/dailyRound.ts")
 
 
 def test_main_card_uses_simplified_primary_values() -> None:

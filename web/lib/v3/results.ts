@@ -33,6 +33,32 @@ export function hasAvailableResults(rows: OutcomeRow[]): boolean {
   });
 }
 
+export function displayTicketResult(
+  legs: { d: string; h: string; a: string; m: string }[],
+  index: Map<string, OutcomeRow>,
+  isPastRound: boolean,
+): DisplayResult | null {
+  if (!isPastRound || legs.length === 0) return null;
+  const legResults = legs.map((leg) => displayResultFor(leg, index, true));
+  if (legResults.some((result) => result === null)) return null;
+  const results = legResults as DisplayResult[];
+  if (results.some((result) => result.status === 'lost')) {
+    return { status: 'lost', label: 'Lost', variant: 'destructive', score: null, sourcePending: false };
+  }
+  const pending = results.filter((result) => result.status === 'pending');
+  if (pending.length > 0) {
+    const sourcePending = pending.every((result) => result.sourcePending);
+    return {
+      status: 'pending', label: sourcePending ? 'SOURCE PENDING' : 'Pending', variant: 'secondary',
+      score: null, sourcePending,
+    };
+  }
+  if (results.every((result) => result.status === 'void')) {
+    return { status: 'void', label: 'Void', variant: 'secondary', score: null, sourcePending: false };
+  }
+  return { status: 'landed', label: 'Landed', variant: 'success', score: null, sourcePending: false };
+}
+
 export function displayResultFor(
   candidate: { d: string; h: string; a: string; m: string },
   index: Map<string, OutcomeRow>,

@@ -340,6 +340,110 @@ def select_daily_preview(candidates: list[dict]) -> dict:
     }
 
 
+PREVIEW_TICKET_SPECS = {
+    "best2": {
+        **ticket_construction.SPECS["best2"],
+        "label": "High-probability",
+        "profile": "highest_probability",
+    },
+    "around3": {
+        "label": "2.50–4.00 combo", "target": 3.16, "low": 2.50, "high": 4.00,
+        "floor": 2.00, "min_legs": 1, "max_legs": 3, "rank_distance": True,
+        "required_fixtures": 1, "profile": "preferred_or_highest_probability",
+        "unavailable": "unavailable — no eligible priced fixture",
+    },
+    "around5": {
+        "label": "4.00+ multi-bet", "target": None, "low": 4.00, "high": None,
+        "floor": 4.00, "min_legs": 3, "max_legs": 5, "rank_distance": False,
+        "required_fixtures": 3, "profile": "minimum_combined_odds",
+        "unavailable": "unavailable — fewer than three distinct eligible priced fixtures",
+    },
+}
+
+
+def _preview_unavailable(menu: list[dict], key: str, reason: str | None = None) -> dict:
+    spec = PREVIEW_TICKET_SPECS[key]
+    tier, individual_min, _fixtures = ticket_construction._choose_tier(menu, spec["min_legs"])
+    return {
+        "type": key, "label": spec["label"], "status": "unavailable",
+        "reason": reason or spec["unavailable"],
+        "legs": [], "combined_probability": None, "combined_odds": None,
+        "construction": {
+            "policy": ticket_construction.CONSTRUCTION_VERSION_V3, "band": "unavailable",
+            "band_message": "unavailable",
+            "band_low": spec["low"], "band_high": spec["high"], "floor": spec["floor"],
+            "individual_price_tier": tier,
+            "individual_price_min": individual_min,
+            "individual_floor_relaxed": tier != "preferred",
+            "individual_floor_message": "" if tier == "preferred" else ticket_construction.PRICE_TIER_MESSAGE[tier],
+            "overlap_relaxed": False, "overlap_message": "", "overlap_level": "none",
+        },
+        "_ranked": [],
+    }
+
+
+def _build_preview_ticket(menu: list[dict], key: str) -> dict:
+    spec = PREVIEW_TICKET_SPECS[key]
+    tier, individual_min, fixtures = ticket_construction._choose_tier(menu, spec["min_legs"])
+    if len(fixtures) < spec["required_fixtures"]:
+        return _preview_unavailable(menu, key)
+    combos, method = ticket_construction.search(fixtures, spec)
+    profile = spec["profile"]
+    if profile == "highest_probability":
+        ranked = sorted(combos, key=lambda legs: ticket_construction._rank_key(legs, spec))
+        band, message = "no_band", "no combined-odds target"
+    elif profile == "preferred_or_highest_probability":
+        preferred = [
+            legs for legs in combos
+            if spec["low"] <= ticket_construction.combined(legs)[1] <= spec["high"]
+        ]
+        if preferred:
+            ranked = sorted(preferred, key=lambda legs: ticket_construction._rank_key(legs, spec))
+            band, message = "preferred", "in preferred range"
+        else:
+            ranked = sorted(combos, key=lambda legs: (
+                -ticket_construction.combined(legs)[0],
+                -(ticket_construction.combined(legs)[0] * ticket_construction.combined(legs)[1] - 1.0),
+                len(legs), ticket_construction._identity(legs),
+            ))
+            band, message = "outside", "outside preferred range"
+    else:
+        ranked = sorted(
+            (legs for legs in combos if ticket_construction.combined(legs)[1] >= spec["low"]),
+            key=lambda legs: (
+                -ticket_construction.combined(legs)[0],
+                -(ticket_construction.combined(legs)[0] * ticket_construction.combined(legs)[1] - 1.0),
+                len(legs), ticket_construction._identity(legs),
+            ),
+        )
+        if not ranked:
+            return _preview_unavailable(
+                menu, key, "unavailable — no compliant 4.00+ combination from the eligible priced pool",
+            )
+        band, message = "preferred", "actual combined odds at least 4.00"
+    best = ranked[0]
+    probability, odds = ticket_construction.combined(best)
+    return {
+        "type": key, "label": spec["label"], "status": "available", "reason": "",
+        "legs": best,
+        "combined_probability": round(probability, 8),
+        "combined_odds": round(odds, 6),
+        "model_ev": round(probability * odds - 1.0, 6),
+        "construction": {
+            "policy": ticket_construction.CONSTRUCTION_VERSION_V3, "band": band,
+            "band_message": message,
+            "band_low": spec["low"], "band_high": spec["high"], "floor": spec["floor"],
+            "achieved_odds": round(odds, 6),
+            "individual_price_tier": tier,
+            "individual_price_min": individual_min,
+            "individual_floor_relaxed": tier != "preferred",
+            "individual_floor_message": "" if tier == "preferred" else ticket_construction.PRICE_TIER_MESSAGE[tier],
+            "overlap_relaxed": False, "overlap_message": "", "overlap_level": "none", **method,
+        },
+        "_ranked": ranked,
+    }
+
+
 def _apply_overlap(proposal: dict, chosen: list[list[dict]]) -> None:
     picked, level = ticket_construction._pick_with_overlap(proposal["_ranked"], chosen)
     chosen.append(picked)
@@ -360,13 +464,13 @@ def construct_ticket_previews(core_menu: list[dict], expanded_menu: list[dict] |
     chosen: list[list[dict]] = []
     selected = []
     for key in ticket_construction.ORDER:
-        primary = ticket_construction._build_one(core, key)
+        primary = _build_preview_ticket(core, key)
         proposal = primary
         expanded_attempted = False
         expanded_used = False
         if primary["status"] != "available" and expanded_menu is not None:
             expanded_attempted = True
-            fallback = ticket_construction._build_one(expanded_menu, key)
+            fallback = _build_preview_ticket(expanded_menu, key)
             if fallback["status"] == "available":
                 primary.pop("_ranked", None)
                 proposal = fallback

@@ -20,10 +20,6 @@ export default function LoginPage() {
             <h1 id="login-title" className="text-xl font-semibold tracking-tight">Football stats app</h1>
           </div>
           <LoginForm />
-          <div className="mt-6 space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
-            <p>Predictions are probabilities, not certainties. 18+ BeGambleAware.org</p>
-            <p>Data: football-data.co.uk</p>
-          </div>
         </section>
       </div>
     </div>

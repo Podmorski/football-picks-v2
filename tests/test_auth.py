@@ -37,7 +37,7 @@ console.log(JSON.stringify({
   valid: Boolean(await session.verifySessionToken(token, secret, 1000)),
   expired: await session.verifySessionToken(token, secret, 1000 + session.SESSION_TTL_SECONDS),
   wrongSecret: await session.verifySessionToken(token, crypto.randomBytes(32).toString('hex'), 1000),
-  tampered: await session.verifySessionToken(token.slice(0, -1) + (token.endsWith('A') ? 'B' : 'A'), secret, 1000),
+  tampered: await session.verifySessionToken((() => { const parts = token.split('.'); const sig = (parts[1][0] === 'A' ? 'B' : 'A') + parts[1].slice(1); return parts[0] + '.' + sig; })(), secret, 1000),
   malformed: await session.verifySessionToken('not-a-token', secret, 1000),
   cookie,
   secureCookie,
@@ -141,13 +141,10 @@ def test_logout_clears_cookie_and_login_hides_app_chrome() -> None:
 def test_splash_copy_and_server_mode_boundary() -> None:
     page = read("web/app/login/page.tsx")
     form = read("web/app/login/LoginForm.tsx")
-    for text in (
-        "Football stats app",
-        "Predictions are probabilities, not certainties. 18+ BeGambleAware.org",
-        "Data: football-data.co.uk",
-    ):
-        assert text in page
+    assert "Football stats app" in page
     assert "Model-based football probabilities" not in page
+    assert "Predictions are probabilities, not certainties" not in page
+    assert "Data: football-data.co.uk" not in page
     assert 'autoComplete="username"' in form and 'autoComplete="current-password"' in form
     assert 'role="alert"' in form and "aria-live" in form
     assert "Signing in…" in form

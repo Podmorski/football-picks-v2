@@ -5,6 +5,7 @@ export type V3RoundOption = { date: string; label: string; kind: string; fixture
 export type V3PageProps = {
   defaultDate: string;
   defaultKind: string;
+  todayDate: string;
   leagueOptions: V3LeagueOption[];
   roundOptions: V3RoundOption[];
 };
@@ -47,6 +48,7 @@ export function v3PageProps(): V3PageProps {
   return {
     defaultDate: chosen?.date ?? '',
     defaultKind: chosen?.kind ?? 'round',
+    todayDate: new Date().toISOString().slice(0, 10),
     leagueOptions,
     roundOptions: rounds,
   };

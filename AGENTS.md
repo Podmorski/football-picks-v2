@@ -51,8 +51,7 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
 - Never publish a synthetic round to production. A round file with picks is never edited (only
   settled). An empty round file is replaced when fixtures appear.
 - Never leave `main` broken: pytest and `npm run build` green before each push.
-- Footer: "Data: football-data.co.uk" and "Predictions are probabilities, not certainties. 18+
-  BeGambleAware.org".
+
 - No paid services, no new data sources unless a task says so.
 
 ## Owner decisions (do not reverse)
@@ -825,6 +824,22 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   result tests, 479 full pytest tests, clean TypeScript, 57-route build. Application deployment
   `dpl_ERtrEZuyjQbbd1e3jN1GyYLUmxjr` is Ready; CI run `46703504107` passed. No recommendation,
   probability, market-selection, ticket, bankroll, credential or authentication code changed.
+
+- Task 32 Commit A simplified Daily and Markets: the old footer data-source and responsible-gambling
+  block was removed from every page and from the hard rules. Daily has no Round/League/Odds/Reset
+  selector; `chooseDailyRound` uses the earliest current/upcoming preview round with recommendations,
+  otherwise the latest completed one. It keeps the same Daily-best-v1 candidate selection, ordering and
+  12-match cap. Daily now shows “Best bets — <round>”, the existing result cards, and three preview-only
+  suggested combinations: High-probability (2–3 matches), 2.50–4.00 combo (1–3, highest probability in
+  range else highest-probability available with an outside-range note), and 4.00+ multi-bet (3–5,
+  highest probability at >=4.00, or a precise unavailable reason with no filler). Their engine exists
+  only in `pipeline/v3_recommendations.py`; official proposal construction, schemas and forward ledgers
+  are unchanged. Markets removed the refinement selector and hidden-count/Show-all behaviour and now
+  shows only strict `pc > 0.58`, including qualifying unpriced rows, with “N matches above 58%” and
+  “No candidates above 58% for this selection.” Visible branding remains Football Picks / Football
+  stats app; no v2/v3 product labels or raw market ids appear in primary content. No model probability,
+  market selection, proposal construction, bankroll, settlement or auth code changed. Focused UI/engine
+  tests pass; Commit B will cover forward tickets, bank summary and Performance.
 
 ## Open items
 
