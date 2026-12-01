@@ -101,9 +101,11 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
    the default All-leagues/1.70–2.30 list is read from the frozen private Daily-best file; league/band/
    Show all/group/exact-market views are exploration and never change that record. Explore keeps its
    older picker, and Value remains a separate experimental page. `/tickets` shows frozen automatic
-   proposals first and browser-saved tickets second. Top nav is Best bets | Value bets | Explore |
-   Report; Report and How-it-works label TYPE_RULE and the old inclusive 58% / fair-1.20 cohort as
-   legacy research that does not measure the Daily-best list.
+   proposals first and browser-saved tickets second. `/` server-redirects to `/v3`; V3 primary
+   navigation is Daily · Markets · Tickets · Performance with one theme control and logout. Legacy
+   routes remain protected and accessible from footer links. Report and How-it-works label TYPE_RULE
+   and the old inclusive 58% / fair-1.20 cohort as legacy research that does not measure the Daily-best
+   list.
 7. **Mozzart prices (private)** — `pipeline/mozzart/` fetches one pass per round (Sat 08:00, Tue
    16:00 UTC) into the **private** repo `Podmorski/football-picks-prices` (`rounds/`, `frozen/`,
    `record.json`, `usage.json`). The v2 hard cap is 90 requests/month; it refuses when the provider
@@ -784,6 +786,23 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   seven-day expiry. Validation: 8 focused auth tests, 471 full pytest tests, clean TypeScript,
   57-route server build, and both local and production HTTP auth probes. No V3 selection, ticket,
   model, market, proposal or forward-record code changed.
+
+- Task 30 V3 default dashboard and single shell: `/` is a server redirect to `/v3`; the login default
+  remains `/v3` and safe requested internal paths are still respected. `SiteHeader` is pathname-aware:
+  `/v3` and `/v3/*` render the single `V3Header` (blue pulse logo, Football Picks V3, Daily · Markets ·
+  Tickets · Performance, one theme control, one mobile drawer and logout). The legacy/nested V3 header,
+  Preview badge, Legacy v2 and Report header links were removed; `V3Shell.tsx` was deleted. `/login`
+  remains header-free. Footer secondary links retain direct legacy routes, including legacy tickets and
+  Report. Daily keeps all controls/data and moves the mechanics paragraph into a “How recommendations
+  work” disclosure, with the factual line “V3 preview selections are not included in the forward record
+  yet.” beside snapshot metadata. No selector, recommendation, ticket, market, record or generated data
+  changed. Validation: 4 focused shell tests (36 focused shell/auth/contract tests together), 475 full
+  pytest tests, clean TypeScript and 57-route build. Production deployment `dpl_9GVgKEdn39mHNbzXxbrk5Ns9m1dz`
+  is Ready; CI run `46689613573` passed. Production probe: unauth `/` → 307
+  `/login/?next=%2F`; default login next `/v3`; authenticated `/` → 307 `/v3`; all four V3 routes have
+  exactly one V3 nav, one V3 drawer, one theme control and zero legacy nav/drawers; `/login` has none;
+  logout returns 303 and relocks `/v3/`. Screenshot captures now target the four V3 routes plus legacy
+  pages.
 
 ## Open items
 

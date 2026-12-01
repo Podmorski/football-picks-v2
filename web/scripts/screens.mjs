@@ -19,9 +19,10 @@ async function signIn(page) {
 }
 
 const pages = [
-  ['best-bets', '/'],
-  ['best-bets-htft', '/?bet=group:HT%2FFT&min=1.70'],
-  ['best-bets-card', '/?bet=group:HT%2FFT&min=1.70', true],
+  ['v3-daily', '/v3/'],
+  ['v3-markets', '/v3/markets/'],
+  ['v3-tickets', '/v3/tickets/'],
+  ['v3-performance', '/v3/performance/'],
   ['value', '/value/'],
   ['explore', '/explore/'],
   ['rounds', '/rounds/'],
@@ -40,15 +41,9 @@ try {
     const context = await browser.newContext({ viewport: { width, height } });
     const page = await context.newPage();
     await signIn(page);
-    for (const [name, path, open] of pages) {
+    for (const [name, path] of pages) {
       await page.goto(base + path, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(1500);
-      if (open) {
-        const button = page.locator('[aria-label="Details"]').first();
-        await button.waitFor({ timeout: 15000 });
-        await button.click();
-        await page.waitForTimeout(600);
-      }
       await page.screenshot({ path: join(out, `${label}-${name}.png`) });
       console.log(`screens: ${label}-${name}.png`);
     }
