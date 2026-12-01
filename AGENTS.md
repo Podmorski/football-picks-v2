@@ -945,6 +945,12 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   57-route build. Prerendered Performance HTML shows the three Adaptive rounds (24/28/29 Nov) and the
   Standard-risk line. Local priced screenshots remain unavailable.
 
+- Task 35 release: commit `bd247b6`; CI run `46741653171` and Screens run `46741839073` succeeded.
+  Vercel deployment `dpl_3vNgfYAtSxDDtXaoq7ZirkmeyC3k` is Ready at `bd247b6`; the documentation commit
+  that follows serves the same application code through the production alias
+  `https://football-picks-v2.vercel.app`. Production probe: unauthenticated `/v3/` and
+  `/v3/performance/` → 307 to `/login/?next=...`, `/login/` 200, `/data/markets.json` 307.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
