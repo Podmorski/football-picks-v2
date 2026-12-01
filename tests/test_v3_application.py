@@ -114,12 +114,12 @@ def test_v3_routes_are_independent_and_legacy_components_are_not_reused() -> Non
     assert "Exact markets include unpriced qualifying fixtures" in explorer
     assert "Refinement" not in explorer and "applyRefinement" not in explorer
     assert "No candidates above 58% for this selection." in read("web/lib/v3/markets.ts")
-    shell = read("web/components/v3/V3Header.tsx")
+    shell = read("web/components/DashboardShell.tsx")
     for label in ("Football Picks", "Daily", "Markets", "Tickets", "Performance"):
         assert label in shell
     assert "Football Picks V3" not in shell and "Preview" not in shell
     assert "Legacy v2" not in shell and "label: 'Report'" not in shell
-    assert "SheetContent" in shell and "Open menu" in shell and "ThemeToggle" in shell
+    assert "SheetContent" in shell and "Open navigation" in shell and "ThemeToggle" in shell
 
 
 def test_private_preview_path_is_gitignored_and_preload_is_optional() -> None:

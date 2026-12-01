@@ -21,24 +21,22 @@ def test_root_redirects_to_v3_without_changing_v3_routes() -> None:
         assert (ROOT / route).exists()
 
 
-def test_v3_routes_use_one_pathname_aware_header() -> None:
-    site_header = read("web/components/SiteHeader.tsx")
-    v3_header = read("web/components/v3/V3Header.tsx")
-    assert "pathname === '/v3' || pathname.startsWith('/v3/')" in site_header
-    assert "<V3Header pathname={pathname} />" in site_header
-    assert "pathname === '/login'" in site_header and "return null" in site_header
+def test_v3_routes_use_one_sidebar_shell() -> None:
+    app_frame = read("web/components/AppFrame.tsx")
+    shell = read("web/components/DashboardShell.tsx")
+    assert "pathname === '/v3' || pathname.startsWith('/v3/')" in app_frame
+    assert "<DashboardShell roundLabel={roundLabel}>" in app_frame
+    assert "pathname === '/login'" in app_frame
     for label in ("label: 'Daily'", "label: 'Markets'", "label: 'Tickets'", "label: 'Performance'"):
-        assert label in v3_header
-    for removed in ("Preview", "Legacy v2", "label: 'Report'"):
-        assert removed not in v3_header
-    assert v3_header.count("<ThemeToggle />") == 1
-    assert v3_header.count("<SheetTrigger") == 1
-    assert v3_header.count('aria-label="Open menu"') == 1
-    assert 'action="/api/logout/"' in v3_header
+        assert label in shell
+    assert "Football Picks" in shell and "aria-label=\"Dashboard navigation\"" in shell
+    assert "<ThemeToggle />" in shell and "<SheetTrigger" in shell
+    assert 'aria-label="Open navigation"' in shell and 'action="/api/logout/"' in shell
+    assert "Collapse sidebar" in shell and "Expand sidebar" in shell
+    assert "V3 primary" not in shell and "Legacy v2" not in shell
     layout = read("web/app/v3/layout.tsx")
     assert "return children" in layout
-    assert "V3Shell" not in layout
-    assert not (ROOT / "web/components/v3/V3Shell.tsx").exists()
+    assert not (ROOT / "web/components/v3/V3Header.tsx").exists()
 
 
 def test_login_has_no_app_header_and_legacy_links_remain_in_footer() -> None:
@@ -54,7 +52,7 @@ def test_daily_has_no_selectors_and_keeps_default_selection_mechanics() -> None:
     assert "How recommendations work" in daily
     assert "V3 preview" not in daily and "v3-recommendations-v1" not in daily
     assert "Snapshot {preview.snapshot_identity" not in daily
-    assert "of {selection.rows.length} matches" in daily
+    assert "${rows.length} of ${selection.rows.length} matches" in daily
     assert "Results are still pending from the data provider." in daily
     assert "displayResultFor" in daily and "hasAvailableResults" in daily
     assert "SuggestedCombinations" in daily

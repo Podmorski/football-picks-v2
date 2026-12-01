@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
+import DailyTable from '@/components/v3/DailyTable';
 import RecommendationCard from '@/components/v3/RecommendationCard';
 import SuggestedCombinations from '@/components/v3/SuggestedCombinations';
 import { DEFAULT_BAND, parseBand, selectDaily, visibleDailyRows } from '@/lib/dailyBest';
@@ -89,8 +90,17 @@ export default function V3Daily({
   } else {
     content = (
       <>
-        <p className="text-xs text-muted-foreground">{rows.length} of {selection.rows.length} matches</p>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="hidden lg:block">
+          <DailyTable
+            date={activeDate}
+            rows={rows}
+            leagueNames={leagueNames}
+            outcomeIndex={outcomeIndex}
+            isPastRound={isPastRound}
+            provenance={preview ? `Snapshot frozen ${preview.snapshot_identity.fetched_at ?? 'time unavailable'} · round ${preview.snapshot_identity.round_date ?? activeDate}` : null}
+          />
+        </div>
+        <div className="grid gap-4 lg:hidden">
           {rows.map((candidate) => (
             <RecommendationCard
               key={`${candidate.d}|${candidate.h}|${candidate.a}|${candidate.m}`}
@@ -109,7 +119,10 @@ export default function V3Daily({
   return (
     <div className="space-y-5">
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight">Best bets{activeLabel ? ` — ${activeLabel}` : ''}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Best bets</h1>
+        <p className="text-sm text-muted-foreground">
+          {activeLabel}{rows.length > 0 ? ` · ${rows.length} of ${selection.rows.length} matches` : ''}
+        </p>
         <details className="max-w-3xl text-xs text-muted-foreground">
           <summary className="inline-flex min-h-8 cursor-pointer items-center font-medium underline decoration-border underline-offset-4">How recommendations work</summary>
           <p className="mt-1 pb-1">
@@ -119,6 +132,19 @@ export default function V3Daily({
           </p>
         </details>
       </header>
+
+      {rows.length > 0 ? (
+        <section className="grid grid-cols-2 gap-3 sm:max-w-md">
+          <div className="rounded-xl border border-border bg-card p-3">
+            <p className="text-xs text-muted-foreground">Matches available</p>
+            <p className="tabular mt-1 text-2xl font-semibold">{selection.rows.length}</p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-3">
+            <p className="text-xs text-muted-foreground">Picks shown</p>
+            <p className="tabular mt-1 text-2xl font-semibold">{rows.length}</p>
+          </div>
+        </section>
+      ) : null}
 
       {roundState.status === 'error' ? (
         <p role="alert" className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-muted-foreground">Round data fetch failure: {roundState.message}. The frozen preview remains shown when available.</p>

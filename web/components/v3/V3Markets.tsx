@@ -3,11 +3,13 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import MatchStats from '@/components/MatchStats';
+import MarketsTable from '@/components/v3/MarketsTable';
 import { V3Metric, pct, signedPct } from '@/components/v3/RecommendationCard';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { selectGroupRows, selectMarketRows, type OddsCandidate } from '@/lib/dailyBest';
 import { actualOdds, loadV3Markets, loadV3Prices, loadV3Round, startedFixtures, v3Snapshot, type V3RoundData } from '@/lib/v3/data';
+import { buildOutcomeIndex, displayResultFor, type DisplayResult } from '@/lib/v3/results';
 import { qualifies, marketEmptyMessage, priceStateMessage, rowHistoryReason } from '@/lib/v3/markets';
 import { useV3Param } from '@/lib/v3/useParam';
 import type { V3LeagueOption, V3RoundOption } from '@/lib/v3/rounds';
@@ -26,6 +28,7 @@ function InspectionCard({
   leagueName,
   started,
   htMissing,
+  result,
 }: {
   date: string;
   row: ExplorerRow;
@@ -33,6 +36,7 @@ function InspectionCard({
   leagueName: string;
   started: boolean;
   htMissing: boolean;
+  result: DisplayResult | null;
 }) {
   const fair = 1 / Math.max(row.pc, 0.0001);
   return (
@@ -40,10 +44,15 @@ function InspectionCard({
       <CardHeader className="gap-2">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs text-muted-foreground">{leagueName} · {row.d}{row.k ? ` · ${row.k}` : ''}</p>
+            <p className="text-xs text-muted-foreground">{leagueName}{row.k ? ` · ${row.k}` : ''}</p>
             <h2 className="text-lg font-semibold">{row.h} v {row.a}</h2>
           </div>
-          <Badge variant="outline">Inspection</Badge>
+          {result ? (
+            <div className="flex flex-col items-end gap-0.5">
+              <Badge variant={result.variant}>{result.label}</Badge>
+              {result.score ? <span className="tabular text-xs text-muted-foreground">{result.score}</span> : null}
+            </div>
+          ) : null}
         </div>
         <div>
           <p className="font-medium">{meta?.plain ?? row.m}</p>
@@ -74,11 +83,13 @@ function InspectionCard({
 
 export default function V3Markets({
   defaultDate,
+  todayDate,
   leagueOptions,
   roundOptions,
 }: {
   defaultDate: string;
   defaultKind: string;
+  todayDate: string;
   leagueOptions: V3LeagueOption[];
   roundOptions: V3RoundOption[];
 }) {
@@ -121,6 +132,9 @@ export default function V3Markets({
   const rawRows = roundState.status === 'ready' ? roundState.data.rows : [];
   const leagueRows = useMemo(() => rawRows.filter((row) => league === 'all' || row.d === league), [rawRows, league]);
   const leagueNames = useMemo(() => new Map(leagueOptions.map((item) => [item.code, item.name])), [leagueOptions]);
+  const ftOnly = useMemo(() => new Set(leagueOptions.filter((item) => item.ftOnly).map((item) => item.code)), [leagueOptions]);
+  const outcomeIndex = useMemo(() => buildOutcomeIndex(rawRows), [rawRows]);
+  const isPastRound = Boolean(activeDate && activeDate < todayDate);
   const leagueCounts = useMemo(() => {
     const counts = new Map<string, Set<string>>();
     for (const row of rawRows) {
@@ -237,7 +251,19 @@ export default function V3Markets({
       ) : (
         <>
           <p className="text-xs text-muted-foreground">{baseRows.length} match{baseRows.length === 1 ? '' : 'es'} above 58%</p>
-          <div className="space-y-3">
+          <div className="hidden lg:block">
+            <MarketsTable
+              date={activeDate}
+              rows={baseRows}
+              markets={markets}
+              leagueNames={leagueNames}
+              outcomeIndex={outcomeIndex}
+              isPastRound={isPastRound}
+              started={started}
+              ftOnly={ftOnly}
+            />
+          </div>
+          <div className="space-y-3 lg:hidden">
             {baseRows.map((row) => (
               <InspectionCard
                 key={`${row.d}|${row.h}|${row.a}|${row.m}`}
@@ -247,6 +273,7 @@ export default function V3Markets({
                 leagueName={leagueNames.get(row.d) ?? row.d}
                 started={started.has(`${row.d}|${row.h}|${row.a}`)}
                 htMissing={Boolean(leagueOptions.find((item) => item.code === row.d)?.ftOnly && markets[row.m]?.needs_ht)}
+                result={displayResultFor(row, outcomeIndex, isPastRound)}
               />
             ))}
           </div>

@@ -857,6 +857,22 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   new 2.50–4.00 and 4.00+ profiles. Validation: 488 full pytest tests, clean TypeScript, 57-route build;
   no model, probability, market-selection, proposal constructor, bankroll formula or auth change.
 
+- Task 33 Commit A dashboard shell, Daily and Markets: the official shadcn/ui dashboard example was
+  inspected (MIT, Copyright 2023 shadcn); only its sidebar/inset-header/section-card/data-table layout
+  structure was adapted. Required notice is `THIRD_PARTY_NOTICES.md`; no example data, admin features or
+  dependencies were copied, and no new packages were added. `AppFrame` renders a standalone `/login`,
+  the single `DashboardShell` for `/v3*`, or the legacy header/footer frame for other routes. The
+  dashboard shell has a collapsible desktop sidebar, one mobile Sheet drawer, blue pulse logo, Football
+  Picks branding, Daily/Markets/Tickets/Performance navigation, page title, latest-round indicator,
+  one theme control and sign out. Both old footer text blocks and the old AGENTS footer requirement are
+  removed. Daily remains selector-free and auto-selects current/upcoming with recommendations else the
+  latest completed round; it keeps identical identities/order/cap. Daily now has two real metric cards,
+  a desktop table (Match/Play/Chance/Odds/Model return/Result) and mobile cards, with expanded evidence.
+  The three preview suggestions remain preview-only with no ledger. Markets keeps Round/League/Group/
+  Exact market, strict `pc > 0.58`, no refinement, and uses a desktop table plus mobile cards with
+  qualifying unpriced rows and results. Commit B will cover the final Tickets/Performance dashboard
+  polish and full verification.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate

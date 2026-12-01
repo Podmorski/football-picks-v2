@@ -92,6 +92,40 @@ def test_footer_blocks_are_removed_from_every_page_and_agents_rule() -> None:
     assert 'Footer: "Data: football-data.co.uk"' not in agents
 
 
+def test_single_dashboard_shell_and_login_without_shell() -> None:
+    app_frame = read("web/components/AppFrame.tsx")
+    shell = read("web/components/DashboardShell.tsx")
+    assert "if (pathname === '/v3' || pathname.startsWith('/v3/'))" in app_frame
+    assert "<DashboardShell roundLabel={roundLabel}>" in app_frame
+    assert "pathname === '/login'" in app_frame and "return <main" in app_frame
+    assert shell.count("<aside") == 1 and shell.count("<SheetTrigger") == 1
+    assert shell.count("<ThemeToggle />") == 1
+    assert "Collapse sidebar" in shell and "Expand sidebar" in shell
+    assert "label: 'Daily'" in shell and "label: 'Markets'" in shell
+    assert "label: 'Tickets'" in shell and "label: 'Performance'" in shell
+    notice = read("THIRD_PARTY_NOTICES.md")
+    assert "shadcn/ui dashboard example" in notice
+    assert "Copyright (c) 2023 shadcn" in notice and "MIT License" in notice
+    package = json.loads(read("web/package.json"))
+    forbidden = ("@tabler/icons-react", "@tanstack/react-table", "@dnd-kit/core", "sonner", "zod")
+    assert not any(name in package.get("dependencies", {}) for name in forbidden)
+
+
+def test_daily_and_markets_use_tables_on_desktop_and_cards_on_mobile() -> None:
+    daily = read("web/components/v3/V3Daily.tsx")
+    daily_table = read("web/components/v3/DailyTable.tsx")
+    markets = read("web/components/v3/V3Markets.tsx")
+    markets_table = read("web/components/v3/MarketsTable.tsx")
+    assert "DailyTable" in daily and "lg:hidden" in daily
+    for heading in ("Match", "Play", "Chance", "Odds", "Model return", "Result"):
+        assert heading in daily_table
+    assert "EvidenceDetails" in daily_table and "Break-even" in daily_table
+    assert "MarketsTable" in markets and "lg:hidden" in markets
+    for heading in ("Match", "Play", "Chance", "Fair", "Actual", "Result"):
+        assert heading in markets_table
+    assert "MatchStats" in markets_table and "displayResultFor" in markets_table
+
+
 def test_daily_has_no_selector_controls_and_keeps_simplified_disclosures() -> None:
     daily = read("web/components/v3/V3Daily.tsx")
     for selector in ('aria-label="Round"', 'aria-label="League"', 'aria-label="Odds range"', "<select", "Reset"):
