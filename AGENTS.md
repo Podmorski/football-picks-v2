@@ -804,6 +804,28 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   logout returns 303 and relocks `/v3/`. Screenshot captures now target the four V3 routes plus legacy
   pages.
 
+- Task 31 dashboard simplification and result visibility: visible branding is “Football Picks”; the
+  login keeps only the logo, “Football stats app”, credential fields and required footer attribution.
+  Internal `/v3` routes and code identifiers remain for compatibility, but V2/V3 product labels,
+  preview-version strings and comparison links are absent from the normal UI. Daily controls are Round,
+  League, Odds range and Reset; the selected range no longer says “— default”; mechanics sit in a
+  small disclosure; the main count reads “N of M matches”; technical snapshot/version lines are not on
+  the main page. Cards keep league/kickoff/match and the plain-language play, with only Chance, Odds and
+  Model return as primary values. Fair odds, break-even, snapshot provenance, full evidence and
+  MatchStats are behind “Why this pick”. Core/Combo badges, raw market ids, Play/technical labels and
+  the long deterministic-reason block are removed. Past cards show Landed/green, Lost/red,
+  Pending or Void/grey plus HT/FT when available; source-pending rows are labelled `SOURCE PENDING` and
+  a past round with no results shows “Results are still pending from the data provider.” Upcoming
+  cards never show results. Outcome display is a separate keyed lookup from public round `st/ht/ft`
+  fields and does not alter preview candidates, selection, ordering or counts.
+  Diagnosis: 29 Nov has 51 fixtures/9,078 main rows, all with HT and FT; **3,005 landed, 6,073 lost,
+  0 void, 0 pending**. It is fully settled and absent from data-health unsettled rounds; the missing
+  companion was not a settlement blocker. The V3 Daily selection contains 12 rows, all matched;
+  **8 landed, 4 lost**. The cards previously lacked outcome wiring. Validation: 29 focused UI/auth/
+  result tests, 479 full pytest tests, clean TypeScript, 57-route build. Application deployment
+  `dpl_ERtrEZuyjQbbd1e3jN1GyYLUmxjr` is Ready; CI run `46703504107` passed. No recommendation,
+  probability, market-selection, ticket, bankroll, credential or authentication code changed.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate
