@@ -1,5 +1,5 @@
 {
- "latest_football_data_result_date": "2026-11-29",
+ "latest_football_data_result_date": "2026-11-30",
  "schema_version": 1,
  "unsettled_rounds": [
   {
@@ -13,7 +13,7 @@
    "fixtures": 122,
    "kind": "round",
    "label": "Saturday 21 Nov",
-   "next_retry": "Tue 10:00 UTC",
+   "next_retry": "Wed 12:00 UTC",
    "pending_fixtures": 2,
    "pending_reasons": {
     "ambiguous_fixtures": 0,
@@ -50,7 +50,7 @@
    "fixtures": 99,
    "kind": "round",
    "label": "Saturday 28 Nov",
-   "next_retry": "Tue 10:00 UTC",
+   "next_retry": "Wed 12:00 UTC",
    "pending_fixtures": 1,
    "pending_reasons": {
     "ambiguous_fixtures": 0,
