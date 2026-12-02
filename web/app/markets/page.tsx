@@ -1,10 +1,14 @@
+import Link from 'next/link';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import ChanceBar from '@/components/lean/ChanceBar';
 import EmptyState from '@/components/lean/EmptyState';
 import QuerySelect from '@/components/lean/QuerySelect';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
 import { defaultRoundDate, readEngineBundles, readMarkets, readRoundRows } from '@/lib/engine';
+
+const LIMITS = [100, 250, 500] as const;
+const GRID = 'md:grid-cols-[minmax(13rem,1.3fr)_minmax(16rem,1.5fr)_10rem_7rem_8rem_10rem]';
 
 function pct(value: number | null | undefined): string {
   return value === null || value === undefined ? '—' : `${(value * 100).toFixed(1)}%`;
@@ -12,6 +16,27 @@ function pct(value: number | null | undefined): string {
 
 function odds(value: number | null | undefined): string {
   return value === null || value === undefined ? '—' : value.toFixed(2);
+}
+
+function parseLimit(raw: string | undefined): number {
+  const parsed = Number(raw);
+  return LIMITS.includes(parsed as (typeof LIMITS)[number]) ? parsed : 100;
+}
+
+function nextLimitAfter(limit: number): number | null {
+  return LIMITS.find((value) => value > limit) ?? null;
+}
+
+function limitHref(
+  params: Record<string, string | string[] | undefined>,
+  limit: number,
+): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (key !== 'limit' && typeof value === 'string' && value) query.set(key, value);
+  }
+  query.set('limit', String(limit));
+  return `/markets?${query.toString()}`;
 }
 
 export default async function MarketsPage({
@@ -48,6 +73,7 @@ export default async function MarketsPage({
   const min = typeof params.min === 'string' && ['any', '1.25', '1.50', '2.00'].includes(params.min)
     ? params.min
     : '1.25';
+  const limit = parseLimit(typeof params.limit === 'string' ? params.limit : undefined);
 
   const leagueOptions = [
     { value: 'all', label: 'All leagues' },
@@ -77,6 +103,9 @@ export default async function MarketsPage({
     })
     .sort((a, b) => (b.pc ?? 0) - (a.pc ?? 0) || a.d.localeCompare(b.d) || a.h.localeCompare(b.h) || a.m.localeCompare(b.m));
 
+  const visible = filtered.slice(0, limit);
+  const nextLimit = nextLimitAfter(limit);
+  const showMoreHref = nextLimit ? limitHref(params, nextLimit) : null;
   const roundOptions = rounds.map((round) => ({
     value: round.date,
     label: `${round.roundLabel}${round.decisionLabel === 'replayed' ? ' · Replayed' : ''}`,
@@ -85,8 +114,8 @@ export default async function MarketsPage({
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h2 className="text-lg font-semibold">Markets</h2>
-        <p className="text-sm text-muted-foreground">{selected.roundLabel} · {filtered.length} markets shown</p>
+        <h2 className="text-lg font-semibold tracking-tight">Markets</h2>
+        <p className="text-sm text-muted-foreground">{selected.roundLabel} · {filtered.length} markets match the filters</p>
       </div>
 
       <Card className="gap-3 py-4">
@@ -110,70 +139,62 @@ export default async function MarketsPage({
       </Card>
 
       <Card className="gap-3 py-4">
-        <CardContent className="px-2">
+        <CardContent className="space-y-3 px-2">
           {filtered.length === 0 ? (
             <EmptyState title="No markets match" description="Loosen the league, bet group, exact market or minimum fair-odds filter." />
           ) : (
             <>
-              <div className="hidden md:block">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Match</TableHead>
-                      <TableHead>Market</TableHead>
-                      <TableHead>Chance</TableHead>
-                      <TableHead className="text-right">Fair odds</TableHead>
-                      <TableHead className="text-right">League usual</TableHead>
-                      <TableHead>Result</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filtered.map((row) => {
-                      const meta = marketById.get(row.m);
-                      return (
-                        <TableRow key={`${row.d}|${row.h}|${row.a}|${row.m}`}>
-                          <TableCell className="align-top">
-                            <span className="font-medium">{row.h} v {row.a}</span>
-                            <span className="block text-xs tabular-nums text-muted-foreground">{row.d} · {row.k ?? '—'}</span>
-                          </TableCell>
-                          <TableCell className="max-w-[22rem] whitespace-normal align-top">{meta?.plain ?? row.m}</TableCell>
-                          <TableCell className="align-top"><ChanceBar value={row.pc ?? 0} /></TableCell>
-                          <TableCell className="tabular-nums text-right align-top">{odds(row.pc ? 1 / row.pc : null)}</TableCell>
-                          <TableCell className="tabular-nums text-right align-top">{pct(row.lr)}</TableCell>
-                          <TableCell className="align-top">
-                            <ResultBadge status={row.st} />
-                            <ScoreLine ht={row.ht} ft={row.ft} />
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                  </TableBody>
-                </Table>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2">
+                <p className="tabular-nums text-sm text-muted-foreground">Showing {visible.length} of {filtered.length}</p>
+                {showMoreHref ? (
+                  <Link
+                    href={showMoreHref}
+                    className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
+                  >
+                    Show more ({nextLimit})
+                  </Link>
+                ) : null}
               </div>
-              <div className="space-y-2 md:hidden">
-                {filtered.map((row) => {
+
+              <div className={`hidden items-center gap-3 border-b px-2 py-2 text-xs font-medium text-muted-foreground md:grid ${GRID}`}>
+                <span>Match</span>
+                <span>Market</span>
+                <span>Chance</span>
+                <span className="text-right">Fair odds</span>
+                <span className="text-right">League usual</span>
+                <span>Result</span>
+              </div>
+
+              <div className="space-y-2 md:space-y-0">
+                {visible.map((row) => {
                   const meta = marketById.get(row.m);
                   return (
-                    <Card key={`${row.d}|${row.h}|${row.a}|${row.m}`} className="gap-2 py-3 shadow-none">
-                      <CardContent className="space-y-2 px-3">
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <p className="font-medium leading-tight">{row.h} v {row.a}</p>
-                            <p className="text-xs tabular-nums text-muted-foreground">{row.d} · {row.k ?? '—'}</p>
-                          </div>
-                          <div className="text-right">
-                            <ResultBadge status={row.st} />
-                            <ScoreLine ht={row.ht} ft={row.ft} />
-                          </div>
-                        </div>
-                        <p className="text-sm">{meta?.plain ?? row.m}</p>
+                    <div
+                      key={`${row.d}|${row.h}|${row.a}|${row.m}`}
+                      className={`grid gap-1.5 rounded-lg border bg-card p-3 text-sm md:items-center md:gap-3 md:rounded-none md:border-0 md:border-b md:bg-transparent md:px-2 md:py-2.5 ${GRID}`}
+                    >
+                      <div className="min-w-0">
+                        <p className="font-medium leading-tight">{row.h} v {row.a}</p>
+                        <p className="text-xs tabular-nums text-muted-foreground">{row.d} · {row.k ?? '—'}</p>
+                      </div>
+                      <div className="min-w-0 text-sm">{meta?.plain ?? row.m}</div>
+                      <div>
+                        <span className="mb-0.5 block text-xs text-muted-foreground md:hidden">Chance</span>
                         <ChanceBar value={row.pc ?? 0} />
-                        <dl className="grid grid-cols-2 gap-2 border-t pt-2 text-xs">
-                          <div><dt className="text-muted-foreground">Fair odds</dt><dd className="tabular-nums font-medium">{odds(row.pc ? 1 / row.pc : null)}</dd></div>
-                          <div className="text-right"><dt className="text-muted-foreground">League usual</dt><dd className="tabular-nums font-medium">{pct(row.lr)}</dd></div>
-                        </dl>
-                      </CardContent>
-                    </Card>
+                      </div>
+                      <div className="md:text-right">
+                        <span className="mr-1 text-xs text-muted-foreground md:hidden">Fair</span>
+                        <span className="tabular-nums">{odds(row.pc ? 1 / row.pc : null)}</span>
+                      </div>
+                      <div className="md:text-right">
+                        <span className="mr-1 text-xs text-muted-foreground md:hidden">League usual</span>
+                        <span className="tabular-nums">{pct(row.lr)}</span>
+                      </div>
+                      <div>
+                        <ResultBadge status={row.st} />
+                        <ScoreLine ht={row.ht} ft={row.ft} />
+                      </div>
+                    </div>
                   );
                 })}
               </div>
