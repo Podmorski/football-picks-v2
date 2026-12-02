@@ -34,11 +34,11 @@ export default function QuerySelect({
   }
 
   return (
-    <label className={className ?? 'grid min-w-40 gap-1 text-xs font-medium text-muted-foreground'}>
+    <label className={className ?? 'grid min-w-0 gap-1 text-xs font-medium text-muted-foreground'}>
       {label}
       <select
         aria-label={ariaLabel ?? label}
-        className="min-h-11 rounded-md border border-border bg-card px-2 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
+        className="w-full min-w-0 max-w-full truncate min-h-11 rounded-md border border-border bg-card px-2 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
         value={value}
         onChange={change}
       >

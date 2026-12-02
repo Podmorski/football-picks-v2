@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "web" / "app" / "markets" / "page.tsx"
 LOADING = ROOT / "web" / "app" / "markets" / "loading.tsx"
+QUERY = ROOT / "web" / "components" / "lean" / "QuerySelect.tsx"
 DEFAULT_LIMIT = 100
 
 
@@ -45,6 +46,12 @@ def test_markets_loading_uses_the_existing_skeleton() -> None:
     assert "SkeletonRows" in source
     assert 'role="status"' in source
     assert "Loading markets." in source
+
+
+def test_filter_selects_can_shrink_to_their_grid_column() -> None:
+    source = read(QUERY)
+    assert "className={className ?? 'grid min-w-0 gap-1 text-xs font-medium text-muted-foreground'}" in source
+    assert 'className="w-full min-w-0 max-w-full truncate' in source
 
 
 def test_synthetic_ten_thousand_rows_respect_each_limit() -> None:
