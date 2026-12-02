@@ -1,7 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import EmptyState from '@/components/lean/EmptyState';
+import LearningChart, { type LearningPoint } from '@/components/lean/LearningChart';
 import { ResultBadge } from '@/components/lean/ResultBadge';
+import StateBadge from '@/components/lean/StateBadge';
 import { readEngineBundles } from '@/lib/engine';
+import { cn } from '@/lib/utils';
 
 function units(value: number | null | undefined): string {
   if (value === null || value === undefined) return '—';
@@ -17,97 +22,127 @@ function ticketRecord(tickets: Record<string, { status: string }>): string {
   return parts.length ? parts.join(' · ') : '—';
 }
 
+function tierResiduals(learning: ReturnType<typeof readEngineBundles>['learning']): LearningPoint[] {
+  const totals = new Map<string, { weighted: number; n: number }>();
+  for (const [key, cohort] of Object.entries(learning?.cohorts ?? {})) {
+    const tier = key.split('|')[1] ?? key;
+    const current = totals.get(tier) ?? { weighted: 0, n: 0 };
+    current.weighted += cohort.residual * cohort.n;
+    current.n += cohort.n;
+    totals.set(tier, current);
+  }
+  return ['Solid', 'Value', 'Upside']
+    .filter((tier) => totals.has(tier))
+    .map((tier) => {
+      const value = totals.get(tier)!;
+      return { tier, residual: value.n > 0 ? value.weighted / value.n : 0, n: value.n };
+    });
+}
+
 export default function RoundsPage() {
   const { rounds, learning } = readEngineBundles();
   const newestFirst = [...rounds].sort((a, b) => b.date.localeCompare(a.date));
   const cohorts = Object.entries(learning?.cohorts ?? {}).sort(([a], [b]) => a.localeCompare(b));
   const learningInactive = cohorts.length > 0 && cohorts.every(([, cohort]) => cohort.adj === 0);
+  const learningPoints = tierResiduals(learning);
 
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h2 className="text-lg font-semibold">Rounds</h2>
+        <h2 className="text-lg font-semibold tracking-tight">Rounds</h2>
         <p className="text-sm text-muted-foreground">{newestFirst.length} frozen engine rounds, newest first.</p>
       </div>
 
-      <Card className="gap-3 py-4">
-        <CardContent className="px-2">
-          {newestFirst.length === 0 ? (
-            <p className="px-2 py-6 text-sm text-muted-foreground">No engine rounds have been frozen yet.</p>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Round</TableHead>
-                  <TableHead>State</TableHead>
-                  <TableHead>Picks</TableHead>
-                  <TableHead>Tickets</TableHead>
-                  <TableHead className="text-right">Staked</TableHead>
-                  <TableHead className="text-right">Net</TableHead>
-                  <TableHead />
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {newestFirst.map((round) => {
-                  const ledger = round.ledger;
-                  const picks = ledger?.picks;
-                  return (
-                    <TableRow key={round.date} className="align-top">
-                      <TableCell>
-                        <span className="font-medium">{round.roundLabel}</span>
-                        <span className="block text-xs text-muted-foreground">{round.date} · {round.decisionLabel}</span>
-                      </TableCell>
-                      <TableCell>{ledger?.state ?? 'frozen'}</TableCell>
-                      <TableCell className="tabular text-xs">
-                        {picks ? `${picks.landed} landed · ${picks.lost} lost · ${picks.void} void · ${picks.pending} pending` : '—'}
-                        <span className="block text-muted-foreground">expected {picks ? picks.expected.toFixed(2) : '—'}</span>
-                      </TableCell>
-                      <TableCell className="text-xs">{ledger ? ticketRecord(ledger.tickets) : '—'}</TableCell>
-                      <TableCell className="tabular text-right">{ledger ? ledger.staked.toFixed(2) : '—'}</TableCell>
-                      <TableCell className="tabular text-right">{ledger ? units(ledger.net) : '—'}</TableCell>
-                      <TableCell>
-                        <details>
-                          <summary className="cursor-pointer text-xs font-medium text-muted-foreground">Details</summary>
-                          <div className="mt-2 space-y-3 text-xs">
-                            <p className="text-muted-foreground">
-                              {ledger ? `${ledger.settled_fixtures}/${ledger.fixtures} fixtures settled · bankroll ${ledger.bankroll_before.toFixed(2)} → ${ledger.bankroll_after.toFixed(2)}` : 'No ledger row.'}
-                            </p>
-                            <div>
-                              <p className="font-medium">Pick results</p>
-                              <ul className="mt-1 space-y-1">
-                                {(ledger?.pick_results ?? []).map((result) => (
-                                  <li key={`${result.d}|${result.h}|${result.a}|${result.m}`} className="flex flex-wrap items-center gap-2">
-                                    <span>{result.h} v {result.a}</span>
-                                    <span className="text-muted-foreground">{result.m}</span>
-                                    <ResultBadge status={result.st} />
-                                    {result.ht || result.ft ? <span className="text-muted-foreground">HT {result.ht ?? '—'} · FT {result.ft ?? '—'}</span> : null}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                            <div>
-                              <p className="font-medium">Tickets</p>
-                              <ul className="mt-1 space-y-1">
-                                {Object.entries(ledger?.tickets ?? {}).map(([type, outcome]) => (
-                                  <li key={type} className="flex flex-wrap items-center gap-2">
-                                    <span>{type}</span>
-                                    <ResultBadge status={outcome.status} />
-                                    <span className="text-muted-foreground">stake {outcome.stake.toFixed(2)} · return {outcome.return === null ? '—' : outcome.return.toFixed(2)}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          </div>
-                        </details>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          )}
-        </CardContent>
-      </Card>
+      {newestFirst.length === 0 ? (
+        <Card><CardContent><EmptyState title="No rounds yet" description="The engine has not frozen a round decision yet." /></CardContent></Card>
+      ) : (
+        <div className="relative ml-2 space-y-3 border-l border-border pl-5">
+          {newestFirst.map((round) => {
+            const ledger = round.ledger;
+            const picks = ledger?.picks;
+            const expected = picks?.expected ?? 0;
+            const landed = picks?.landed ?? 0;
+            const ratio = expected > 0 ? (landed / expected) * 100 : 0;
+            const net = ledger?.net ?? null;
+            return (
+              <div key={round.date} className="relative">
+                <span className="absolute -left-[1.65rem] top-5 h-2.5 w-2.5 rounded-full border-2 border-background bg-primary" aria-hidden />
+                <Card className="gap-3 py-4">
+                  <CardHeader className="px-4">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <CardTitle className="text-base">{round.roundLabel}</CardTitle>
+                          <StateBadge state={ledger?.state ?? 'frozen'} />
+                        </div>
+                        <p className="text-xs text-muted-foreground">{round.date} · {round.decisionLabel}</p>
+                      </div>
+                      <p className={cn('tabular-nums text-lg font-semibold', net === null ? 'text-muted-foreground' : net >= 0 ? 'text-success' : 'text-destructive')}>
+                        {units(net)}
+                      </p>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-3 px-4">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="text-muted-foreground">Landed vs expected</span>
+                        <span className="tabular-nums">{landed} / {picks ? expected.toFixed(2) : '—'}</span>
+                      </div>
+                      <Progress
+                        value={ratio}
+                        className="h-2"
+                        indicatorClassName={landed >= expected ? 'bg-success' : 'bg-primary'}
+                      />
+                      <p className="tabular-nums text-xs text-muted-foreground">
+                        {picks ? `${picks.lost} lost · ${picks.void} void · ${picks.pending} pending` : 'No ledger row'}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+                      <span>Tickets <span className="font-medium text-foreground">{ledger ? ticketRecord(ledger.tickets) : '—'}</span></span>
+                      <span>Staked <span className="tabular-nums font-medium text-foreground">{ledger ? ledger.staked.toFixed(2) : '—'}</span></span>
+                    </div>
+                    <details className="rounded-lg border bg-muted/10">
+                      <summary className="flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-xs font-medium text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring">
+                        Details
+                      </summary>
+                      <div className="space-y-3 border-t px-3 py-3 text-xs">
+                        <p className="text-muted-foreground">
+                          {ledger ? `${ledger.settled_fixtures}/${ledger.fixtures} fixtures settled · bankroll ${ledger.bankroll_before.toFixed(2)} → ${ledger.bankroll_after.toFixed(2)}` : 'No ledger row.'}
+                        </p>
+                        <div>
+                          <p className="font-medium">Pick results</p>
+                          <ul className="mt-1 space-y-1">
+                            {(ledger?.pick_results ?? []).map((result) => (
+                              <li key={`${result.d}|${result.h}|${result.a}|${result.m}`} className="flex flex-wrap items-center gap-2">
+                                <span>{result.h} v {result.a}</span>
+                                <span className="text-muted-foreground">{result.m}</span>
+                                <ResultBadge status={result.st} />
+                                {result.ht || result.ft ? <span className="tabular-nums text-muted-foreground">HT {result.ht ?? '—'} · FT {result.ft ?? '—'}</span> : null}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <p className="font-medium">Tickets</p>
+                          <ul className="mt-1 space-y-1">
+                            {Object.entries(ledger?.tickets ?? {}).map(([type, outcome]) => (
+                              <li key={type} className="flex flex-wrap items-center gap-2">
+                                <span>{type}</span>
+                                <ResultBadge status={outcome.status} />
+                                <span className="tabular-nums text-muted-foreground">stake {outcome.stake.toFixed(2)} · return {outcome.return === null ? '—' : outcome.return.toFixed(2)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  </CardContent>
+                </Card>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       <Card className="gap-3 py-4">
         <CardHeader className="px-4">
@@ -119,9 +154,18 @@ export default function RoundsPage() {
             <p className="text-xs text-warning">Inactive until 10 settled dates — every cohort adjustment is currently 0.</p>
           ) : null}
         </CardHeader>
-        <CardContent className="px-2">
+        <CardContent className="space-y-4 px-4">
+          {learningPoints.length > 0 ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-medium">Actual − predicted by tier</p>
+                <p className="text-xs text-muted-foreground">Weighted cohort residual from learning.json</p>
+              </div>
+              <LearningChart points={learningPoints} />
+            </div>
+          ) : null}
           {cohorts.length === 0 ? (
-            <p className="px-2 py-4 text-sm text-muted-foreground">No cohorts yet.</p>
+            <EmptyState title="No cohorts yet" description="Learning cohorts appear after the first settled round observations." />
           ) : (
             <Table>
               <TableHeader>
@@ -137,10 +181,10 @@ export default function RoundsPage() {
                 {cohorts.map(([key, cohort]) => (
                   <TableRow key={key}>
                     <TableCell>{key.replace('|', ' / ')}</TableCell>
-                    <TableCell className="tabular text-right">{cohort.n}</TableCell>
-                    <TableCell className="tabular text-right">{cohort.dates}</TableCell>
-                    <TableCell className="tabular text-right">{cohort.residual.toFixed(4)}</TableCell>
-                    <TableCell className="tabular text-right">{cohort.adj.toFixed(4)}</TableCell>
+                    <TableCell className="tabular-nums text-right">{cohort.n}</TableCell>
+                    <TableCell className="tabular-nums text-right">{cohort.dates}</TableCell>
+                    <TableCell className="tabular-nums text-right">{cohort.residual.toFixed(4)}</TableCell>
+                    <TableCell className="tabular-nums text-right">{cohort.adj.toFixed(4)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

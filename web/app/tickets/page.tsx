@@ -1,4 +1,5 @@
-import PerformanceChart from '@/components/performance-chart';
+import BankChart from '@/components/lean/BankChart';
+import EmptyState from '@/components/lean/EmptyState';
 import MetricCard from '@/components/dashboard/MetricCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -24,16 +25,30 @@ export default function TicketsPage() {
     return (
       <Card>
         <CardHeader><CardTitle>Tickets</CardTitle></CardHeader>
-        <CardContent><p className="text-sm text-muted-foreground">No engine ledger has been written yet.</p></CardContent>
+        <CardContent>
+          <EmptyState title="No ledger yet" description="The engine writes the bank ledger after the first frozen decision is settled." />
+        </CardContent>
       </Card>
     );
   }
 
   const byDate = new Map(rounds.map((round) => [round.date, round]));
+  const orderedRounds = [...ledger.rounds].sort((a, b) => a.date.localeCompare(b.date));
+  const latest = orderedRounds.at(-1);
+  const previous = orderedRounds.at(-2);
   const net = ledger.bank.bankroll - ledger.initial_bankroll;
   const roi = ledger.initial_bankroll > 0 ? net / ledger.initial_bankroll : null;
-  const latest = [...ledger.rounds].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
-  const chartPoints = ledger.bank_series.map((point) => ({ label: point.date.slice(5), value: point.bankroll }));
+  const previousBankroll = previous?.bankroll_after ?? ledger.initial_bankroll;
+  const previousNet = previous ? previous.bankroll_after - ledger.initial_bankroll : 0;
+  const currentDrawdown = ledger.bank.drawdown;
+  const previousDrawdown = previous?.drawdown_after ?? 0;
+  const ledgerByDate = new Map(ledger.rounds.map((round) => [round.date, round]));
+  const chartPoints = ledger.bank_series.map((point) => ({
+    date: point.date,
+    label: point.date.slice(5),
+    bankroll: point.bankroll,
+    net: ledgerByDate.get(point.date)?.net ?? 0,
+  }));
   const totals = ledger.rounds.reduce(
     (sum, round) => ({
       expected: sum.expected + round.picks.expected,
@@ -49,10 +64,22 @@ export default function TicketsPage() {
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard label="Bankroll" value={money(ledger.bank.bankroll)} />
-        <MetricCard label="Net" value={units(net)} />
-        <MetricCard label="ROI" value={roi === null ? '—' : `${(roi * 100).toFixed(1)}%`} />
-        <MetricCard label="Current drawdown" value={pct(ledger.bank.drawdown)} />
+        <MetricCard
+          label="Bankroll"
+          value={money(ledger.bank.bankroll)}
+          delta={{ value: ledger.bank.bankroll - previousBankroll }}
+        />
+        <MetricCard label="Net" value={units(net)} delta={{ value: net - previousNet }} />
+        <MetricCard
+          label="ROI"
+          value={roi === null ? '—' : `${(roi * 100).toFixed(1)}%`}
+          delta={roi === null ? undefined : { value: (roi * 100) - (previousNet / ledger.initial_bankroll) * 100, suffix: ' pp' }}
+        />
+        <MetricCard
+          label="Current drawdown"
+          value={pct(currentDrawdown)}
+          delta={{ value: (currentDrawdown - previousDrawdown) * 100, suffix: ' pp' }}
+        />
       </div>
 
       {latest ? (
@@ -61,7 +88,7 @@ export default function TicketsPage() {
         </p>
       ) : null}
 
-      <PerformanceChart points={chartPoints} ariaLabel="Engine bankroll by round" valueLabel="Bankroll" />
+      <BankChart points={chartPoints} />
 
       <Card className="gap-3 py-4">
         <CardHeader className="px-4"><CardTitle className="text-base">Tickets by round</CardTitle></CardHeader>
@@ -88,8 +115,8 @@ export default function TicketsPage() {
                       <TableCell className="align-top">{round.date}</TableCell>
                       <TableCell className="align-top">{type}</TableCell>
                       <TableCell className="max-w-[28rem] whitespace-normal align-top text-xs text-muted-foreground">{legs || '—'}</TableCell>
-                      <TableCell className="tabular text-right align-top">{money(outcome.stake)}</TableCell>
-                      <TableCell className="tabular text-right align-top">{money(outcome.return)}</TableCell>
+                      <TableCell className="tabular-nums text-right align-top">{money(outcome.stake)}</TableCell>
+                      <TableCell className="tabular-nums text-right align-top">{money(outcome.return)}</TableCell>
                       <TableCell className="align-top"><ResultBadge status={outcome.status} /></TableCell>
                     </TableRow>
                   );
@@ -122,22 +149,22 @@ export default function TicketsPage() {
               {[...ledger.rounds].sort((a, b) => a.date.localeCompare(b.date)).map((round) => (
                 <TableRow key={round.date}>
                   <TableCell>{round.date}</TableCell>
-                  <TableCell className="tabular text-right">{round.picks.expected.toFixed(3)}</TableCell>
-                  <TableCell className="tabular text-right">{round.picks.landed}</TableCell>
-                  <TableCell className="tabular text-right">{round.picks.lost}</TableCell>
-                  <TableCell className="tabular text-right">{round.picks.void}</TableCell>
-                  <TableCell className="tabular text-right">{round.picks.pending}</TableCell>
-                  <TableCell className="tabular text-right">{round.picks.singles_return.toFixed(3)}</TableCell>
+                  <TableCell className="tabular-nums text-right">{round.picks.expected.toFixed(3)}</TableCell>
+                  <TableCell className="tabular-nums text-right">{round.picks.landed}</TableCell>
+                  <TableCell className="tabular-nums text-right">{round.picks.lost}</TableCell>
+                  <TableCell className="tabular-nums text-right">{round.picks.void}</TableCell>
+                  <TableCell className="tabular-nums text-right">{round.picks.pending}</TableCell>
+                  <TableCell className="tabular-nums text-right">{round.picks.singles_return.toFixed(3)}</TableCell>
                 </TableRow>
               ))}
               <TableRow>
                 <TableCell className="font-medium">Total</TableCell>
-                <TableCell className="tabular text-right">{totals.expected.toFixed(3)}</TableCell>
-                <TableCell className="tabular text-right">{totals.landed}</TableCell>
-                <TableCell className="tabular text-right">{totals.lost}</TableCell>
-                <TableCell className="tabular text-right">{totals.void}</TableCell>
-                <TableCell className="tabular text-right">{totals.pending}</TableCell>
-                <TableCell className="tabular text-right">{totals.singles.toFixed(3)}</TableCell>
+                <TableCell className="tabular-nums text-right">{totals.expected.toFixed(3)}</TableCell>
+                <TableCell className="tabular-nums text-right">{totals.landed}</TableCell>
+                <TableCell className="tabular-nums text-right">{totals.lost}</TableCell>
+                <TableCell className="tabular-nums text-right">{totals.void}</TableCell>
+                <TableCell className="tabular-nums text-right">{totals.pending}</TableCell>
+                <TableCell className="tabular-nums text-right">{totals.singles.toFixed(3)}</TableCell>
               </TableRow>
             </TableBody>
           </Table>

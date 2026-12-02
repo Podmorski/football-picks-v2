@@ -4,9 +4,10 @@ import { cn } from '@/lib/utils';
 
 type ProgressProps = React.ComponentProps<'div'> & {
   value: number;
+  indicatorClassName?: string;
 };
 
-function Progress({ className, value, ...props }: ProgressProps) {
+function Progress({ className, value, indicatorClassName, ...props }: ProgressProps) {
   const clamped = Math.max(0, Math.min(100, value));
   return (
     <div
@@ -17,7 +18,7 @@ function Progress({ className, value, ...props }: ProgressProps) {
       className={cn('h-2 w-full overflow-hidden rounded-full bg-muted', className)}
       {...props}
     >
-      <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${clamped}%` }} />
+      <div className={cn('h-full rounded-full bg-primary transition-[width]', indicatorClassName)} style={{ width: `${clamped}%` }} />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import ChanceBar from '@/components/lean/ChanceBar';
+import EmptyState from '@/components/lean/EmptyState';
 import QuerySelect from '@/components/lean/QuerySelect';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
 import { defaultRoundDate, readEngineBundles, readMarkets, readRoundRows } from '@/lib/engine';
@@ -30,7 +32,9 @@ export default async function MarketsPage({
     return (
       <Card>
         <CardHeader><CardTitle>Markets</CardTitle></CardHeader>
-        <CardContent><p className="text-sm text-muted-foreground">No engine round has been frozen yet.</p></CardContent>
+        <CardContent>
+          <EmptyState title="No frozen round yet" description="The engine has not frozen a round decision yet, so there are no production markets to inspect." />
+        </CardContent>
       </Card>
     );
   }
@@ -108,41 +112,72 @@ export default async function MarketsPage({
       <Card className="gap-3 py-4">
         <CardContent className="px-2">
           {filtered.length === 0 ? (
-            <p className="px-2 py-6 text-sm text-muted-foreground">No markets match these filters.</p>
+            <EmptyState title="No markets match" description="Loosen the league, bet group, exact market or minimum fair-odds filter." />
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Match</TableHead>
-                  <TableHead>Market</TableHead>
-                  <TableHead className="text-right">Chance</TableHead>
-                  <TableHead className="text-right">Fair odds</TableHead>
-                  <TableHead className="text-right">League usual</TableHead>
-                  <TableHead>Result</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <>
+              <div className="hidden md:block">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Match</TableHead>
+                      <TableHead>Market</TableHead>
+                      <TableHead>Chance</TableHead>
+                      <TableHead className="text-right">Fair odds</TableHead>
+                      <TableHead className="text-right">League usual</TableHead>
+                      <TableHead>Result</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filtered.map((row) => {
+                      const meta = marketById.get(row.m);
+                      return (
+                        <TableRow key={`${row.d}|${row.h}|${row.a}|${row.m}`}>
+                          <TableCell className="align-top">
+                            <span className="font-medium">{row.h} v {row.a}</span>
+                            <span className="block text-xs tabular-nums text-muted-foreground">{row.d} · {row.k ?? '—'}</span>
+                          </TableCell>
+                          <TableCell className="max-w-[22rem] whitespace-normal align-top">{meta?.plain ?? row.m}</TableCell>
+                          <TableCell className="align-top"><ChanceBar value={row.pc ?? 0} /></TableCell>
+                          <TableCell className="tabular-nums text-right align-top">{odds(row.pc ? 1 / row.pc : null)}</TableCell>
+                          <TableCell className="tabular-nums text-right align-top">{pct(row.lr)}</TableCell>
+                          <TableCell className="align-top">
+                            <ResultBadge status={row.st} />
+                            <ScoreLine ht={row.ht} ft={row.ft} />
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+              <div className="space-y-2 md:hidden">
                 {filtered.map((row) => {
                   const meta = marketById.get(row.m);
                   return (
-                    <TableRow key={`${row.d}|${row.h}|${row.a}|${row.m}`}>
-                      <TableCell className="align-top">
-                        <span className="font-medium">{row.h} v {row.a}</span>
-                        <span className="block text-xs text-muted-foreground">{row.d} · {row.k ?? '—'}</span>
-                      </TableCell>
-                      <TableCell className="max-w-[22rem] whitespace-normal align-top">{meta?.plain ?? row.m}</TableCell>
-                      <TableCell className="tabular text-right align-top">{pct(row.pc)}</TableCell>
-                      <TableCell className="tabular text-right align-top">{odds(row.pc ? 1 / row.pc : null)}</TableCell>
-                      <TableCell className="tabular text-right align-top">{pct(row.lr)}</TableCell>
-                      <TableCell className="align-top">
-                        <ResultBadge status={row.st} />
-                        <ScoreLine ht={row.ht} ft={row.ft} />
-                      </TableCell>
-                    </TableRow>
+                    <Card key={`${row.d}|${row.h}|${row.a}|${row.m}`} className="gap-2 py-3 shadow-none">
+                      <CardContent className="space-y-2 px-3">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <p className="font-medium leading-tight">{row.h} v {row.a}</p>
+                            <p className="text-xs tabular-nums text-muted-foreground">{row.d} · {row.k ?? '—'}</p>
+                          </div>
+                          <div className="text-right">
+                            <ResultBadge status={row.st} />
+                            <ScoreLine ht={row.ht} ft={row.ft} />
+                          </div>
+                        </div>
+                        <p className="text-sm">{meta?.plain ?? row.m}</p>
+                        <ChanceBar value={row.pc ?? 0} />
+                        <dl className="grid grid-cols-2 gap-2 border-t pt-2 text-xs">
+                          <div><dt className="text-muted-foreground">Fair odds</dt><dd className="tabular-nums font-medium">{odds(row.pc ? 1 / row.pc : null)}</dd></div>
+                          <div className="text-right"><dt className="text-muted-foreground">League usual</dt><dd className="tabular-nums font-medium">{pct(row.lr)}</dd></div>
+                        </dl>
+                      </CardContent>
+                    </Card>
                   );
                 })}
-              </TableBody>
-            </Table>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

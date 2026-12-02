@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { SkeletonRows } from '@/components/lean/Skeleton';
+
 import type {
   DescriptiveFile,
   DescriptiveFixture,
@@ -256,7 +258,12 @@ export default function MatchStats({ date, div, home, away }: { date: string; di
         <h3 className="text-sm font-semibold text-foreground">Match statistics — history before this fixture</h3>
         <p className="text-xs text-muted-foreground">Historical frequencies describe past matches; they are not calibrated chances.</p>
       </div>
-      {state.status === 'loading' ? <p className="text-xs text-muted-foreground" role="status">Loading statistics.</p> : null}
+      {state.status === 'loading' ? (
+        <div role="status" aria-live="polite" className="space-y-2">
+          <span className="sr-only">Loading statistics.</span>
+          <SkeletonRows rows={3} />
+        </div>
+      ) : null}
       {state.status === 'error' ? <p className="text-xs text-muted-foreground" role="alert">Statistics could not be loaded.</p> : null}
       {state.status === 'unavailable' ? <p className="text-xs text-muted-foreground">No statistics available for this round/fixture.</p> : null}
       {state.status === 'ready' ? (
