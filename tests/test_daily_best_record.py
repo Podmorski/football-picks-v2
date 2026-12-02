@@ -309,5 +309,3 @@ def test_report_rounds_and_preload_contracts() -> None:
     assert "required frozen Daily best data missing" in preload
     ignored = read(".gitignore")
     assert "web/public/data/daily-best-private.json" in ignored
-    workflow = read(".github/workflows/update.yml")
-    assert "pipeline.daily_best aggregate" in workflow

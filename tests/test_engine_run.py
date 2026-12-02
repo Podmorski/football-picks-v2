@@ -88,6 +88,23 @@ def decision(engine_dir, round_date):
     return json.loads((engine_dir / "rounds" / f"{round_date}.json").read_text(encoding="utf-8"))
 
 
+def test_kickoff_hh_mm_is_europe_london():
+    winter = {"date": "2026-12-05", "fixture_list": [{"k": "12:00"}]}
+    summer = {"date": "2026-08-01", "fixture_list": [{"k": "12:00"}]}
+    assert engine_run.earliest_kickoff(winter) == datetime(
+        2026, 12, 5, 12, 0, tzinfo=timezone.utc,
+    )
+    assert engine_run.earliest_kickoff(summer) == datetime(
+        2026, 8, 1, 11, 0, tzinfo=timezone.utc,
+    )
+    assert engine_run.freeze_deadline(winter) == datetime(
+        2026, 12, 5, 11, 0, tzinfo=timezone.utc,
+    )
+    assert engine_run.freeze_deadline(summer) == datetime(
+        2026, 8, 1, 10, 0, tzinfo=timezone.utc,
+    )
+
+
 def test_postponed_rule_day_one_and_day_three():
     rows = [
         {"d": "E0", "h": "A", "a": "X", "m": MARKET, "st": "pending"},

@@ -69,21 +69,6 @@ jobs:
       - name: Download results and fixtures
         run: python -m pipeline.run
 
-      - name: Restore API-Football fallback cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            data/raw/api_football
-            data/raw/api_football_usage.json
-          key: api-football-${{ github.run_id }}
-          restore-keys: |
-            api-football-
-
-      - name: Fetch next-day result fallback
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-        run: python -m pipeline.api_football ensure
-
       - name: Build model and publish rounds
         if: steps.mode.outputs.settle_only != 'true'
         run: python -m pipeline.run_model
@@ -94,30 +79,6 @@ jobs:
 
       - name: "Engine: freeze, settle, bank, learn"
         run: python -m pipeline.engine.run
-
-      - name: Checkout private prices repo
-        uses: actions/checkout@v4
-        with:
-          repository: Podmorski/football-picks-prices
-          ssh-key: ${{ secrets.PRICES_DEPLOY_KEY }}
-          path: prices-private
-
-      - name: Build value record
-        run: python -m pipeline.mozzart.value_record --prices-dir prices-private --web-dir web/public/data
-
-      - name: Settle proposals and rebuild public aggregate
-        run: python -m pipeline.proposed_tickets aggregate --prices-dir prices-private --picks-dir picks --web-dir web/public/data
-
-      - name: Rebuild Daily-best forward record
-        run: python -m pipeline.daily_best aggregate --prices-dir prices-private --picks-dir picks --web-dir web/public/data
-
-      - name: Forward proposal readiness and validation
-        run: |
-          python -m pipeline.forward_proposals --prices-dir prices-private --picks-dir picks --web-dir web/public/data
-          python -m pipeline.forward_validation --prices-dir prices-private --picks-dir picks --web-dir web/public/data
-
-      - name: Update published-pick reconstruction settlements
-        run: python -m pipeline.published_reconstructions settle --picks-dir picks --output web/public/data/published-reconstructions.json
 
       - name: Commit changed data
         id: commit

@@ -55,17 +55,6 @@ def test_private_proposals_are_preloaded_only_for_priced_builds_and_gitignored()
     assert record["policy_version"] == "mel-v1"
 
 
-def test_price_and_update_workflows_freeze_and_settle_proposals_without_extra_requests() -> None:
-    cli = read("pipeline/mozzart/cli.py")
-    assert "ensure_proposals" in cli
-    assert "frozen_snapshot" in cli
-    update = read(".github/workflows/update.yml")
-    assert "pipeline.proposed_tickets aggregate" in update
-    prices = read(".github/workflows/prices.yml")
-    assert "pipeline.mozzart.cli" in prices
-    assert "pipeline.proposed_tickets" not in prices
-
-
 def test_report_marks_legacy_research_and_the_old_58_cohort() -> None:
     source = read("web/app/report/page.tsx")
     normalized = " ".join(source.split())
@@ -94,8 +83,6 @@ def test_three_reconstruction_rounds_are_visible_and_separate_from_forward() -> 
         "Automatic proposal record could not be loaded.",
     ):
         assert needle in page, needle
-    workflow = read(".github/workflows/update.yml")
-    assert "pipeline.published_reconstructions settle" in workflow
     payload = json.loads((ROOT / "web" / "public" / "data" / "published-reconstructions.json").read_text(encoding="utf-8"))
     assert [row["round_date"] for row in payload["rounds"]] == ["2026-11-14", "2026-11-21", "2026-11-22"]
     text = json.dumps(payload).lower()

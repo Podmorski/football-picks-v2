@@ -16,6 +16,7 @@ import json
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from .. import ranking
 from ..config import ROOT_DIR
@@ -25,6 +26,7 @@ from . import bank, config, learning, replay, selection, tickets
 ENGINE_VERSION = "engine-v1"
 START_DATE = "2026-11-28"
 REPLAY_DATES = ("2026-11-28", "2026-11-29")
+LONDON = ZoneInfo("Europe/London")
 
 
 def _decision_path(engine_dir: Path, round_date: str) -> Path:
@@ -49,7 +51,8 @@ def earliest_kickoff(document: dict) -> datetime | None:
     ]
     if not kickoffs:
         return None
-    return datetime.fromisoformat(f"{document['date']}T{min(kickoffs)}:00+00:00")
+    local = datetime.fromisoformat(f"{document['date']}T{min(kickoffs)}:00").replace(tzinfo=LONDON)
+    return local.astimezone(timezone.utc)
 
 
 def freeze_deadline(document: dict) -> datetime | None:

@@ -1,4 +1,4 @@
-"""Failure conditions for update.yml and prices.yml."""
+"""Failure conditions for update.yml and the engine workflow."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -41,8 +41,3 @@ def test_run_model_wires_publication_and_settle_alerts() -> None:
     assert "missing_publication" in source
     assert "stale_settle" in source
     assert "return 3" in source
-
-
-def test_prices_workflow_commits_the_private_store_on_failure() -> None:
-    source = (ROOT / ".github" / "workflows" / "prices.yml").read_text(encoding="utf-8")
-    assert "if: always()" in source

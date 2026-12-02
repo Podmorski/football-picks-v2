@@ -149,7 +149,7 @@ def test_settle_only_cli_and_workflow_retries_use_normal_report_commit_deploy_pa
     ordered = (
         "python -m pipeline.run\n",
         "python -m pipeline.run_model --settle-only",
-        "python -m pipeline.mozzart.value_record",
+        "python -m pipeline.engine.run",
         "Commit changed data",
         "Trigger Vercel deploy hook",
     )
