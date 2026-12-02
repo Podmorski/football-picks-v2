@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Activity, CalendarDays, Gauge, LineChart, ListChecks, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
+import { Activity, CalendarDays, LineChart, ListChecks, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
 
 import { RoundNavProvider, RoundNavigator } from '@/components/dashboard/roundNav';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -12,15 +12,15 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const NAV = [
-  { href: '/v3', label: 'Daily', icon: CalendarDays },
-  { href: '/v3/markets', label: 'Markets', icon: LineChart },
-  { href: '/v3/tickets', label: 'Tickets', icon: Ticket },
+  { href: '/', label: 'Daily', icon: CalendarDays },
+  { href: '/markets', label: 'Markets', icon: LineChart },
+  { href: '/tickets', label: 'Tickets', icon: Ticket },
   { href: '/rounds', label: 'Rounds', icon: ListChecks },
-  { href: '/v3/performance', label: 'Performance', icon: Gauge },
 ];
 
 function active(pathname: string, href: string): boolean {
-  return href === '/v3' ? pathname === '/v3' || pathname === '/v3/' : pathname.startsWith(href);
+  if (href === '/') return pathname === '/' || pathname === '';
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 function pageTitle(pathname: string): string {
@@ -86,7 +86,7 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
       <div className="flex min-h-screen bg-muted/20">
       <aside className={cn('sticky top-0 hidden h-screen shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex', collapsed ? 'w-[3rem]' : 'w-64')}>
         <div className={cn('flex h-12 items-center gap-2 border-b border-sidebar-border p-2', collapsed && 'justify-center')}>
-          <Link href="/v3" className="flex items-center gap-2 rounded-md p-1.5 focus-visible:ring-2 focus-visible:ring-sidebar-ring" title="Football Picks">
+          <Link href="/" className="flex items-center gap-2 rounded-md p-1.5 focus-visible:ring-2 focus-visible:ring-sidebar-ring" title="Football Picks">
             <span className="grid h-7 w-7 place-items-center rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">
               <Activity className="h-4 w-4" aria-hidden />
             </span>

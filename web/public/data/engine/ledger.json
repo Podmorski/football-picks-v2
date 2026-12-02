@@ -37,6 +37,188 @@
    "label": "replayed",
    "net": 0.4152,
    "peak_after": 1000.4152,
+   "pick_results": [
+    {
+     "a": "Ath Bilbao",
+     "d": "SP1",
+     "ft": "3-4",
+     "h": "Malaga",
+     "ht": "1-4",
+     "m": "DC_AND_GOALS:X2&2+",
+     "st": "landed"
+    },
+    {
+     "a": "Go Ahead Eagles",
+     "d": "N1",
+     "ft": "4-0",
+     "h": "PSV Eindhoven",
+     "ht": "2-0",
+     "m": "TEAM_GOALS_HALF:I1 1+",
+     "st": "landed"
+    },
+    {
+     "a": "Parma",
+     "d": "I1",
+     "ft": "3-0",
+     "h": "Frosinone",
+     "ht": "0-0",
+     "m": "TEAM_GOALS_HALF:I1 2+",
+     "st": "lost"
+    },
+    {
+     "a": "Yeovil",
+     "d": "EC",
+     "ft": null,
+     "h": "Harrogate",
+     "ht": null,
+     "m": "TEAM_GOALS:I1 2+",
+     "st": "void"
+    },
+    {
+     "a": "Grimsby",
+     "d": "E3",
+     "ft": "2-3",
+     "h": "Crewe",
+     "ht": "0-2",
+     "m": "TEAM_GOALS_HALF:I2 1+",
+     "st": "landed"
+    },
+    {
+     "a": "Wolves",
+     "d": "E1",
+     "ft": "0-0",
+     "h": "Lincoln",
+     "ht": "0-0",
+     "m": "TEAM_GOALS_HALF:I2 1+",
+     "st": "lost"
+    },
+    {
+     "a": "Aston Villa",
+     "d": "E0",
+     "ft": "2-2",
+     "h": "Ipswich",
+     "ht": "1-2",
+     "m": "TEAM_GOALS_HALF:I2 1+",
+     "st": "landed"
+    },
+    {
+     "a": "Chesterfield",
+     "d": "E3",
+     "ft": "0-2",
+     "h": "Swindon",
+     "ht": "0-1",
+     "m": "TEAM_GOALS_HALF:II2 1+",
+     "st": "landed"
+    },
+    {
+     "a": "Vallecano",
+     "d": "SP1",
+     "ft": "0-1",
+     "h": "Betis",
+     "ht": "0-0",
+     "m": "TEAM_GOALS_HALF:I1 1+",
+     "st": "lost"
+    },
+    {
+     "a": "Halifax",
+     "d": "EC",
+     "ft": "3-1",
+     "h": "Eastleigh",
+     "ht": "0-0",
+     "m": "TEAM_GOALS_HALF:II2 1+",
+     "st": "landed"
+    },
+    {
+     "a": "Tamworth",
+     "d": "EC",
+     "ft": "3-1",
+     "h": "Forest Green",
+     "ht": "0-0",
+     "m": "DC_AND_GOALS:1X&2+",
+     "st": "landed"
+    },
+    {
+     "a": "Girona",
+     "d": "SP2",
+     "ft": "3-2",
+     "h": "Eldense",
+     "ht": "2-1",
+     "m": "TEAM_GOALS:I2 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Estrela",
+     "d": "P1",
+     "ft": "1-1",
+     "h": "Guimaraes",
+     "ht": "1-1",
+     "m": "TEAM_GOALS:I1 2+",
+     "st": "lost"
+    },
+    {
+     "a": "Benevento",
+     "d": "I2",
+     "ft": "3-0",
+     "h": "Palermo",
+     "ht": "3-0",
+     "m": "DC_AND_GOALS:12&2+",
+     "st": "landed"
+    },
+    {
+     "a": "Cesena",
+     "d": "I2",
+     "ft": "1-1",
+     "h": "Vicenza",
+     "ht": "0-1",
+     "m": "TEAM_GOALS:I2 2+",
+     "st": "lost"
+    },
+    {
+     "a": "Sparta Rotterdam",
+     "d": "N1",
+     "ft": "2-2",
+     "h": "Cambuur",
+     "ht": "1-0",
+     "m": "TEAM_GOALS:I1 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Lazio",
+     "d": "I1",
+     "ft": "1-2",
+     "h": "Torino",
+     "ht": "0-2",
+     "m": "TEAM_GOALS:I2 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Newport County",
+     "d": "E3",
+     "ft": "3-2",
+     "h": "Port Vale",
+     "ht": "0-0",
+     "m": "RESULT_AND_GOALS:1&2+",
+     "st": "landed"
+    },
+    {
+     "a": "Worthing",
+     "d": "EC",
+     "ft": "2-2",
+     "h": "Altrincham",
+     "ht": "1-1",
+     "m": "HALF_GOAL_COMBOS:I1+&II1+",
+     "st": "landed"
+    },
+    {
+     "a": "Bayern Munich",
+     "d": "D1",
+     "ft": "0-0",
+     "h": "Hamburg",
+     "ht": "0-0",
+     "m": "GOAL_RANGE_2H:II2+",
+     "st": "lost"
+    }
+   ],
    "picks": {
     "expected": 11.3287,
     "landed": 13,
@@ -104,6 +286,188 @@
    "label": "replayed",
    "net": -2.6839,
    "peak_after": 1000.4152,
+   "pick_results": [
+    {
+     "a": "Twente",
+     "d": "N1",
+     "ft": "0-1",
+     "h": "Nijmegen",
+     "ht": "0-1",
+     "m": "DC_AND_GOALS:X2&2+",
+     "st": "lost"
+    },
+    {
+     "a": "Liverpool",
+     "d": "E0",
+     "ft": "1-1",
+     "h": "Everton",
+     "ht": "1-1",
+     "m": "TEAM_GOALS:I2 2+",
+     "st": "lost"
+    },
+    {
+     "a": "Napoli",
+     "d": "I1",
+     "ft": "0-0",
+     "h": "Sassuolo",
+     "ht": "0-0",
+     "m": "TEAM_GOALS_HALF:I2 1+",
+     "st": "lost"
+    },
+    {
+     "a": "Sp Gijon",
+     "d": "SP2",
+     "ft": "1-0",
+     "h": "Almeria",
+     "ht": "1-0",
+     "m": "TEAM_GOALS:I1 2+",
+     "st": "lost"
+    },
+    {
+     "a": "Cardiff",
+     "d": "E1",
+     "ft": "3-0",
+     "h": "Swansea",
+     "ht": "1-0",
+     "m": "TEAM_GOALS:I1 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Heerenveen",
+     "d": "N1",
+     "ft": "1-2",
+     "h": "For Sittard",
+     "ht": "0-0",
+     "m": "TEAM_GOALS_HALF:II2 2+",
+     "st": "landed"
+    },
+    {
+     "a": "PAOK",
+     "d": "G1",
+     "ft": "3-2",
+     "h": "AEK",
+     "ht": "1-0",
+     "m": "TEAM_GOALS:I1 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Augsburg",
+     "d": "D1",
+     "ft": "0-4",
+     "h": "Hoffenheim",
+     "ht": "0-4",
+     "m": "TEAM_GOALS_HALF:I1 2+",
+     "st": "lost"
+    },
+    {
+     "a": "Estoril",
+     "d": "P1",
+     "ft": "4-1",
+     "h": "Gil Vicente",
+     "ht": "1-0",
+     "m": "TEAM_GOALS:I1 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Cordoba",
+     "d": "SP2",
+     "ft": "1-3",
+     "h": "Cadiz",
+     "ht": "1-1",
+     "m": "GOAL_RANGE_FT:3+",
+     "st": "landed"
+    },
+    {
+     "a": "Rennes",
+     "d": "F1",
+     "ft": "3-2",
+     "h": "Toulouse",
+     "ht": "2-0",
+     "m": "TEAM_GOALS:I2 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Celtic",
+     "d": "SC0",
+     "ft": "3-1",
+     "h": "Hearts",
+     "ht": "0-0",
+     "m": "DC_AND_GOALS:12&2+",
+     "st": "landed"
+    },
+    {
+     "a": "Bournemouth",
+     "d": "E0",
+     "ft": "1-2",
+     "h": "Fulham",
+     "ht": "1-1",
+     "m": "TEAM_GOALS:I2 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Fiorentina",
+     "d": "I1",
+     "ft": "1-0",
+     "h": "Udinese",
+     "ht": "1-0",
+     "m": "TEAM_GOALS_HALF:II2 1+",
+     "st": "lost"
+    },
+    {
+     "a": "Sp Lisbon",
+     "d": "P1",
+     "ft": "2-0",
+     "h": "Porto",
+     "ht": "2-0",
+     "m": "TEAM_GOALS_HALF:I1 1+",
+     "st": "landed"
+    },
+    {
+     "a": "Buyuksehyr",
+     "d": "T1",
+     "ft": "1-5",
+     "h": "Eyupspor",
+     "ht": "1-3",
+     "m": "DC_AND_GOALS:12&2+",
+     "st": "landed"
+    },
+    {
+     "a": "RB Leipzig",
+     "d": "D1",
+     "ft": "2-2",
+     "h": "Freiburg",
+     "ht": "2-0",
+     "m": "TEAM_GOALS_HALF:I2 1+",
+     "st": "lost"
+    },
+    {
+     "a": "Leverkusen",
+     "d": "D1",
+     "ft": "1-2",
+     "h": "Dortmund",
+     "ht": "1-0",
+     "m": "TEAM_GOALS:I2 2+",
+     "st": "landed"
+    },
+    {
+     "a": "Sevilla",
+     "d": "SP1",
+     "ft": "2-4",
+     "h": "Sociedad",
+     "ht": "0-2",
+     "m": "GOAL_RANGE_FT:4+",
+     "st": "landed"
+    },
+    {
+     "a": "Juventus",
+     "d": "I1",
+     "ft": "3-0",
+     "h": "Como",
+     "ht": "1-0",
+     "m": "TEAM_GOALS_HALF:I1 1+",
+     "st": "landed"
+    }
+   ],
    "picks": {
     "expected": 10.3806,
     "landed": 13,

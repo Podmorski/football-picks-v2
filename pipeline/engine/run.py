@@ -245,9 +245,25 @@ def settle_decision(
     )
 
     pick_statuses = []
+    rows_by_key = {
+        (row.get("d"), row.get("h"), row.get("a"), row.get("m")): row
+        for row in document.get("rows", [])
+    }
+    pick_results = []
     for pick in decision.get("picks", []):
         key = (pick["d"], pick["h"], pick["a"], pick["m"])
-        pick_statuses.append(statuses.get(key, "pending"))
+        status = statuses.get(key, "pending")
+        pick_statuses.append(status)
+        row = rows_by_key.get(key, {})
+        pick_results.append({
+            "d": pick["d"],
+            "h": pick["h"],
+            "a": pick["a"],
+            "m": pick["m"],
+            "st": status,
+            "ht": row.get("ht"),
+            "ft": row.get("ft"),
+        })
     counts = Counter(pick_statuses)
     singles_return = 0.0
     for pick, status in zip(decision.get("picks", []), pick_statuses):
@@ -288,6 +304,7 @@ def settle_decision(
         "unresolved_after": record["unresolved_after"],
         "tickets": record["ticket_outcomes"],
         "picks": pick_record,
+        "pick_results": pick_results,
     }
     return record, new_state, round_record
 

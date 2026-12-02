@@ -1,4 +1,4 @@
-export const DEFAULT_AUTH_DESTINATION = '/v3';
+export const DEFAULT_AUTH_DESTINATION = '/';
 
 // Only same-origin application paths are accepted after login. Login, API and
 // encoded/backslash variants fall back to the default app page.

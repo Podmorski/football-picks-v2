@@ -1,111 +1,153 @@
-import RoundsView, { type RoundFixtureView, type RoundView } from '@/components/v3/RoundsView';
-import {
-  readDailyBestRecord, readDataHealth, readMarkets, readProposedTicketsPrivate, readProposalRecord,
-  readPublishedReconstructions, readRankRoundComplete, readRoundIndex,
-} from '@/lib/data';
-import { ticketCounts, ticketRows } from '@/lib/v3/forward';
-import { classifyRound, nextRoundStatus, type RoundEvidence } from '@/lib/v3/roundLifecycle';
-import { buildOutcomeIndex } from '@/lib/v3/results';
-import type { DataHealthRound, RankRow } from '@/lib/types';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { ResultBadge } from '@/components/lean/ResultBadge';
+import { readEngineBundles } from '@/lib/engine';
 
-function buildFixtures(rows: RankRow[], health: DataHealthRound | null): RoundFixtureView[] {
-  const map = new Map<string, RoundFixtureView>();
-  for (const row of rows) {
-    const key = `${row.d}|${row.h}|${row.a}`;
-    const settled = row.st === 'landed' || row.st === 'lost' || row.st === 'void' || Boolean(row.ht) || Boolean(row.ft);
-    const existing = map.get(key);
-    if (!existing) {
-      map.set(key, { key, d: row.d, k: row.k ?? '', h: row.h, a: row.a, ht: row.ht ?? null, ft: row.ft ?? null, settled, sourcePending: false });
-    } else {
-      if (!existing.ht && row.ht) existing.ht = row.ht;
-      if (!existing.ft && row.ft) existing.ft = row.ft;
-      if (settled) existing.settled = true;
-    }
-  }
-  const pendingSamples = new Set((health?.pending_reasons.source_pending_sample ?? []).map((name) => name.toLowerCase()));
-  for (const fixture of map.values()) {
-    fixture.sourcePending = pendingSamples.has(`${fixture.h} v ${fixture.a}`.toLowerCase());
-  }
-  return [...map.values()].sort((a, b) => a.d.localeCompare(b.d) || a.k.localeCompare(b.k) || a.h.localeCompare(b.h));
+function units(value: number | null | undefined): string {
+  if (value === null || value === undefined) return '—';
+  return `${value > 0 ? '+' : ''}${value.toFixed(2)}`;
+}
+
+function ticketRecord(tickets: Record<string, { status: string }>): string {
+  const counts = Object.values(tickets).reduce<Record<string, number>>((acc, ticket) => {
+    acc[ticket.status] = (acc[ticket.status] ?? 0) + 1;
+    return acc;
+  }, {});
+  const parts = Object.entries(counts).map(([status, count]) => `${count} ${status}`);
+  return parts.length ? parts.join(' · ') : '—';
 }
 
 export default function RoundsPage() {
-  const today = new Date().toISOString().slice(0, 10);
-  const index = readRoundIndex();
-  const health = readDataHealth();
-  const dailyBest = readDailyBestRecord();
-  const proposalRecord = readProposalRecord();
-  const reconstructions = readPublishedReconstructions();
-  const privateProposals = readProposedTicketsPrivate();
-  const markets = readMarkets();
+  const { rounds, learning } = readEngineBundles();
+  const newestFirst = [...rounds].sort((a, b) => b.date.localeCompare(a.date));
+  const cohorts = Object.entries(learning?.cohorts ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  const learningInactive = cohorts.length > 0 && cohorts.every(([, cohort]) => cohort.adj === 0);
 
-  const healthByDate = new Map((health?.unsettled_rounds ?? []).map((round) => [round.date, round]));
-  const dailyByDate = new Map((dailyBest?.rounds ?? []).map((round) => [round.round_date, round]));
-  const proposalByDate = new Map((proposalRecord?.rounds ?? []).map((round) => [round.round_date, round]));
-  const reconstructionByDate = new Map((reconstructions?.rounds ?? []).map((round) => [round.round_date, round]));
-  const privateByDate = new Map((privateProposals?.rounds ?? []).map((round) => [round.round_date, round]));
+  return (
+    <div className="space-y-4">
+      <div className="space-y-1">
+        <h2 className="text-lg font-semibold">Rounds</h2>
+        <p className="text-sm text-muted-foreground">{newestFirst.length} frozen engine rounds, newest first.</p>
+      </div>
 
-  const seen = new Set<string>();
-  const indexed = [...index.rounds]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .filter((round) => {
-      if (seen.has(round.date)) return false;
-      seen.add(round.date);
-      return true;
-    });
+      <Card className="gap-3 py-4">
+        <CardContent className="px-2">
+          {newestFirst.length === 0 ? (
+            <p className="px-2 py-6 text-sm text-muted-foreground">No engine rounds have been frozen yet.</p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Round</TableHead>
+                  <TableHead>State</TableHead>
+                  <TableHead>Picks</TableHead>
+                  <TableHead>Tickets</TableHead>
+                  <TableHead className="text-right">Staked</TableHead>
+                  <TableHead className="text-right">Net</TableHead>
+                  <TableHead />
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {newestFirst.map((round) => {
+                  const ledger = round.ledger;
+                  const picks = ledger?.picks;
+                  return (
+                    <TableRow key={round.date} className="align-top">
+                      <TableCell>
+                        <span className="font-medium">{round.roundLabel}</span>
+                        <span className="block text-xs text-muted-foreground">{round.date} · {round.decisionLabel}</span>
+                      </TableCell>
+                      <TableCell>{ledger?.state ?? 'frozen'}</TableCell>
+                      <TableCell className="tabular text-xs">
+                        {picks ? `${picks.landed} landed · ${picks.lost} lost · ${picks.void} void · ${picks.pending} pending` : '—'}
+                        <span className="block text-muted-foreground">expected {picks ? picks.expected.toFixed(2) : '—'}</span>
+                      </TableCell>
+                      <TableCell className="text-xs">{ledger ? ticketRecord(ledger.tickets) : '—'}</TableCell>
+                      <TableCell className="tabular text-right">{ledger ? ledger.staked.toFixed(2) : '—'}</TableCell>
+                      <TableCell className="tabular text-right">{ledger ? units(ledger.net) : '—'}</TableCell>
+                      <TableCell>
+                        <details>
+                          <summary className="cursor-pointer text-xs font-medium text-muted-foreground">Details</summary>
+                          <div className="mt-2 space-y-3 text-xs">
+                            <p className="text-muted-foreground">
+                              {ledger ? `${ledger.settled_fixtures}/${ledger.fixtures} fixtures settled · bankroll ${ledger.bankroll_before.toFixed(2)} → ${ledger.bankroll_after.toFixed(2)}` : 'No ledger row.'}
+                            </p>
+                            <div>
+                              <p className="font-medium">Pick results</p>
+                              <ul className="mt-1 space-y-1">
+                                {(ledger?.pick_results ?? []).map((result) => (
+                                  <li key={`${result.d}|${result.h}|${result.a}|${result.m}`} className="flex flex-wrap items-center gap-2">
+                                    <span>{result.h} v {result.a}</span>
+                                    <span className="text-muted-foreground">{result.m}</span>
+                                    <ResultBadge status={result.st} />
+                                    {result.ht || result.ft ? <span className="text-muted-foreground">HT {result.ht ?? '—'} · FT {result.ft ?? '—'}</span> : null}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div>
+                              <p className="font-medium">Tickets</p>
+                              <ul className="mt-1 space-y-1">
+                                {Object.entries(ledger?.tickets ?? {}).map(([type, outcome]) => (
+                                  <li key={type} className="flex flex-wrap items-center gap-2">
+                                    <span>{type}</span>
+                                    <ResultBadge status={outcome.status} />
+                                    <span className="text-muted-foreground">stake {outcome.stake.toFixed(2)} · return {outcome.return === null ? '—' : outcome.return.toFixed(2)}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        </details>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
 
-  const rounds: RoundView[] = indexed.map((round) => {
-    const document = readRankRoundComplete(round.date);
-    const rankRows = document?.rows ?? [];
-    const healthRound = healthByDate.get(round.date) ?? null;
-    const daily = dailyByDate.get(round.date) ?? null;
-    const proposal = proposalByDate.get(round.date) ?? null;
-    const reconstruction = reconstructionByDate.get(round.date) ?? null;
-    const privateRound = privateByDate.get(round.date) ?? null;
-    const fixtures = buildFixtures(rankRows, healthRound);
-    const outcomes = buildOutcomeIndex(rankRows);
-    const proposalCounts = privateRound
-      ? ticketCounts(ticketRows({ rounds: [privateRound] }, new Map([[round.date, outcomes]]), 'adaptive', today))
-      : null;
-    const state = classifyRound({
-      date: round.date,
-      today,
-      index: round,
-      health: healthRound,
-      hasProposal: Boolean(privateRound),
-      hasDaily: Boolean(daily),
-      hasPreview: Boolean(daily),
-    });
-    return {
-      date: round.date,
-      label: round.label,
-      weekday: round.weekday,
-      kind: round.kind,
-      stateKey: state.key,
-      stateLabel: state.label,
-      fixturesTotal: fixtures.length || Number(round.fixtures ?? 0),
-      fixturesSettled: fixtures.filter((fixture) => fixture.settled).length,
-      daily,
-      proposalRecord: proposal,
-      proposalCounts,
-      reconstruction,
-      privateRound,
-      health: healthRound,
-      fixtures,
-      outcomes,
-    };
-  });
-
-  const evidence: RoundEvidence[] = indexed.map((round) => ({
-    date: round.date,
-    today,
-    index: round,
-    health: healthByDate.get(round.date) ?? null,
-    hasProposal: privateByDate.has(round.date),
-    hasDaily: dailyByDate.has(round.date),
-    hasPreview: dailyByDate.has(round.date),
-  }));
-  const next = nextRoundStatus(today, evidence);
-
-  return <RoundsView next={next} rounds={rounds} markets={markets} today={today} />;
+      <Card className="gap-3 py-4">
+        <CardHeader className="px-4">
+          <CardTitle className="text-base">Learning</CardTitle>
+          <p className="text-xs text-muted-foreground">
+            {learning ? `${learning.version} · cutoff ${learning.cutoff} · ${learning.rows} observations` : 'No learning state written yet.'}
+          </p>
+          {learningInactive ? (
+            <p className="text-xs text-warning">Inactive until 10 settled dates — every cohort adjustment is currently 0.</p>
+          ) : null}
+        </CardHeader>
+        <CardContent className="px-2">
+          {cohorts.length === 0 ? (
+            <p className="px-2 py-4 text-sm text-muted-foreground">No cohorts yet.</p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Cohort</TableHead>
+                  <TableHead className="text-right">n</TableHead>
+                  <TableHead className="text-right">Dates</TableHead>
+                  <TableHead className="text-right">Residual</TableHead>
+                  <TableHead className="text-right">Adj</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {cohorts.map(([key, cohort]) => (
+                  <TableRow key={key}>
+                    <TableCell>{key.replace('|', ' / ')}</TableCell>
+                    <TableCell className="tabular text-right">{cohort.n}</TableCell>
+                    <TableCell className="tabular text-right">{cohort.dates}</TableCell>
+                    <TableCell className="tabular text-right">{cohort.residual.toFixed(4)}</TableCell>
+                    <TableCell className="tabular text-right">{cohort.adj.toFixed(4)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
 }

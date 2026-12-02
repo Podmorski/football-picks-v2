@@ -111,7 +111,7 @@ def test_signed_session_expiry_tamper_and_cookie_flags() -> None:
 def test_safe_next_paths_reject_open_redirects() -> None:
     out = auth_runtime()
     assert out["safe"] == ["/v3", "/v3/markets?band=all", "/explore/?x=1", "/", "/v3#card"]
-    assert out["unsafe"] == ["/v3"] * len(out["unsafe"])
+    assert out["unsafe"] == ["/"] * len(out["unsafe"])
 
 
 def test_public_and_protected_route_coverage() -> None:

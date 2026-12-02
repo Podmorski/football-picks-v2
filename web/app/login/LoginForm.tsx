@@ -16,7 +16,7 @@ export default function LoginForm() {
     event.preventDefault();
     setStatus('loading');
     try {
-      const next = new URLSearchParams(window.location.search).get('next') ?? '/v3';
+      const next = new URLSearchParams(window.location.search).get('next') ?? '/';
       const response = await fetch('/api/login/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -32,7 +32,7 @@ export default function LoginForm() {
         setStatus('invalid');
         return;
       }
-      window.location.assign(typeof payload.next === 'string' ? payload.next : '/v3');
+      window.location.assign(typeof payload.next === 'string' ? payload.next : '/');
     } catch {
       setStatus('invalid');
     }
