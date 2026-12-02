@@ -30,12 +30,6 @@ def test_stale_settle_needs_results_and_pending_rows() -> None:
     assert alerts.stale_settle("2026-11-21", 10, True, 0) is None
 
 
-def test_price_cli_wires_the_coverage_alert() -> None:
-    source = (ROOT / "pipeline" / "mozzart" / "cli.py").read_text(encoding="utf-8")
-    assert "low_price_coverage" in source
-    assert "return 5" in source
-
-
 def test_run_model_wires_publication_and_settle_alerts() -> None:
     source = (ROOT / "pipeline" / "run_model.py").read_text(encoding="utf-8")
     assert "missing_publication" in source

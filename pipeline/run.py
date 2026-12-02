@@ -48,7 +48,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="pipeline", description="Build football-picks-v2 data")
     parser.add_argument("--divisions", help="comma-separated codes (default: all configured)")
     parser.add_argument("--raw-dir", type=Path, default=RAW_DIR, help="download cache directory")
-    parser.add_argument("--out-dir", type=Path, default=WEB_DATA_DIR, help="JSON output directory")
+    parser.add_argument("--out-dir", type=Path, default=RAW_DIR / "site", help="legacy JSON output directory")
     parser.add_argument("--offline", action="store_true", help="use only already-cached files")
     parser.add_argument("--today", help="override today's date (YYYY-MM-DD), for tests")
     return parser.parse_args(argv)

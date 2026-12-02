@@ -11,7 +11,7 @@ import type {
   DescriptiveStreaks,
   DescriptiveTeam,
   DescriptiveWindow,
-} from '@/lib/types';
+} from '@/lib/descriptive';
 
 const HTFT_CODES = ['1-1', '1-X', '1-2', 'X-1', 'X-X', 'X-2', '2-1', '2-X', '2-2'];
 const STREAKS: { key: keyof DescriptiveStreaks; label: string }[] = [

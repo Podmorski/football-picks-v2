@@ -12,8 +12,8 @@ from pathlib import Path
 
 from .config import FIRST_SEASON_START, RAW_DIR, WEB_DATA_DIR, load_divisions, load_extras, season_code, season_label
 from .extras import parse_extra_csv
-from .fixtures import ROUND_WEEKDAYS, Fixture, fixtures_for_date, last_saturday, parse_fixtures, round_dates_for
-from . import alerts, api_football, data_health, descriptive, forward_proposals, forward_validation, preregistration, ranking, report
+from .fixtures import ROUND_WEEKDAYS, Fixture, fixtures_for_date, parse_fixtures, round_dates_for
+from . import alerts, descriptive, ranking
 from .model import backtest, live, ranking_backtest
 from .parse import parse_season_csv
 from .picks import read_results
@@ -23,11 +23,8 @@ PICKS_DIR = Path(__file__).resolve().parents[1] / "picks"
 MODEL_DIR = Path(__file__).resolve().parent / "model"
 DECISIONS_FILE = MODEL_DIR / "decisions.json"
 MODEL_JSON = WEB_DATA_DIR / "model.json"
-RECORD_JSON = WEB_DATA_DIR / "record.json"
 PICKER_JSON = WEB_DATA_DIR / "picker.json"
 ROUNDS_DIR = WEB_DATA_DIR / "rounds"
-BY_PLAY_DIR = WEB_DATA_DIR / "by-play"
-TEAMS_DIR = WEB_DATA_DIR / "teams"
 
 PICK_CONFIG = {
     "max_probability": 0.65,
@@ -105,19 +102,6 @@ def overall_ablation(groups: dict[str, dict]) -> dict:
 
 def calibration_overall(selected: dict) -> dict:
     return overall_bins(selected)
-
-
-def historical_fixtures(by_division: dict[str, list], date: dt.date, divisions: set[str] | None = None) -> list[Fixture]:
-    fixtures: list[Fixture] = []
-    for code, matches in by_division.items():
-        if divisions is not None and code not in divisions:
-            continue
-        for match in matches:
-            if match.date == date:
-                fixtures.append(
-                    Fixture(div=code, date=date, time=match.time, home=match.home, away=match.away, odds=match.odds)
-                )
-    return fixtures
 
 
 def build_predictors(by_division: dict[str, list], cutoff: dt.date, half_life: float, k: float, decisions: dict) -> dict:
@@ -230,10 +214,12 @@ def settle_round_files(
     outcome = settle_documents(document, full, results, today)
     if not outcome["eligible"]:
         return outcome
+    engine_decision = web_dir / "engine" / "rounds" / f"{round_date.isoformat()}.json"
+    web_target = web_dir if engine_decision.exists() else None
     if write and outcome["main_changed"]:
-        ranking.publish(document, picks_dir, web_dir, fields=main_fields)
+        ranking.publish(document, picks_dir, web_target, fields=main_fields)
     if write and outcome["full_changed"] and full is not None:
-        ranking.publish_full(full, picks_dir, web_dir, fields=full_fields)
+        ranking.publish_full(full, picks_dir, web_target, fields=full_fields)
     return outcome
 
 
@@ -253,14 +239,6 @@ def log_settlement(round_date: dt.date, outcome: dict | None) -> None:
         )
     if outcome["pending_with_results"]:
         print(f"round {round_date}: {outcome['pending_with_results']} source-backed rows remain pending")
-
-
-def rebuild_round_reports(picks_dir: Path, web_dir: Path) -> tuple[dict, dict]:
-    """Rebuild the round index and Best bets Report in their established paths."""
-    (web_dir / "rounds").mkdir(parents=True, exist_ok=True)
-    index = ranking.rebuild_index(picks_dir, web_dir / "rounds")
-    best_bets = report.build(picks_dir, web_dir)
-    return index, best_bets
 
 
 def market_band_map(ranking_bt: dict) -> dict:
@@ -354,17 +332,7 @@ def main(argv=None) -> int:
 
     fixtures = parse_fixtures(RAW_DIR / "fixtures.csv")
     divisions_set = {league.code for league in divisions}
-    football_data_results = read_results(all_matches)
-    football_keys = set(football_data_results)
-    fallback = api_football.cached_fallback(PICKS_DIR, today)
-    results = api_football.merge_results(football_data_results, fallback["results"]) if fallback["results"] else dict(football_data_results)
-    fallback_keys = set(fallback["results"])
-    if fallback["results"]:
-        diagnostics = fallback.get("diagnostics") or {}
-        print(
-            f"api-football fallback {fallback['date']}: matched {diagnostics.get('matched', 0)}, "
-            f"ambiguous {diagnostics.get('ambiguous', 0)}, unmatched {diagnostics.get('unmatched', 0)}"
-        )
+    results = read_results(all_matches)
 
     round_dates = round_dates_for(today)
     round_keys = {date.isoformat() for date in round_dates}
@@ -424,29 +392,7 @@ def main(argv=None) -> int:
             if alert:
                 round_alerts.append(alert)
 
-    if not settle_only:
-        example_date = last_saturday(today)
-        example_path = PICKS_DIR / f"{example_date.isoformat()}.json"
-        published_example = ranking.load(example_path) if example_path.exists() else None
-        if published_example and published_example.get("kind", "round") == "round" and published_example.get("rows"):
-            # A real round is never regenerated as an example: only its settlement
-            # fields may change. This also protects Saturday on Sunday retries.
-            print(f"example round {example_date}: using the already published round without rebuilding")
-        else:
-            example_fixtures = fixtures_for_date(fixtures, example_date, divisions_set) or historical_fixtures(
-                by_division, example_date, divisions_set
-            )
-            example_predictors = build_predictors(by_division, example_date, half_life, k, decisions)
-            example = ranking.build_ranking(example_predictors, example_fixtures, example_date, {**market_calibration, "__bands__": market_bands}, min_fair=0.0, excluded=set(), picker_factors=picker_factors)
-            example["kind"] = "example"
-            example["market_bands"] = market_bands
-            ranking.settle_document(example, results, today)
-            print(f"example round {example_date}: {len(example['rows'])} rows")
-            if not args.no_publish and example["rows"]:
-                ranking.publish(example, PICKS_DIR, ROUNDS_DIR)
-
-    # Every eligible past round is settled on every run. In particular, Sunday's
-    # example date (Saturday) must not be excluded from next-day settlement.
+    # Every eligible past round is settled on every run.
     for path in sorted(PICKS_DIR.glob("*.json")):
         if path.name.endswith(".full.json"):
             continue
@@ -478,23 +424,8 @@ def main(argv=None) -> int:
         "descriptive sidecars: "
         + ", ".join(f"{row['date']} ({row['fixtures']} fixtures)" for row in descriptive_coverage)
     )
-    index, best_bets = rebuild_round_reports(PICKS_DIR, WEB_DATA_DIR)
-    data_health.write(
-        PICKS_DIR, WEB_DATA_DIR, today=today,
-        latest_football_data=max((match.date for match in all_matches), default=None).isoformat() if all_matches else None,
-        football_keys=football_keys, fallback_keys=fallback_keys,
-    )
-    preregistration.write(WEB_DATA_DIR)
-    prices_dir = Path("prices-private")
-    forward_proposals.write(prices_dir if prices_dir.exists() else None, PICKS_DIR, WEB_DATA_DIR)
-    forward_validation.write(prices_dir if prices_dir.exists() else Path("nonexistent-prices"), PICKS_DIR, WEB_DATA_DIR)
     write_json(WEB_DATA_DIR / "markets.json", ranking.market_catalogue())
-    print(
-        f"best bets record: {best_bets['cumulative']['landed']} of "
-        f"{best_bets['cumulative']['settled']} landed"
-    )
 
-    ranking_bt = None
     if args.skip_backtest and args.skip_picker_backtest and MODEL_JSON.exists():
         existing_model = json.loads(MODEL_JSON.read_text(encoding="utf-8"))
         ranking_bt = existing_model.get("ranking_backtest")
@@ -521,51 +452,6 @@ def main(argv=None) -> int:
                 f"pred={row['mean_probability'] * 100:5.1f}% hit={row['hit_rate'] * 100:5.1f}%"
             )
 
-    if not settle_only:
-        upcoming = [
-            fixture
-            for fixture in fixtures
-            if fixture.div in divisions_set and today <= fixture.date <= today + dt.timedelta(days=UPCOMING_DAYS)
-        ]
-        by_div: dict[str, list] = defaultdict(list)
-        for fixture in upcoming:
-            by_div[fixture.div].append(fixture)
-
-        predictors = build_predictors(by_division, primary_round, half_life, k, decisions)
-        for code, items in by_div.items():
-            teams_path = TEAMS_DIR / f"{code}.json"
-            if not teams_path.exists():
-                continue
-            teams_document = json.loads(teams_path.read_text(encoding="utf-8"))
-            built = ranking.build_ranking(predictors, items, primary_round, {**market_calibration, "__bands__": market_bands})
-            best: dict[tuple[str, str], dict] = {}
-            for row in ranking.rank_rows(built["rows"]):
-                best.setdefault((row["h"], row["a"]), row)
-            teams_document["upcoming"] = [
-                {
-                    "date": fixture.date.isoformat(),
-                    "time": fixture.time,
-                    "home": fixture.home,
-                    "away": fixture.away,
-                    "best": best.get((fixture.home, fixture.away)),
-                }
-                for fixture in sorted(items, key=lambda item: (item.date, item.home))
-            ]
-            write_json(teams_path, teams_document)
-
-    totals = {
-        "rounds": len(index["rounds"]),
-        "picks": sum(row["picks"] for row in index["rounds"]),
-        "hits": sum(row["hits"] for row in index["rounds"]),
-        "settled": sum(row["settled_count"] for row in index["rounds"]),
-    }
-    totals["hit_rate"] = round(totals["hits"] / totals["settled"], 4) if totals["settled"] else None
-    payload = {"calibration": calibration, "rounds": index["rounds"], "totals": totals}
-    if ranking_bt is not None:
-        payload["ranking_backtest"] = ranking_bt
-    write_json(RECORD_JSON, payload)
-
-    print(f"rounds published: {totals['rounds']}, picks: {totals['picks']}, settled: {totals['settled']}, hits: {totals['hits']}")
     if round_alerts:
         for message in round_alerts:
             print(f"ALERT: {message}")

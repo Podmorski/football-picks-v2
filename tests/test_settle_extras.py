@@ -63,16 +63,7 @@ def test_publish_full_does_not_touch_main(tmp_path: Path) -> None:
     assert not (tmp_path / "picks" / "2026-11-21.json").exists()
 
 
-def test_historical_fixtures_excludes_extras() -> None:
-    class Match:
-        date = dt.date(2026, 11, 14)
-        time = "15:00"
-        odds: dict = {}
-
-        def __init__(self, home: str) -> None:
-            self.home = home
-            self.away = "X"
-
-    by_division = {"E0": [Match("A")], "BRA": [Match("B")]}
-    fixtures = run_model.historical_fixtures(by_division, dt.date(2026, 11, 14), {"E0"})
-    assert [fixture.div for fixture in fixtures] == ["E0"]
+def test_publish_full_writes_picks_only_when_web_is_none(tmp_path: Path) -> None:
+    ranking.publish_full(document(), tmp_path / "picks", None)
+    assert (tmp_path / "picks" / "2026-11-21.full.json").exists()
+    assert not (tmp_path / "web").exists()

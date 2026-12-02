@@ -131,11 +131,10 @@ def test_logout_clears_cookie_and_login_hides_app_chrome() -> None:
     assert "clearedSessionCookieOptions" in route
     assert "', ''" in route or "SESSION_COOKIE,\n    ''" in route
     assert "303" in route and "'/login/'" in route
-    header = read("web/components/SiteHeader.tsx")
-    footer = read("web/components/SiteFooter.tsx")
-    assert "pathname === '/login'" in header and "return null" in header
-    assert "pathname === '/login'" in footer and "return null" in footer
-    assert 'action="/api/logout/"' in header and 'method="post"' in header
+    frame = read("web/components/AppFrame.tsx")
+    shell = read("web/components/DashboardShell.tsx")
+    assert "pathname === '/login'" in frame and "return <main" in frame
+    assert 'action="/api/logout/"' in shell and 'method="post"' in shell
 
 
 def test_splash_copy_and_server_mode_boundary() -> None:

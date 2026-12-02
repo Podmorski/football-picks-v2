@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Activity, CalendarDays, LineChart, ListChecks, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
 
-import { RoundNavProvider, RoundNavigator } from '@/components/dashboard/roundNav';
 import ThemeToggle from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -76,14 +75,13 @@ function Navigation({ pathname, collapsed = false, onNavigate }: { pathname: str
   );
 }
 
-export default function DashboardShell({ children, roundLabel }: { children: React.ReactNode; roundLabel: string }) {
+export default function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <RoundNavProvider>
-      <div className="flex min-h-screen bg-muted/20">
+    <div className="flex min-h-screen bg-muted/20">
       <aside className={cn('sticky top-0 hidden h-screen shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex', collapsed ? 'w-[3rem]' : 'w-64')}>
         <div className={cn('flex h-12 items-center gap-2 border-b border-sidebar-border p-2', collapsed && 'justify-center')}>
           <Link href="/" className="flex items-center gap-2 rounded-md p-1.5 focus-visible:ring-2 focus-visible:ring-sidebar-ring" title="Football Picks">
@@ -119,7 +117,6 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-base font-medium">{pageTitle(pathname)}</h1>
           </div>
-          <RoundNavigator />
           <ThemeToggle />
         </header>
         <main className="min-w-0 flex-1">
@@ -127,6 +124,5 @@ export default function DashboardShell({ children, roundLabel }: { children: Rea
         </main>
       </div>
     </div>
-    </RoundNavProvider>
   );
 }

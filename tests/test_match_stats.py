@@ -10,18 +10,15 @@ def read(rel: str) -> str:
     return (ROOT / rel).read_text(encoding="utf-8")
 
 
-def test_best_bets_and_explore_use_the_shared_component_only_when_open() -> None:
-    for rel in ("web/components/VettedList.tsx", "web/components/Picker.tsx"):
-        source = read(rel)
-        assert "import MatchStats from '@/components/MatchStats'" in source
-        assert source.count("<MatchStats") == 1
-        assert "date={activeDate}" in source
-        assert "div={row.d}" in source
-        assert "home={row.h}" in source
-        assert "away={row.a}" in source
-        open_index = source.index("open ?")
-        component_index = source.index("<MatchStats")
-        assert component_index > open_index
+def test_daily_page_embeds_match_stats_inside_the_why_disclosure() -> None:
+    source = read("web/app/page.tsx")
+    assert "import MatchStats from '@/components/MatchStats'" in source
+    assert source.count("<MatchStats") == 1
+    assert "date={date}" in source
+    assert "div={pick.d}" in source
+    assert "home={pick.h}" in source
+    assert "away={pick.a}" in source
+    assert "Why this pick" in source
 
 
 def test_states_are_independent_and_exact() -> None:
@@ -77,7 +74,7 @@ def test_component_is_neutral_and_does_not_filter_or_expose_correct_score() -> N
 
 
 def test_types_cover_the_sidecar_contract() -> None:
-    types = read("web/lib/types.ts")
+    types = read("web/lib/descriptive.ts")
     for needle in (
         "DescriptiveWindow", "DescriptiveTeam", "DescriptiveH2H",
         "DescriptiveFixture", "DescriptiveFile", "schema_version", "cutoff_date",

@@ -9,7 +9,6 @@ from pipeline.run import existing_upcoming
 from pipeline.run_model import (
     log_settlement,
     parse_args,
-    rebuild_round_reports,
     settle_round_files,
     settlement_due_date,
     settlement_eligible,
@@ -81,15 +80,6 @@ def test_repeated_settlement_is_idempotent_and_preserves_predictions_and_compani
     assert first["pending"] == 0
     assert model_fields(picks / "2026-11-21.json") == main_before
     assert model_fields(picks / "2026-11-21.full.json") == full_before
-
-    index, best = rebuild_round_reports(picks, web)
-    assert index["rounds"][0]["settled_count"] == 2
-    assert index["rounds"][0]["hits"] == 1
-    assert (web / "rounds" / "index.json").exists()
-    assert not (web / "index.json").exists()
-    assert best["cumulative"]["passing"] == 1
-    assert best["cumulative"]["settled"] == 1
-    assert best["cumulative"]["landed"] == 1
 
     main_bytes = (picks / "2026-11-21.json").read_bytes()
     full_bytes = (picks / "2026-11-21.full.json").read_bytes()
@@ -163,12 +153,3 @@ def test_data_refresh_preserves_upcoming_predictions_for_settle_only(tmp_path: P
     path = tmp_path / "E0.json"
     path.write_text('{"upcoming":[{"date":"2026-11-22"}]}', encoding="utf-8")
     assert existing_upcoming(path) == [{"date": "2026-11-22"}]
-    source = (ROOT / "pipeline" / "run.py").read_text(encoding="utf-8")
-    assert source.count('"upcoming": existing_upcoming(') == 2
-
-
-def test_real_round_is_never_rebuilt_as_an_example() -> None:
-    source = (ROOT / "pipeline" / "run_model.py").read_text(encoding="utf-8")
-    assert 'published_example.get("kind", "round") == "round"' in source
-    assert "using the already published round without rebuilding" in source
-    assert "if not settle_only:" in source

@@ -1,6 +1,6 @@
 """Frozen constants for the isolated pick / ticket / bank / learning engine.
 
-Nothing in this package reads Mozzart prices, the web app or the forward
+Nothing in this package reads bookmaker prices, the web app or the forward
 reconstruction records.  These values are the whole behavioural contract: the
 selection checks are never relaxed, so every threshold lives here once.
 """

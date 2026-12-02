@@ -1,13 +1,10 @@
-"""Mozzart market catalogue that can be settled from half-time and full-time scores.
+"""Market catalogue that can be settled from half-time and full-time scores.
 
 Every market is a predicate over ``(fthg, ftag, hthg, htag)``, so the same rule
 settles a real result and prices one cell of the model's half-score grid. Families
-and codes follow Mozzart's own sections (see pipeline/mozzart_markets.yaml, which is
-generated from this module) and the Soccer Bet catalogue it shares codes with.
-
-Markets that need events we do not have (first goal, cards, corners, shots, player
-goals, 15/30-minute windows, qualification) are listed in NOT_SETTLABLE with the
-reason; they are never invented.
+and codes follow the source catalogue. Markets that need events we do not have
+(first goal, cards, corners, shots, player goals, 15/30-minute windows,
+qualification) are listed in NOT_SETTLABLE with the reason; they are never invented.
 """
 from __future__ import annotations
 
@@ -42,7 +39,7 @@ class Market:
     id: str
     family: str
     code: str
-    mozzart_label: str
+    catalogue_label: str
     plain: str
     group: str
     settle: Predicate
@@ -60,13 +57,13 @@ GROUPS = (
     "Combos",
 )
 
-# Families Mozzart publishes that cannot be settled from (HT, FT) scores.
+# Families the source publishes that cannot be settled from (HT, FT) scores.
 NOT_SETTLABLE = (
     ("Daje prvi gol", "needs the identity of the first scorer — not derivable from goals per half"),
     ("Daje prvi gol - Kraj", "first goal combined with the result; the first-goal half is not the same as the score at half-time"),
     ("Prvi gol na meču - *", "how the first goal was scored (header, penalty, free kick, own goal)"),
     ("Prvi događaj na meču - *", "first event (corner, foul, offside, throw-in) needs event data"),
-    ("Mozzart šansa", "proprietary combined offer with an unpublished formula"),
+    ("Provider combined offer", "proprietary combined offer with an unpublished formula"),
     ("Broj golova <player>", "player-level goals"),
     ("<player> daje gol i <team> pobeđuje", "player-level goals"),
     ("Broj žutih kartona / kornera / šuteva", "cards, corners and shots per team or match"),
@@ -315,9 +312,9 @@ def probabilities(joint) -> "object":
 
 
 def catalogue_yaml() -> str:
-    """Render pipeline/mozzart_markets.yaml from this registry (single source of truth)."""
+    """Render the market registry as a YAML catalogue (single source of truth)."""
     lines = [
-        "# Mozzart market catalogue for football-picks-v2.",
+        "# Market catalogue for football-picks-v2.",
         "# Generated from pipeline/markets.py — edit the module, not this file.",
         "# Every entry is settled from (HT, FT) goals only; `settle` is the rule in words.",
         "#",
@@ -330,7 +327,7 @@ def catalogue_yaml() -> str:
                 f"  - id: {market.id}",
                 f"    family: {market.family}",
                 f"    code: \"{market.code}\"",
-                f"    mozzart_label: \"{market.mozzart_label}\"",
+                f"    catalogue_label: \"{market.catalogue_label}\"",
                 f"    plain: \"{market.plain}\"",
                 f"    group: \"{market.group}\"",
                 f"    needs_ht: {str(market.needs_ht).lower()}",

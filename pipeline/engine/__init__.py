@@ -1,1 +1,1 @@
-"""Isolated pick / ticket / bank / learning engine (no Mozzart prices)."""
+"""Isolated pick / ticket / bank / learning engine (no bookmaker prices)."""

@@ -4,17 +4,6 @@
 # raw downloads are never committed (public repo)
 data/raw/
 
-# Mozzart prices are private: never commit them or the private checkout
-web/public/data/mozzart-prices.json
-web/public/data/mozzart-record.json
-web/public/data/mozzart-vetted-record.json
-web/public/data/mozzart-status.json
-web/public/data/proposed-tickets-private.json
-web/public/data/daily-best-private.json
-web/public/data/v3-preview-private.json
-prices/
-prices-private/
-
 # python
 .venv/
 venv/

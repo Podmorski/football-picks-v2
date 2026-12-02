@@ -313,7 +313,7 @@ def market_catalogue() -> dict:
             {
                 "id": market.id,
                 "code": market.code,
-                "mozzart": market.mozzart_label,
+                "catalogue_code": market.catalogue_label,
                 "plain": market.plain,
                 "group": market.group,
                 "family": market.family,
@@ -382,21 +382,23 @@ def decode(document: dict) -> dict:
     return decoded
 
 
-def publish(document: dict, picks_dir: Path, web_dir: Path, fields: list[str] | None = None) -> None:
+def publish(document: dict, picks_dir: Path, web_dir: Path | None, fields: list[str] | None = None) -> None:
     picks_dir.mkdir(parents=True, exist_ok=True)
-    web_dir.mkdir(parents=True, exist_ok=True)
     text = json.dumps(encode(document, fields), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
     (picks_dir / f"{document['date']}.json").write_text(text, encoding="utf-8")
-    (web_dir / f"{document['date']}.json").write_text(text, encoding="utf-8")
+    if web_dir is not None:
+        web_dir.mkdir(parents=True, exist_ok=True)
+        (web_dir / f"{document['date']}.json").write_text(text, encoding="utf-8")
 
 
-def publish_full(document: dict, picks_dir: Path, web_dir: Path, fields: list[str] | None = None) -> None:
+def publish_full(document: dict, picks_dir: Path, web_dir: Path | None, fields: list[str] | None = None) -> None:
     """Write the all-market companion without touching the published main file."""
     picks_dir.mkdir(parents=True, exist_ok=True)
-    web_dir.mkdir(parents=True, exist_ok=True)
     text = json.dumps(encode(document, fields), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
     (picks_dir / f"{document['date']}.full.json").write_text(text, encoding="utf-8")
-    (web_dir / f"{document['date']}.full.json").write_text(text, encoding="utf-8")
+    if web_dir is not None:
+        web_dir.mkdir(parents=True, exist_ok=True)
+        (web_dir / f"{document['date']}.full.json").write_text(text, encoding="utf-8")
 
 
 def load(path: Path) -> dict:
