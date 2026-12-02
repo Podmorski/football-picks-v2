@@ -1,0 +1,44 @@
+{
+ "bank": {
+  "bankroll": 997.7312,
+  "drawdown": 0.002683,
+  "peak": 1000.4152,
+  "unresolved": 0.0
+ },
+ "engine": "engine-v1",
+ "learning": {
+  "cutoff": "2026-11-30",
+  "version": "engine-learning-v1"
+ },
+ "rounds": [
+  {
+   "bankroll_after": 1000.4152,
+   "date": "2026-11-28",
+   "decision": true,
+   "fixtures": 99,
+   "label": "replayed",
+   "net": 0.4152,
+   "picks": 20,
+   "returned": 20.4152,
+   "settled_fixtures": 99,
+   "staked": 20.0,
+   "state": "settled",
+   "tickets": 3
+  },
+  {
+   "bankroll_after": 997.7312,
+   "date": "2026-11-29",
+   "decision": true,
+   "fixtures": 51,
+   "label": "replayed",
+   "net": -2.6839,
+   "picks": 20,
+   "returned": 17.3161,
+   "settled_fixtures": 51,
+   "staked": 20.0,
+   "state": "settled",
+   "tickets": 3
+  }
+ ],
+ "start_date": "2026-11-28"
+}

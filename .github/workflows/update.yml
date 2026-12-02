@@ -92,6 +92,9 @@ jobs:
         if: steps.mode.outputs.settle_only == 'true'
         run: python -m pipeline.run_model --settle-only --skip-backtest --skip-picker-backtest
 
+      - name: Engine: freeze, settle, bank, learn
+        run: python -m pipeline.engine.run
+
       - name: Checkout private prices repo
         uses: actions/checkout@v4
         with:

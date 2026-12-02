@@ -1,0 +1,510 @@
+"""Freeze round decisions, settle them, and maintain the engine ledger.
+
+Usage::
+
+    python -m pipeline.engine.run [--replay 2026-11-28,2026-11-29] \\
+        [--today YYYY-MM-DD]
+
+Kick-off ``HH:MM`` values are treated as UTC.  A live decision may only be
+frozen before ``earliest kickoff - 60 minutes``; otherwise it is logged as a
+missed freeze and no file is created.  Written decisions are never overwritten.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from .. import ranking
+from ..config import ROOT_DIR
+from ..settlement import TERMINAL_STATUSES
+from . import bank, config, learning, replay, selection, tickets
+
+ENGINE_VERSION = "engine-v1"
+START_DATE = "2026-11-28"
+REPLAY_DATES = ("2026-11-28", "2026-11-29")
+
+
+def _decision_path(engine_dir: Path, round_date: str) -> Path:
+    return engine_dir / "rounds" / f"{round_date}.json"
+
+
+def load_round_documents(picks_dir: Path) -> dict[str, dict]:
+    documents = {}
+    for path in sorted(picks_dir.glob("*.json")):
+        if path.name.endswith(".full.json"):
+            continue
+        document = ranking.load(replay.resolve_round_path(picks_dir, path.stem))
+        if document.get("kind") != "round" or not document.get("rows"):
+            continue
+        documents[document["date"]] = document
+    return documents
+
+
+def earliest_kickoff(document: dict) -> datetime | None:
+    kickoffs = [
+        fixture.get("k") for fixture in document.get("fixture_list", []) if fixture.get("k")
+    ]
+    if not kickoffs:
+        return None
+    return datetime.fromisoformat(f"{document['date']}T{min(kickoffs)}:00+00:00")
+
+
+def freeze_deadline(document: dict) -> datetime | None:
+    kickoff = earliest_kickoff(document)
+    return None if kickoff is None else kickoff - timedelta(minutes=60)
+
+
+def can_freeze_live(document: dict, now: datetime) -> tuple[bool, datetime | None]:
+    deadline = freeze_deadline(document)
+    return (deadline is not None and now < deadline, deadline)
+
+
+def effective_statuses(document: dict, today: date, extra_keys=()) -> dict[tuple, str]:
+    """Round statuses plus the engine-only postponed rule (pending -> void)."""
+    round_date = date.fromisoformat(document["date"])
+    rows = document.get("rows", [])
+    statuses: dict[tuple, str] = {}
+    settled_by_division: dict[str, set[tuple]] = defaultdict(set)
+    for row in rows:
+        key = (row.get("d"), row.get("h"), row.get("a"), row.get("m"))
+        status = bank.normalise_status(row.get("st"))
+        statuses[key] = status
+        if status in TERMINAL_STATUSES:
+            settled_by_division[row.get("d")].add(
+                (row.get("d"), row.get("h"), row.get("a")),
+            )
+    for key in extra_keys:
+        statuses.setdefault(tuple(key), "pending")
+
+    day_one = round_date + timedelta(days=1)
+    day_three = round_date + timedelta(days=3)
+    resolved = {}
+    for key, status in statuses.items():
+        if status != "pending":
+            resolved[key] = status
+            continue
+        division, home, away, _market = key
+        another_fixture_settled = any(
+            fixture != (division, home, away)
+            for fixture in settled_by_division.get(division, set())
+        )
+        if today >= day_one and another_fixture_settled:
+            resolved[key] = "void"
+        elif today >= day_three:
+            resolved[key] = "void"
+        else:
+            resolved[key] = "pending"
+    return resolved
+
+
+def decision_keys(decision: dict) -> set[tuple]:
+    keys = set()
+    for pick in decision.get("picks", []):
+        keys.add((pick["d"], pick["h"], pick["a"], pick["m"]))
+    for ticket in decision.get("tickets", []):
+        for leg in ticket.get("legs", []):
+            keys.add((leg["d"], leg["h"], leg["a"], leg["m"]))
+    return keys
+
+
+def round_state(document: dict, now: datetime, today: date | None = None) -> tuple[str, int, int]:
+    if today is None:
+        statuses = {
+            (row.get("d"), row.get("h"), row.get("a"), row.get("m")): bank.normalise_status(row.get("st"))
+            for row in document.get("rows", [])
+        }
+    else:
+        statuses = effective_statuses(document, today)
+    fixtures: dict[tuple, list[str]] = defaultdict(list)
+    for key, status in statuses.items():
+        fixtures[(key[0], key[1], key[2])].append(status)
+    total = len(fixtures)
+    settled = sum(
+        1 for values in fixtures.values()
+        if values and all(status in TERMINAL_STATUSES for status in values)
+    )
+    if total and settled == total:
+        return "settled", total, settled
+    if settled:
+        return "settling", total, settled
+    kickoff = earliest_kickoff(document)
+    if kickoff is not None and now >= kickoff:
+        return "active", total, settled
+    return "frozen", total, settled
+
+
+def _write_if_changed(path: Path, payload: dict) -> bool:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(payload, sort_keys=True, indent=1, ensure_ascii=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+def load_decision(engine_dir: Path, round_date: str) -> dict | None:
+    path = _decision_path(engine_dir, round_date)
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_decision(engine_dir: Path, payload: dict) -> bool:
+    """Write only when absent; a frozen decision is never rewritten."""
+    path = _decision_path(engine_dir, payload["date"])
+    if path.exists():
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, sort_keys=True, indent=1, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return True
+
+
+def freeze_round(
+    round_date: str,
+    document: dict,
+    chosen: dict,
+    learning_state: dict,
+    bank_state: dict,
+    label: str,
+    provenance: dict | None,
+) -> dict:
+    stake_pool = bank.round_stake(
+        bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
+    )
+    built = tickets.build_tickets(chosen["picks"])
+    stakes = {}
+    for ticket in built:
+        stake = 0.0
+        if ticket.get("status") == "available":
+            stake = round(stake_pool * config.SPLITS[ticket["type"]], 2)
+        ticket["stake"] = stake
+        stakes[ticket["type"]] = stake
+    staked = round(sum(stakes.values()), 4)
+
+    drawdown = bank.drawdown_of(bank_state["bankroll"], bank_state["peak"])
+    payload = {
+        "engine": ENGINE_VERSION,
+        "date": round_date,
+        "label": label,
+        "round_label": document.get("label"),
+        "learning": {
+            "version": learning_state["version"],
+            "cutoff": learning_state["cutoff"],
+            "rows": learning_state["rows"],
+        },
+        "bank_before": {
+            "bankroll": round(float(bank_state["bankroll"]), 4),
+            "peak": round(float(bank_state["peak"]), 4),
+            "unresolved": round(float(bank_state["unresolved"]), 4),
+            "drawdown": round(drawdown, 6),
+            "stake_fraction": round(bank.fraction_for_drawdown(drawdown), 6),
+            "stake_pool": round(stake_pool, 4),
+        },
+        "selection": {
+            "candidates": chosen["candidates"],
+            "passing": chosen["passing"],
+            "skipped_ht": chosen["skipped_ht"],
+            "skipped_invalid_pc": chosen["skipped_invalid_pc"],
+            "rejections": chosen["rejections"],
+            "skip_counts": chosen["skip_counts"],
+            "skips": chosen["skips"],
+            "tier_counts": chosen["tier_counts"],
+            "ht_divisions": chosen["ht_divisions"],
+        },
+        "picks": chosen["picks"],
+        "tickets": built,
+        "stakes": stakes,
+        "staked": staked,
+    }
+    if provenance is not None:
+        payload["provenance"] = provenance
+    return payload
+
+
+def settle_decision(
+    bank_state: dict,
+    decision: dict,
+    document: dict,
+    today: date,
+    now: datetime,
+) -> tuple[dict, dict, dict]:
+    keys = decision_keys(decision)
+    statuses = effective_statuses(document, today, keys)
+    record, new_state = bank.settle_frozen_round(
+        bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
+        decision["date"], decision.get("tickets", []), statuses, decision.get("label", "live"),
+    )
+
+    pick_statuses = []
+    for pick in decision.get("picks", []):
+        key = (pick["d"], pick["h"], pick["a"], pick["m"])
+        pick_statuses.append(statuses.get(key, "pending"))
+    counts = Counter(pick_statuses)
+    singles_return = 0.0
+    for pick, status in zip(decision.get("picks", []), pick_statuses):
+        if status == "landed":
+            singles_return += float(pick["est_price"])
+        elif status == "void":
+            singles_return += 1.0
+    pick_record = {
+        "landed": counts.get("landed", 0),
+        "lost": counts.get("lost", 0),
+        "void": counts.get("void", 0),
+        "pending": counts.get("pending", 0),
+        "expected": round(sum(float(pick["pc"]) for pick in decision.get("picks", [])), 6),
+        "singles_return": round(singles_return, 6),
+    }
+
+    state_name, fixtures, settled_fixtures = round_state(document, now, today)
+    round_record = {
+        "date": decision["date"],
+        "label": decision.get("label", "live"),
+        "state": state_name,
+        "fixtures": fixtures,
+        "settled_fixtures": settled_fixtures,
+        "terminal": record["terminal"],
+        "drawdown_before": record["drawdown_before"],
+        "drawdown_after": record["drawdown_after"],
+        "stake_fraction": record["stake_fraction"],
+        "stake_pool": record["stake_pool"],
+        "ticket_stakes": record["ticket_stakes"],
+        "staked": record["staked"],
+        "returned": record["returned"],
+        "net": record["net"],
+        "exposure": record["exposure"],
+        "bankroll_before": record["bankroll_before"],
+        "bankroll_after": record["bankroll_after"],
+        "peak_after": record["peak_after"],
+        "unresolved_before": record["unresolved_before"],
+        "unresolved_after": record["unresolved_after"],
+        "tickets": record["ticket_outcomes"],
+        "picks": pick_record,
+    }
+    return record, new_state, round_record
+
+
+def run_engine(
+    replay_dates: list[str] | None = None,
+    today: str | date | None = None,
+    now: datetime | None = None,
+    picks_dir: Path | None = None,
+    form_dir: Path | None = None,
+    engine_dir: Path | None = None,
+    provenance_checker=None,
+) -> dict:
+    picks_dir = Path(picks_dir or ROOT_DIR / "picks")
+    form_dir = Path(form_dir or ROOT_DIR / "web" / "public" / "data" / "descriptive")
+    engine_dir = Path(engine_dir or ROOT_DIR / "web" / "public" / "data" / "engine")
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    if isinstance(today, date):
+        today_date = today
+    elif today:
+        today_date = date.fromisoformat(today)
+    else:
+        today_date = now.date()
+
+    replay_list = list(replay_dates or [])
+    provenance_records: dict[str, dict] = {}
+    if replay_list:
+        invalid = sorted(set(replay_list) - set(REPLAY_DATES))
+        if invalid:
+            raise SystemExit(f"replay is restricted to {REPLAY_DATES}; refused {invalid}")
+        checker = provenance_checker or replay.check_provenance
+        for round_date in replay_list:
+            path = replay.resolve_round_path(picks_dir, round_date)
+            provenance_records[round_date] = checker(round_date, path)
+
+    documents = load_round_documents(picks_dir)
+    learning_docs = [documents[round_date] for round_date in sorted(documents)]
+    pool = selection.market_pool()
+    eligible = sorted(round_date for round_date in documents if round_date >= START_DATE)
+
+    bank_state = {
+        "bankroll": config.INITIAL_BANKROLL,
+        "peak": config.INITIAL_BANKROLL,
+        "unresolved": 0.0,
+    }
+    ledger_rounds = []
+    decisions: dict[str, dict] = {}
+    round_states: dict[str, str] = {}
+
+    for round_date in eligible:
+        document = documents[round_date]
+        decision = load_decision(engine_dir, round_date)
+        if decision is None:
+            if replay_list:
+                if round_date not in replay_list:
+                    round_states[round_date] = "unfrozen"
+                    continue
+                label = "replayed"
+            else:
+                allowed, deadline = can_freeze_live(document, now)
+                if not allowed:
+                    print(f"{round_date}: missed freeze (deadline {deadline.isoformat() if deadline else 'no kickoff'})")
+                    round_states[round_date] = "missed"
+                    continue
+                label = "live"
+
+            sidecar_path = form_dir / f"{round_date}.json"
+            sidecar = json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else None
+            ht_divisions = selection.ht_divisions_from_form(sidecar)
+            learning_state = learning.build_state(round_date, learning_docs, pool)
+            chosen = selection.select(document, sidecar, learning_state, ht_divisions)
+            decision = freeze_round(
+                round_date, document, chosen, learning_state, bank_state, label,
+                provenance_records.get(round_date),
+            )
+            write_decision(engine_dir, decision)
+            print(
+                f"{round_date}: frozen {label}: {len(chosen['picks'])} picks, "
+                f"staked {decision['staked']:.2f}",
+            )
+
+        decisions[round_date] = decision
+        _record, bank_state, round_record = settle_decision(
+            bank_state, decision, document, today_date, now,
+        )
+        ledger_rounds.append(round_record)
+        round_states[round_date] = round_record["state"]
+        print(
+            f"{round_date}: {round_record['state']} "
+            f"staked {round_record['staked']:.2f} "
+            f"bank {round_record['bankroll_before']:.2f} -> {round_record['bankroll_after']:.2f}",
+        )
+
+    drawdown = bank.drawdown_of(bank_state["bankroll"], bank_state["peak"])
+    ledger = {
+        "engine": ENGINE_VERSION,
+        "start_date": START_DATE,
+        "initial_bankroll": config.INITIAL_BANKROLL,
+        "bank": {
+            "bankroll": round(float(bank_state["bankroll"]), 4),
+            "peak": round(float(bank_state["peak"]), 4),
+            "unresolved": round(float(bank_state["unresolved"]), 4),
+            "drawdown": round(drawdown, 6),
+        },
+        "bank_series": [
+            {
+                "date": record["date"],
+                "label": record["label"],
+                "bankroll": record["bankroll_after"],
+                "peak": record["peak_after"],
+                "unresolved": record["unresolved_after"],
+                "drawdown": record["drawdown_after"],
+            }
+            for record in ledger_rounds
+        ],
+        "rounds": ledger_rounds,
+    }
+
+    unfrozen = [round_date for round_date in eligible if round_date not in decisions]
+    if unfrozen:
+        next_target = unfrozen[0]
+    elif eligible:
+        next_target = (date.fromisoformat(eligible[-1]) + timedelta(days=1)).isoformat()
+    else:
+        next_target = today_date.isoformat()
+    learning_payload = {
+        "engine": ENGINE_VERSION,
+        "next_target": next_target,
+        **learning.build_state(next_target, learning_docs, pool),
+    }
+
+    index_rounds = []
+    records_by_date = {record["date"]: record for record in ledger_rounds}
+    for round_date in eligible:
+        document = documents[round_date]
+        state_name, fixtures, settled_fixtures = round_state(document, now, today_date)
+        decision = decisions.get(round_date)
+        record = records_by_date.get(round_date)
+        if decision is None:
+            index_rounds.append({
+                "date": round_date,
+                "label": None,
+                "state": round_states.get(round_date, "unfrozen"),
+                "decision": False,
+                "fixtures": fixtures,
+                "settled_fixtures": settled_fixtures,
+                "picks": None,
+                "tickets": None,
+                "staked": None,
+                "returned": None,
+                "net": None,
+                "bankroll_after": None,
+            })
+            continue
+        available_tickets = sum(
+            1 for ticket in decision.get("tickets", []) if ticket.get("status") == "available"
+        )
+        index_rounds.append({
+            "date": round_date,
+            "label": decision.get("label"),
+            "state": state_name,
+            "decision": True,
+            "fixtures": fixtures,
+            "settled_fixtures": settled_fixtures,
+            "picks": len(decision.get("picks", [])),
+            "tickets": available_tickets,
+            "staked": record["staked"] if record else None,
+            "returned": record["returned"] if record else None,
+            "net": record["net"] if record else None,
+            "bankroll_after": record["bankroll_after"] if record else None,
+        })
+
+    index_payload = {
+        "engine": ENGINE_VERSION,
+        "start_date": START_DATE,
+        "bank": ledger["bank"],
+        "learning": {
+            "version": learning_payload["version"],
+            "cutoff": learning_payload["cutoff"],
+        },
+        "rounds": index_rounds,
+    }
+
+    _write_if_changed(engine_dir / "ledger.json", ledger)
+    _write_if_changed(engine_dir / "learning.json", learning_payload)
+    _write_if_changed(engine_dir / "index.json", index_payload)
+
+    return {"ledger": ledger, "learning": learning_payload, "index": index_payload}
+
+
+def _parse_now(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    parsed = datetime.fromisoformat(value)
+    return parsed if parsed.tzinfo is not None else parsed.replace(tzinfo=timezone.utc)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Freeze, settle, bank and learn for the engine.")
+    parser.add_argument("--replay", help="comma-separated replay dates (only 2026-11-28,2026-11-29)")
+    parser.add_argument("--today", help="YYYY-MM-DD used by the postponed rule")
+    parser.add_argument("--now", help="ISO datetime used by the live-freeze deadline (testing)")
+    parser.add_argument("--picks-dir", default=str(ROOT_DIR / "picks"))
+    parser.add_argument("--form-dir", default=str(ROOT_DIR / "web" / "public" / "data" / "descriptive"))
+    parser.add_argument("--engine-dir", default=str(ROOT_DIR / "web" / "public" / "data" / "engine"))
+    args = parser.parse_args(argv)
+
+    replay_dates = [value.strip() for value in args.replay.split(",") if value.strip()] if args.replay else None
+    run_engine(
+        replay_dates=replay_dates,
+        today=args.today,
+        now=_parse_now(args.now),
+        picks_dir=Path(args.picks_dir),
+        form_dir=Path(args.form_dir),
+        engine_dir=Path(args.engine_dir),
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
