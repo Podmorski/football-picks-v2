@@ -1027,6 +1027,12 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   the private checkout, then cleaned) confirmed the Rounds proposal records 29 2/3, 28 0/3 and 24 No
   proposal; the Performance funded line hydrates from the same private proposals in priced builds.
 
+- Task 38 release: commit `c922022` (rebased from `7b3992f`); CI run `46862505433` succeeded. Vercel
+  deployment `dpl_5QscTtHWmWxPt2Dp83vysz8Ry5jf` is Ready at `c922022`; the follow-up test/documentation
+  commit serves the same application code through the production alias
+  `https://football-picks-v2.vercel.app`. Production probe: unauthenticated `/rounds/` and
+  `/v3/performance/` → 307 to `/login/?next=...`, `/login/` 200.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate

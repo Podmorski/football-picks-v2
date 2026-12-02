@@ -113,6 +113,8 @@ def test_round_details_use_the_correct_identities_and_pending_evidence() -> None
     assert "Fixtures and HT/FT scores" in view
     assert "Published-pick reconstruction" in view and "Retrospective example" in view
     assert "Forward proposals" in view and "Daily-best frozen picks" in view
+    assert "ticket.status !== 'available'" in view and "No valid construction is available." in view
+    assert "Pending" in view and "Unavailable" in view
     assert "Picks appear after fixtures and a usable frozen snapshot are available." in view
 
 
