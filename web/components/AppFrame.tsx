@@ -14,6 +14,9 @@ export default function AppFrame({ children, roundLabel }: { children: React.Rea
   if (pathname === '/v3' || pathname.startsWith('/v3/')) {
     return <DashboardShell roundLabel={roundLabel}>{children}</DashboardShell>;
   }
+  if (pathname === '/rounds' || pathname.startsWith('/rounds/')) {
+    return <DashboardShell roundLabel={roundLabel}>{children}</DashboardShell>;
+  }
   return (
     <>
       <SiteHeader />

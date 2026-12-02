@@ -83,10 +83,11 @@ def test_rounds_index_has_one_entry_per_date() -> None:
 
 def test_rounds_tally_shares_the_page_selection() -> None:
     source = (ROOT / "web" / "app" / "rounds" / "page.tsx").read_text(encoding="utf-8")
-    assert "roundTally" in source
+    assert "readRoundIndex" in source
     assert "readRankRoundComplete" in source
+    assert "readProposedTicketsPrivate" in source
+    assert "readPublishedReconstructions" in source
     assert "defaultPicks" not in source
-    assert "Results pending" in source
     shared = (ROOT / "web" / "lib" / "vetted.ts").read_text(encoding="utf-8")
     assert "ANY_RULE" in shared
     assert "selectPassing" in shared

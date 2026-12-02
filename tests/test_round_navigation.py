@@ -227,15 +227,17 @@ def test_tickets_select_any_tracked_round_and_keep_the_overall_ledger_separate()
     assert "That round is not in the tracked proposal set" in tickets
     assert "ticketStake(ticket, ledger)" in tickets and "ticketReturn(ticket, activeIndex" in tickets
     assert "date={activeRound.round_date}" in tickets
-    assert "Ledger" in tickets and 'value="flat"' in tickets and 'value="adaptive"' in tickets
+    assert "const LEDGER: LedgerKey = 'adaptive'" in tickets
+    assert 'value="flat"' not in tickets and 'value="adaptive"' not in tickets
+    assert "Flat ledger (research only)" in tickets and "Research and technical details" in tickets
 
 
-def test_performance_primary_view_shows_funded_summary_only() -> None:
+def test_performance_primary_view_shows_proposal_and_funded_records() -> None:
     source = read("web/components/v3/PerformanceOverview.tsx")
     assert "const LEDGER: LedgerKey = 'adaptive'" in source
-    for label in ("Adaptive bankroll", "Daily picks", "Funded round history", "Rounds without funded bets",
-                  "Current bankroll", "Total profit", "Funded ticket record", "Current risk",
-                  "Started with", "How staking changes with losses", "Research and technical details"):
+    for label in ("Adaptive bankroll", "Daily picks", "Proposal round history", "Proposal record",
+                  "Funded ticket record", "Current bankroll", "Total profit", "Current risk",
+                  "Started with", "How staking changes with losses", "Research and technical details", "Data status"):
         assert label in source
     assert "record.mel_staked" in source and "record.terminal" in source
     assert "fundedTicketRows" in source and "fundedLegCountsForRound" in source
@@ -247,8 +249,9 @@ def test_performance_primary_view_shows_funded_summary_only() -> None:
     all_proposals = source.index("All-proposal ticket outcomes")
     ticket_table = source.index("Ticket type")
     assert research < all_proposals < ticket_table
-    assert "['Round', 'Funded ticket record', 'Funded leg record', 'Staked', 'Returned', 'Net', 'Bankroll after']" in source
+    assert "['Round', 'Proposal record', 'Funded ticket record', 'Funded leg record', 'Staked', 'Returned', 'Net', 'Bankroll after']" in source
     assert "['Round', 'Selected', 'Landed', 'Lost', 'Void', 'Pending', 'Staked', 'Net', 'ROI']" in source
+    assert "[...history].reverse()" in source
 
 
 def test_public_ledger_funded_rounds_and_unchanged_totals() -> None:

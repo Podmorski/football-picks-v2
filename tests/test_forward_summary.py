@@ -116,9 +116,8 @@ def test_tickets_use_tracked_proposals_and_never_preview_bankroll() -> None:
 def test_performance_is_compact_forward_overview_with_funded_summary() -> None:
     source = read("web/components/v3/PerformanceOverview.tsx")
     for label in (
-        "Adaptive bankroll", "Daily picks", "Current bankroll", "Total profit", "Funded ticket record",
-        "Current risk", "Funded round history", "Rounds without funded bets", "Research and technical details",
-        "Data is up to date",
+        "Adaptive bankroll", "Daily picks", "Proposal round history", "Proposal record", "Funded ticket record",
+        "Current risk", "Research and technical details", "Data status",
     ):
         assert label in source
     assert "shouldShowFundedChart" in source

@@ -298,8 +298,12 @@ def test_report_rounds_and_preload_contracts() -> None:
     assert "Daily best — forward actual-price record" in report
     assert "Legacy research · STRICT_checks TYPE_RULE cohort" in report
     rounds = read("web/app/rounds/page.tsx")
-    assert "Frozen Daily best" in rounds
-    assert "Legacy 58% cohort" in rounds
+    assert "readRankRoundComplete" in rounds
+    assert "readProposedTicketsPrivate" in rounds
+    assert "readPublishedReconstructions" in rounds
+    rounds_view = read("web/components/v3/RoundsView.tsx")
+    assert "Daily-best frozen picks" in rounds_view
+    assert "Published-pick reconstruction" in rounds_view
     preload = read("web/scripts/fetch-prices.mjs")
     assert "daily-best-private.json" in preload
     assert "required frozen Daily best data missing" in preload

@@ -992,6 +992,41 @@ from half-time and full-time scores. Next goal: show Mozzart's actual price next
   CI/Prices/Update workflows or model/ticket code changed. Do not recreate screenshot workflows,
   capture scripts, artifact paths or local screenshot output.
 
+- Task 38 (2 Dec): complete Rounds history, next-round lifecycle and proposal-versus-funded
+  Performance. "Rounds" is in the shadcn primary navigation (Daily · Markets · Tickets · Rounds ·
+  Performance); the existing `/rounds` route renders inside `DashboardShell` and reuses the round
+  index, data health, daily-best record, proposal record, published reconstructions and (priced builds)
+  private proposals. No new performance database was created. `web/lib/v3/roundLifecycle.ts`
+  classifies rounds as Example/retrospective, Partially settled/source pending, Completed, Settling,
+  Active, recommendations/proposals frozen, published-awaiting-snapshot, fixtures-found-awaiting-
+  publication, or awaiting-fixtures from index/data-health/proposal/daily evidence only. The next-round
+  card never invents fixtures or picks: on 2 Dec the next scheduled round is Saturday 5 Dec and shows
+  "Awaiting fixtures" with the weekend publishing schedule.
+  The Rounds table lists every indexed round newest first (14, 21, 22, 24, 28 and 29 Nov) with state,
+  fixtures with results / total, daily-pick record, proposal/ticket record, Adaptive staked/net and a
+  details action. Current states: 29, 24 and 22 Completed; 28 and 21 Partially settled/source pending
+  (28: 1 fixture/178 rows; 21: 2 fixtures/356 rows, not losses); 14 Example/retrospective. Fixture
+  results: 14 48/48, 21 120/122, 22 44/44, 24 31/31, 28 98/99, 29 51/51. Details show fixtures and
+  HT/FT scores, source-pending samples and retry, Daily-best outcomes, published-pick reconstructions
+  (21/22 and the 14 example), forward proposal tickets/legs/allocations/outcomes and Adaptive
+  staked/returned/net where applicable. Dataset lanes are explicit: forward frozen proposals +
+  Daily-best picks (24/28/29), published-pick reconstruction (21/22), retrospective example (14). In an
+  unpriced build private proposal detail falls back to the public aggregate note.
+  Performance shows a Proposal record card (`2/6 landed`) with `Funded: 2/2 landed · 1 funded round`
+  beneath it, and a Proposal round history containing every tracked proposal round (24, 28, 29),
+  including zero-stake and unavailable rounds. 24 Nov shows No proposal with its unavailable reason;
+  28 Nov shows 0/3 landed and zero Adaptive stake (unsupported same-fixture dependence); 29 Nov shows
+  2/3 landed, 2/2 funded, 20.00 staked and 41.55 returned. Proposal and funded columns stay separate.
+  The large missing-results panel is replaced by one small Data status disclosure linking to Rounds.
+  Tickets is Adaptive-only in the primary view; Flat remains in Research and technical details. This
+  supersedes Task 36's funded-only Performance history and Tickets ledger switch; funded calculations
+  remain stake > 0 only and bankroll/ROI values are unchanged. `readMarkets`,
+  `readPublishedReconstructions` and `readProposedTicketsPrivate` are build-time helpers; private files
+  stay gitignored. No recommendation, proposal construction, bankroll, settlement or auth logic
+  changed. Validation: 513 pytest tests, clean TypeScript, 57-route build. A local priced build (using
+  the private checkout, then cleaned) confirmed the Rounds proposal records 29 2/3, 28 0/3 and 24 No
+  proposal; the Performance funded line hydrates from the same private proposals in priced builds.
+
 ## Open items
 
 - **Ranked audit complete; realised profitability remains mostly unmeasured**: Task 14's aggregate

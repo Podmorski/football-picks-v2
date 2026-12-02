@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { BestBetsRecordFile, DailyBestPrivateFile, DailyBestRecordFile, DataHealthFile, ForwardProposalsFile, ForwardValidationFile, LeagueFile, LeagueIndex, ModelFile, MozzartStatusFile, MozzartVettedRecordFile, PreregistrationFile, ProposalRecordFile, RankRow, RecordFile, RoundDocument, RoundIndexRow, TypeBacktestFile, ValueRecordFile } from './types';
+import type { BestBetsRecordFile, DailyBestPrivateFile, DailyBestRecordFile, DataHealthFile, ForwardProposalsFile, ForwardValidationFile, LeagueFile, LeagueIndex, MarketMeta, ModelFile, MozzartStatusFile, MozzartVettedRecordFile, PreregistrationFile, PrivateProposalsFile, ProposalRecordFile, PublishedReconstructionFile, RankRow, RecordFile, RoundDocument, RoundIndexRow, TypeBacktestFile, ValueRecordFile } from './types';
 
 // The pipeline writes here; Next serves the same files statically. Reads happen at build time.
 const DATA_DIR = path.join(process.cwd(), 'public', 'data');
@@ -144,4 +144,24 @@ export function readForwardValidation(): ForwardValidationFile | null {
 export function readProposalRecord(): ProposalRecordFile | null {
   const file = path.join(DATA_DIR, 'proposed-tickets-record.json');
   return fs.existsSync(file) ? readJson<ProposalRecordFile>('proposed-tickets-record.json') : null;
+}
+
+// Build-time only. Present only in priced builds; gitignored and never public.
+export function readProposedTicketsPrivate(): PrivateProposalsFile | null {
+  const file = path.join(DATA_DIR, 'proposed-tickets-private.json');
+  return fs.existsSync(file) ? readJson<PrivateProposalsFile>('proposed-tickets-private.json') : null;
+}
+
+export function readPublishedReconstructions(): PublishedReconstructionFile | null {
+  const file = path.join(DATA_DIR, 'published-reconstructions.json');
+  return fs.existsSync(file) ? readJson<PublishedReconstructionFile>('published-reconstructions.json') : null;
+}
+
+export function readMarkets(): Record<string, MarketMeta> {
+  const file = path.join(DATA_DIR, 'markets.json');
+  if (!fs.existsSync(file)) return {};
+  const payload = readJson<{ markets: MarketMeta[] }>('markets.json');
+  const markets: Record<string, MarketMeta> = {};
+  for (const market of payload.markets ?? []) markets[market.id] = market;
+  return markets;
 }

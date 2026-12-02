@@ -1,94 +1,111 @@
-import Link from 'next/link';
+import RoundsView, { type RoundFixtureView, type RoundView } from '@/components/v3/RoundsView';
+import {
+  readDailyBestRecord, readDataHealth, readMarkets, readProposedTicketsPrivate, readProposalRecord,
+  readPublishedReconstructions, readRankRoundComplete, readRoundIndex,
+} from '@/lib/data';
+import { ticketCounts, ticketRows } from '@/lib/v3/forward';
+import { classifyRound, nextRoundStatus, type RoundEvidence } from '@/lib/v3/roundLifecycle';
+import { buildOutcomeIndex } from '@/lib/v3/results';
+import type { DataHealthRound, RankRow } from '@/lib/types';
 
-import { readDailyBestPrivate, readRankRoundComplete, readRoundIndex } from '@/lib/data';
-import { roundTally } from '@/lib/vetted';
+function buildFixtures(rows: RankRow[], health: DataHealthRound | null): RoundFixtureView[] {
+  const map = new Map<string, RoundFixtureView>();
+  for (const row of rows) {
+    const key = `${row.d}|${row.h}|${row.a}`;
+    const settled = row.st === 'landed' || row.st === 'lost' || row.st === 'void' || Boolean(row.ht) || Boolean(row.ft);
+    const existing = map.get(key);
+    if (!existing) {
+      map.set(key, { key, d: row.d, k: row.k ?? '', h: row.h, a: row.a, ht: row.ht ?? null, ft: row.ft ?? null, settled, sourcePending: false });
+    } else {
+      if (!existing.ht && row.ht) existing.ht = row.ht;
+      if (!existing.ft && row.ft) existing.ft = row.ft;
+      if (settled) existing.settled = true;
+    }
+  }
+  const pendingSamples = new Set((health?.pending_reasons.source_pending_sample ?? []).map((name) => name.toLowerCase()));
+  for (const fixture of map.values()) {
+    fixture.sourcePending = pendingSamples.has(`${fixture.h} v ${fixture.a}`.toLowerCase());
+  }
+  return [...map.values()].sort((a, b) => a.d.localeCompare(b.d) || a.k.localeCompare(b.k) || a.h.localeCompare(b.h));
+}
 
 export default function RoundsPage() {
+  const today = new Date().toISOString().slice(0, 10);
   const index = readRoundIndex();
-  const dailyBest = readDailyBestPrivate();
-  const frozenByDate = new Map((dailyBest?.rounds ?? []).map((round) => [round.round_date, round]));
+  const health = readDataHealth();
+  const dailyBest = readDailyBestRecord();
+  const proposalRecord = readProposalRecord();
+  const reconstructions = readPublishedReconstructions();
+  const privateProposals = readProposedTicketsPrivate();
+  const markets = readMarkets();
+
+  const healthByDate = new Map((health?.unsettled_rounds ?? []).map((round) => [round.date, round]));
+  const dailyByDate = new Map((dailyBest?.rounds ?? []).map((round) => [round.round_date, round]));
+  const proposalByDate = new Map((proposalRecord?.rounds ?? []).map((round) => [round.round_date, round]));
+  const reconstructionByDate = new Map((reconstructions?.rounds ?? []).map((round) => [round.round_date, round]));
+  const privateByDate = new Map((privateProposals?.rounds ?? []).map((round) => [round.round_date, round]));
+
   const seen = new Set<string>();
-  const rounds = [...index.rounds]
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
+  const indexed = [...index.rounds]
+    .sort((a, b) => b.date.localeCompare(a.date))
     .filter((round) => {
       if (seen.has(round.date)) return false;
       seen.add(round.date);
       return true;
     });
 
-  return (
-    <div className="space-y-5">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight">Rounds</h1>
-        <p className="max-w-2xl text-sm text-muted-foreground">
-          Every published round, newest first. Activated rounds show the frozen Daily-best tally; other rounds
-          keep the legacy 58% Any-bet cohort tally (calibrated probability ≥ 58%, fair odds ≥ 1.20), which is
-          research only. Open a round to see the full dashboard for it.
-        </p>
-      </header>
+  const rounds: RoundView[] = indexed.map((round) => {
+    const document = readRankRoundComplete(round.date);
+    const rankRows = document?.rows ?? [];
+    const healthRound = healthByDate.get(round.date) ?? null;
+    const daily = dailyByDate.get(round.date) ?? null;
+    const proposal = proposalByDate.get(round.date) ?? null;
+    const reconstruction = reconstructionByDate.get(round.date) ?? null;
+    const privateRound = privateByDate.get(round.date) ?? null;
+    const fixtures = buildFixtures(rankRows, healthRound);
+    const outcomes = buildOutcomeIndex(rankRows);
+    const proposalCounts = privateRound
+      ? ticketCounts(ticketRows({ rounds: [privateRound] }, new Map([[round.date, outcomes]]), 'adaptive', today))
+      : null;
+    const state = classifyRound({
+      date: round.date,
+      today,
+      index: round,
+      health: healthRound,
+      hasProposal: Boolean(privateRound),
+      hasDaily: Boolean(daily),
+      hasPreview: Boolean(daily),
+    });
+    return {
+      date: round.date,
+      label: round.label,
+      weekday: round.weekday,
+      kind: round.kind,
+      stateKey: state.key,
+      stateLabel: state.label,
+      fixturesTotal: fixtures.length || Number(round.fixtures ?? 0),
+      fixturesSettled: fixtures.filter((fixture) => fixture.settled).length,
+      daily,
+      proposalRecord: proposal,
+      proposalCounts,
+      reconstruction,
+      privateRound,
+      health: healthRound,
+      fixtures,
+      outcomes,
+    };
+  });
 
-      {rounds.length === 0 ? (
-        <p className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          No rounds published yet.
-        </p>
-      ) : (
-        <ul className="divide-y rounded-xl border">
-          {rounds.map((round) => {
-            const document = readRankRoundComplete(round.date);
-            const frozen = frozenByDate.get(round.date);
-            const statusMap = new Map(
-              (document?.rows ?? []).map((row) => [`${row.d}|${row.h}|${row.a}|${row.m}`, row.st ?? 'pending']),
-            );
-            const frozenTally = frozen
-              ? frozen.rows.reduce(
-                  (tally, row) => {
-                    const status = statusMap.get(`${row.d}|${row.h}|${row.a}|${row.m}`) ?? 'pending';
-                    tally.selected += 1;
-                    if (status === 'landed') tally.landed += 1;
-                    else if (status === 'lost') tally.lost += 1;
-                    else if (status === 'void') tally.void += 1;
-                    else tally.pending += 1;
-                    return tally;
-                  },
-                  { selected: 0, landed: 0, lost: 0, void: 0, pending: 0 },
-                )
-              : null;
-            const tally = document ? roundTally(document.rows) : null;
-            const settled = tally?.settled.length ?? 0;
-            const landed = tally?.landed ?? 0;
-            const expected = tally?.expected ?? 0;
-            const frozenSettled = frozenTally ? frozenTally.landed + frozenTally.lost + frozenTally.void : 0;
-            return (
-              <li key={round.date}>
-                <Link href={`/?round=${round.date}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-3 hover:bg-muted/40">
-                  <span className="w-36 shrink-0 text-sm font-medium">
-                    {round.label}
-                    {round.kind === 'example' ? <span className="ml-1 text-xs text-muted-foreground">example</span> : null}
-                  </span>
-                  <span className="text-sm text-muted-foreground">{round.fixtures} matches</span>
-                  <span className="tabular text-sm">
-                    {frozenTally ? (
-                      <>
-                        Frozen Daily best · {frozenTally.selected} selected · {frozenSettled} settled ·{' '}
-                        {frozenTally.landed} landed / {frozenTally.lost} lost / {frozenTally.void} void /{' '}
-                        {frozenTally.pending} pending
-                      </>
-                    ) : settled > 0 ? (
-                      <>
-                        <span className="text-muted-foreground">Legacy 58% cohort · </span>
-                        {landed} of {settled} landed · expected about {expected.toFixed(1)}
-                      </>
-                    ) : (
-                      <span className="text-muted-foreground">Results pending</span>
-                    )}
-                  </span>
-                  <span className="ml-auto text-sm text-primary">Open →</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
-  );
+  const evidence: RoundEvidence[] = indexed.map((round) => ({
+    date: round.date,
+    today,
+    index: round,
+    health: healthByDate.get(round.date) ?? null,
+    hasProposal: privateByDate.has(round.date),
+    hasDaily: dailyByDate.has(round.date),
+    hasPreview: dailyByDate.has(round.date),
+  }));
+  const next = nextRoundStatus(today, evidence);
+
+  return <RoundsView next={next} rounds={rounds} markets={markets} today={today} />;
 }

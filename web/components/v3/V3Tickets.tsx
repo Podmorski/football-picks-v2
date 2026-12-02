@@ -7,7 +7,6 @@ import MetricCard from '@/components/dashboard/MetricCard';
 import { pct } from '@/components/v3/RecommendationCard';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { loadV3ForwardValidation, loadV3Markets, loadV3Proposals, loadV3Round } from '@/lib/v3/data';
 import { useRoundNav } from '@/components/dashboard/roundNav';
 import { roundPhase } from '@/lib/v3/schedule';
@@ -18,6 +17,8 @@ import {
 } from '@/lib/v3/forward';
 import { displayResultFor, type OutcomeRow } from '@/lib/v3/results';
 import type { ForwardValidationFile, MarketMeta, PrivateProposalsFile, ProposedTicket, RankRow } from '@/lib/types';
+
+const LEDGER: LedgerKey = 'adaptive';
 
 type LoadState =
   | { status: 'loading' }
@@ -115,7 +116,6 @@ function ActiveTicketsTable({
 }
 
 export default function V3Tickets({ todayDate, roundOptions }: { todayDate: string; roundOptions: { date: string; label: string; kind: string; fixtures: number; settled: boolean }[] }) {
-  const [ledger, setLedger] = useState<LedgerKey>('adaptive');
   const [state, setState] = useState<LoadState>({ status: 'loading' });
 
   useEffect(() => {
@@ -165,9 +165,9 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
   );
   const rows = useMemo(
     () => state.status === 'ready' && state.proposals
-      ? ticketRows(state.proposals, indexes, ledger, todayDate)
+      ? ticketRows(state.proposals, indexes, LEDGER, todayDate)
       : [],
-    [state, indexes, ledger, todayDate],
+    [state, indexes, todayDate],
   );
   const tickets = useMemo(() => ticketCounts(rows), [rows]);
   const legs = useMemo(
@@ -177,7 +177,7 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
     [state, indexes, todayDate],
   );
   const summary = state.status === 'ready' && state.validation
-    ? ledgerSummary(state.validation, ledger)
+    ? ledgerSummary(state.validation, LEDGER)
     : null;
   const activeLabel = activeRound
     ? roundOptionsByDate.get(activeRound.round_date)?.label ?? activeRound.round_date
@@ -192,7 +192,7 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
     ? activeRound.proposals
         .filter((ticket) => ticket.status === 'available')
         .reduce((total, ticket) => {
-          const stake = ticketStake(ticket, ledger);
+          const stake = ticketStake(ticket, LEDGER);
           const outcome = ticketReturn(ticket, activeIndex, activeIsPast, stake);
           return activeIsPast && (outcome.result === null || outcome.result.status === 'pending') ? total + stake : total;
         }, 0)
@@ -219,13 +219,7 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
       {summary ? (
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold">Forward bank summary <span className="text-sm font-normal text-muted-foreground">· current overall ledger</span></h2>
-            <Tabs value={ledger} onValueChange={(value) => setLedger(value as LedgerKey)}>
-              <TabsList aria-label="Ledger">
-                <TabsTrigger value="flat">Flat</TabsTrigger>
-                <TabsTrigger value="adaptive">Adaptive</TabsTrigger>
-              </TabsList>
-            </Tabs>
+            <h2 className="font-semibold">Forward bank summary <span className="text-sm font-normal text-muted-foreground">· current overall Adaptive ledger</span></h2>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricCard label="Current bankroll" value={summary.bankroll.toFixed(2)} />
@@ -264,8 +258,21 @@ export default function V3Tickets({ todayDate, roundOptions }: { todayDate: stri
             ) : null}
           </div>
         </div>
-        <ActiveTicketsTable tickets={activeRound.proposals} date={activeRound.round_date} todayDate={todayDate} activeIndex={activeIndex} ledger={ledger} markets={state.markets} />
+        <ActiveTicketsTable tickets={activeRound.proposals} date={activeRound.round_date} todayDate={todayDate} activeIndex={activeIndex} ledger={LEDGER} markets={state.markets} />
       </section>
+
+      <details className="rounded-xl border border-border px-4 py-2 text-sm">
+        <summary className="cursor-pointer font-medium">Research and technical details</summary>
+        <div className="mt-3 space-y-2 text-xs text-muted-foreground">
+          <p>The primary Tickets view uses Adaptive allocations only.</p>
+          {state.validation ? (
+            <p>
+              Flat ledger (research only): staked {state.validation.primary.flat.staked.toFixed(2)}; returned {state.validation.primary.flat.returned.toFixed(2)};
+              net {state.validation.primary.flat.net.toFixed(2)}; ROI {pct(state.validation.primary.flat.roi)} over {state.validation.primary.flat.terminal_rounds} settled rounds.
+            </p>
+          ) : null}
+        </div>
+      </details>
     </div>
   );
 }

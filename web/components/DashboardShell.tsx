@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Activity, CalendarDays, Gauge, LineChart, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
+import { Activity, CalendarDays, Gauge, LineChart, ListChecks, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
 
 import { RoundNavProvider, RoundNavigator } from '@/components/dashboard/roundNav';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -15,6 +15,7 @@ const NAV = [
   { href: '/v3', label: 'Daily', icon: CalendarDays },
   { href: '/v3/markets', label: 'Markets', icon: LineChart },
   { href: '/v3/tickets', label: 'Tickets', icon: Ticket },
+  { href: '/rounds', label: 'Rounds', icon: ListChecks },
   { href: '/v3/performance', label: 'Performance', icon: Gauge },
 ];
 

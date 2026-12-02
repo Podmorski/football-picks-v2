@@ -40,6 +40,7 @@ type LedgerRound = {
   awaiting: boolean;
   fundedTickets: TicketCounts | null;
   fundedLegs: LegCounts | null;
+  proposalTickets: TicketCounts | null;
   reason: string | null;
 };
 
@@ -75,30 +76,31 @@ function unfundedReason(record: ProposalRoundRecord, round: ProposalRound | null
   return 'Not a funded round.';
 }
 
-function DataHealth({ health }: { health: DataHealthFile | null }) {
-  if (!health || health.unsettled_rounds.length === 0) {
-    return <p className="text-xs text-muted-foreground">Data is up to date.</p>;
-  }
-  const count = health.unsettled_rounds.length;
+function DataStatus({ health }: { health: DataHealthFile | null }) {
+  const count = health?.unsettled_rounds.length ?? 0;
   return (
-    <details className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm">
-      <summary className="cursor-pointer font-medium">{count} round{count === 1 ? '' : 's'} {count === 1 ? 'has' : 'have'} missing results.</summary>
-      <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-        {health.unsettled_rounds.map((round) => (
-          <li key={round.date}>
-            {round.label}: {round.pending_fixtures} fixture{round.pending_fixtures === 1 ? '' : 's'} / {round.rows.pending} rows pending · next retry {round.next_retry}
-          </li>
-        ))}
-      </ul>
+    <details className="text-xs text-muted-foreground">
+      <summary className="cursor-pointer font-medium">Data status</summary>
+      <p className="mt-1">
+        {count > 0
+          ? `${count} round${count === 1 ? '' : 's'} ${count === 1 ? 'has' : 'have'} missing results.`
+          : 'All results are available.'}{' '}
+        See <Link href="/rounds" className="underline underline-offset-4">Rounds</Link> for source-pending fixtures and retry information.
+      </p>
     </details>
   );
 }
 
-function FundedRow({ row }: { row: LedgerRound }) {
-  const ticketCell = row.fundedTickets
+function HistoryRowView({ row }: { row: LedgerRound }) {
+  const fundedCell = row.fundedTickets
     ? `${row.fundedTickets.landed}/${row.fundedTickets.settled}${row.fundedTickets.pending ? ` · ${row.fundedTickets.pending}p` : ''}`
     : '–';
-  const legCell = row.fundedLegs ? `${row.fundedLegs.landed}/${row.fundedLegs.settled}` : '–';
+  const fundedLegCell = row.fundedLegs ? `${row.fundedLegs.landed}/${row.fundedLegs.settled}` : '–';
+  const proposalCell = row.record.available === 0
+    ? 'No proposal'
+    : row.proposalTickets
+      ? `${row.proposalTickets.landed}/${row.proposalTickets.settled} landed${row.proposalTickets.pending ? ` · ${row.proposalTickets.pending}p` : ''}${row.proposalTickets.void ? ` · ${row.proposalTickets.void}v` : ''}`
+      : `${row.record.settled}/${row.record.available} settled`;
   return (
     <TableRow>
       <TableCell>
@@ -107,11 +109,13 @@ function FundedRow({ row }: { row: LedgerRound }) {
           <div className="mt-1 space-y-0.5 text-xs text-muted-foreground">
             <p>{row.date}</p>
             <p>Exposure {row.exposure.toFixed(2)} · Drawdown {row.drawdownAfter === null ? '–' : pct(row.drawdownAfter)}</p>
+            {row.reason ? <p>{row.reason}</p> : null}
           </div>
         </details>
       </TableCell>
-      <TableCell className="tabular">{ticketCell}</TableCell>
-      <TableCell className="tabular">{legCell}</TableCell>
+      <TableCell className="tabular">{proposalCell}</TableCell>
+      <TableCell className="tabular">{fundedCell}</TableCell>
+      <TableCell className="tabular">{fundedLegCell}</TableCell>
       <TableCell className="tabular">{row.staked.toFixed(2)}</TableCell>
       <TableCell className="tabular">{row.returned.toFixed(2)}</TableCell>
       <TableCell className="tabular">{units(row.net)}</TableCell>
@@ -266,6 +270,7 @@ export default function PerformanceOverview({
         fundedLegs: fundedSettled && proposalRound
           ? fundedLegCountsForRound(proposalRound, indexes.get(record.round_date), record.round_date < todayDate, LEDGER)
           : null,
+        proposalTickets: proposalRound ? ticketCounts(roundRows) : null,
         reason: hasStake
           ? (fundedSettled ? null : 'Funded tickets are not terminal yet.')
           : unfundedReason(record, proposalRound),
@@ -277,14 +282,6 @@ export default function PerformanceOverview({
     () => history.filter((row) => row.funded).sort((a, b) => a.date.localeCompare(b.date)),
     [history],
   );
-  const awaitingHistory = useMemo(
-    () => history.filter((row) => row.awaiting).sort((a, b) => b.date.localeCompare(a.date)),
-    [history],
-  );
-  const unfundedHistory = useMemo(
-    () => history.filter((row) => !row.funded && !row.awaiting).sort((a, b) => b.date.localeCompare(a.date)),
-    [history],
-  );
   const fundedRoundCount = fundedHistory.length;
   const initialBankroll = proposalRecord?.mel.initial_bankroll
     ?? (adaptive ? adaptive.bankroll - adaptive.net : 0);
@@ -294,10 +291,12 @@ export default function PerformanceOverview({
   const fundedSeries = fundedHistory.map((row) => ({ label: row.date.slice(5), value: row.bankrollAfter ?? 0 }));
   const risk = melRisk(adaptive?.currentDrawdown ?? 0);
   const riskValue = `${risk.label.replace(' risk', '')} — ${fractionPct(risk.fraction)} of available bankroll`;
-  const fundedTicketValue = fundedTicketStats ? `${fundedTicketStats.landed}/${fundedTicketStats.settled}` : 'Unavailable';
-  const fundedTicketHint = fundedTicketStats && fundedTicketStats.winRate !== null
-    ? `${pct(fundedTicketStats.winRate)} funded ticket win rate`
-    : undefined;
+  const proposalRecordValue = allTicketStats
+    ? `${allTicketStats.landed}/${allTicketStats.settled} landed`
+    : recordTicketCounts
+      ? `${recordTicketCounts.landed}/${recordTicketCounts.settled} landed`
+      : 'Unavailable';
+  const fundedLine = `Funded: ${fundedTicketStats ? `${fundedTicketStats.landed}/${fundedTicketStats.settled} landed` : 'unavailable in this build'} · ${fundedRoundCount} funded round${fundedRoundCount === 1 ? '' : 's'}`;
   const compactLine = adaptive
     ? `Started with ${money(initialBankroll)} · Staked ${money(adaptive.staked)} · Returned ${money(adaptive.returned)} · ROI ${signedPct(adaptive.roi)} on staked units · ${fundedRoundCount} funded round${fundedRoundCount === 1 ? '' : 's'}.`
     : 'No Adaptive bankroll record is available.';
@@ -316,7 +315,7 @@ export default function PerformanceOverview({
 
       {state.status === 'error' ? <p role="alert" className="text-sm text-muted-foreground">Forward ticket data could not be loaded: {state.message}</p> : null}
 
-      <DataHealth health={health} />
+      <DataStatus health={health} />
 
       <Tabs value={tab} onValueChange={(value) => setTab(value as 'adaptive' | 'picks')}>
         <TabsList aria-label="Performance views">
@@ -329,7 +328,7 @@ export default function PerformanceOverview({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <MetricCard label="Current bankroll" value={adaptive ? adaptive.bankroll.toFixed(2) : 'Unavailable'} />
               <MetricCard label="Total profit" value={adaptive ? units(adaptive.net) : 'Unavailable'} />
-              <MetricCard label="Funded ticket record" value={fundedTicketValue} hint={fundedTicketHint} />
+              <MetricCard label="Proposal record" value={proposalRecordValue} hint={fundedLine} />
               <MetricCard label="Current risk" value={adaptive ? riskValue : 'Unavailable'} />
             </div>
 
@@ -366,46 +365,28 @@ export default function PerformanceOverview({
 
             <section className="space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-sm font-semibold">Funded round history</h2>
-                <p className="text-xs text-muted-foreground">{fundedRoundCount} funded round{fundedRoundCount === 1 ? '' : 's'}.</p>
+                <h2 className="text-sm font-semibold">Proposal round history</h2>
+                <p className="text-xs text-muted-foreground">{history.length} tracked round{history.length === 1 ? '' : 's'}, including zero-stake and unavailable rounds.</p>
               </div>
-              {fundedRoundCount === 0 ? (
-                <p className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">No funded Adaptive rounds are available yet.</p>
+              {history.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">No tracked proposal rounds are available yet.</p>
               ) : (
                 <div className="overflow-x-auto rounded-xl border border-border">
-                  <Table className="min-w-[52rem]">
+                  <Table className="min-w-[56rem]">
                     <TableHeader>
                       <TableRow>
-                        {['Round', 'Funded ticket record', 'Funded leg record', 'Staked', 'Returned', 'Net', 'Bankroll after'].map((label) => (
+                        {['Round', 'Proposal record', 'Funded ticket record', 'Funded leg record', 'Staked', 'Returned', 'Net', 'Bankroll after'].map((label) => (
                           <TableHead key={label}>{label}</TableHead>
                         ))}
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {[...fundedHistory].reverse().map((row) => <FundedRow key={row.date} row={row} />)}
+                      {[...history].reverse().map((row) => <HistoryRowView key={row.date} row={row} />)}
                     </TableBody>
                   </Table>
                 </div>
               )}
             </section>
-
-            {awaitingHistory.length > 0 ? (
-              <p className="text-xs text-muted-foreground">
-                Funded rounds awaiting settlement: {awaitingHistory.map((row) => row.label).join(', ')}.
-              </p>
-            ) : null}
-
-            {unfundedHistory.length > 0 ? (
-              <details className="rounded-xl border border-border px-4 py-2 text-sm">
-                <summary className="cursor-pointer font-medium">Rounds without funded bets ({unfundedHistory.length})</summary>
-                <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-                  {unfundedHistory.map((row) => (
-                    <li key={row.date}><span className="font-medium text-foreground">{row.label}</span> — {row.reason}</li>
-                  ))}
-                </ul>
-                <p className="mt-2 text-xs text-muted-foreground">These rounds are not counted as funded rounds.</p>
-              </details>
-            ) : null}
           </section>
         </TabsContent>
 
