@@ -50,6 +50,40 @@ def evaluate(row, fixture=None):
     )
 
 
+def evaluate_pc(row, pc, fixture=None):
+    market = selection.MARKET_BY_ID[row["m"]]
+    return selection.evaluate_candidate(
+        row, market, pc, fixture if fixture is not None else form_fixture(),
+    )
+
+
+def test_price_comes_from_raw_pc_while_chance_stays_learned():
+    row = make_row(pc=0.5, hr=0.5, ar=0.5, lr=0.4)
+    candidate = evaluate_pc(row, 0.55)
+    assert candidate["pc_raw"] == 0.5
+    assert candidate["pc"] == 0.55
+    assert candidate["fair"] == 2.0
+    assert candidate["est_price"] == pytest.approx(1.86)
+    assert candidate["edge"] == pytest.approx(0.55 * 1.86 - 1)
+    assert candidate["tier"] == "Value"
+
+
+def test_fair_band_and_tier_use_raw_fair():
+    raw_below = evaluate_pc(make_row(pc=0.75, hr=0.7, ar=0.7, lr=0.7 / 1.2), 0.7)
+    assert not raw_below["checks"]["fair_band"]["pass"]
+    assert raw_below["tier"] is None
+
+    raw_value = evaluate_pc(make_row(pc=0.5, hr=0.65, ar=0.65, lr=0.65 / 1.2), 0.65)
+    assert raw_value["checks"]["fair_band"]["pass"]
+    assert raw_value["tier"] == "Value"
+
+
+def test_zero_adjustment_edge_is_exactly_minus_seven_percent():
+    candidate = evaluate(make_row(pc=0.5))
+    assert candidate["edge"] == pytest.approx(-0.07)
+    assert candidate["edge"] == -0.07
+
+
 def test_market_pool_is_plus_conditions_only():
     pool = selection.market_pool()
     assert len(pool) == 44

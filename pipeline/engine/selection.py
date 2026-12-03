@@ -186,7 +186,8 @@ def evaluate_form(family: str, code: str, fixture: dict | None) -> dict:
 
 
 def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> dict:
-    fair = 1.0 / pc
+    raw_pc = row.get("pc")
+    fair = 1.0 / float(raw_pc) if raw_pc is not None and float(raw_pc) > 0 else None
     lr = row.get("lr")
     ln = row.get("ln")
     hr = row.get("hr")
@@ -209,7 +210,7 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> di
     else:
         shrink_home = shrink_away = team_estimate = dev_team = None
 
-    fair_ok = config.FAIR_MIN <= fair <= config.FAIR_MAX
+    fair_ok = fair is not None and config.FAIR_MIN <= fair <= config.FAIR_MAX
     stand_ok = lr is not None and lr > 0 and lift is not None and lift >= config.LIFT_MIN
     team_ok = (
         hn is not None and an is not None
@@ -220,7 +221,7 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> di
     form = evaluate_form(market.family, market.code, fixture)
 
     checks = {
-        "fair_band": {"pass": fair_ok, "fair": round(fair, 6)},
+        "fair_band": {"pass": fair_ok, "fair": None if fair is None else round(fair, 6)},
         "stand_out": {
             "pass": stand_ok,
             "lr": None if lr is None else round(lr, 6),
@@ -255,7 +256,8 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> di
     raw_pc = row.get("pc")
     tier = learning.tier_for_fair(fair)
     raw_tier = learning.tier_for_pc(raw_pc)
-    est_price = fair * config.EST_MARGIN
+    est_price = fair * config.EST_MARGIN if fair is not None else None
+    edge = pc * est_price - 1.0 if est_price is not None else None
 
     form_text = (
         f"form {form['ratio']:.2f}x" if form["available"] and form["ratio"] is not None
@@ -265,13 +267,16 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> di
         f"team est {team_estimate:.3f} (dev {dev_team:.3f})" if team_estimate is not None
         else "team est n/a"
     )
-    summary = (
-        f"{market.plain} - chance {pc:.1%}, fair {fair:.2f}, est {est_price:.2f}; "
-        f"lift {lift:.2f}x; {team_text}; {form_text}"
-    ) if lift is not None else (
-        f"{market.plain} - chance {pc:.1%}, fair {fair:.2f}, est {est_price:.2f}; "
-        f"lift n/a; {team_text}; {form_text}"
-    )
+    if fair is None or est_price is None or lift is None:
+        summary = (
+            f"{market.plain} - chance {pc:.1%}; pricing unavailable; "
+            f"lift {'n/a' if lift is None else f'{lift:.2f}x'}; {team_text}; {form_text}"
+        )
+    else:
+        summary = (
+            f"{market.plain} - chance {pc:.1%}, fair {fair:.2f}, est {est_price:.2f}; "
+            f"lift {lift:.2f}x; {team_text}; {form_text}"
+        )
 
     return {
         "d": row.get("d"),
@@ -286,8 +291,9 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> di
         "raw_tier": raw_tier,
         "pc_raw": None if raw_pc is None else round(float(raw_pc), 6),
         "pc": round(pc, 6),
-        "fair": round(fair, 6),
-        "est_price": round(est_price, 6),
+        "fair": None if fair is None else round(fair, 6),
+        "est_price": None if est_price is None else round(est_price, 6),
+        "edge": None if edge is None else round(edge, 6),
         "lr": None if lr is None else round(lr, 6),
         "ln": ln,
         "lift": None if lift is None else round(lift, 6),

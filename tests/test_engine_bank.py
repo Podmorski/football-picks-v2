@@ -165,6 +165,43 @@ def test_singles_never_exceed_the_singles_budget():
     assert sum(item["stake"] for item in built) == pytest.approx(12.0)
 
 
+def test_evidence_gated_positive_edge_beats_the_floor_and_stays_in_budget():
+    positive = single(0.55, 1.86, index=0)
+    floors = [single(0.50, 1.40, index=index) for index in range(1, 10)]
+    built, total = bank.build_singles([positive, *floors], 20.0, 1000.0, learning_active=True)
+    assert built[0]["edge"] == pytest.approx(0.023)
+    assert built[0]["kelly_fraction"] == pytest.approx(0.25 * 0.023 / 0.86, abs=1e-6)
+    assert built[0]["stake"] > built[1]["stake"]
+    assert built[0]["stake"] <= 0.01 * 1000.0
+    assert total <= 12.0
+
+
+def test_negative_adjustment_takes_the_floor_stake():
+    built, total = bank.build_singles([single(0.45, 1.86)], 20.0, 1000.0, learning_active=True)
+    assert built[0]["edge"] == pytest.approx(0.45 * 1.86 - 1)
+    assert built[0]["kelly_fraction"] is None
+    assert built[0]["stake"] == pytest.approx(12.0)
+    assert total == 12.0
+
+
+def test_v2_settlement_pays_the_raw_est_price():
+    decision = {
+        "singles": [{
+            "d": "D0", "h": "H0", "a": "A0", "m": "M0",
+            "pc": 0.55, "est_price": 1.86, "stake": 6.0,
+        }],
+        "tickets": [],
+        "bank_before": {"stake_pool": 10.0},
+    }
+    statuses = {("D0", "H0", "A0", "M0"): "landed"}
+    record, state = bank.settle_frozen_round_v2(
+        1000.0, 1000.0, 0.0, "D", decision, statuses, "live",
+    )
+    assert record["singles_returned"] == pytest.approx(6.0 * 1.86)
+    assert record["net"] == pytest.approx(6.0 * 1.86 - 6.0)
+    assert state["bankroll"] == pytest.approx(1000.0 + 6.0 * 1.86 - 6.0)
+
+
 def test_v2_settlement_singles_and_tickets():
     decision = {
         "singles": [

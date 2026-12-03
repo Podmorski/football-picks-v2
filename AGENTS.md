@@ -82,7 +82,7 @@ proposals, value, reports, backtests or preview apps are part of the product.
   singles split equally (evidence-gated when learning is active) and 40% tickets split 50/30/20.
   Unavailable ticket share is unbet. Bankroll/peak move once per round only when all singles and
   tickets are terminal.
-- Singles edge = `pc * est_price - 1`; positive edge uses `k = 0.25*edge/(est_price-1)`, stake capped
+- Singles edge = `learned_pc * est_price - 1`, with `est_price = (1/raw_pc) * 0.93`; positive edge uses `k = 0.25*edge/(est_price-1)`, stake capped
   at 1% of available bankroll; otherwise floor share; all singles scaled to the 60% budget.
 - Bet-type guard: per family, n >= 300 and >= 10 dates and shrunk residual <= -0.03 excludes the
   family until it recovers. Guard state is written to learning.json and new decisions.
