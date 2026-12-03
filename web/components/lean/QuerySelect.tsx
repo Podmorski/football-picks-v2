@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 
-export type QueryOption = { value: string; label: string; disabled?: boolean; group?: string };
+export type QueryOption = { value: string; label: string; disabled?: boolean };
 
 export default function QuerySelect({
   param,
@@ -23,22 +23,6 @@ export default function QuerySelect({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const plainOptions = options.filter((option) => !option.group);
-  const grouped = new Map<string, QueryOption[]>();
-  for (const option of options) {
-    if (!option.group) continue;
-    const items = grouped.get(option.group) ?? [];
-    items.push(option);
-    grouped.set(option.group, items);
-  }
-
-  function renderOption(option: QueryOption) {
-    return (
-      <option key={option.value || 'all'} value={option.value} disabled={option.disabled}>
-        {option.label}
-      </option>
-    );
-  }
 
   function change(event: React.ChangeEvent<HTMLSelectElement>) {
     const params = new URLSearchParams(window.location.search);
@@ -58,11 +42,10 @@ export default function QuerySelect({
         value={value}
         onChange={change}
       >
-        {plainOptions.map(renderOption)}
-        {Array.from(grouped.entries()).map(([group, items]) => (
-          <optgroup key={group} label={group}>
-            {items.map(renderOption)}
-          </optgroup>
+        {options.map((option) => (
+          <option key={option.value || 'all'} value={option.value} disabled={option.disabled}>
+            {option.label}
+          </option>
         ))}
       </select>
     </label>

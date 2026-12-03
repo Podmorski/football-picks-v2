@@ -1,4 +1,4 @@
-"""Companion settling, index dedupe, and extra-league exclusion."""
+"""Companion settling and index dedupe."""
 from __future__ import annotations
 
 import datetime as dt

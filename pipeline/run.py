@@ -17,16 +17,13 @@ from .config import (
     FIRST_SEASON_START,
     RAW_DIR,
     WEB_DATA_DIR,
-    extra_url,
     load_divisions,
-    load_extras,
     season_code,
     season_label,
     season_start_year,
 )
 from .counts import league_counts, team_counts, top_ten
 from .download import DownloadError, Fetcher, SeasonFetcher, probe_season_exists
-from .extras import parse_extra_csv
 from .outcomes import OUTCOMES
 from .parse import MissingColumns, parse_season_csv
 from .quality import duplicate_fixtures, missing_season, season_quality, totals
@@ -163,32 +160,19 @@ def compact_teams(teams: dict) -> dict:
     return compact
 
 
-def fetch_extra(fetcher: Fetcher, raw_dir: Path, code: str) -> tuple[int, Path | None]:
-    url = extra_url(code)
-    status, body = fetcher.get(url)
-    if status == 200 and body.strip():
-        dest = raw_dir / "new" / f"{code}.csv"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(body)
-        return status, dest
-    return status, None
-
-
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
 
     divisions = load_divisions()
-    extras = load_extras()
     if args.divisions:
         wanted = [code.strip() for code in args.divisions.split(",") if code.strip()]
-        known = {league.code for league in divisions + extras}
+        known = {league.code for league in divisions}
         unknown = [code for code in wanted if code not in known]
         if unknown:
             print(f"unknown division codes: {unknown}", file=sys.stderr)
             return 2
         divisions = [league for league in divisions if league.code in wanted]
-        extras = [league for league in extras if league.code in wanted]
 
     fetcher = Fetcher()
     season_fetcher = SeasonFetcher(fetcher, args.raw_dir)
@@ -297,90 +281,6 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(
             f"{league.code}: {len(matches)} matches, {document['team_count']} teams, "
-            f"{size / 1024:.0f} KB rates + {teams_size / 1024:.0f} KB teams"
-        )
-
-    for league in extras:
-        try:
-            status, path = fetch_extra(fetcher, args.raw_dir, league.code)
-        except DownloadError as exc:
-            print(f"STOP: football-data.co.uk refused a download: {exc}", file=sys.stderr)
-            return 4
-        if path is None:
-            print(f"{league.code}: extra file unavailable ({status})")
-            missing_files.append(f"new/{league.code}")
-            continue
-
-        parsed_extra = parse_extra_csv(path)
-        matches = parsed_extra.matches
-        if not matches:
-            print(f"{league.code}: no matches after 2015, skipping")
-            continue
-
-        league_name = league.name or parsed_extra.league_name
-        present = sorted({match.season for match in matches}, key=season_start_year)
-        focus = present[-1]
-        focus_start = season_start_year(focus)
-        previous = season_label(focus_start - 1) if focus_start - 1 >= FIRST_SEASON_START else None
-
-        document = build_division(league, matches, present, None, focus, previous)
-        teams_document = {
-            "schema": SCHEMA,
-            "code": league.code,
-            "name": league.name or parsed_extra.league_name,
-            "focus_season": focus,
-            "teams": compact_teams(document.pop("teams")),
-            "top10": document.pop("top10"),
-            "upcoming": existing_upcoming(out_dir / "teams" / f"{league.code}.json"),
-        }
-        size = write_json(out_dir / f"{league.code}.json", document)
-        teams_size = write_json(out_dir / "teams" / f"{league.code}.json", teams_document)
-
-        dates = [match.date for match in matches]
-        division_quality[league.code] = {
-            "name": league_name,
-            "country": league.country,
-            "tier": 1,
-            "ft_only": True,
-            "seasons": {
-                focus: {
-                    "season": focus,
-                    "status": 200,
-                    "rows": len(matches),
-                    "rows_in_file": parsed_extra.rows_total,
-                    "rows_invalid": parsed_extra.rows_invalid,
-                    "ht_missing": 0,
-                    "duplicates": duplicate_fixtures(matches),
-                    "date_min": min(dates).isoformat(),
-                    "date_max": max(dates).isoformat(),
-                    "teams": len({match.home for match in matches} | {match.away for match in matches}),
-                }
-            },
-            "totals": {
-                "rows": len(matches),
-                "ht_missing": 0,
-                "duplicates": duplicate_fixtures(matches),
-            },
-        }
-
-        pooled = document["league"]["pooled"]
-        index_rows.append(
-            {
-                "code": league.code,
-                "name": league_name,
-                "country": league.country,
-                "tier": 1,
-                "ft_only": True,
-                "has_odds": False,
-                "matches": len(matches),
-                "teams": document["team_count"],
-                "focus_season": focus,
-                "seasons": len(present),
-                "headline": {oid: pooled[oid] for oid in HEADLINE_OUTCOMES},
-            }
-        )
-        print(
-            f"{league.code}: {len(matches)} matches ({parsed_extra.league_name}), {document['team_count']} teams, "
             f"{size / 1024:.0f} KB rates + {teams_size / 1024:.0f} KB teams"
         )
 

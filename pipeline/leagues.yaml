@@ -1,9 +1,6 @@
 # League registry — the single place leagues are defined.
 #
 # divisions:  main archive, mmz4281/{YYZZ}/{code}.csv (has half-time scores and pre-match odds)
-# extras:     one file per league, new/{code}.csv (full-time scores only, closing odds only —
-#             closing columns are never read, so these leagues are FT-only and odds-free)
-extras_source: https://football-data.co.uk/new/
 
 divisions:
   - { code: E0,  name: Premier League,         country: England,    tier: 1 }
@@ -27,16 +24,4 @@ divisions:
   - { code: B1,  name: Jupiler Pro League,     country: Belgium,    tier: 1 }
   - { code: P1,  name: Primeira Liga,          country: Portugal,   tier: 1 }
   - { code: T1,  name: Super Lig,              country: Turkey,     tier: 1 }
-  - { code: G1,  name: Super League,           country: Greece,     tier: 1 }
-
-extras:
-  - { code: AUT, name: Bundesliga,        country: Austria }
-  - { code: DNK, name: Superliga,         country: Denmark }
-  - { code: FIN, name: Veikkausliiga,     country: Finland }
-  - { code: IRL, name: Premier Division,  country: Ireland }
-  - { code: NOR, name: Eliteserien,       country: Norway }
-  - { code: POL, name: Ekstraklasa,       country: Poland }
-  - { code: ROU, name: Superliga,         country: Romania }
-  - { code: RUS, name: Premier League,    country: Russia }
-  - { code: SWE, name: Allsvenskan,       country: Sweden }
-  - { code: SWZ, name: Super League,      country: Switzerland }
+  - { code: G1,  name: Super League,            country: Greece,     tier: 1 }
