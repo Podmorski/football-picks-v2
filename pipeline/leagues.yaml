@@ -30,19 +30,13 @@ divisions:
   - { code: G1,  name: Super League,           country: Greece,     tier: 1 }
 
 extras:
-  - { code: ARG, name: Liga Profesional,  country: Argentina }
   - { code: AUT, name: Bundesliga,        country: Austria }
-  - { code: BRA, name: Serie A,           country: Brazil }
-  - { code: CHN, name: Super League,      country: China }
   - { code: DNK, name: Superliga,         country: Denmark }
   - { code: FIN, name: Veikkausliiga,     country: Finland }
   - { code: IRL, name: Premier Division,  country: Ireland }
-  - { code: JPN, name: J1 League,         country: Japan }
-  - { code: MEX, name: Liga MX,           country: Mexico }
   - { code: NOR, name: Eliteserien,       country: Norway }
   - { code: POL, name: Ekstraklasa,       country: Poland }
   - { code: ROU, name: Superliga,         country: Romania }
   - { code: RUS, name: Premier League,    country: Russia }
   - { code: SWE, name: Allsvenskan,       country: Sweden }
   - { code: SWZ, name: Super League,      country: Switzerland }
-  - { code: USA, name: MLS,               country: USA }

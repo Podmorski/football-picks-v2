@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import ChanceBar from '@/components/lean/ChanceBar';
 import EmptyState from '@/components/lean/EmptyState';
 import QuerySelect from '@/components/lean/QuerySelect';
@@ -66,6 +67,7 @@ export default async function MarketsPage({
 
   const markets = readMarkets();
   const leagues = readLeagues();
+  const leagueByCode = new Map(leagues.map((league) => [league.code, league]));
   const marketById = new Map(markets.map((market) => [market.id, market]));
   const rows = readRoundRows(selected.date) ?? [];
   const league = typeof params.league === 'string' ? params.league : 'all';
@@ -79,10 +81,16 @@ export default async function MarketsPage({
   const codesInRound = new Set(rows.map((row) => row.d));
   const leagueOptions = [
     { value: 'all', label: 'All leagues' },
-    ...leagues.map((league) => ({
+    ...leagues.filter((league) => !league.stats_only).map((league) => ({
       value: league.code,
       label: `${leagueLabel(league.code, leagues)}${codesInRound.has(league.code) ? '' : ' — no matches'}`,
       disabled: !codesInRound.has(league.code),
+    })),
+    ...leagues.filter((league) => league.stats_only).map((league) => ({
+      value: league.code,
+      label: `${leagueLabel(league.code, leagues)}${codesInRound.has(league.code) ? '' : ' — no matches'}`,
+      disabled: !codesInRound.has(league.code),
+      group: 'Statistics only (no odds anchor)',
     })),
   ];
   const groupOptions = [
@@ -182,6 +190,9 @@ export default async function MarketsPage({
                       <div className="min-w-0">
                         <p className="font-medium leading-tight">{row.h} v {row.a}</p>
                         <p className="text-xs tabular-nums text-muted-foreground">{leagueLabel(row.d, leagues)} · {row.k ?? '—'}</p>
+                        {leagueByCode.get(row.d)?.stats_only ? (
+                          <Badge variant="outline" className="mt-1">stats only</Badge>
+                        ) : null}
                       </div>
                       <div className="min-w-0 text-sm">{meta?.plain ?? row.m}</div>
                       <div>

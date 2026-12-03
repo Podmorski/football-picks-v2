@@ -43,9 +43,10 @@ proposals, value, reports, backtests or preview apps are part of the product.
 ## Architecture
 
 1. **Download** — `python -m pipeline.run` fetches the 22 main divisions (E0-EC, SC0-SC3, D1-D2,
-   I1-I2, SP1-SP2, F1-F2, N1, B1, P1, T1, G1) plus 16 FT-only extras from 2015-16 onward
+   I1-I2, SP1-SP2, F1-F2, N1, B1, P1, T1, G1) plus 10 European FT-only extras from 2015-16 onward
    (`pipeline/leagues.yaml`). Raw files stay in `data/raw/`; legacy league JSON, if built, goes to
-   `data/raw/site/` and is never committed.
+   `data/raw/site/` and is never committed. European extras appear in Markets as statistics-only
+   rows and never enter Daily, tickets, bank or learning.
 2. **Model** — `python -m pipeline.run_model` fits the odds-anchored Dixon-Coles goals engine per half,
    prices all 178 markets from one half-score grid, publishes `picks/YYYY-MM-DD.json`, settles rounds
    and writes `web/public/data/rounds/<date>.json`, `descriptive/<date>.json` and `markets.json`.

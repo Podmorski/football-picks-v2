@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
+from ..config import load_divisions
 from ..markets import MARKET_BY_ID, MARKETS
 from . import config, learning
 
@@ -16,6 +17,7 @@ _POOL_CACHE: tuple[str, ...] | None = None
 
 # Only these fields reach selection; status/score columns are deliberately absent.
 ROW_FIELDS = ("d", "h", "a", "k", "m", "pc", "lr", "ln", "hr", "hn", "ar", "an")
+MAIN_DIVISIONS = frozenset(league.code for league in load_divisions())
 
 
 def strip_row(row: dict) -> dict:
@@ -399,6 +401,7 @@ def select(
     considered = 0
     skipped_ht = 0
     skipped_invalid_pc = 0
+    skipped_extra = 0
     skipped_guard = 0
     guarded = learning.guarded_families(learning_state)
     rejections: Counter = Counter()
@@ -408,6 +411,9 @@ def select(
         row = strip_row(source)
         market_id = row.get("m")
         if market_id not in pool_set:
+            continue
+        if row.get("d") not in MAIN_DIVISIONS:
+            skipped_extra += 1
             continue
         market = MARKET_BY_ID[market_id]
         if market.family in guarded:
@@ -445,6 +451,7 @@ def select(
         "candidates": considered,
         "skipped_ht": skipped_ht,
         "skipped_invalid_pc": skipped_invalid_pc,
+        "skipped_extra": skipped_extra,
         "skipped_guard": skipped_guard,
         "guarded_families": sorted(guarded),
         "rejections": dict(sorted(rejections.items())),

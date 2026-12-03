@@ -13,6 +13,7 @@ from pathlib import Path
 from .config import FIRST_SEASON_START, RAW_DIR, WEB_DATA_DIR, load_divisions, load_extras, season_code, season_label
 from .extras import parse_extra_csv
 from .fixtures import ROUND_WEEKDAYS, Fixture, fixtures_for_date, parse_fixtures, round_dates_for
+from .markets import MARKET_BY_ID
 from . import alerts, descriptive, ranking
 from .model import backtest, live, ranking_backtest
 from .parse import parse_season_csv
@@ -58,6 +59,33 @@ def load_by_division(raw_dir: Path, divisions, extras, current_start: int) -> di
         parsed_extra = parse_extra_csv(path)
         by_division[league.code].extend(parsed_extra.matches)
     return by_division
+
+
+def extra_fixtures_for(by_division: dict[str, list], extras, round_date: dt.date) -> list[Fixture]:
+    fixtures: list[Fixture] = []
+    for league in extras:
+        for match in by_division.get(league.code, []):
+            if match.date == round_date:
+                fixtures.append(Fixture(
+                    div=league.code,
+                    date=match.date,
+                    time=match.time,
+                    home=match.home,
+                    away=match.away,
+                    odds=getattr(match, "odds", {}) or {},
+                ))
+    return sorted(fixtures, key=lambda item: (item.div, item.time or "", item.home, item.away))
+
+
+def web_document_with_extras(document: dict, web_dir: Path, round_date: dt.date, extra_codes: set[str]) -> dict:
+    path = web_dir / f"{round_date.isoformat()}.json"
+    if not path.exists():
+        return document
+    existing = ranking.load(path)
+    extra_rows = [row for row in existing.get("rows", []) if row.get("d") in extra_codes]
+    if not extra_rows:
+        return document
+    return {**document, "rows": list(document.get("rows", [])) + extra_rows}
 
 
 def write_json(path: Path, payload: dict) -> None:
@@ -216,10 +244,14 @@ def settle_round_files(
         return outcome
     engine_decision = web_dir / "engine" / "rounds" / f"{round_date.isoformat()}.json"
     web_target = web_dir if engine_decision.exists() else None
+    extra_codes = {league.code for league in load_extras()}
     if write and outcome["main_changed"]:
-        ranking.publish(document, picks_dir, web_target, fields=main_fields)
+        ranking.publish(document, picks_dir, None, fields=main_fields)
+        if web_target is not None:
+            merged = web_document_with_extras(document, web_dir, round_date, extra_codes)
+            ranking.publish_web(merged, web_dir, fields=main_fields)
     if write and outcome["full_changed"] and full is not None:
-        ranking.publish_full(full, picks_dir, web_target, fields=full_fields)
+        ranking.publish_full(full, picks_dir, None, fields=full_fields)
     return outcome
 
 
@@ -338,6 +370,8 @@ def main(argv=None) -> int:
     round_keys = {date.isoformat() for date in round_dates}
     primary_round = round_dates[0]
     round_alerts: list[str] = []
+    extra_codes = {league.code for league in extras}
+    ht_market_ids = {market.id for market in MARKET_BY_ID.values() if market.needs_ht}
 
     for round_date in round_dates:
         round_fixtures = fixtures_for_date(fixtures, round_date, divisions_set)
@@ -374,11 +408,35 @@ def main(argv=None) -> int:
             document["kind"] = "round"
             document["market_bands"] = market_bands
             ranking.settle_document(document, results, today)
+            extra_fixtures = extra_fixtures_for(by_division, extras, round_date)
+            extra_rows: list[dict] = []
+            if extra_fixtures:
+                extra_predictors = build_predictors(by_division, round_date, half_life, k, decisions)
+                extra_document = ranking.build_ranking(
+                    extra_predictors, extra_fixtures, round_date,
+                    {**market_calibration, "__bands__": market_bands},
+                    min_fair=0.0, excluded=ht_market_ids, picker_factors=picker_factors,
+                )
+                extra_document["kind"] = "round"
+                extra_document["market_bands"] = market_bands
+                ranking.settle_document(extra_document, results, today)
+                extra_rows = [
+                    row for row in extra_document["rows"]
+                    if row.get("d") in extra_codes
+                    and not MARKET_BY_ID[row["m"]].needs_ht
+                ]
             if not args.no_publish:
-                ranking.publish(document, PICKS_DIR, ROUNDS_DIR)
+                ranking.publish(document, PICKS_DIR, None)
+                web_document = document
+                if extra_rows:
+                    web_document = {**document, "rows": list(document["rows"]) + extra_rows}
+                ranking.publish_web(web_document, ROUNDS_DIR)
                 published_now = len(document["rows"])
             replaced = " (replaced an empty round file)" if existing is not None else ""
-            print(f"round {round_date}: published {len(document['rows'])} rows{replaced}")
+            print(
+                f"round {round_date}: published {len(document['rows'])} rows"
+                f" (+{len(extra_rows)} FT-only extra rows){replaced}"
+            )
         else:
             print(f"round {round_date}: no fixtures published by the source, nothing to publish")
 
@@ -429,6 +487,12 @@ def main(argv=None) -> int:
         "leagues": [
             {"code": league.code, "name": league.name, "country": league.country, "tier": league.tier}
             for league in load_divisions()
+        ] + [
+            {
+                "code": league.code, "name": league.name, "country": league.country,
+                "tier": league.tier, "stats_only": True,
+            }
+            for league in load_extras()
         ],
     })
 

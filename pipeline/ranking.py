@@ -387,8 +387,14 @@ def publish(document: dict, picks_dir: Path, web_dir: Path | None, fields: list[
     text = json.dumps(encode(document, fields), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
     (picks_dir / f"{document['date']}.json").write_text(text, encoding="utf-8")
     if web_dir is not None:
-        web_dir.mkdir(parents=True, exist_ok=True)
-        (web_dir / f"{document['date']}.json").write_text(text, encoding="utf-8")
+        publish_web(document, web_dir, fields)
+
+
+def publish_web(document: dict, web_dir: Path, fields: list[str] | None = None) -> None:
+    """Write the encoded round document to the web data directory only."""
+    web_dir.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(encode(document, fields), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+    (web_dir / f"{document['date']}.json").write_text(text, encoding="utf-8")
 
 
 def publish_full(document: dict, picks_dir: Path, web_dir: Path | None, fields: list[str] | None = None) -> None:

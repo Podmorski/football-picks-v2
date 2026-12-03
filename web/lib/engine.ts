@@ -327,6 +327,7 @@ export type EngineLeague = {
   name: string;
   country: string;
   tier: number;
+  stats_only?: boolean;
 };
 
 export type RoundRow = {

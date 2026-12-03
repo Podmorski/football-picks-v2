@@ -9,6 +9,12 @@ import pytest
 
 from pipeline.engine import config, learning, selection, tickets
 
+MAIN_CODES = (
+    "E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3",
+    "D1", "D2", "I1", "I2", "SP1", "SP2", "F1", "F2", "N1",
+    "B1", "P1", "T1", "G1",
+)
+
 
 def side(gf6=1.5, ga6=1.5, gf12=1.5, ga12=1.5, n6=6, n12=12, under25=0):
     return {
@@ -197,7 +203,7 @@ def _spread_rows(counts, markets=None):
         for _ in range(count):
             home = f"Home{index}"
             away = f"Away{index}"
-            league = f"L{index}"
+            league = MAIN_CODES[index % len(MAIN_CODES)]
             rows.append(make_row(
                 m=markets[index % len(markets)], pc=pc, lr=pc / 1.2,
                 hr=pc, ar=pc, d=league, h=home, a=away,
@@ -269,7 +275,7 @@ def test_league_and_family_spread_caps():
     for index in range(10):
         home = f"Home{index}"
         away = f"Away{index}"
-        league = f"L{index}"
+        league = MAIN_CODES[index % len(MAIN_CODES)]
         rows.append(make_row(
             m="GOAL_RANGE_FT:2+", pc=0.5, lr=0.5 / 1.2, hr=0.5, ar=0.5,
             d=league, h=home, a=away,
@@ -326,6 +332,14 @@ def test_order_is_deterministic_and_outcomes_are_ignored():
     assert json.dumps(first["picks"], sort_keys=True) == json.dumps(second["picks"], sort_keys=True)
     assert json.dumps(built_first, sort_keys=True) == json.dumps(built_second, sort_keys=True)
     assert json.dumps(first["picks"], sort_keys=True) == json.dumps(third["picks"], sort_keys=True)
+
+
+def test_extra_league_row_is_never_picked():
+    row = make_row(d="AUT", pc=0.5)
+    result = selection.select(document([row]), sidecar(form_fixture(d="AUT")), None, {"AUT"})
+    assert result["picks"] == []
+    assert result["skipped_extra"] == 1
+    assert result["candidates"] == 0
 
 
 def test_ht_dependent_markets_need_division_ht_data():

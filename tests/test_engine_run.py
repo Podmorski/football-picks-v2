@@ -16,6 +16,7 @@ DATE = "2026-11-28"
 NEXT_DATE = "2026-11-29"
 MARKET = "GOAL_RANGE_FT:2+"
 PCS = (0.60, 0.55, 0.55, 0.50, 0.50, 0.50)
+MAIN_CODES = ("E0", "E1", "E2", "E3", "EC", "SC0")
 
 
 def side(gf6=1.5, ga6=1.5, gf12=1.5, ga12=1.5, n6=6, n12=12, under25=0):
@@ -68,7 +69,7 @@ def setup_rounds(tmp_path, dates=(DATE,), status="pending"):
     picks_dir = tmp_path / "picks"
     form_dir = tmp_path / "form"
     engine_dir = tmp_path / "engine"
-    fixtures = [(f"L{index}", f"Home{index}", f"Away{index}") for index in range(6)]
+    fixtures = [(MAIN_CODES[index], f"Home{index}", f"Away{index}") for index in range(6)]
     for round_date in dates:
         write_round(picks_dir, round_date, fixtures, status=status)
         write_sidecar(form_dir, round_date, fixtures)
@@ -171,7 +172,7 @@ def test_decision_file_is_never_rewritten(tmp_path):
     path = engine_dir / "rounds" / f"{DATE}.json"
     before = path.read_bytes()
 
-    fixtures = [(f"L{index}", f"Home{index}", f"Away{index}") for index in range(6)]
+    fixtures = [(MAIN_CODES[index], f"Home{index}", f"Away{index}") for index in range(6)]
     write_round(picks_dir, DATE, fixtures, status="landed")
     run_once(
         picks_dir, form_dir, engine_dir, today="2026-11-29",
@@ -285,10 +286,10 @@ def test_v1_decision_settles_without_rewriting_the_file(tmp_path):
         "picks": [],
         "tickets": [
             {"type": "Sure", "status": "available", "legs": [
-                {"d": "L0", "h": "Home0", "a": "Away0", "m": MARKET, "est_price": 2.0},
+                {"d": "E0", "h": "Home0", "a": "Away0", "m": MARKET, "est_price": 2.0},
             ], "stake": 10.0},
             {"type": "Medium", "status": "available", "legs": [
-                {"d": "L1", "h": "Home1", "a": "Away1", "m": MARKET, "est_price": 2.0},
+                {"d": "E1", "h": "Home1", "a": "Away1", "m": MARKET, "est_price": 2.0},
             ], "stake": 6.0},
         ],
         "staked": 16.0,
