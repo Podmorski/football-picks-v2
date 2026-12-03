@@ -83,3 +83,45 @@ def test_non_round_documents_are_ignored():
     docs = [document(f"2026-01-{day:02d}", [row() for _ in range(10)], kind="example") for day in range(1, 11)]
     state = learning.build_state("2026-02-01", docs, selection.market_pool())
     assert state["rows"] == 0
+
+
+def _guard_state(landed, lost, days=10):
+    total = landed + lost
+    base, remainder = divmod(total, days)
+    docs = []
+    landed_remaining = landed
+    for day in range(1, days + 1):
+        day_total = base + (1 if day <= remainder else 0)
+        day_landed = min(landed_remaining, day_total)
+        landed_remaining -= day_landed
+        rows = [row(st="landed") for _ in range(day_landed)]
+        rows.extend(row(st="lost") for _ in range(day_total - day_landed))
+        docs.append(document(f"2026-01-{day:02d}", rows))
+    return learning.build_state("2026-02-01", docs, selection.market_pool())
+
+
+def test_guard_switches_on_at_rows_dates_and_residual_thresholds():
+    state = _guard_state(130, 170)
+    family = state["families"]["GOAL_RANGE_FT"]
+    assert family["n"] == 300
+    assert family["dates"] == 10
+    assert family["guard"] is True
+    assert state["guarded_families"] == ["GOAL_RANGE_FT"]
+    assert learning.guarded_families(state) == {"GOAL_RANGE_FT"}
+
+    recovered = _guard_state(140, 160)
+    assert recovered["families"]["GOAL_RANGE_FT"]["guard"] is False
+    assert recovered["guarded_families"] == []
+
+    few_rows = _guard_state(100, 190)
+    assert few_rows["families"]["GOAL_RANGE_FT"]["n"] == 290
+    assert few_rows["families"]["GOAL_RANGE_FT"]["guard"] is False
+
+    few_dates_docs = []
+    for day in range(1, 9):
+        rows = [row(st="landed") for _ in range(20)] + [row(st="lost") for _ in range(20)]
+        few_dates_docs.append(document(f"2026-01-{day:02d}", rows))
+    few_dates = learning.build_state("2026-02-01", few_dates_docs, selection.market_pool())
+    assert few_dates["families"]["GOAL_RANGE_FT"]["n"] == 320
+    assert few_dates["families"]["GOAL_RANGE_FT"]["dates"] == 8
+    assert few_dates["families"]["GOAL_RANGE_FT"]["guard"] is False

@@ -122,3 +122,99 @@ def test_frozen_pending_round_reserves_its_frozen_stake():
     assert record["terminal"] is False
     assert state["bankroll"] == 1000.0
     assert state["unresolved"] == 7.50
+
+
+def single(pc, est_price, index=0):
+    return {
+        "d": f"D{index}", "h": f"H{index}", "a": f"A{index}",
+        "m": f"M{index}", "pc": pc, "fair": 1 / pc, "est_price": est_price,
+    }
+
+
+def test_singles_are_equal_while_learning_is_inactive():
+    picks = [single(0.5, 1.4, index) for index in range(3)]
+    built, total = bank.build_singles(picks, 20.0, 1000.0, learning_active=False)
+    assert [item["stake"] for item in built] == [4.0, 4.0, 4.0]
+    assert total == 12.0
+    assert all(item["kelly_fraction"] is None for item in built)
+    assert all(item["edge"] == pytest.approx(-0.3) for item in built)
+
+
+def test_positive_edge_single_is_larger_and_capped_at_one_percent():
+    picks = [single(0.5, 2.4, index=0)]
+    built, total = bank.build_singles(picks, 20.0, 1000.0, learning_active=True)
+    assert built[0]["edge"] == pytest.approx(0.2)
+    assert built[0]["stake"] == pytest.approx(10.0)
+    assert built[0]["stake"] <= 0.01 * 1000.0
+    assert total <= 12.0
+
+
+def test_negative_edge_single_takes_the_floor_share():
+    picks = [single(0.5, 1.4, index=0)]
+    built, total = bank.build_singles(picks, 20.0, 1000.0, learning_active=True)
+    assert built[0]["edge"] == pytest.approx(-0.3)
+    assert built[0]["kelly_fraction"] is None
+    assert built[0]["stake"] == pytest.approx(12.0)
+    assert total == 12.0
+
+
+def test_singles_never_exceed_the_singles_budget():
+    picks = [single(0.5, 2.4, index=index) for index in range(3)]
+    built, total = bank.build_singles(picks, 20.0, 1000.0, learning_active=True)
+    assert total <= 12.0
+    assert sum(item["stake"] for item in built) == pytest.approx(12.0)
+
+
+def test_v2_settlement_singles_and_tickets():
+    decision = {
+        "singles": [
+            {**single(0.5, 2.0, 0), "stake": 6.0},
+            {**single(0.5, 3.0, 1), "stake": 6.0},
+        ],
+        "tickets": [
+            {**available("Sure", [leg(2.0, "M0")]), "stake": 4.0},
+            {**available("Lucky", [leg(3.0, "M1")]), "stake": 4.0},
+            {"type": "Medium", "status": "unavailable", "stake": 0.0, "reason": "x"},
+        ],
+        "bank_before": {"stake_pool": 20.0},
+    }
+    statuses = {
+        key("M0"): "landed",
+        key("M1"): "lost",
+        ("D0", "H0", "A0", "M0"): "landed",
+        ("D1", "H1", "A1", "M1"): "void",
+    }
+    record, state = bank.settle_frozen_round_v2(
+        1000.0, 1000.0, 0.0, "D", decision, statuses, "live",
+    )
+    assert record["singles_staked"] == 12.0
+    assert record["tickets_staked"] == 8.0
+    assert record["singles_returned"] == 18.0
+    assert record["tickets_returned"] == 8.0
+    assert record["returned"] == 26.0
+    assert record["net"] == 6.0
+    assert state["bankroll"] == 1006.0
+    assert record["terminal"] is True
+
+
+def test_v2_pending_single_reserves_only_pending_exposure():
+    decision = {
+        "singles": [{**single(0.5, 2.0, 0), "stake": 6.0}],
+        "tickets": [
+            {**available("Sure", [leg(2.0, "M0")]), "stake": 4.0},
+            {"type": "Medium", "status": "unavailable", "stake": 0.0, "reason": "x"},
+        ],
+        "bank_before": {"stake_pool": 10.0},
+    }
+    statuses = {
+        key("M0"): "landed",
+        ("D0", "H0", "A0", "M0"): "pending",
+    }
+    record, state = bank.settle_frozen_round_v2(
+        1000.0, 1000.0, 0.0, "D", decision, statuses, "live",
+    )
+    assert record["terminal"] is False
+    assert record["exposure"] == 6.0
+    assert record["tickets_returned"] == 8.0
+    assert state["bankroll"] == 1000.0
+    assert state["unresolved"] == 6.0

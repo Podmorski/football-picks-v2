@@ -5,7 +5,7 @@ Usage::
     python -m pipeline.engine.run [--replay 2026-11-28,2026-11-29] \\
         [--today YYYY-MM-DD]
 
-Kick-off ``HH:MM`` values are treated as UTC.  A live decision may only be
+Kick-off ``HH:MM`` values are treated as Europe/London.  A live decision may only be
 frozen before ``earliest kickoff - 60 minutes``; otherwise it is logged as a
 missed freeze and no file is created.  Written decisions are never overwritten.
 """
@@ -20,10 +20,11 @@ from zoneinfo import ZoneInfo
 
 from .. import ranking
 from ..config import ROOT_DIR
+from ..markets import MARKET_BY_ID
 from ..settlement import TERMINAL_STATUSES
 from . import bank, config, learning, replay, selection, tickets
 
-ENGINE_VERSION = "engine-v1"
+ENGINE_VERSION = "engine-v2"
 START_DATE = "2026-11-28"
 REPLAY_DATES = ("2026-11-28", "2026-11-29")
 LONDON = ZoneInfo("Europe/London")
@@ -107,6 +108,8 @@ def decision_keys(decision: dict) -> set[tuple]:
     keys = set()
     for pick in decision.get("picks", []):
         keys.add((pick["d"], pick["h"], pick["a"], pick["m"]))
+    for single in decision.get("singles", []):
+        keys.add((single["d"], single["h"], single["a"], single["m"]))
     for ticket in decision.get("tickets", []):
         for leg in ticket.get("legs", []):
             keys.add((leg["d"], leg["h"], leg["a"], leg["m"]))
@@ -168,6 +171,13 @@ def write_decision(engine_dir: Path, payload: dict) -> bool:
     return True
 
 
+def learning_active_for(learning_state: dict, picks: list[dict]) -> bool:
+    return any(
+        abs(learning.adjustment(learning_state, pick["m"], pick.get("pc_raw"))) > 1e-12
+        for pick in picks
+    )
+
+
 def freeze_round(
     round_date: str,
     document: dict,
@@ -180,15 +190,16 @@ def freeze_round(
     stake_pool = bank.round_stake(
         bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
     )
+    available_bankroll = max(
+        0.0, float(bank_state["bankroll"]) - float(bank_state["unresolved"]),
+    )
+    active = learning_active_for(learning_state, chosen["picks"])
+    singles, singles_staked = bank.build_singles(
+        chosen["picks"], stake_pool, available_bankroll, active,
+    )
     built = tickets.build_tickets(chosen["picks"])
-    stakes = {}
-    for ticket in built:
-        stake = 0.0
-        if ticket.get("status") == "available":
-            stake = round(stake_pool * config.SPLITS[ticket["type"]], 2)
-        ticket["stake"] = stake
-        stakes[ticket["type"]] = stake
-    staked = round(sum(stakes.values()), 4)
+    built, stakes, tickets_staked = bank.build_ticket_stakes(built, stake_pool)
+    staked = round(singles_staked + tickets_staked, 2)
 
     drawdown = bank.drawdown_of(bank_state["bankroll"], bank_state["peak"])
     payload = {
@@ -200,20 +211,30 @@ def freeze_round(
             "version": learning_state["version"],
             "cutoff": learning_state["cutoff"],
             "rows": learning_state["rows"],
+            "active": active,
+            "guard": {
+                "guarded_families": learning_state.get("guarded_families", []),
+                "families": learning_state.get("families", {}),
+            },
         },
         "bank_before": {
             "bankroll": round(float(bank_state["bankroll"]), 4),
             "peak": round(float(bank_state["peak"]), 4),
             "unresolved": round(float(bank_state["unresolved"]), 4),
+            "available": round(available_bankroll, 4),
             "drawdown": round(drawdown, 6),
             "stake_fraction": round(bank.fraction_for_drawdown(drawdown), 6),
             "stake_pool": round(stake_pool, 4),
+            "singles_budget": round(stake_pool * config.SINGLES_SHARE, 2),
+            "tickets_budget": round(stake_pool * config.TICKETS_SHARE, 2),
         },
         "selection": {
             "candidates": chosen["candidates"],
             "passing": chosen["passing"],
             "skipped_ht": chosen["skipped_ht"],
             "skipped_invalid_pc": chosen["skipped_invalid_pc"],
+            "skipped_guard": chosen["skipped_guard"],
+            "guarded_families": chosen["guarded_families"],
             "rejections": chosen["rejections"],
             "skip_counts": chosen["skip_counts"],
             "skips": chosen["skips"],
@@ -221,7 +242,10 @@ def freeze_round(
             "ht_divisions": chosen["ht_divisions"],
         },
         "picks": chosen["picks"],
+        "singles": singles,
+        "singles_staked": singles_staked,
         "tickets": built,
+        "tickets_staked": tickets_staked,
         "stakes": stakes,
         "staked": staked,
     }
@@ -239,10 +263,17 @@ def settle_decision(
 ) -> tuple[dict, dict, dict]:
     keys = decision_keys(decision)
     statuses = effective_statuses(document, today, keys)
-    record, new_state = bank.settle_frozen_round(
-        bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
-        decision["date"], decision.get("tickets", []), statuses, decision.get("label", "live"),
-    )
+    is_v2 = decision.get("engine") == "engine-v2" or "singles" in decision
+    if is_v2:
+        record, new_state = bank.settle_frozen_round_v2(
+            bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
+            decision["date"], decision, statuses, decision.get("label", "live"),
+        )
+    else:
+        record, new_state = bank.settle_frozen_round(
+            bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
+            decision["date"], decision.get("tickets", []), statuses, decision.get("label", "live"),
+        )
 
     pick_statuses = []
     rows_by_key = {
@@ -302,11 +333,116 @@ def settle_decision(
         "peak_after": record["peak_after"],
         "unresolved_before": record["unresolved_before"],
         "unresolved_after": record["unresolved_after"],
-        "tickets": record["ticket_outcomes"],
+        "tickets": record.get("ticket_outcomes", record.get("tickets", {})),
         "picks": pick_record,
         "pick_results": pick_results,
     }
+    if is_v2:
+        round_record.update({
+            "singles_staked": record["singles_staked"],
+            "tickets_staked": record["tickets_staked"],
+            "singles_returned": record["singles_returned"],
+            "tickets_returned": record["tickets_returned"],
+            "singles": record["singles"],
+        })
     return record, new_state, round_record
+
+
+AUDIT_GROUPS = (
+    "picked",
+    "passed_not_picked",
+    "failed_fair_band",
+    "failed_stand_out",
+    "failed_team_records",
+    "failed_form",
+)
+
+
+def _audit_add(stats: dict, group: str, pc: float, status: str) -> None:
+    bucket = stats.setdefault(group, {"n": 0, "pc_sum": 0.0, "settled": 0, "landed": 0, "resid_sum": 0.0})
+    bucket["n"] += 1
+    bucket["pc_sum"] += pc
+    if status in ("landed", "lost"):
+        landed = 1.0 if status == "landed" else 0.0
+        bucket["settled"] += 1
+        bucket["landed"] += int(landed)
+        bucket["resid_sum"] += landed - pc
+
+
+def _audit_finalize(stats: dict) -> dict:
+    output = {}
+    for group in AUDIT_GROUPS:
+        bucket = stats.get(group)
+        if not bucket or bucket["n"] == 0:
+            continue
+        settled = bucket["settled"]
+        output[group] = {
+            "n": bucket["n"],
+            "mean_pc": round(bucket["pc_sum"] / bucket["n"], 6),
+            "settled": settled,
+            "landed_rate": round(bucket["landed"] / settled, 6) if settled else None,
+            "residual": round(bucket["resid_sum"] / settled, 6) if settled else None,
+        }
+    return output
+
+
+def build_check_audit(
+    decisions: dict[str, dict],
+    documents: dict[str, dict],
+    round_states: dict[str, str],
+    form_dir: Path,
+    pool_ids,
+) -> dict:
+    """Re-score every Daily-pool candidate from round rows, outcomes stripped."""
+    pool_set = set(pool_ids)
+    per_round = []
+    cumulative: dict = {}
+    for round_date in sorted(decisions):
+        if round_states.get(round_date) != "settled":
+            continue
+        document = documents.get(round_date)
+        decision = decisions[round_date]
+        if document is None:
+            continue
+        sidecar_path = form_dir / f"{round_date}.json"
+        sidecar = json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else None
+        fixtures = selection.form_index(sidecar)
+        ht_divisions = selection.ht_divisions_from_form(sidecar)
+        picked = {
+            (pick["d"], pick["h"], pick["a"], pick["m"])
+            for pick in decision.get("picks", [])
+        }
+        round_stats: dict = {}
+        for source in document.get("rows", []):
+            row = selection.strip_row(source)
+            market_id = row.get("m")
+            if market_id not in pool_set:
+                continue
+            market = MARKET_BY_ID[market_id]
+            if market.needs_ht and row.get("d") not in ht_divisions:
+                continue
+            pc = row.get("pc")
+            if pc is None or not 0 < float(pc) < 1:
+                continue
+            fixture = fixtures.get((row.get("d"), row.get("h"), row.get("a")))
+            candidate = selection.evaluate_candidate(row, market, float(pc), fixture)
+            identity = (row.get("d"), row.get("h"), row.get("a"), market_id)
+            status = bank.normalise_status(source.get("st"))
+            if identity in picked:
+                groups = ["picked"]
+            elif candidate["passing"]:
+                groups = ["passed_not_picked"]
+            else:
+                groups = [f"failed_{name}" for name, check in candidate["checks"].items() if not check["pass"]]
+            for group in groups:
+                _audit_add(round_stats, group, float(pc), status)
+                _audit_add(cumulative, group, float(pc), status)
+        per_round.append({"date": round_date, "groups": _audit_finalize(round_stats)})
+    return {
+        "version": "engine-audit-v1",
+        "rounds": per_round,
+        "cumulative": _audit_finalize(cumulative),
+    }
 
 
 def run_engine(
@@ -437,6 +573,9 @@ def run_engine(
         "next_target": next_target,
         **learning.build_state(next_target, learning_docs, pool),
     }
+    learning_payload["check_audit"] = build_check_audit(
+        decisions, documents, round_states, form_dir, pool,
+    )
 
     index_rounds = []
     records_by_date = {record["date"]: record for record in ledger_rounds}

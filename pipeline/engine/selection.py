@@ -308,47 +308,37 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> di
 
 
 def _choose(passing: list[dict]) -> tuple[list[dict], list[dict], dict]:
-    quotas = {tier["name"]: tier["quota"] for tier in config.TIERS}
-    used = {name: 0 for name in quotas}
     fixtures_seen: set[tuple] = set()
     league_count: Counter = Counter()
     family_count: Counter = Counter()
+    upside_used = 0
     chosen: set[tuple] = set()
     selected: list[dict] = []
 
-    def eligible(candidate: dict) -> bool:
-        fixture = (candidate["d"], candidate["h"], candidate["a"])
-        return (
-            fixture not in fixtures_seen
-            and league_count[candidate["d"]] < config.MAX_PER_LEAGUE
-            and family_count[candidate["family"]] < config.MAX_PER_FAMILY
-        )
+    def fixture_open(candidate: dict) -> bool:
+        return (candidate["d"], candidate["h"], candidate["a"]) not in fixtures_seen
 
     def take(candidate: dict) -> None:
+        nonlocal upside_used
         fixture = (candidate["d"], candidate["h"], candidate["a"])
         fixtures_seen.add(fixture)
         league_count[candidate["d"]] += 1
         family_count[candidate["family"]] += 1
+        if candidate["tier"] == "Upside":
+            upside_used += 1
         chosen.add((candidate["d"], candidate["h"], candidate["a"], candidate["m"]))
-        used[candidate["tier"]] = used.get(candidate["tier"], 0) + 1
         selected.append(candidate)
 
     for candidate in passing:
         if len(selected) >= config.TOTAL_PICKS:
             break
-        if used.get(candidate["tier"], 0) >= quotas.get(candidate["tier"], 0):
+        if not fixture_open(candidate):
             continue
-        if not eligible(candidate):
+        if league_count[candidate["d"]] >= config.MAX_PER_LEAGUE:
             continue
-        take(candidate)
-
-    for candidate in passing:
-        if len(selected) >= config.TOTAL_PICKS:
-            break
-        identity = (candidate["d"], candidate["h"], candidate["a"], candidate["m"])
-        if identity in chosen:
+        if family_count[candidate["family"]] >= config.MAX_PER_FAMILY:
             continue
-        if not eligible(candidate):
+        if candidate["tier"] == "Upside" and upside_used >= config.UPSIDE_CAP:
             continue
         take(candidate)
 
@@ -365,6 +355,8 @@ def _choose(passing: list[dict]) -> tuple[list[dict], list[dict], dict]:
             reason = "league cap"
         elif family_count[candidate["family"]] >= config.MAX_PER_FAMILY:
             reason = "family cap"
+        elif candidate["tier"] == "Upside" and upside_used >= config.UPSIDE_CAP:
+            reason = "upside cap"
         elif len(selected) >= config.TOTAL_PICKS:
             reason = "total cap"
         else:
@@ -391,7 +383,7 @@ def select(
     learning_state: dict | None,
     ht_divisions: set[str] | None = None,
 ) -> dict:
-    """Run the hard checks and the two selection passes for one round."""
+    """Run the hard checks and the single chance-ranked selection pass."""
     pool = market_pool()
     pool_set = set(pool)
     fixtures = form_index(sidecar)
@@ -401,6 +393,8 @@ def select(
     considered = 0
     skipped_ht = 0
     skipped_invalid_pc = 0
+    skipped_guard = 0
+    guarded = learning.guarded_families(learning_state)
     rejections: Counter = Counter()
     passing: list[dict] = []
 
@@ -410,6 +404,9 @@ def select(
         if market_id not in pool_set:
             continue
         market = MARKET_BY_ID[market_id]
+        if market.family in guarded:
+            skipped_guard += 1
+            continue
         if market.needs_ht and row.get("d") not in ht_divisions:
             skipped_ht += 1
             continue
@@ -429,7 +426,7 @@ def select(
         if candidate["passing"]:
             passing.append(candidate)
 
-    passing.sort(key=lambda c: (-c["strength"], -c["pc"], c["d"], c["h"], c["a"], c["m"]))
+    passing.sort(key=lambda c: (-c["pc"], -c["strength"], c["d"], c["h"], c["a"], c["m"]))
     picks, skips, skip_counts = _choose(passing)
     tier_counts = {name: 0 for name in config.TIER_NAMES}
     for pick in picks:
@@ -442,6 +439,8 @@ def select(
         "candidates": considered,
         "skipped_ht": skipped_ht,
         "skipped_invalid_pc": skipped_invalid_pc,
+        "skipped_guard": skipped_guard,
+        "guarded_families": sorted(guarded),
         "rejections": dict(sorted(rejections.items())),
         "passing": len(passing),
         "picks": picks,

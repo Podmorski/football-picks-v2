@@ -88,6 +88,47 @@ export default function TicketsPage() {
         </p>
       ) : null}
 
+      <Card className="gap-3 py-4">
+        <CardHeader className="px-4">
+          <CardTitle className="text-base">Singles vs tickets</CardTitle>
+          <p className="text-xs text-muted-foreground">Staked and returned separately; v1 rounds have no singles.</p>
+        </CardHeader>
+        <CardContent className="px-2">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Round</TableHead>
+                <TableHead className="text-right">Singles staked</TableHead>
+                <TableHead className="text-right">Singles returned</TableHead>
+                <TableHead className="text-right">Tickets staked</TableHead>
+                <TableHead className="text-right">Tickets returned</TableHead>
+                <TableHead className="text-right">Total staked</TableHead>
+                <TableHead className="text-right">Total returned</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {[...ledger.rounds].sort((a, b) => a.date.localeCompare(b.date)).map((round) => {
+                const singlesStaked = round.singles_staked ?? 0;
+                const singlesReturned = round.singles_returned ?? 0;
+                const ticketsStaked = round.tickets_staked ?? round.staked;
+                const ticketsReturned = round.tickets_returned ?? round.returned ?? 0;
+                return (
+                  <TableRow key={round.date}>
+                    <TableCell>{round.date}</TableCell>
+                    <TableCell className="tabular-nums text-right">{money(singlesStaked)}</TableCell>
+                    <TableCell className="tabular-nums text-right">{money(singlesReturned)}</TableCell>
+                    <TableCell className="tabular-nums text-right">{money(ticketsStaked)}</TableCell>
+                    <TableCell className="tabular-nums text-right">{money(ticketsReturned)}</TableCell>
+                    <TableCell className="tabular-nums text-right">{money(round.staked)}</TableCell>
+                    <TableCell className="tabular-nums text-right">{money(round.returned)}</TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+
       <BankChart points={chartPoints} />
 
       <Card className="gap-3 py-4">

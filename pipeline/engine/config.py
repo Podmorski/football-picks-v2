@@ -7,7 +7,7 @@ selection checks are never relaxed, so every threshold lives here once.
 from __future__ import annotations
 
 # --- selection price band and stand-out / team-record checks -----------------
-FAIR_MIN = 1.25
+FAIR_MIN = 1.35
 FAIR_MAX = 3.50
 LIFT_MIN = 1.10
 TEAM_N_MIN = 8
@@ -16,14 +16,15 @@ TEAM_SHRINK_K = 20
 
 # --- tier quotas and spread caps --------------------------------------------
 TIERS = (
-    {"name": "Solid", "fair_min": 1.25, "fair_max": 1.60, "quota": 8},
-    {"name": "Value", "fair_min": 1.60, "fair_max": 2.20, "quota": 8},
-    {"name": "Upside", "fair_min": 2.20, "fair_max": 3.50, "quota": 4},
+    {"name": "Solid", "fair_min": 1.35, "fair_max": 1.60},
+    {"name": "Value", "fair_min": 1.60, "fair_max": 2.20},
+    {"name": "Upside", "fair_min": 2.20, "fair_max": 3.50},
 )
 TIER_NAMES = tuple(tier["name"] for tier in TIERS)
 TOTAL_PICKS = 20
 MAX_PER_LEAGUE = 4
 MAX_PER_FAMILY = 8
+UPSIDE_CAP = 4
 EST_MARGIN = 0.93
 
 # --- daily market families ---------------------------------------------------
@@ -52,9 +53,12 @@ UNDER25_STREAK_MIN = 3  # match/half totals reject an active under-2.5 streak th
 
 # --- tickets ----------------------------------------------------------------
 TICKET_TYPES = (
-    {"name": "Sure", "min_legs": 1, "max_legs": 3, "fair_min": 1.60, "fair_max": None},
-    {"name": "Medium", "min_legs": 2, "max_legs": 5, "fair_min": 2.00, "fair_max": 5.00},
-    {"name": "Lucky", "min_legs": 2, "max_legs": 8, "fair_min": 5.00, "fair_max": None},
+    {"name": "Sure", "min_legs": 1, "max_legs": 3, "fair_min": 1.60, "fair_max": None,
+     "leg_pc_min": 0.60, "exclude_tier": None},
+    {"name": "Medium", "min_legs": 2, "max_legs": 5, "fair_min": 2.00, "fair_max": 5.00,
+     "leg_pc_min": 0.50, "exclude_tier": "Upside"},
+    {"name": "Lucky", "min_legs": 2, "max_legs": 8, "fair_min": 5.00, "fair_max": None,
+     "leg_pc_min": 0.45, "exclude_tier": None},
 )
 
 # --- bank -------------------------------------------------------------------
@@ -62,11 +66,20 @@ INITIAL_BANKROLL = 1000.00
 STAKE_FRACTION_MAX = 0.02   # at 0% drawdown
 STAKE_FRACTION_MIN = 0.005  # at >= 20% drawdown
 DRAWDOWN_FLOOR = 0.20
+SINGLES_SHARE = 0.60
+TICKETS_SHARE = 0.40
 SPLITS = {"Sure": 0.50, "Medium": 0.30, "Lucky": 0.20}
+SINGLES_KELLY_FRACTION = 0.25
+SINGLES_MAX_BANKROLL_SHARE = 0.01
 
 # --- walk-forward learning --------------------------------------------------
-LEARNING_VERSION = "engine-learning-v1"
+LEARNING_VERSION = "engine-learning-v2"
 LEARN_MIN_ROWS = 50
 LEARN_MIN_DATES = 10
 LEARN_SHRINK_K = 200
 LEARN_CAP = 0.05
+
+# --- bet-type guard ----------------------------------------------------------
+GUARD_MIN_ROWS = 300
+GUARD_MIN_DATES = 10
+GUARD_RESIDUAL_MAX = -0.03

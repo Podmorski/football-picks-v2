@@ -124,7 +124,17 @@ export default async function DailyPage({
   const expectedLandings = decision.picks.reduce((sum, pick) => sum + pick.pc, 0);
   const groups = TIER_ORDER
     .map((tier) => ({ tier, picks: decision.picks.filter((pick) => pick.tier === tier) }))
-    .filter((group) => group.picks.length > 0);
+    .filter((group) => group.picks.length > 0)
+    .sort((a, b) =>
+      Math.max(...b.picks.map((pick) => pick.strength))
+      - Math.max(...a.picks.map((pick) => pick.strength)),
+    );
+  const singlesByKey = new Map(
+    (decision.singles ?? []).map((single) => [
+      `${single.d}|${single.h}|${single.a}|${single.m}`,
+      single,
+    ]),
+  );
   const options = rounds.map((round) => ({
     value: round.date,
     label: `${round.roundLabel}${round.decisionLabel === 'replayed' ? ' · Replayed' : ''}`,
@@ -167,6 +177,7 @@ export default async function DailyPage({
                   <TableHead>Chance</TableHead>
                   <TableHead className="text-right">Fair</TableHead>
                   <TableHead className="text-right">Est.</TableHead>
+                  <TableHead className="text-right">Single</TableHead>
                   <TableHead>Tier</TableHead>
                   <TableHead>Result</TableHead>
                 </TableRow>
@@ -175,7 +186,7 @@ export default async function DailyPage({
                 {groups.map((group) => (
                   <Fragment key={group.tier}>
                     <TableRow className="bg-muted/40 hover:bg-muted/40">
-                      <TableCell colSpan={7} className="py-2">
+                      <TableCell colSpan={8} className="py-2">
                         <div className="flex items-center justify-between gap-2">
                           <TierChip tier={group.tier} />
                           <span className="text-xs text-muted-foreground">{group.picks.length} picks</span>
@@ -196,6 +207,7 @@ export default async function DailyPage({
                             <TableCell className="align-top"><ChanceBar value={pick.pc} indicatorClassName={TIER_BAR[pick.tier]} /></TableCell>
                             <TableCell className="tabular-nums text-right align-top">{odds(pick.fair)}</TableCell>
                             <TableCell className="tabular-nums text-right align-top">{odds(pick.est_price)}</TableCell>
+                            <TableCell className="tabular-nums text-right align-top">{num(singlesByKey.get(`${pick.d}|${pick.h}|${pick.a}|${pick.m}`)?.stake)}</TableCell>
                             <TableCell className="align-top"><TierChip tier={pick.tier} /></TableCell>
                             <TableCell className="align-top">
                               <ResultBadge status={result?.st} />
@@ -203,7 +215,7 @@ export default async function DailyPage({
                             </TableCell>
                           </TableRow>
                           <TableRow>
-                            <TableCell colSpan={7} className="p-2">
+                            <TableCell colSpan={8} className="p-2">
                               <WhyDisclosure pick={pick} date={selected.date} />
                             </TableCell>
                           </TableRow>
@@ -244,9 +256,10 @@ export default async function DailyPage({
                         <ChanceBar value={pick.pc} indicatorClassName={TIER_BAR[pick.tier]} />
                         <TierChip tier={pick.tier} />
                       </div>
-                      <dl className="grid grid-cols-2 gap-2 border-t pt-2 text-xs">
+                      <dl className="grid grid-cols-3 gap-2 border-t pt-2 text-xs">
                         <div><dt className="text-muted-foreground">Fair odds</dt><dd className="tabular-nums font-medium">{odds(pick.fair)}</dd></div>
                         <div className="text-right"><dt className="text-muted-foreground">Est. price</dt><dd className="tabular-nums font-medium">{odds(pick.est_price)}</dd></div>
+                        <div><dt className="text-muted-foreground">Single stake</dt><dd className="tabular-nums font-medium">{num(singlesByKey.get(`${pick.d}|${pick.h}|${pick.a}|${pick.m}`)?.stake)}</dd></div>
                       </dl>
                       <WhyDisclosure pick={pick} date={selected.date} />
                     </CardContent>

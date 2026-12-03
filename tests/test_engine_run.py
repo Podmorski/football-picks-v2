@@ -9,11 +9,13 @@ import pytest
 
 from pipeline import ranking
 from pipeline.engine import run as engine_run
+from pipeline.engine import selection
 
 
 DATE = "2026-11-28"
 NEXT_DATE = "2026-11-29"
 MARKET = "GOAL_RANGE_FT:2+"
+PCS = (0.60, 0.55, 0.55, 0.50, 0.50, 0.50)
 
 
 def side(gf6=1.5, ga6=1.5, gf12=1.5, ga12=1.5, n6=6, n12=12, under25=0):
@@ -30,19 +32,19 @@ def fixture(d, h, a):
     return {"d": d, "h": h, "a": a, "k": "12:00", "home": side(), "away": side(), "h2h": {}}
 
 
-def make_row(d, h, a, kickoff="12:00", status="pending"):
+def make_row(d, h, a, kickoff="12:00", status="pending", pc=0.5):
     return {
         "d": d, "h": h, "a": a, "k": kickoff, "m": MARKET,
-        "p": 0.5, "pc": 0.5, "pl": 0.5, "pp": 0.5,
-        "lr": 0.4, "ln": 300, "hr": 0.5, "hn": 20, "ar": 0.5, "an": 20,
+        "p": pc, "pc": pc, "pl": pc, "pp": pc,
+        "lr": pc / 1.2, "ln": 300, "hr": pc, "hn": 20, "ar": pc, "an": 20,
         "c": "Medium", "s": 0.1, "st": status, "ht": None, "ft": None,
     }
 
 
 def write_round(picks_dir: Path, round_date: str, fixtures, status="pending", kickoff="12:00"):
     rows = [
-        make_row(league, home, away, kickoff=kickoff, status=status)
-        for league, home, away in fixtures
+        make_row(league, home, away, kickoff=kickoff, status=status, pc=PCS[index])
+        for index, (league, home, away) in enumerate(fixtures)
     ]
     document = {
         "date": round_date, "label": round_date, "weekday": "Saturday",
@@ -153,7 +155,10 @@ def test_no_live_freeze_after_kickoff_minus_sixty(tmp_path):
     assert frozen["label"] == "live"
     assert len(frozen["picks"]) == 6
     assert len(frozen["tickets"]) == 3
-    assert frozen["learning"]["version"] == "engine-learning-v1"
+    assert frozen["learning"]["version"] == "engine-learning-v2"
+    assert frozen["singles_staked"] == pytest.approx(12.0)
+    assert frozen["tickets_staked"] == pytest.approx(8.0)
+    assert frozen["staked"] == pytest.approx(20.0)
     assert frozen["bank_before"]["bankroll"] == 1000.0
 
 
@@ -246,13 +251,13 @@ def test_replay_settles_ledger_index_and_learning(tmp_path):
     ledger = result["ledger"]
     assert len(ledger["rounds"]) == 2
     assert all(round_["picks"]["landed"] == 6 for round_ in ledger["rounds"])
-    assert all(round_["picks"]["expected"] == pytest.approx(3.0) for round_ in ledger["rounds"])
+    assert all(round_["picks"]["expected"] == pytest.approx(3.2) for round_ in ledger["rounds"])
     assert all(round_["picks"]["singles_return"] > 6.0 for round_ in ledger["rounds"])
     assert ledger["bank"]["bankroll"] > 1000.0
     index = result["index"]
     assert [round_["state"] for round_ in index["rounds"]] == ["settled", "settled"]
     assert result["learning"]["next_target"] == "2026-11-30"
-    assert result["learning"]["version"] == "engine-learning-v1"
+    assert result["learning"]["version"] == "engine-learning-v2"
 
 
 def test_replayed_decisions_carry_provenance_and_label(tmp_path):
@@ -268,3 +273,65 @@ def test_replayed_decisions_carry_provenance_and_label(tmp_path):
         assert all("stake" in ticket for ticket in payload["tickets"])
     assert decision(engine_dir, DATE)["staked"] == pytest.approx(20.0)
     assert decision(engine_dir, NEXT_DATE)["staked"] > 20.0
+
+
+def test_v1_decision_settles_without_rewriting_the_file(tmp_path):
+    picks_dir, form_dir, engine_dir = setup_rounds(tmp_path, status="landed")
+    payload = {
+        "engine": "engine-v1",
+        "date": DATE,
+        "label": "replayed",
+        "round_label": DATE,
+        "picks": [],
+        "tickets": [
+            {"type": "Sure", "status": "available", "legs": [
+                {"d": "L0", "h": "Home0", "a": "Away0", "m": MARKET, "est_price": 2.0},
+            ], "stake": 10.0},
+            {"type": "Medium", "status": "available", "legs": [
+                {"d": "L1", "h": "Home1", "a": "Away1", "m": MARKET, "est_price": 2.0},
+            ], "stake": 6.0},
+        ],
+        "staked": 16.0,
+    }
+    rounds_dir = engine_dir / "rounds"
+    rounds_dir.mkdir(parents=True)
+    path = rounds_dir / f"{DATE}.json"
+    path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
+    before = path.read_bytes()
+
+    result = run_once(
+        picks_dir, form_dir, engine_dir, today="2026-12-02",
+        now=datetime(2026, 12, 2, tzinfo=timezone.utc),
+    )
+    assert path.read_bytes() == before
+    record = result["ledger"]["rounds"][0]
+    assert record["staked"] == 16.0
+    assert "singles_staked" not in record
+    assert result["ledger"]["bank"]["bankroll"] == pytest.approx(1016.0)
+
+
+def test_check_audit_is_outcome_blind_and_deterministic(tmp_path):
+    picks_dir, form_dir, engine_dir = setup_rounds(tmp_path, status="landed")
+    document = engine_run.load_round_documents(picks_dir)[DATE]
+    decisions = {DATE: {"picks": []}}
+    first = engine_run.build_check_audit(
+        decisions, {DATE: document}, {DATE: "settled"}, form_dir, selection.market_pool(),
+    )
+    second = engine_run.build_check_audit(
+        decisions, {DATE: document}, {DATE: "settled"}, form_dir, selection.market_pool(),
+    )
+    assert first == second
+
+    altered = json.loads(json.dumps(document))
+    for row in altered["rows"]:
+        row["st"] = "lost"
+        row["ht"] = "1-0"
+        row["ft"] = "2-1"
+    changed = engine_run.build_check_audit(
+        decisions, {DATE: altered}, {DATE: "settled"}, form_dir, selection.market_pool(),
+    )
+    for group, values in first["cumulative"].items():
+        assert changed["cumulative"][group]["n"] == values["n"]
+        assert changed["cumulative"][group]["mean_pc"] == values["mean_pc"]
+    assert first["cumulative"]["passed_not_picked"]["landed_rate"] == 1.0
+    assert changed["cumulative"]["passed_not_picked"]["landed_rate"] == 0.0

@@ -30,35 +30,48 @@ def build_ticket(picks: list[dict], spec: dict) -> dict:
     name = spec["name"]
     min_legs, max_legs = int(spec["min_legs"]), int(spec["max_legs"])
     fair_min, fair_max = spec["fair_min"], spec["fair_max"]
+    leg_pc_min = float(spec.get("leg_pc_min", 0.0))
+    exclude_tier = spec.get("exclude_tier")
+    eligible = [
+        pick for pick in picks
+        if float(pick["pc"]) >= leg_pc_min
+        and (exclude_tier is None or pick.get("tier") != exclude_tier)
+    ]
 
-    if len(picks) < min_legs:
+    if len(eligible) < min_legs:
         return {
             "type": name,
             "status": "unavailable",
-            "reason": f"only {len(picks)} leg(s) available, needs {min_legs}-{max_legs}",
+            "reason": (
+                f"only {len(eligible)} eligible leg(s) at pc >= {leg_pc_min:.2f}"
+                + (f" and no {exclude_tier} legs" if exclude_tier else "")
+                + f", needs {min_legs}-{max_legs}"
+            ),
         }
 
     best = None
     best_key = None
-    for size in range(min_legs, min(max_legs, len(picks)) + 1):
-        for combo in combinations(range(len(picks)), size):
-            legs = [picks[index] for index in combo]
+    for size in range(min_legs, min(max_legs, len(eligible)) + 1):
+        for combo in combinations(range(len(eligible)), size):
+            legs = [eligible[index] for index in combo]
             chance, fair, est_odds = _combine(legs)
             if fair < fair_min:
                 continue
             if fair_max is not None and fair > fair_max:
                 continue
+            min_leg_pc = min(float(leg["pc"]) for leg in legs)
+            strength_sum = sum(float(leg.get("strength") or 0.0) for leg in legs)
             identity = _identity(legs)
-            key = (-chance, size, identity)
+            key = (-chance, -min_leg_pc, -strength_sum, size, identity)
             if best_key is None or key < best_key:
                 best_key = key
                 best = (legs, chance, fair, est_odds)
 
     if best is None:
         if fair_max is not None:
-            reason = f"no combination gives combined fair odds in [{fair_min:.2f}, {fair_max:.2f}]"
+            reason = f"no eligible combination gives combined fair odds in [{fair_min:.2f}, {fair_max:.2f}]"
         else:
-            reason = f"no combination gives combined fair odds >= {fair_min:.2f}"
+            reason = f"no eligible combination gives combined fair odds >= {fair_min:.2f}"
         return {"type": name, "status": "unavailable", "reason": reason}
 
     legs, chance, fair, est_odds = best

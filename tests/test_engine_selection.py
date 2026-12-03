@@ -66,9 +66,9 @@ def test_market_pool_is_plus_conditions_only():
 
 
 def test_fair_band_boundaries():
-    assert evaluate(make_row(pc=0.8, hr=0.8, ar=0.8, lr=0.8 / 1.2))["checks"]["fair_band"]["pass"]
+    assert evaluate(make_row(pc=1 / 1.35, hr=1 / 1.35, ar=1 / 1.35, lr=(1 / 1.35) / 1.2))["checks"]["fair_band"]["pass"]
     assert evaluate(make_row(pc=1 / 3.5, hr=1 / 3.5, ar=1 / 3.5, lr=(1 / 3.5) / 1.2))["checks"]["fair_band"]["pass"]
-    assert not evaluate(make_row(pc=0.9, hr=0.9, ar=0.9, lr=0.9 / 1.2))["checks"]["fair_band"]["pass"]
+    assert not evaluate(make_row(pc=0.8, hr=0.8, ar=0.8, lr=0.8 / 1.2))["checks"]["fair_band"]["pass"]
     assert not evaluate(make_row(pc=0.2, hr=0.2, ar=0.2, lr=0.2 / 1.2))["checks"]["fair_band"]["pass"]
 
 
@@ -141,14 +141,14 @@ def test_team_goals_form_uses_scoring_team_only():
 
 
 def test_tier_boundaries_from_fair():
-    assert learning.tier_for_fair(1.25) == "Solid"
+    assert learning.tier_for_fair(1.35) == "Solid"
     assert learning.tier_for_fair(1.5999) == "Solid"
     assert learning.tier_for_fair(1.60) == "Value"
     assert learning.tier_for_fair(2.1999) == "Value"
     assert learning.tier_for_fair(2.20) == "Upside"
     assert learning.tier_for_fair(3.50) == "Upside"
     assert learning.tier_for_fair(3.51) is None
-    assert learning.tier_for_fair(1.24) is None
+    assert learning.tier_for_fair(1.3499) is None
 
 
 def _spread_rows(counts, markets=None):
@@ -177,11 +177,36 @@ def divisions(rows):
     return {row["d"] for row in rows}
 
 
-def test_tier_quotas_then_total_fill():
-    rows, form = _spread_rows([(0.70, 10), (0.50, 10), (0.35, 6)])
+def test_no_tier_minimums_and_upside_cap():
+    solid_rows, solid_form = _spread_rows([(0.70, 10)])
+    solid = selection.select(document(solid_rows), solid_form, None, divisions(solid_rows))
+    assert len(solid["picks"]) == 10
+    assert solid["tier_counts"]["Solid"] == 10
+
+    upside_rows, upside_form = _spread_rows([(0.35, 10)])
+    upside = selection.select(document(upside_rows), upside_form, None, divisions(upside_rows))
+    assert len(upside["picks"]) == config.UPSIDE_CAP
+    assert upside["skip_counts"].get("upside cap") == 10 - config.UPSIDE_CAP
+
+
+def test_chance_ranking_comes_before_strength():
+    rows, form = _spread_rows([(0.60, 3), (0.50, 3)])
     result = selection.select(document(rows), form, None, divisions(rows))
-    assert len(result["picks"]) == config.TOTAL_PICKS
-    assert result["tier_counts"] == {"Solid": 8, "Value": 8, "Upside": 4}
+    pcs = [pick["pc"] for pick in result["picks"]]
+    assert pcs == sorted(pcs, reverse=True)
+    assert pcs[:3] == [0.6, 0.6, 0.6]
+
+
+def test_guarded_family_is_excluded_from_the_pool():
+    rows, form = _spread_rows([(0.5, 2)], markets=["GOAL_RANGE_FT:2+"])
+    state = {
+        "guarded_families": ["GOAL_RANGE_FT"],
+        "cohorts": {},
+    }
+    result = selection.select(document(rows), form, state, divisions(rows))
+    assert result["picks"] == []
+    assert result["skipped_guard"] == 2
+    assert result["guarded_families"] == ["GOAL_RANGE_FT"]
 
 
 def test_league_and_family_spread_caps():

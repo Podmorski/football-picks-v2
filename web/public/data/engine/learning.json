@@ -1,10 +1,153 @@
 {
+ "check_audit": {
+  "cumulative": {
+   "failed_fair_band": {
+    "landed_rate": 0.310443,
+    "mean_pc": 0.303085,
+    "n": 3545,
+    "residual": 0.007541,
+    "settled": 3524
+   },
+   "failed_form": {
+    "landed_rate": 0.379235,
+    "mean_pc": 0.380024,
+    "n": 3195,
+    "residual": -0.000906,
+    "settled": 3188
+   },
+   "failed_stand_out": {
+    "landed_rate": 0.390064,
+    "mean_pc": 0.37808,
+    "n": 3944,
+    "residual": 0.012186,
+    "settled": 3925
+   },
+   "failed_team_records": {
+    "landed_rate": 0.394372,
+    "mean_pc": 0.422616,
+    "n": 2387,
+    "residual": -0.028425,
+    "settled": 2381
+   },
+   "passed_not_picked": {
+    "landed_rate": 0.489627,
+    "mean_pc": 0.454873,
+    "n": 252,
+    "residual": 0.036029,
+    "settled": 241
+   },
+   "picked": {
+    "landed_rate": 0.666667,
+    "mean_pc": 0.542732,
+    "n": 40,
+    "residual": 0.125874,
+    "settled": 39
+   }
+  },
+  "rounds": [
+   {
+    "date": "2026-11-28",
+    "groups": {
+     "failed_fair_band": {
+      "landed_rate": 0.316173,
+      "mean_pc": 0.301579,
+      "n": 2352,
+      "residual": 0.014887,
+      "settled": 2331
+     },
+     "failed_form": {
+      "landed_rate": 0.404786,
+      "mean_pc": 0.380905,
+      "n": 1971,
+      "residual": 0.023689,
+      "settled": 1964
+     },
+     "failed_stand_out": {
+      "landed_rate": 0.402847,
+      "mean_pc": 0.376519,
+      "n": 2618,
+      "residual": 0.026646,
+      "settled": 2599
+     },
+     "failed_team_records": {
+      "landed_rate": 0.396334,
+      "mean_pc": 0.425184,
+      "n": 1588,
+      "residual": -0.029133,
+      "settled": 1582
+     },
+     "passed_not_picked": {
+      "landed_rate": 0.469512,
+      "mean_pc": 0.452102,
+      "n": 175,
+      "residual": 0.019471,
+      "settled": 164
+     },
+     "picked": {
+      "landed_rate": 0.684211,
+      "mean_pc": 0.566435,
+      "n": 20,
+      "residual": 0.120511,
+      "settled": 19
+     }
+    }
+   },
+   {
+    "date": "2026-11-29",
+    "groups": {
+     "failed_fair_band": {
+      "landed_rate": 0.299246,
+      "mean_pc": 0.306056,
+      "n": 1193,
+      "residual": -0.00681,
+      "settled": 1193
+     },
+     "failed_form": {
+      "landed_rate": 0.338235,
+      "mean_pc": 0.378606,
+      "n": 1224,
+      "residual": -0.040371,
+      "settled": 1224
+     },
+     "failed_stand_out": {
+      "landed_rate": 0.365008,
+      "mean_pc": 0.381164,
+      "n": 1326,
+      "residual": -0.016157,
+      "settled": 1326
+     },
+     "failed_team_records": {
+      "landed_rate": 0.390488,
+      "mean_pc": 0.417511,
+      "n": 799,
+      "residual": -0.027023,
+      "settled": 799
+     },
+     "passed_not_picked": {
+      "landed_rate": 0.532468,
+      "mean_pc": 0.461173,
+      "n": 77,
+      "residual": 0.071295,
+      "settled": 77
+     },
+     "picked": {
+      "landed_rate": 0.65,
+      "mean_pc": 0.51903,
+      "n": 20,
+      "residual": 0.13097,
+      "settled": 20
+     }
+    }
+   }
+  ],
+  "version": "engine-audit-v1"
+ },
  "cohorts": {
   "DC_AND_GOALS|Solid": {
    "adj": 0.0,
    "dates": 5,
-   "n": 330,
-   "residual": -0.02206
+   "n": 288,
+   "residual": -0.028029
   },
   "DC_AND_GOALS|Upside": {
    "adj": 0.0,
@@ -21,8 +164,8 @@
   "GOAL_RANGE_1H|Solid": {
    "adj": 0.0,
    "dates": 5,
-   "n": 314,
-   "residual": -0.027917
+   "n": 196,
+   "residual": 0.0014
   },
   "GOAL_RANGE_1H|Upside": {
    "adj": 0.0,
@@ -39,8 +182,8 @@
   "GOAL_RANGE_2H|Solid": {
    "adj": 0.0,
    "dates": 5,
-   "n": 170,
-   "residual": -0.021606
+   "n": 41,
+   "residual": 0.0368
   },
   "GOAL_RANGE_2H|Upside": {
    "adj": 0.0,
@@ -57,8 +200,8 @@
   "GOAL_RANGE_FT|Solid": {
    "adj": 0.0,
    "dates": 5,
-   "n": 270,
-   "residual": -0.013737
+   "n": 142,
+   "residual": -0.024468
   },
   "GOAL_RANGE_FT|Upside": {
    "adj": 0.0,
@@ -75,8 +218,8 @@
   "HALF_GOAL_COMBOS|Solid": {
    "adj": 0.0,
    "dates": 5,
-   "n": 127,
-   "residual": -0.024854
+   "n": 120,
+   "residual": -0.023095
   },
   "HALF_GOAL_COMBOS|Upside": {
    "adj": 0.0,
@@ -111,8 +254,8 @@
   "RESULT_AND_GOALS|Solid": {
    "adj": 0.0,
    "dates": 5,
-   "n": 56,
-   "residual": 0.036343
+   "n": 43,
+   "residual": 0.048493
   },
   "RESULT_AND_GOALS|Upside": {
    "adj": 0.0,
@@ -129,8 +272,8 @@
   "TEAM_GOALS_HALF|Solid": {
    "adj": 0.0,
    "dates": 5,
-   "n": 253,
-   "residual": -0.023104
+   "n": 216,
+   "residual": -0.026159
   },
   "TEAM_GOALS_HALF|Upside": {
    "adj": 0.0,
@@ -147,8 +290,8 @@
   "TEAM_GOALS|Solid": {
    "adj": 0.0,
    "dates": 5,
-   "n": 434,
-   "residual": -0.016203
+   "n": 299,
+   "residual": -0.032949
   },
   "TEAM_GOALS|Upside": {
    "adj": 0.0,
@@ -164,7 +307,73 @@
   }
  },
  "cutoff": "2026-11-30",
- "engine": "engine-v1",
+ "engine": "engine-v2",
+ "families": {
+  "DC_AND_GOALS": {
+   "dates": 5,
+   "guard": false,
+   "n": 1376,
+   "residual": -0.006948,
+   "shrunk": -0.006067
+  },
+  "GOAL_RANGE_1H": {
+   "dates": 5,
+   "guard": false,
+   "n": 1032,
+   "residual": -0.024563,
+   "shrunk": -0.020576
+  },
+  "GOAL_RANGE_2H": {
+   "dates": 5,
+   "guard": false,
+   "n": 1032,
+   "residual": 0.004392,
+   "shrunk": 0.003679
+  },
+  "GOAL_RANGE_FT": {
+   "dates": 5,
+   "guard": false,
+   "n": 1720,
+   "residual": -0.010209,
+   "shrunk": -0.009145
+  },
+  "HALF_GOAL_COMBOS": {
+   "dates": 5,
+   "guard": false,
+   "n": 2064,
+   "residual": -0.007499,
+   "shrunk": -0.006837
+  },
+  "HTFT_AND_GOALS": {
+   "dates": 5,
+   "guard": false,
+   "n": 1376,
+   "residual": -0.007048,
+   "shrunk": -0.006153
+  },
+  "RESULT_AND_GOALS": {
+   "dates": 5,
+   "guard": false,
+   "n": 1720,
+   "residual": -0.002048,
+   "shrunk": -0.001835
+  },
+  "TEAM_GOALS": {
+   "dates": 5,
+   "guard": false,
+   "n": 2064,
+   "residual": -0.015376,
+   "shrunk": -0.014018
+  },
+  "TEAM_GOALS_HALF": {
+   "dates": 5,
+   "guard": false,
+   "n": 2752,
+   "residual": -0.013172,
+   "shrunk": -0.01228
+  }
+ },
+ "guarded_families": [],
  "next_target": "2026-11-30",
  "pool": [
   "GOAL_RANGE_FT:1+",
@@ -212,6 +421,6 @@
   "DC_AND_GOALS:X2&2+",
   "DC_AND_GOALS:12&2+"
  ],
- "rows": 7644,
- "version": "engine-learning-v1"
+ "rows": 7035,
+ "version": "engine-learning-v2"
 }

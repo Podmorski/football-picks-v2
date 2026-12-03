@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -22,6 +23,19 @@ function ticketRecord(tickets: Record<string, { status: string }>): string {
   return parts.length ? parts.join(' · ') : '—';
 }
 
+function pct(value: number | null | undefined): string {
+  return value === null || value === undefined ? '—' : `${(value * 100).toFixed(1)}%`;
+}
+
+const AUDIT_ORDER = [
+  'picked',
+  'passed_not_picked',
+  'failed_fair_band',
+  'failed_stand_out',
+  'failed_team_records',
+  'failed_form',
+];
+
 function tierResiduals(learning: ReturnType<typeof readEngineBundles>['learning']): LearningPoint[] {
   const totals = new Map<string, { weighted: number; n: number }>();
   for (const [key, cohort] of Object.entries(learning?.cohorts ?? {})) {
@@ -45,6 +59,10 @@ export default function RoundsPage() {
   const cohorts = Object.entries(learning?.cohorts ?? {}).sort(([a], [b]) => a.localeCompare(b));
   const learningInactive = cohorts.length > 0 && cohorts.every(([, cohort]) => cohort.adj === 0);
   const learningPoints = tierResiduals(learning);
+  const families = Object.entries(learning?.families ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  const auditRows = AUDIT_ORDER
+    .map((group) => [group, learning?.check_audit?.cumulative?.[group]] as const)
+    .filter(([, values]) => Boolean(values));
 
   return (
     <div className="space-y-4">
@@ -154,7 +172,73 @@ export default function RoundsPage() {
             <p className="text-xs text-warning">Inactive until 10 settled dates — every cohort adjustment is currently 0.</p>
           ) : null}
         </CardHeader>
-        <CardContent className="space-y-4 px-4">
+        <CardContent className="space-y-5 px-4">
+          {families.length > 0 ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-medium">Bet-type guard</p>
+                <p className="text-xs text-muted-foreground">Family blocked at n ≥ 300, ≥ 10 dates and shrunk residual ≤ −0.03</p>
+              </div>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Family</TableHead>
+                    <TableHead className="text-right">n</TableHead>
+                    <TableHead className="text-right">Dates</TableHead>
+                    <TableHead className="text-right">Residual</TableHead>
+                    <TableHead className="text-right">Shrunk</TableHead>
+                    <TableHead>Guard</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {families.map(([family, values]) => (
+                    <TableRow key={family}>
+                      <TableCell>{family}</TableCell>
+                      <TableCell className="tabular-nums text-right">{values.n}</TableCell>
+                      <TableCell className="tabular-nums text-right">{values.dates}</TableCell>
+                      <TableCell className="tabular-nums text-right">{values.residual.toFixed(4)}</TableCell>
+                      <TableCell className="tabular-nums text-right">{values.shrunk.toFixed(4)}</TableCell>
+                      <TableCell><Badge variant={values.guard ? 'destructive' : 'secondary'}>{values.guard ? 'on' : 'off'}</Badge></TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          ) : null}
+
+          {auditRows.length > 0 ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-medium">Check audit</p>
+                <p className="text-xs text-muted-foreground">All candidates re-scored with st / ht / ft stripped</p>
+              </div>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Group</TableHead>
+                    <TableHead className="text-right">n</TableHead>
+                    <TableHead className="text-right">Mean pc</TableHead>
+                    <TableHead className="text-right">Settled</TableHead>
+                    <TableHead className="text-right">Landed</TableHead>
+                    <TableHead className="text-right">Residual</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {auditRows.map(([group, values]) => (
+                    <TableRow key={group}>
+                      <TableCell>{group.replaceAll('_', ' ')}</TableCell>
+                      <TableCell className="tabular-nums text-right">{values!.n}</TableCell>
+                      <TableCell className="tabular-nums text-right">{pct(values!.mean_pc)}</TableCell>
+                      <TableCell className="tabular-nums text-right">{values!.settled}</TableCell>
+                      <TableCell className="tabular-nums text-right">{pct(values!.landed_rate)}</TableCell>
+                      <TableCell className="tabular-nums text-right">{values!.residual === null ? '—' : values!.residual.toFixed(4)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          ) : null}
+
           {learningPoints.length > 0 ? (
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">

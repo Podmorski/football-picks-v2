@@ -62,21 +62,34 @@ proposals, value, reports, backtests or preview apps are part of the product.
 
 ## Engine rules and constants
 
+- Engine version `engine-v2` for new decisions. The 2026-11-28/29 decisions are frozen v1; v1 and v2
+  settle through their own paths. A frozen decision is never rewritten.
 - Daily pool: GOAL_RANGE_1H/2H/FT, TEAM_GOALS, TEAM_GOALS_HALF, HALF_GOAL_COMBOS,
   RESULT_AND_GOALS, DC_AND_GOALS, HTFT_AND_GOALS; goal conditions must be `N+` with N >= 1.
   HT-dependent markets need historical HT data in the division. No correct score.
-- Hard checks (never relaxed): fair odds 1.25-3.50; league lift >= 1.10; n >= 8 per team record;
+- Hard checks (never relaxed): fair odds 1.35-3.50; league lift >= 1.10; n >= 8 per team record;
   team estimate `te = mean(shrink(hr,hn), shrink(ar,an))`, `shrink(r,n) = (n*r + 20*lr)/(n+20)`,
   `|te - pc| <= 0.08`; form last-6 >= 0.9 x last-12 (scoring team for team goals, both teams for
   totals), no active under-2.5 streak >= 3 on totals. Form with last-6 n < 4 is unavailable/neutral.
-- Tiers/quotas: Solid 1.25-1.60 (8), Value 1.60-2.20 (8), Upside 2.20-3.50 (4); total 20;
-  max 4 per league, max 8 per family, 1 per fixture. Strength = (pc-lr) + (0.08-|te-pc|) + form points.
-- Tickets are disjoint: Sure 1-3 legs fair >= 1.60, Medium 2-5 legs fair 2.00-5.00, Lucky 2-8 legs
-  fair >= 5.00. No combination -> unavailable with reason.
-- Bank: 2.00% of available bankroll at 0% drawdown, fading linearly to 0.50% at >= 20%; split
-  50/30/20; bankroll/peak move once per round only when all its tickets are terminal.
-- Learning: family x raw-pc tier; adjustments from settled rows before the target date, shrunk by
-  n/(n+200), capped at +/-0.05; inactive below 50 rows or 10 settled dates.
+- Selection: chance-ranked (`pc` desc, then strength desc, then identity), one pass, caps only:
+  total 20, 1 per fixture, max 4 per league, max 8 per family, Upside <= 4. No tier minimums;
+  fewer than 20 is allowed. Strength = (pc-lr) + (0.08-|te-pc|) + form points. A guarded family is
+  excluded from the pool.
+- Tickets are disjoint, built Sure -> Medium -> Lucky. Sure 1-3 legs, fair >= 1.60, leg pc >= 0.60.
+  Medium 2-5 legs, fair 2.00-5.00, leg pc >= 0.50, no Upside legs. Lucky 2-8 legs, fair >= 5.00,
+  leg pc >= 0.45. Choose max combined pc, min-leg pc, strength sum, fewer legs, identity.
+- Bank: round budget 2.00% of available bankroll at 0% drawdown, fading to 0.50% at >= 20%; 60%
+  singles split equally (evidence-gated when learning is active) and 40% tickets split 50/30/20.
+  Unavailable ticket share is unbet. Bankroll/peak move once per round only when all singles and
+  tickets are terminal.
+- Singles edge = `pc * est_price - 1`; positive edge uses `k = 0.25*edge/(est_price-1)`, stake capped
+  at 1% of available bankroll; otherwise floor share; all singles scaled to the 60% budget.
+- Bet-type guard: per family, n >= 300 and >= 10 dates and shrunk residual <= -0.03 excludes the
+  family until it recovers. Guard state is written to learning.json and new decisions.
+- Learning: version `engine-learning-v2`; family x raw-pc tier, adjustments from settled rows before
+  the target date, shrunk by n/(n+200), capped at +/-0.05; inactive below 50 rows or 10 dates.
+  `learning.json` also carries the check audit: every Daily-pool candidate re-scored with st/ht/ft
+  stripped, grouped picked / passed_not_picked / failed_<check> with n, mean pc, landed and residual.
 - Postponed: a pending/missing leg becomes void after round date + 1 day when another fixture in the
   same division is settled, or after round date + 3 days. Round files are never edited.
 

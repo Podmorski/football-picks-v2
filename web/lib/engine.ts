@@ -133,6 +133,8 @@ export type EngineSelection = {
   passing: number;
   skipped_ht: number;
   skipped_invalid_pc: number;
+  skipped_guard?: number;
+  guarded_families?: string[];
   rejections: Record<string, number>;
   skip_counts: Record<string, number>;
   skips: EngineSkip[];
@@ -144,9 +146,41 @@ export type EngineBankBefore = {
   bankroll: number;
   peak: number;
   unresolved: number;
+  available?: number;
   drawdown: number;
   stake_fraction: number;
   stake_pool: number;
+  singles_budget?: number;
+  tickets_budget?: number;
+};
+
+export type EngineFamily = {
+  n: number;
+  dates: number;
+  residual: number;
+  shrunk: number;
+  guard: boolean;
+};
+
+export type EngineGuard = {
+  guarded_families: string[];
+  families: Record<string, EngineFamily>;
+};
+
+export type EngineSingle = {
+  d: string;
+  h: string;
+  a: string;
+  k: string | null;
+  m: string;
+  plain: string;
+  tier: string;
+  pc: number;
+  fair: number;
+  est_price: number;
+  edge: number;
+  kelly_fraction: number | null;
+  stake: number;
 };
 
 export type EngineDecision = {
@@ -154,11 +188,20 @@ export type EngineDecision = {
   date: string;
   label: string;
   round_label: string;
-  learning: { version: string; cutoff: string; rows: number };
+  learning: {
+    version: string;
+    cutoff: string;
+    rows: number;
+    active?: boolean;
+    guard?: EngineGuard;
+  };
   bank_before: EngineBankBefore;
   selection: EngineSelection;
   picks: EnginePick[];
+  singles?: EngineSingle[];
+  singles_staked?: number;
   tickets: EngineTicket[];
+  tickets_staked?: number;
   stakes: Record<string, number>;
   staked: number;
   provenance?: Record<string, unknown>;
@@ -182,6 +225,18 @@ export type EngineTicketOutcome = {
   leg_statuses: string[];
 };
 
+export type EngineSingleOutcome = {
+  d: string;
+  h: string;
+  a: string;
+  m: string;
+  stake: number;
+  status: string;
+  return: number | null;
+  profit: number | null;
+  leg_statuses: string[];
+};
+
 export type EngineLedgerRound = {
   date: string;
   label: string;
@@ -194,6 +249,11 @@ export type EngineLedgerRound = {
   stake_fraction: number;
   stake_pool: number;
   ticket_stakes: Record<string, number>;
+  singles_staked?: number;
+  tickets_staked?: number;
+  singles_returned?: number;
+  tickets_returned?: number;
+  singles?: EngineSingleOutcome[];
   staked: number;
   returned: number | null;
   net: number | null;
@@ -226,6 +286,20 @@ export type EngineLedger = {
 
 export type LearningCohort = { n: number; dates: number; residual: number; adj: number };
 
+export type EngineAuditGroup = {
+  n: number;
+  mean_pc: number;
+  settled: number;
+  landed_rate: number | null;
+  residual: number | null;
+};
+
+export type EngineCheckAudit = {
+  version: string;
+  rounds: { date: string; groups: Record<string, EngineAuditGroup> }[];
+  cumulative: Record<string, EngineAuditGroup>;
+};
+
 export type EngineLearning = {
   engine?: string;
   next_target: string;
@@ -233,6 +307,9 @@ export type EngineLearning = {
   cutoff: string;
   pool: string[];
   cohorts: Record<string, LearningCohort>;
+  families?: Record<string, EngineFamily>;
+  guarded_families?: string[];
+  check_audit?: EngineCheckAudit;
   rows: number;
 };
 

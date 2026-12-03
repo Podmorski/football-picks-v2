@@ -53,6 +53,9 @@ def build_state(target_date: str, documents: list[dict], pool_ids) -> dict:
     counts = defaultdict(int)
     residual = defaultdict(float)
     dates = defaultdict(set)
+    family_counts = defaultdict(int)
+    family_residual = defaultdict(float)
+    family_dates = defaultdict(set)
     for document in documents:
         if document.get("kind") != "round":
             continue
@@ -64,6 +67,13 @@ def build_state(target_date: str, documents: list[dict], pool_ids) -> dict:
             if market_id not in pool or status not in ("landed", "lost"):
                 continue
             pc = row.get("pc")
+            if pc is None or not 0 < float(pc) < 1:
+                continue
+            family = family_of(market_id)
+            family_counts[family] += 1
+            family_residual[family] += (1.0 if status == "landed" else 0.0) - float(pc)
+            family_dates[family].add(document["date"])
+
             key = cohort_key(market_id, pc)
             if key is None:
                 continue
@@ -91,13 +101,43 @@ def build_state(target_date: str, documents: list[dict], pool_ids) -> dict:
             "adj": round(adj, 6),
         }
 
+    families = {}
+    guarded = []
+    for family in sorted(family_counts):
+        n = family_counts[family]
+        n_dates = len(family_dates[family])
+        mean = family_residual[family] / n if n else 0.0
+        shrunk = _clamp(mean * n / (n + config.LEARN_SHRINK_K), -config.LEARN_CAP, config.LEARN_CAP)
+        guard = (
+            n >= config.GUARD_MIN_ROWS
+            and n_dates >= config.GUARD_MIN_DATES
+            and shrunk <= config.GUARD_RESIDUAL_MAX
+        )
+        families[family] = {
+            "n": n,
+            "dates": n_dates,
+            "residual": round(mean, 6),
+            "shrunk": round(shrunk, 6),
+            "guard": guard,
+        }
+        if guard:
+            guarded.append(family)
+
     return {
         "version": config.LEARNING_VERSION,
         "cutoff": target_date,
         "pool": list(pool_ids),
         "cohorts": cohorts,
+        "families": families,
+        "guarded_families": guarded,
         "rows": sum(counts.values()),
     }
+
+
+def guarded_families(state: dict | None) -> set[str]:
+    if not state:
+        return set()
+    return set(state.get("guarded_families") or ())
 
 
 def adjustment(state: dict | None, market_id: str, raw_pc: float | None) -> float:

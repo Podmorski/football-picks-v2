@@ -6,7 +6,7 @@ every available ticket in that round is terminal.
 """
 from __future__ import annotations
 
-from ..settlement import round_accounting
+from ..settlement import round_accounting, ticket_outcome
 from . import config
 
 
@@ -35,6 +35,205 @@ def drawdown_of(bankroll: float, peak: float) -> float:
 def round_stake(bankroll: float, peak: float, unresolved: float) -> float:
     available = max(0.0, float(bankroll) - float(unresolved))
     return fraction_for_drawdown(drawdown_of(bankroll, peak)) * available
+
+
+def _cap_to_budget(stakes: list[float], budget: float) -> list[float]:
+    """Round to cents and remove any rounding overshoot from the last stake."""
+    rounded = [round(float(stake), 2) for stake in stakes]
+    total = round(sum(rounded), 2)
+    if rounded and total > budget:
+        rounded[-1] = round(max(0.0, rounded[-1] - (total - budget)), 2)
+    return rounded
+
+
+def equal_stakes(budget: float, count: int) -> list[float]:
+    if count <= 0:
+        return []
+    budget = round(max(0.0, float(budget)), 2)
+    return _cap_to_budget([budget / count] * count, budget)
+
+
+def build_singles(
+    picks: list[dict],
+    stake_pool: float,
+    available_bankroll: float,
+    learning_active: bool,
+) -> tuple[list[dict], float]:
+    """Build singles stakes: equal while inactive, evidence-gated when active."""
+    budget = round(max(0.0, float(stake_pool)) * config.SINGLES_SHARE, 2)
+    count = len(picks)
+    if count == 0:
+        return [], 0.0
+
+    edges = [float(pick["pc"]) * float(pick["est_price"]) - 1.0 for pick in picks]
+    if not learning_active:
+        stakes = equal_stakes(budget, count)
+        fractions: list[float | None] = [None] * count
+    else:
+        floor_share = budget / count
+        raw: list[float] = []
+        fractions = []
+        for pick, edge in zip(picks, edges):
+            if edge > 0:
+                price_edge = max(float(pick["est_price"]) - 1.0, 1e-9)
+                fraction = config.SINGLES_KELLY_FRACTION * edge / price_edge
+                raw.append(min(
+                    fraction * available_bankroll,
+                    config.SINGLES_MAX_BANKROLL_SHARE * available_bankroll,
+                ))
+                fractions.append(fraction)
+            else:
+                raw.append(floor_share)
+                fractions.append(None)
+        total_raw = sum(raw)
+        if total_raw > budget and total_raw > 0:
+            factor = budget / total_raw
+            raw = [value * factor for value in raw]
+        stakes = _cap_to_budget(raw, budget)
+
+    singles = []
+    for pick, edge, fraction, stake in zip(picks, edges, fractions, stakes):
+        singles.append({
+            "d": pick["d"],
+            "h": pick["h"],
+            "a": pick["a"],
+            "k": pick.get("k"),
+            "m": pick["m"],
+            "plain": pick.get("plain"),
+            "tier": pick.get("tier"),
+            "pc": pick["pc"],
+            "fair": pick["fair"],
+            "est_price": pick["est_price"],
+            "edge": round(edge, 6),
+            "kelly_fraction": None if fraction is None else round(fraction, 6),
+            "stake": stake,
+        })
+    return singles, round(sum(item["stake"] for item in singles), 2)
+
+
+def build_ticket_stakes(tickets: list[dict], stake_pool: float) -> tuple[list[dict], dict, float]:
+    budget = round(max(0.0, float(stake_pool)) * config.TICKETS_SHARE, 2)
+    available = [ticket for ticket in tickets if ticket.get("status") == "available"]
+    raw = [budget * config.SPLITS[ticket["type"]] for ticket in available]
+    capped = _cap_to_budget(raw, budget)
+    stakes = {ticket["type"]: 0.0 for ticket in tickets}
+    for ticket, stake in zip(available, capped):
+        ticket["stake"] = stake
+        stakes[ticket["type"]] = stake
+    for ticket in tickets:
+        if ticket.get("status") != "available":
+            ticket["stake"] = 0.0
+    return tickets, stakes, round(sum(stakes.values()), 2)
+
+
+def settle_frozen_round_v2(
+    bankroll: float,
+    peak: float,
+    unresolved: float,
+    round_date: str,
+    decision: dict,
+    statuses: dict[tuple, str],
+    label: str,
+) -> tuple[dict, dict]:
+    """Settle a v2 decision: singles plus disjoint tickets, round-atomic."""
+    singles = decision.get("singles", [])
+    tickets = decision.get("tickets", [])
+    singles_staked = 0.0
+    singles_returned = 0.0
+    exposure = 0.0
+    single_outcomes = []
+
+    for single in singles:
+        stake = float(single.get("stake") or 0.0)
+        leg = {
+            "d": single["d"], "h": single["h"], "a": single["a"],
+            "m": single["m"], "est_price": single["est_price"],
+        }
+        outcome = ticket_outcome([leg], statuses, stake, price_key="est_price")
+        singles_staked += stake
+        if outcome["status"] == "pending":
+            exposure += stake
+        else:
+            singles_returned += float(outcome["return"] or 0.0)
+        single_outcomes.append({
+            "d": single["d"], "h": single["h"], "a": single["a"], "m": single["m"],
+            "stake": stake,
+            "status": outcome["status"],
+            "return": outcome["return"],
+            "profit": outcome["profit"],
+            "leg_statuses": outcome["leg_statuses"],
+        })
+
+    ticket_stakes = {}
+    ticket_outcomes = {}
+    tickets_staked = 0.0
+    tickets_returned = 0.0
+    pending_tickets = 0
+    for ticket in tickets:
+        stake = 0.0
+        if ticket.get("status") == "available":
+            stake = float(ticket.get("stake") or 0.0)
+            outcome = ticket_outcome(ticket.get("legs", []), statuses, stake, price_key="est_price")
+            tickets_staked += stake
+            if outcome["status"] == "pending":
+                pending_tickets += 1
+                exposure += stake
+            else:
+                tickets_returned += float(outcome["return"] or 0.0)
+            ticket_outcomes[ticket["type"]] = {
+                "status": outcome["status"],
+                "stake": stake,
+                "return": outcome["return"],
+                "profit": outcome["profit"],
+                "leg_statuses": outcome["leg_statuses"],
+            }
+        ticket_stakes[ticket["type"]] = stake
+
+    pending_singles = sum(1 for outcome in single_outcomes if outcome["status"] == "pending")
+    terminal = pending_singles == 0 and pending_tickets == 0
+    staked = round(singles_staked + tickets_staked, 2)
+    returned = round(singles_returned + tickets_returned, 2)
+    if terminal:
+        net = round(returned - staked, 4)
+        bankroll_after = bankroll + net
+        peak_after = max(peak, bankroll_after)
+        unresolved_after = unresolved
+    else:
+        net = None
+        bankroll_after = bankroll
+        peak_after = peak
+        unresolved_after = unresolved + exposure
+
+    record = {
+        "round_date": round_date,
+        "label": label,
+        "drawdown_before": round(drawdown_of(bankroll, peak), 6),
+        "stake_fraction": round(fraction_for_drawdown(drawdown_of(bankroll, peak)), 6),
+        "stake_pool": round(float(decision.get("bank_before", {}).get("stake_pool", staked)), 4),
+        "singles_staked": round(singles_staked, 2),
+        "tickets_staked": round(tickets_staked, 2),
+        "singles_returned": round(singles_returned, 2),
+        "tickets_returned": round(tickets_returned, 2),
+        "ticket_stakes": ticket_stakes,
+        "terminal": terminal,
+        "staked": staked,
+        "returned": returned,
+        "net": net,
+        "exposure": round(exposure, 4),
+        "tickets": ticket_outcomes,
+        "singles": single_outcomes,
+        "bankroll_before": round(float(bankroll), 4),
+        "bankroll_after": round(float(bankroll_after), 4),
+        "peak_after": round(float(peak_after), 4),
+        "unresolved_before": round(float(unresolved), 4),
+        "unresolved_after": round(float(unresolved_after), 4),
+        "drawdown_after": round(drawdown_of(bankroll_after, peak_after), 6),
+    }
+    return record, {
+        "bankroll": bankroll_after,
+        "peak": peak_after,
+        "unresolved": unresolved_after,
+    }
 
 
 def settle_round(
