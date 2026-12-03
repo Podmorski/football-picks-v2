@@ -46,10 +46,12 @@ MARKET_FAMILIES = (
 FORM_SHORT_WINDOW = 6
 FORM_LONG_WINDOW = 12
 FORM_MIN_N = 4          # last-6 n below this makes form unavailable (neutral)
-FORM_RATIO_MIN = 0.9    # last-6 per match must be >= 0.9 x last-12 per match
+FORM_RATIO_MIN = 0.9    # more-goals: last-6 per match must be >= 0.9 x last-12
+FORM_RATIO_MAX = 1.1    # fewer-goals: last-6 per match must be <= 1.1 x last-12
 FORM_POINTS_MAX = 0.03
 FORM_POINTS_SPAN = 0.3  # ratio 0.9 -> 0 points, ratio 1.2 -> full points
-UNDER25_STREAK_MIN = 3  # match/half totals reject an active under-2.5 streak this long
+UNDER25_STREAK_MIN = 3  # more-goals totals reject an active under-2.5 streak this long
+OVER25_STREAK_MIN = 3   # fewer-goals totals reject an active over-2.5 streak this long
 
 # --- tickets ----------------------------------------------------------------
 TICKET_TYPES = (

@@ -85,6 +85,17 @@ def test_non_round_documents_are_ignored():
     assert state["rows"] == 0
 
 
+def test_cohorts_and_families_cover_non_goal_markets():
+    docs = [
+        document(f"2026-01-{day:02d}", [row(market="RESULT:1") for _ in range(10)])
+        for day in range(1, 11)
+    ]
+    state = learning.build_state("2026-02-01", docs, selection.market_pool())
+    assert "RESULT|Value" in state["cohorts"]
+    assert state["families"]["RESULT"]["n"] == 100
+    assert state["families"]["RESULT"]["dates"] == 10
+
+
 def _guard_state(landed, lost, days=10):
     total = landed + lost
     base, remainder = divmod(total, days)

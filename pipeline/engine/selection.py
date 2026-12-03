@@ -5,14 +5,12 @@ Every check must pass; nothing is ever relaxed.  The only neutral state is
 """
 from __future__ import annotations
 
-import re
 from collections import Counter
 
 from ..config import load_divisions
 from ..markets import MARKET_BY_ID, MARKETS
 from . import config, learning
 
-_PLUS_CONDITION = re.compile(r"^(\d+)\+$")
 _POOL_CACHE: tuple[str, ...] | None = None
 
 # Only these fields reach selection; status/score columns are deliberately absent.
@@ -25,42 +23,16 @@ def strip_row(row: dict) -> dict:
     return {name: row.get(name) for name in ROW_FIELDS}
 
 
-def _goal_tokens(market) -> list[str]:
-    family, code = market.family, market.code
-    if family == "GOAL_RANGE_1H":
-        return [code[1:]]
-    if family == "GOAL_RANGE_2H":
-        return [code[2:]]
-    if family == "GOAL_RANGE_FT":
-        return [code]
-    if family in ("TEAM_GOALS", "TEAM_GOALS_HALF"):
-        return [code.split(" ", 1)[1]]
-    if family == "HALF_GOAL_COMBOS":
-        first, second = code.split("&")
-        return [first[1:], second[2:]]
-    if family in ("RESULT_AND_GOALS", "DC_AND_GOALS", "HTFT_AND_GOALS"):
-        return [code.split("&", 1)[1]]
-    return []
-
-
-def is_plus_condition(token: str) -> bool:
-    match = _PLUS_CONDITION.match(token or "")
-    return bool(match) and int(match.group(1)) >= 1
-
-
 def market_pool() -> tuple[str, ...]:
-    """Daily-pool market ids: listed families whose goal conditions are N+ (N>=1)."""
+    """Daily-pool market ids: every production market in the catalogue."""
     global _POOL_CACHE
     if _POOL_CACHE is None:
-        ids = []
-        for market in MARKETS:
-            if market.family not in config.MARKET_FAMILIES:
-                continue
-            tokens = _goal_tokens(market)
-            if tokens and all(is_plus_condition(token) for token in tokens):
-                ids.append(market.id)
-        _POOL_CACHE = tuple(ids)
+        _POOL_CACHE = tuple(market.id for market in MARKETS)
     return _POOL_CACHE
+
+
+def pool_family_counts() -> dict[str, int]:
+    return dict(sorted(Counter(market.family for market in MARKETS).items()))
 
 
 def form_index(sidecar: dict | None) -> dict[tuple, dict]:
@@ -87,14 +59,113 @@ def ht_divisions_from_form(sidecar: dict | None) -> set[str]:
     return divisions
 
 
-def _form_sides(family: str, code: str) -> tuple[tuple[str, ...], str]:
+def _goal_direction(token: str) -> str | None:
+    if token.endswith("+"):
+        return "more"
+    if "-" in token:
+        return "fewer"
+    return None
+
+
+def _team_goal_side(family: str, code: str) -> str:
+    prefix = code.split(" ", 1)[0]
     if family == "TEAM_GOALS":
-        prefix = code.split(" ", 1)[0]
-        return (("home",) if prefix == "I1" else ("away",)), "scored"
-    if family == "TEAM_GOALS_HALF":
-        prefix = code.split(" ", 1)[0]
-        return (("home",) if prefix in ("I1", "II1") else ("away",)), "scored"
-    return ("home", "away"), "total"
+        return "home" if prefix == "I1" else "away"
+    return "home" if prefix in ("I1", "II1") else "away"
+
+
+def _result_side(token: str) -> str | None:
+    return {"1": "home", "2": "away"}.get(token)
+
+
+def _dc_side(token: str) -> str | None:
+    return {"1X": "home", "X2": "away"}.get(token)
+
+
+def _htft_side(code: str) -> str | None:
+    return _result_side(code.split("-", 1)[1]) if "-" in code else None
+
+
+def _goals_part(kind: str, sides=("home", "away"), mode="total") -> dict:
+    return {"kind": kind, "sides": tuple(sides), "mode": mode}
+
+
+def _result_part(side: str | None) -> list[dict]:
+    return [{"kind": "result", "side": side}] if side else []
+
+
+def _form_parts(family: str, code: str) -> list[dict]:
+    if family == "GOAL_RANGE_FT":
+        direction = _goal_direction(code)
+        return [_goals_part(direction)] if direction else []
+    if family in ("GOAL_RANGE_1H", "GOAL_RANGE_2H"):
+        token = code[1:] if family == "GOAL_RANGE_1H" else code[2:]
+        direction = _goal_direction(token)
+        return [_goals_part(direction)] if direction else []
+    if family in ("TEAM_GOALS", "TEAM_GOALS_HALF"):
+        token = code.split(" ", 1)[1]
+        direction = "fewer" if token == "0" else "more"
+        return [_goals_part(direction, (_team_goal_side(family, code),), "scored")]
+    if family == "BTTS":
+        return [_goals_part("more")] if code == "GG" else []
+    if family in ("BTTS_1H", "BTTS_2H"):
+        return [_goals_part("more")] if code.endswith("GG") else []
+    if family == "HALF_GOAL_COMBOS":
+        first, second = code.split("&")
+        directions = [_goal_direction(first[1:]), _goal_direction(second[2:])]
+        if directions[0] and directions[0] == directions[1]:
+            return [_goals_part(directions[0])]
+        return []
+    if family == "RESULT_AND_GOALS":
+        result_code, goal_code = code.split("&", 1)
+        parts = _result_part(_result_side(result_code[0]))
+        direction = _goal_direction(goal_code)
+        if direction:
+            parts.append(_goals_part(direction))
+        return parts
+    if family == "DC_AND_GOALS":
+        dc_code, goal_code = code.split("&", 1)
+        parts = _result_part(_dc_side(dc_code))
+        direction = _goal_direction(goal_code)
+        if direction:
+            parts.append(_goals_part(direction))
+        return parts
+    if family == "HTFT_AND_GOALS":
+        htft_code, goal_code = code.split("&", 1)
+        parts = _result_part(_htft_side(htft_code))
+        direction = _goal_direction(goal_code)
+        if direction:
+            parts.append(_goals_part(direction))
+        return parts
+    if family == "HTFT":
+        return _result_part(_htft_side(code))
+    if family == "HTFT_COMBO":
+        htft_code, btts = code.split("&", 1)
+        parts = _result_part(_htft_side(htft_code))
+        if btts == "gg":
+            parts.append(_goals_part("more"))
+        return parts
+    if family == "HTFT_DC":
+        return _result_part(_dc_side(code.split("-", 1)[1]))
+    if family == "HALF_RESULT":
+        return _result_part({"I1": "home", "I2": "away"}.get(code))
+    if family == "SECOND_HALF_RESULT":
+        return _result_part({"II1": "home", "II2": "away"}.get(code))
+    if family == "HALF_DC":
+        return _result_part({"I1X": "home", "IX2": "away"}.get(code))
+    if family == "SECOND_HALF_DC":
+        return _result_part({"II1X": "home", "IIX2": "away"}.get(code))
+    if family == "RESULT":
+        return _result_part(_result_side(code))
+    if family == "DOUBLE_CHANCE":
+        return _result_part(_dc_side(code))
+    if family == "MARGIN":
+        return _result_part("home" if code.startswith(("HP 1", "HH 1")) else "away")
+    if family == "WIN_BOTH_HALVES":
+        return _result_part({"DP 1": "home", "DP 2": "away"}.get(code))
+    if family == "WIN_TO_NIL":
+        return _result_part({"SP 1": "home", "SP 2": "away"}.get(code))
+    return []
 
 
 def _window_value(block: dict, window: str, mode: str) -> tuple[int, float | None]:
@@ -109,20 +180,38 @@ def _window_value(block: dict, window: str, mode: str) -> tuple[int, float | Non
     return n, scored + conceded
 
 
-def evaluate_form(family: str, code: str, fixture: dict | None) -> dict:
-    sides, mode = _form_sides(family, code)
-    if fixture is None:
-        return {
-            "mode": mode,
-            "sides": [],
-            "ratio": None,
-            "available": False,
-            "under25_streak": None,
-            "points": 0.0,
-            "pass": True,
-            "reason": "form unavailable (no sidecar fixture)",
-        }
+def _points_value(block: dict, window: str) -> tuple[int, float | None]:
+    stats = (block.get("windows") or {}).get(window) or {}
+    n = int(stats.get("n") or 0)
+    points_pm = stats.get("points_pm")
+    if points_pm is None and stats.get("points") is not None and n > 0:
+        points_pm = float(stats["points"]) / n
+    return n, points_pm
 
+
+def _max_streak(fixture: dict, sides: tuple[str, ...], key: str) -> int | None:
+    values = []
+    for side in sides:
+        block = fixture.get(side) or {}
+        overall = ((block.get("streaks") or {}).get("overall")) or {}
+        if key not in overall:
+            return None
+        values.append(int(overall.get(key) or 0))
+    return max(values) if values else None
+
+
+def _ratio_points(ratio: float, kind: str) -> float:
+    if kind == "more":
+        scaled = (ratio - config.FORM_RATIO_MIN) / config.FORM_POINTS_SPAN
+    else:
+        scaled = (config.FORM_RATIO_MAX - ratio) / config.FORM_POINTS_SPAN
+    return config.FORM_POINTS_MAX * max(0.0, min(1.0, scaled))
+
+
+def _evaluate_goals_part(part: dict, fixture: dict) -> dict:
+    sides = part["sides"]
+    mode = part["mode"]
+    kind = part["kind"]
     detail = []
     ratios = []
     available = True
@@ -145,45 +234,116 @@ def evaluate_form(family: str, code: str, fixture: dict | None) -> dict:
             "ratio": None if ratio is None else round(ratio, 4),
         })
 
-    under25_streak = None
-    under25_ok = True
-    if mode == "total" and available:
-        streaks = []
-        for side in sides:
-            block = fixture.get(side) or {}
-            overall = ((block.get("streaks") or {}).get("overall")) or {}
-            streaks.append(int(overall.get("under25") or 0))
-        under25_streak = max(streaks) if streaks else 0
-        under25_ok = under25_streak < config.UNDER25_STREAK_MIN
+    if not available:
+        return {
+            "kind": kind, "mode": mode, "sides": detail, "ratio": None,
+            "available": False, "pass": True, "points": 0.0, "streak": None,
+            "reason": "form unavailable (short window or long window empty)",
+        }
 
-    ratio_value = min(ratios) if available and ratios else None
-    form_pass = True
+    ratio = min(ratios) if kind == "more" else max(ratios)
+    pass_form = ratio >= config.FORM_RATIO_MIN if kind == "more" else ratio <= config.FORM_RATIO_MAX
     reason = "ok"
-    if available:
-        if ratio_value is None or ratio_value < config.FORM_RATIO_MIN:
-            form_pass = False
-            reason = "last-6 goals per match below 0.9 x last-12"
-        elif not under25_ok:
-            form_pass = False
-            reason = f"active under-2.5 streak of {under25_streak}"
-    else:
-        reason = "form unavailable (short window or long window empty)"
+    if not pass_form:
+        reason = (
+            "last-6 goals per match below 0.9 x last-12" if kind == "more"
+            else "last-6 goals per match above 1.1 x last-12"
+        )
 
-    if available and ratio_value is not None:
-        scaled = max(0.0, min(1.0, (ratio_value - config.FORM_RATIO_MIN) / config.FORM_POINTS_SPAN))
-        points = config.FORM_POINTS_MAX * scaled
-    else:
-        points = 0.0
+    streak = None
+    if mode == "total":
+        streak_key = "under25" if kind == "more" else "over25"
+        streak = _max_streak(fixture, sides, streak_key)
+        if streak is not None:
+            limit = config.UNDER25_STREAK_MIN if kind == "more" else config.OVER25_STREAK_MIN
+            if streak >= limit:
+                pass_form = False
+                reason = (
+                    f"active under-2.5 streak of {streak}" if kind == "more"
+                    else f"active over-2.5 streak of {streak}"
+                )
 
     return {
-        "mode": mode,
-        "sides": detail,
-        "ratio": None if ratio_value is None else round(ratio_value, 4),
-        "available": available,
-        "under25_streak": under25_streak,
-        "points": round(points, 6),
-        "pass": form_pass,
-        "reason": reason,
+        "kind": kind, "mode": mode, "sides": detail, "ratio": round(ratio, 4),
+        "available": True, "pass": pass_form, "points": round(_ratio_points(ratio, kind), 6),
+        "streak": streak, "reason": reason,
+    }
+
+
+def _evaluate_result_part(part: dict, fixture: dict) -> dict:
+    side = part["side"]
+    block = fixture.get(side) or {}
+    n6, points6 = _points_value(block, f"overall{config.FORM_SHORT_WINDOW}")
+    n12, points12 = _points_value(block, f"overall{config.FORM_LONG_WINDOW}")
+    if n6 < config.FORM_MIN_N or n12 <= 0 or points6 is None or points12 is None or points12 <= 0:
+        return {
+            "kind": "result", "side": side, "ratio": None, "available": False,
+            "pass": True, "points": 0.0, "reason": "form unavailable (short window or long window empty)",
+        }
+    ratio = points6 / points12
+    pass_form = ratio >= config.FORM_RATIO_MIN
+    return {
+        "kind": "result", "side": side, "ratio": round(ratio, 4), "available": True,
+        "pass": pass_form,
+        "points": round(
+            config.FORM_POINTS_MAX * max(
+                0.0,
+                min(1.0, (ratio - config.FORM_RATIO_MIN) / config.FORM_POINTS_SPAN),
+            ), 6,
+        ),
+        "reason": "ok" if pass_form else "backed side's points per game below 0.9 x last-12",
+    }
+
+
+def evaluate_form(family: str, code: str, fixture: dict | None) -> dict:
+    parts = _form_parts(family, code)
+    if not parts:
+        return {
+            "mode": "none", "sides": [], "ratio": None, "available": False,
+            "under25_streak": None, "over25_streak": None, "points": 0.0,
+            "pass": True, "direction": "not_applicable", "parts": [],
+            "reason": "not applicable",
+        }
+    if fixture is None:
+        return {
+            "mode": "none", "sides": [], "ratio": None, "available": False,
+            "under25_streak": None, "over25_streak": None, "points": 0.0,
+            "pass": True, "direction": "combined", "parts": parts,
+            "reason": "form unavailable (no sidecar fixture)",
+        }
+
+    evaluated = []
+    for part in parts:
+        if part["kind"] == "result":
+            evaluated.append(_evaluate_result_part(part, fixture))
+        else:
+            evaluated.append(_evaluate_goals_part(part, fixture))
+    applicable = [part for part in evaluated if part["available"]]
+    if not applicable:
+        return {
+            "mode": "none", "sides": [], "ratio": None, "available": False,
+            "under25_streak": None, "over25_streak": None, "points": 0.0,
+            "pass": True, "direction": "combined", "parts": evaluated,
+            "reason": "form unavailable (short window or long window empty)",
+        }
+
+    goals_parts = [part for part in applicable if part["kind"] in ("more", "fewer")]
+    under25 = next((part["streak"] for part in goals_parts if part["kind"] == "more" and part["mode"] == "total"), None)
+    over25 = next((part["streak"] for part in goals_parts if part["kind"] == "fewer" and part["mode"] == "total"), None)
+    failing = next((part for part in applicable if not part["pass"]), None)
+    direction = "combined" if len(evaluated) > 1 else evaluated[0]["kind"]
+    return {
+        "mode": goals_parts[0]["mode"] if goals_parts else "result",
+        "sides": goals_parts[0]["sides"] if goals_parts else [],
+        "ratio": goals_parts[0]["ratio"] if goals_parts else applicable[0]["ratio"],
+        "available": True,
+        "under25_streak": under25,
+        "over25_streak": over25,
+        "points": round(max(part["points"] for part in applicable), 6),
+        "pass": failing is None,
+        "direction": direction,
+        "parts": evaluated,
+        "reason": failing["reason"] if failing else "ok",
     }
 
 

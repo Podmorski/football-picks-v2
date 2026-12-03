@@ -64,13 +64,16 @@ proposals, value, reports, backtests or preview apps are part of the product.
 
 - Engine version `engine-v2` for new decisions. The 2026-11-28/29 decisions are frozen v1; v1 and v2
   settle through their own paths. A frozen decision is never rewritten.
-- Daily pool: GOAL_RANGE_1H/2H/FT, TEAM_GOALS, TEAM_GOALS_HALF, HALF_GOAL_COMBOS,
-  RESULT_AND_GOALS, DC_AND_GOALS, HTFT_AND_GOALS; goal conditions must be `N+` with N >= 1.
-  HT-dependent markets need historical HT data in the division. No correct score.
+- Daily pool: every production market in `pipeline/markets.py`; HT-dependent markets need historical
+  HT data in the division. The fair band (1.35-3.50) does the practical filtering; no family or
+  goal-condition whitelist.
 - Hard checks (never relaxed): fair odds 1.35-3.50; league lift >= 1.10; n >= 8 per team record;
   team estimate `te = mean(shrink(hr,hn), shrink(ar,an))`, `shrink(r,n) = (n*r + 20*lr)/(n+20)`,
-  `|te - pc| <= 0.08`; form last-6 >= 0.9 x last-12 (scoring team for team goals, both teams for
-  totals), no active under-2.5 streak >= 3 on totals. Form with last-6 n < 4 is unavailable/neutral.
+  `|te - pc| <= 0.08`. Form is direction-aware: more-goals parts need last-6 >= 0.9 x last-12 and
+  no under-2.5 streak >= 3 on totals; fewer-goals parts need last-6 <= 1.1 x last-12 and no
+  over-2.5 streak >= 3; result-backed parts need backed-side points per game last-6 >= 0.9 x
+  last-12; combined markets must pass every part. Neutral markets pass with 0 form points; last-6
+  n < 4 is unavailable/neutral.
 - Selection: chance-ranked (`pc` desc, then strength desc, then identity), one pass, caps only:
   total 20, 1 per fixture, max 4 per league, max 8 per family, Upside <= 4. No tier minimums;
   fewer than 20 is allowed. Strength = (pc-lr) + (0.08-|te-pc|) + form points. A guarded family is

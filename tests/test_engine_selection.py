@@ -8,6 +8,7 @@ import random
 import pytest
 
 from pipeline.engine import config, learning, selection, tickets
+from pipeline.markets import MARKETS
 
 MAIN_CODES = (
     "E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3",
@@ -16,13 +17,19 @@ MAIN_CODES = (
 )
 
 
-def side(gf6=1.5, ga6=1.5, gf12=1.5, ga12=1.5, n6=6, n12=12, under25=0):
+def side(gf6=1.5, ga6=1.5, gf12=1.5, ga12=1.5, n6=6, n12=12, under25=0, over25=0, points6=10, points12=20):
     return {
         "windows": {
-            "overall6": {"n": n6, "gf_pm": gf6, "ga_pm": ga6},
-            "overall12": {"n": n12, "gf_pm": gf12, "ga_pm": ga12},
+            "overall6": {
+                "n": n6, "gf_pm": gf6, "ga_pm": ga6,
+                "points": points6, "points_pm": points6 / n6 if n6 else None,
+            },
+            "overall12": {
+                "n": n12, "gf_pm": gf12, "ga_pm": ga12,
+                "points": points12, "points_pm": points12 / n12 if n12 else None,
+            },
         },
-        "streaks": {"overall": {"under25": under25}},
+        "streaks": {"overall": {"under25": under25, "over25": over25}},
     }
 
 
@@ -90,19 +97,14 @@ def test_zero_adjustment_edge_is_exactly_minus_seven_percent():
     assert candidate["edge"] == -0.07
 
 
-def test_market_pool_is_plus_conditions_only():
+def test_market_pool_is_every_production_market():
     pool = selection.market_pool()
-    assert len(pool) == 44
-    assert all("CORRECT_SCORE" not in market_id for market_id in pool)
-    assert "GOAL_RANGE_FT:0-2" not in pool
-    assert "GOAL_RANGE_FT:1-2" not in pool
-    assert "TEAM_GOALS:I1 0" not in pool
-    assert "GOAL_RANGE_1H:I1-2" not in pool
-    assert "HALF_GOAL_COMBOS:I1-2&II1-2" not in pool
-    assert "RESULT_AND_GOALS:1&0-2" not in pool
-    assert "GOAL_RANGE_FT:1+" in pool
-    assert "HALF_GOAL_COMBOS:I1+&II1+" in pool
-    assert "HTFT_AND_GOALS:2-2&3+" in pool
+    assert len(pool) == len(MARKETS) == 178
+    assert set(pool) == {market.id for market in MARKETS}
+    counts = selection.pool_family_counts()
+    assert sum(counts.values()) == 178
+    assert counts["CORRECT_SCORE"] == 23
+    assert counts["MORE_GOALS_HALF"] == 3
 
 
 def test_fair_band_boundaries():
@@ -340,6 +342,88 @@ def test_extra_league_row_is_never_picked():
     assert result["picks"] == []
     assert result["skipped_extra"] == 1
     assert result["candidates"] == 0
+
+
+def test_result_double_chance_and_btts_can_be_picked():
+    rows = [
+        make_row(m="RESULT:1", pc=0.714, lr=0.595, hr=0.714, ar=0.714, d="E0", h="HomeA", a="AwayA"),
+        make_row(m="DOUBLE_CHANCE:1X", pc=0.714, lr=0.595, hr=0.714, ar=0.714, d="E1", h="HomeB", a="AwayB"),
+        make_row(m="BTTS:GG", pc=0.714, lr=0.595, hr=0.714, ar=0.714, d="E2", h="HomeC", a="AwayC"),
+    ]
+    form = sidecar(
+        form_fixture(d="E0", h="HomeA", a="AwayA"),
+        form_fixture(d="E1", h="HomeB", a="AwayB"),
+        form_fixture(d="E2", h="HomeC", a="AwayC"),
+    )
+    result = selection.select(document(rows), form, None, divisions(rows))
+    assert {pick["m"] for pick in result["picks"]} == {
+        "RESULT:1", "DOUBLE_CHANCE:1X", "BTTS:GG",
+    }
+
+
+def test_direction_aware_form_rejects_each_violating_case():
+    fewer = evaluate(
+        make_row(m="GOAL_RANGE_FT:0-2"),
+        form_fixture(home=side(gf6=1.8, ga6=1.8, gf12=1.5, ga12=1.5)),
+    )
+    assert fewer["form"]["direction"] == "fewer"
+    assert not fewer["checks"]["form"]["pass"]
+
+    over_streak = evaluate(
+        make_row(m="GOAL_RANGE_FT:0-2"),
+        form_fixture(home=side(over25=3)),
+    )
+    assert not over_streak["checks"]["form"]["pass"]
+    assert "over-2.5" in over_streak["checks"]["form"]["reason"]
+
+    result = evaluate(
+        make_row(m="RESULT:1", pc=0.714, lr=0.595, hr=0.714, ar=0.714),
+        form_fixture(home=side(points6=3, points12=20)),
+    )
+    assert result["form"]["direction"] == "result"
+    assert not result["checks"]["form"]["pass"]
+
+    combined = evaluate(
+        make_row(m="RESULT_AND_GOALS:1&2+", pc=0.714, lr=0.595, hr=0.714, ar=0.714),
+        form_fixture(home=side(points6=3, points12=20)),
+    )
+    assert combined["form"]["direction"] == "combined"
+    assert not combined["checks"]["form"]["pass"]
+
+
+def test_neutral_markets_get_zero_form_points_and_pass():
+    for market in ("PARITY:PAR", "BTTS:NG", "DOUBLE_CHANCE:12", "CORRECT_SCORE:0:0"):
+        candidate = evaluate(make_row(m=market))
+        assert candidate["checks"]["form"]["pass"], market
+        assert candidate["form"]["points"] == 0, market
+        assert candidate["form"]["direction"] == "not_applicable", market
+
+
+def test_family_cap_holds_with_many_double_chance_candidates():
+    rows = []
+    fixtures = []
+    for index in range(10):
+        league = MAIN_CODES[index]
+        home = f"Home{index}"
+        away = f"Away{index}"
+        rows.append(make_row(
+            m="DOUBLE_CHANCE:1X", pc=0.714, lr=0.595, hr=0.714, ar=0.714,
+            d=league, h=home, a=away,
+        ))
+        fixtures.append(form_fixture(d=league, h=home, a=away))
+    result = selection.select(document(rows), sidecar(*fixtures), None, divisions(rows))
+    assert len(result["picks"]) == config.MAX_PER_FAMILY
+    assert result["skip_counts"].get("family cap") == 10 - config.MAX_PER_FAMILY
+
+
+def test_guard_and_cohorts_cover_non_goal_families():
+    row = make_row(m="RESULT:1", pc=0.714, lr=0.595, hr=0.714, ar=0.714, d="E0")
+    state = {"guarded_families": ["RESULT"], "cohorts": {}}
+    result = selection.select(
+        document([row]), sidecar(form_fixture()), state, {"E0"},
+    )
+    assert result["picks"] == []
+    assert result["skipped_guard"] == 1
 
 
 def test_ht_dependent_markets_need_division_ht_data():
