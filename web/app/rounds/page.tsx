@@ -6,7 +6,7 @@ import EmptyState from '@/components/lean/EmptyState';
 import LearningChart, { type LearningPoint } from '@/components/lean/LearningChart';
 import { ResultBadge } from '@/components/lean/ResultBadge';
 import StateBadge from '@/components/lean/StateBadge';
-import { readEngineBundles } from '@/lib/engine';
+import { leagueLabel, readEngineBundles, readLeagues } from '@/lib/engine';
 import { cn } from '@/lib/utils';
 
 function units(value: number | null | undefined): string {
@@ -55,6 +55,7 @@ function tierResiduals(learning: ReturnType<typeof readEngineBundles>['learning'
 
 export default function RoundsPage() {
   const { rounds, learning } = readEngineBundles();
+  const leagues = readLeagues();
   const newestFirst = [...rounds].sort((a, b) => b.date.localeCompare(a.date));
   const cohorts = Object.entries(learning?.cohorts ?? {}).sort(([a], [b]) => a.localeCompare(b));
   const learningInactive = cohorts.length > 0 && cohorts.every(([, cohort]) => cohort.adj === 0);
@@ -133,6 +134,7 @@ export default function RoundsPage() {
                             {(ledger?.pick_results ?? []).map((result) => (
                               <li key={`${result.d}|${result.h}|${result.a}|${result.m}`} className="flex flex-wrap items-center gap-2">
                                 <span>{result.h} v {result.a}</span>
+                                <span className="text-muted-foreground">{leagueLabel(result.d, leagues)}</span>
                                 <span className="text-muted-foreground">{result.m}</span>
                                 <ResultBadge status={result.st} />
                                 {result.ht || result.ft ? <span className="tabular-nums text-muted-foreground">HT {result.ht ?? '—'} · FT {result.ft ?? '—'}</span> : null}

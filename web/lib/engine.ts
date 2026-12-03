@@ -322,6 +322,13 @@ export type EngineMarket = {
   needs_ht: boolean;
 };
 
+export type EngineLeague = {
+  code: string;
+  name: string;
+  country: string;
+  tier: number;
+};
+
 export type RoundRow = {
   d: string;
   k: string | null;
@@ -365,6 +372,16 @@ export function readEngineLearning(): EngineLearning | null {
 export function readMarkets(): EngineMarket[] {
   if (!has('markets.json')) return [];
   return readJson<{ markets: EngineMarket[] }>('markets.json').markets ?? [];
+}
+
+export function readLeagues(): EngineLeague[] {
+  if (!has('leagues.json')) return [];
+  return readJson<{ leagues: EngineLeague[] }>('leagues.json').leagues ?? [];
+}
+
+export function leagueLabel(code: string, leagues: EngineLeague[] = readLeagues()): string {
+  const league = leagues.find((item) => item.code === code);
+  return league ? `${league.country} · ${league.name}` : code;
 }
 
 export function readRoundRows(date: string): RoundRow[] | null {

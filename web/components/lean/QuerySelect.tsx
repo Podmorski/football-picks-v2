@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 
-export type QueryOption = { value: string; label: string };
+export type QueryOption = { value: string; label: string; disabled?: boolean };
 
 export default function QuerySelect({
   param,
@@ -43,7 +43,9 @@ export default function QuerySelect({
         onChange={change}
       >
         {options.map((option) => (
-          <option key={option.value || 'all'} value={option.value}>{option.label}</option>
+          <option key={option.value || 'all'} value={option.value} disabled={option.disabled}>
+            {option.label}
+          </option>
         ))}
       </select>
     </label>

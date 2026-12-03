@@ -5,7 +5,7 @@ import ChanceBar from '@/components/lean/ChanceBar';
 import EmptyState from '@/components/lean/EmptyState';
 import QuerySelect from '@/components/lean/QuerySelect';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
-import { defaultRoundDate, readEngineBundles, readMarkets, readRoundRows } from '@/lib/engine';
+import { defaultRoundDate, leagueLabel, readEngineBundles, readLeagues, readMarkets, readRoundRows } from '@/lib/engine';
 
 const LIMITS = [100, 250, 500] as const;
 const GRID = 'md:grid-cols-[minmax(13rem,1.3fr)_minmax(16rem,1.5fr)_10rem_7rem_8rem_10rem]';
@@ -65,6 +65,7 @@ export default async function MarketsPage({
   }
 
   const markets = readMarkets();
+  const leagues = readLeagues();
   const marketById = new Map(markets.map((market) => [market.id, market]));
   const rows = readRoundRows(selected.date) ?? [];
   const league = typeof params.league === 'string' ? params.league : 'all';
@@ -75,9 +76,14 @@ export default async function MarketsPage({
     : '1.25';
   const limit = parseLimit(typeof params.limit === 'string' ? params.limit : undefined);
 
+  const codesInRound = new Set(rows.map((row) => row.d));
   const leagueOptions = [
     { value: 'all', label: 'All leagues' },
-    ...[...new Set(rows.map((row) => row.d))].sort().map((code) => ({ value: code, label: code })),
+    ...leagues.map((league) => ({
+      value: league.code,
+      label: `${leagueLabel(league.code, leagues)}${codesInRound.has(league.code) ? '' : ' — no matches'}`,
+      disabled: !codesInRound.has(league.code),
+    })),
   ];
   const groupOptions = [
     { value: 'all', label: 'All bet groups' },
@@ -175,7 +181,7 @@ export default async function MarketsPage({
                     >
                       <div className="min-w-0">
                         <p className="font-medium leading-tight">{row.h} v {row.a}</p>
-                        <p className="text-xs tabular-nums text-muted-foreground">{row.d} · {row.k ?? '—'}</p>
+                        <p className="text-xs tabular-nums text-muted-foreground">{leagueLabel(row.d, leagues)} · {row.k ?? '—'}</p>
                       </div>
                       <div className="min-w-0 text-sm">{meta?.plain ?? row.m}</div>
                       <div>

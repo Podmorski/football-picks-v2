@@ -12,7 +12,7 @@ import QuerySelect from '@/components/lean/QuerySelect';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
 import StateBadge from '@/components/lean/StateBadge';
 import TierChip from '@/components/lean/TierChip';
-import { defaultRoundDate, pickResult, readEngineBundles, type EnginePick } from '@/lib/engine';
+import { defaultRoundDate, leagueLabel, pickResult, readEngineBundles, readLeagues, type EnginePick } from '@/lib/engine';
 
 const TIER_ORDER = ['Solid', 'Value', 'Upside'];
 const TIER_BAR: Record<string, string> = {
@@ -95,6 +95,7 @@ export default async function DailyPage({
 }) {
   const params = await searchParams;
   const { index, rounds } = readEngineBundles();
+  const leagues = readLeagues();
   const fallback = defaultRoundDate(index, rounds);
   const requested = typeof params.round === 'string' ? params.round : null;
   const selected = rounds.find((round) => round.date === requested)
@@ -201,7 +202,7 @@ export default async function DailyPage({
                           <TableRow>
                             <TableCell className="align-top">
                               <span className="font-medium">{match}</span>
-                              <span className="block text-xs tabular-nums text-muted-foreground">{pick.d} · {pick.k ?? '—'}</span>
+                              <span className="block text-xs tabular-nums text-muted-foreground">{leagueLabel(pick.d, leagues)} · {pick.k ?? '—'}</span>
                             </TableCell>
                             <TableCell className="max-w-[22rem] whitespace-normal align-top">{pick.plain}</TableCell>
                             <TableCell className="align-top"><ChanceBar value={pick.pc} indicatorClassName={TIER_BAR[pick.tier]} /></TableCell>
@@ -244,7 +245,7 @@ export default async function DailyPage({
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <p className="font-medium leading-tight">{pick.h} v {pick.a}</p>
-                          <p className="text-xs tabular-nums text-muted-foreground">{pick.d} · {pick.k ?? '—'}</p>
+                          <p className="text-xs tabular-nums text-muted-foreground">{leagueLabel(pick.d, leagues)} · {pick.k ?? '—'}</p>
                         </div>
                         <div className="text-right">
                           <ResultBadge status={result?.st} />

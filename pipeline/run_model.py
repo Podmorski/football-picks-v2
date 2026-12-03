@@ -425,6 +425,12 @@ def main(argv=None) -> int:
         + ", ".join(f"{row['date']} ({row['fixtures']} fixtures)" for row in descriptive_coverage)
     )
     write_json(WEB_DATA_DIR / "markets.json", ranking.market_catalogue())
+    write_json(WEB_DATA_DIR / "leagues.json", {
+        "leagues": [
+            {"code": league.code, "name": league.name, "country": league.country, "tier": league.tier}
+            for league in load_divisions()
+        ],
+    })
 
     if args.skip_backtest and args.skip_picker_backtest and MODEL_JSON.exists():
         existing_model = json.loads(MODEL_JSON.read_text(encoding="utf-8"))
