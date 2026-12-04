@@ -3,11 +3,11 @@
   "groups": {
    "BTTS": {
     "brier": {
-     "base": 0.225407,
-     "counts": 0.227279,
-     "full": 0.225011,
-     "goals": 0.226563,
-     "odds": 0.224819
+     "base": 0.217247,
+     "counts": 0.219046,
+     "full": 0.215881,
+     "goals": 0.217918,
+     "odds": 0.21552
     },
     "keep_calibration": false,
     "keep_counts": false,
@@ -15,21 +15,21 @@
     "keep_odds": true,
     "live_component": "odds",
     "logloss": {
-     "base": 0.640408,
-     "counts": 0.645424,
-     "full": 0.639801,
-     "goals": 0.643397,
-     "odds": 0.639568
+     "base": 0.622763,
+     "counts": 0.628024,
+     "full": 0.62003,
+     "goals": 0.624221,
+     "odds": 0.618956
     },
-    "n": 219936
+    "n": 159948
    },
    "Combos": {
     "brier": {
-     "base": 0.212994,
-     "counts": 0.212586,
-     "full": 0.209157,
-     "goals": 0.211252,
-     "odds": 0.208495
+     "base": 0.21342,
+     "counts": 0.213035,
+     "full": 0.208312,
+     "goals": 0.211569,
+     "odds": 0.207882
     },
     "keep_calibration": false,
     "keep_counts": true,
@@ -37,21 +37,21 @@
     "keep_odds": true,
     "live_component": "odds",
     "logloss": {
-     "base": 0.616213,
-     "counts": 0.615944,
-     "full": 0.607511,
-     "goals": 0.612746,
-     "odds": 0.606115
+     "base": 0.61722,
+     "counts": 0.616768,
+     "full": 0.605164,
+     "goals": 0.61297,
+     "odds": 0.604101
     },
-    "n": 713096
+    "n": 533132
    },
    "Double chance": {
     "brier": {
-     "base": 0.216889,
-     "counts": 0.210666,
-     "full": 0.203518,
-     "goals": 0.207594,
-     "odds": 0.202943
+     "base": 0.217321,
+     "counts": 0.210443,
+     "full": 0.200333,
+     "goals": 0.207125,
+     "odds": 0.199859
     },
     "keep_calibration": false,
     "keep_counts": true,
@@ -59,21 +59,21 @@
     "keep_odds": true,
     "live_component": "odds",
     "logloss": {
-     "base": 0.624639,
-     "counts": 0.611478,
-     "full": 0.594428,
-     "goals": 0.603819,
-     "odds": 0.592989
+     "base": 0.625572,
+     "counts": 0.610788,
+     "full": 0.586654,
+     "goals": 0.602364,
+     "odds": 0.585444
     },
-    "n": 249972
+    "n": 159990
    },
    "FT result": {
     "brier": {
-     "base": 0.216889,
-     "counts": 0.210666,
-     "full": 0.203518,
-     "goals": 0.207594,
-     "odds": 0.202943
+     "base": 0.217321,
+     "counts": 0.210443,
+     "full": 0.200333,
+     "goals": 0.207125,
+     "odds": 0.199859
     },
     "keep_calibration": false,
     "keep_counts": true,
@@ -81,13 +81,13 @@
     "keep_odds": true,
     "live_component": "odds",
     "logloss": {
-     "base": 0.624639,
-     "counts": 0.611478,
-     "full": 0.594428,
-     "goals": 0.603819,
-     "odds": 0.592989
+     "base": 0.625572,
+     "counts": 0.610788,
+     "full": 0.586654,
+     "goals": 0.602364,
+     "odds": 0.585444
     },
-    "n": 249972
+    "n": 159990
    },
    "HT result": {
     "brier": {
@@ -179,11 +179,11 @@
    },
    "Odd/Even": {
     "brier": {
-     "base": 0.250197,
-     "counts": 0.252872,
-     "full": 0.250869,
-     "goals": 0.24999,
-     "odds": 0.249983
+     "base": 0.250177,
+     "counts": 0.252825,
+     "full": 0.250681,
+     "goals": 0.249968,
+     "odds": 0.249956
     },
     "keep_calibration": false,
     "keep_counts": false,
@@ -191,43 +191,43 @@
     "keep_odds": true,
     "live_component": "odds",
     "logloss": {
-     "base": 0.693543,
-     "counts": 0.699015,
-     "full": 0.694936,
-     "goals": 0.693128,
-     "odds": 0.693113
+     "base": 0.693502,
+     "counts": 0.69891,
+     "full": 0.694546,
+     "goals": 0.693083,
+     "odds": 0.69306
     },
-    "n": 166648
+    "n": 106660
    },
    "Over/Under": {
     "brier": {
-     "base": 0.211749,
-     "counts": 0.212214,
-     "full": 0.209242,
-     "goals": 0.211764,
-     "odds": 0.209175
+     "base": 0.211998,
+     "counts": 0.212349,
+     "full": 0.207814,
+     "goals": 0.21155,
+     "odds": 0.207505
     },
     "keep_calibration": false,
     "keep_counts": false,
-    "keep_goals": false,
+    "keep_goals": true,
     "keep_odds": true,
     "live_component": "odds",
     "logloss": {
-     "base": 0.613058,
-     "counts": 0.615203,
-     "full": 0.607415,
-     "goals": 0.613237,
-     "odds": 0.607104
+     "base": 0.613653,
+     "counts": 0.615236,
+     "full": 0.603892,
+     "goals": 0.612687,
+     "odds": 0.603104
     },
-    "n": 499944
+    "n": 319980
    },
    "Team goals": {
     "brier": {
-     "base": 0.213916,
-     "counts": 0.21046,
-     "full": 0.204769,
-     "goals": 0.20853,
-     "odds": 0.204187
+     "base": 0.214076,
+     "counts": 0.21055,
+     "full": 0.203184,
+     "goals": 0.208383,
+     "odds": 0.202818
     },
     "keep_calibration": false,
     "keep_counts": true,
@@ -235,62 +235,62 @@
     "keep_odds": true,
     "live_component": "odds",
     "logloss": {
-     "base": 0.617661,
-     "counts": 0.610521,
-     "full": 0.596559,
-     "goals": 0.605537,
-     "odds": 0.59515
+     "base": 0.617925,
+     "counts": 0.610581,
+     "full": 0.592409,
+     "goals": 0.604768,
+     "odds": 0.59146
     },
-    "n": 546448
+    "n": 426472
    },
    "Total goals": {
     "brier": {
-     "base": 0.181135,
-     "counts": 0.182043,
-     "full": 0.179804,
-     "goals": 0.181163,
-     "odds": 0.179515
+     "base": 0.181056,
+     "counts": 0.181864,
+     "full": 0.178474,
+     "goals": 0.180779,
+     "odds": 0.178204
     },
     "keep_calibration": false,
     "keep_counts": false,
-    "keep_goals": false,
+    "keep_goals": true,
     "keep_odds": true,
     "live_component": "odds",
     "logloss": {
-     "base": 0.540178,
-     "counts": 0.545905,
-     "full": 0.536838,
-     "goals": 0.540285,
-     "odds": 0.535775
+     "base": 0.539996,
+     "counts": 0.545222,
+     "full": 0.533088,
+     "goals": 0.539278,
+     "odds": 0.532232
     },
-    "n": 666592
+    "n": 426640
    }
   },
   "overall": {
    "base": {
-    "brier": 0.197549,
-    "logloss": 0.577174
+    "brier": 0.193768,
+    "logloss": 0.567933
    },
    "counts": {
-    "brier": 0.196719,
-    "logloss": 0.577843
+    "brier": 0.192897,
+    "logloss": 0.568754
    },
    "full": {
-    "brier": 0.193009,
-    "logloss": 0.566395
+    "brier": 0.188168,
+    "logloss": 0.554322
    },
    "goals": {
-    "brier": 0.195183,
-    "logloss": 0.571755
+    "brier": 0.191196,
+    "logloss": 0.561758
    },
    "odds": {
-    "brier": 0.192607,
-    "logloss": 0.565411
+    "brier": 0.187826,
+    "logloss": 0.553457
    }
   }
  },
  "backtest": {
-  "fixtures": 83324,
+  "fixtures": 53330,
   "seasons": [
    "2019-20",
    "2020-21",
@@ -307,86 +307,86 @@
     "bins": [
      {
       "bin": "30-35",
-      "hits": 812,
-      "landed": 0.3818,
-      "n": 2127,
+      "hits": 362,
+      "landed": 0.3532,
+      "n": 1025,
       "shown": 0.325
      },
      {
       "bin": "35-40",
-      "hits": 3938,
-      "landed": 0.3992,
-      "n": 9864,
+      "hits": 2000,
+      "landed": 0.3837,
+      "n": 5213,
       "shown": 0.375
      },
      {
       "bin": "40-45",
-      "hits": 11791,
-      "landed": 0.443,
-      "n": 26617,
+      "hits": 7255,
+      "landed": 0.4354,
+      "n": 16663,
       "shown": 0.425
      },
      {
       "bin": "45-50",
-      "hits": 21383,
-      "landed": 0.4816,
-      "n": 44399,
+      "hits": 14622,
+      "landed": 0.4804,
+      "n": 30436,
       "shown": 0.475
      },
      {
       "bin": "50-55",
-      "hits": 23016,
-      "landed": 0.5184,
-      "n": 44399,
+      "hits": 15814,
+      "landed": 0.5196,
+      "n": 30436,
       "shown": 0.525
      },
      {
       "bin": "55-60",
-      "hits": 14826,
-      "landed": 0.557,
-      "n": 26617,
+      "hits": 9408,
+      "landed": 0.5646,
+      "n": 16663,
       "shown": 0.575
      },
      {
       "bin": "60-65",
-      "hits": 5922,
-      "landed": 0.6007,
-      "n": 9859,
+      "hits": 3209,
+      "landed": 0.6162,
+      "n": 5208,
       "shown": 0.625
      },
      {
       "bin": "65-70",
-      "hits": 1221,
-      "landed": 0.6157,
-      "n": 1983,
+      "hits": 569,
+      "landed": 0.6459,
+      "n": 881,
       "shown": 0.675
      },
      {
       "bin": "70-75",
-      "hits": 184,
-      "landed": 0.6525,
-      "n": 282,
+      "hits": 82,
+      "landed": 0.6833,
+      "n": 120,
       "shown": 0.725
      },
      {
       "bin": "75-80",
-      "hits": 24,
-      "landed": 0.5455,
-      "n": 44,
+      "hits": 14,
+      "landed": 0.7368,
+      "n": 19,
       "shown": 0.775
      },
      {
       "bin": "80-85",
-      "hits": 4,
+      "hits": 2,
       "landed": 1.0,
-      "n": 4,
+      "n": 2,
       "shown": 0.825
      },
      {
       "bin": "85-90",
-      "hits": 5,
-      "landed": 0.7143,
-      "n": 7,
+      "hits": 1,
+      "landed": 1.0,
+      "n": 1,
       "shown": 0.875
      }
     ]
@@ -395,79 +395,79 @@
     "bins": [
      {
       "bin": "30-35",
-      "hits": 37556,
-      "landed": 0.3329,
-      "n": 112804,
+      "hits": 27258,
+      "landed": 0.3307,
+      "n": 82432,
       "shown": 0.325
      },
      {
       "bin": "35-40",
-      "hits": 37303,
-      "landed": 0.384,
-      "n": 97151,
+      "hits": 26912,
+      "landed": 0.3843,
+      "n": 70034,
       "shown": 0.375
      },
      {
       "bin": "40-45",
-      "hits": 28230,
-      "landed": 0.4264,
-      "n": 66206,
+      "hits": 20090,
+      "landed": 0.4291,
+      "n": 46820,
       "shown": 0.425
      },
      {
       "bin": "45-50",
-      "hits": 20330,
-      "landed": 0.4798,
-      "n": 42373,
+      "hits": 15566,
+      "landed": 0.4861,
+      "n": 32022,
       "shown": 0.475
      },
      {
       "bin": "50-55",
-      "hits": 14344,
-      "landed": 0.5289,
-      "n": 27123,
+      "hits": 12452,
+      "landed": 0.5382,
+      "n": 23136,
       "shown": 0.525
      },
      {
       "bin": "55-60",
-      "hits": 9660,
-      "landed": 0.5916,
-      "n": 16328,
+      "hits": 8965,
+      "landed": 0.5983,
+      "n": 14985,
       "shown": 0.575
      },
      {
       "bin": "60-65",
-      "hits": 4733,
-      "landed": 0.6445,
-      "n": 7344,
+      "hits": 4515,
+      "landed": 0.6465,
+      "n": 6984,
       "shown": 0.625
      },
      {
       "bin": "65-70",
-      "hits": 1866,
-      "landed": 0.6875,
-      "n": 2714,
+      "hits": 1789,
+      "landed": 0.6921,
+      "n": 2585,
       "shown": 0.675
      },
      {
       "bin": "70-75",
-      "hits": 720,
-      "landed": 0.7258,
-      "n": 992,
+      "hits": 694,
+      "landed": 0.7313,
+      "n": 949,
       "shown": 0.725
      },
      {
       "bin": "75-80",
-      "hits": 237,
-      "landed": 0.8172,
-      "n": 290,
+      "hits": 233,
+      "landed": 0.8175,
+      "n": 285,
       "shown": 0.775
      },
      {
       "bin": "80-85",
-      "hits": 63,
-      "landed": 0.8873,
-      "n": 71,
+      "hits": 61,
+      "landed": 0.8841,
+      "n": 69,
       "shown": 0.825
      },
      {
@@ -483,86 +483,86 @@
     "bins": [
      {
       "bin": "30-35",
-      "hits": 1221,
-      "landed": 0.3451,
-      "n": 3538,
+      "hits": 814,
+      "landed": 0.3276,
+      "n": 2485,
       "shown": 0.325
      },
      {
       "bin": "35-40",
-      "hits": 2112,
-      "landed": 0.3769,
-      "n": 5604,
+      "hits": 1356,
+      "landed": 0.3709,
+      "n": 3656,
       "shown": 0.375
      },
      {
       "bin": "40-45",
-      "hits": 3590,
-      "landed": 0.4276,
-      "n": 8395,
+      "hits": 2244,
+      "landed": 0.4236,
+      "n": 5298,
       "shown": 0.425
      },
      {
       "bin": "45-50",
-      "hits": 5515,
-      "landed": 0.4895,
-      "n": 11267,
+      "hits": 3382,
+      "landed": 0.4911,
+      "n": 6887,
       "shown": 0.475
      },
      {
       "bin": "50-55",
-      "hits": 8104,
-      "landed": 0.5422,
-      "n": 14947,
+      "hits": 4927,
+      "landed": 0.5384,
+      "n": 9152,
       "shown": 0.525
      },
      {
       "bin": "55-60",
-      "hits": 10794,
-      "landed": 0.5768,
-      "n": 18713,
+      "hits": 6798,
+      "landed": 0.5784,
+      "n": 11753,
       "shown": 0.575
      },
      {
       "bin": "60-65",
-      "hits": 13213,
-      "landed": 0.634,
-      "n": 20841,
+      "hits": 8345,
+      "landed": 0.6361,
+      "n": 13119,
       "shown": 0.625
      },
      {
       "bin": "65-70",
-      "hits": 17533,
-      "landed": 0.6877,
-      "n": 25495,
+      "hits": 10338,
+      "landed": 0.6893,
+      "n": 14998,
       "shown": 0.675
      },
      {
       "bin": "70-75",
-      "hits": 44778,
-      "landed": 0.7175,
-      "n": 62409,
+      "hits": 28434,
+      "landed": 0.7165,
+      "n": 39683,
       "shown": 0.725
      },
      {
       "bin": "75-80",
-      "hits": 33121,
-      "landed": 0.7652,
-      "n": 43282,
+      "hits": 20504,
+      "landed": 0.7661,
+      "n": 26764,
       "shown": 0.775
      },
      {
       "bin": "80-85",
-      "hits": 13825,
-      "landed": 0.8197,
-      "n": 16865,
+      "hits": 9370,
+      "landed": 0.8214,
+      "n": 11408,
       "shown": 0.825
      },
      {
       "bin": "85-90",
-      "hits": 7140,
-      "landed": 0.8658,
-      "n": 8247,
+      "hits": 5363,
+      "landed": 0.8769,
+      "n": 6116,
       "shown": 0.875
      }
     ]
@@ -571,86 +571,86 @@
     "bins": [
      {
       "bin": "30-35",
-      "hits": 7962,
-      "landed": 0.3123,
-      "n": 25495,
+      "hits": 4660,
+      "landed": 0.3107,
+      "n": 14998,
       "shown": 0.325
      },
      {
       "bin": "35-40",
-      "hits": 7628,
-      "landed": 0.366,
-      "n": 20841,
+      "hits": 4774,
+      "landed": 0.3639,
+      "n": 13119,
       "shown": 0.375
      },
      {
       "bin": "40-45",
-      "hits": 7919,
-      "landed": 0.4232,
-      "n": 18713,
+      "hits": 4955,
+      "landed": 0.4216,
+      "n": 11753,
       "shown": 0.425
      },
      {
       "bin": "45-50",
-      "hits": 6843,
-      "landed": 0.4578,
-      "n": 14947,
+      "hits": 4225,
+      "landed": 0.4616,
+      "n": 9152,
       "shown": 0.475
      },
      {
       "bin": "50-55",
-      "hits": 5752,
-      "landed": 0.5105,
-      "n": 11267,
+      "hits": 3505,
+      "landed": 0.5089,
+      "n": 6887,
       "shown": 0.525
      },
      {
       "bin": "55-60",
-      "hits": 4805,
-      "landed": 0.5724,
-      "n": 8395,
+      "hits": 3054,
+      "landed": 0.5764,
+      "n": 5298,
       "shown": 0.575
      },
      {
       "bin": "60-65",
-      "hits": 3492,
-      "landed": 0.6231,
-      "n": 5604,
+      "hits": 2300,
+      "landed": 0.6291,
+      "n": 3656,
       "shown": 0.625
      },
      {
       "bin": "65-70",
-      "hits": 2317,
-      "landed": 0.6549,
-      "n": 3538,
+      "hits": 1671,
+      "landed": 0.6724,
+      "n": 2485,
       "shown": 0.675
      },
      {
       "bin": "70-75",
-      "hits": 1783,
-      "landed": 0.7204,
-      "n": 2475,
+      "hits": 1383,
+      "landed": 0.7325,
+      "n": 1888,
       "shown": 0.725
      },
      {
       "bin": "75-80",
-      "hits": 1135,
-      "landed": 0.7567,
-      "n": 1500,
+      "hits": 949,
+      "landed": 0.7722,
+      "n": 1229,
       "shown": 0.775
      },
      {
       "bin": "80-85",
-      "hits": 806,
-      "landed": 0.8183,
-      "n": 985,
+      "hits": 728,
+      "landed": 0.8235,
+      "n": 884,
       "shown": 0.825
      },
      {
       "bin": "85-90",
-      "hits": 453,
-      "landed": 0.8848,
-      "n": 512,
+      "hits": 440,
+      "landed": 0.8907,
+      "n": 494,
       "shown": 0.875
      }
     ]
@@ -1018,44 +1018,44 @@
      },
      {
       "bin": "35-40",
-      "hits": 2,
-      "landed": 0.5,
-      "n": 4,
+      "hits": 0,
+      "landed": null,
+      "n": 0,
       "shown": 0.375
      },
      {
       "bin": "40-45",
-      "hits": 13,
-      "landed": 0.3514,
-      "n": 37,
+      "hits": 0,
+      "landed": null,
+      "n": 0,
       "shown": 0.425
      },
      {
       "bin": "45-50",
-      "hits": 41336,
-      "landed": 0.4963,
-      "n": 83283,
+      "hits": 26406,
+      "landed": 0.4951,
+      "n": 53330,
       "shown": 0.475
      },
      {
       "bin": "50-55",
-      "hits": 41947,
-      "landed": 0.5037,
-      "n": 83283,
+      "hits": 26924,
+      "landed": 0.5049,
+      "n": 53330,
       "shown": 0.525
      },
      {
       "bin": "55-60",
-      "hits": 24,
-      "landed": 0.6486,
-      "n": 37,
+      "hits": 0,
+      "landed": null,
+      "n": 0,
       "shown": 0.575
      },
      {
       "bin": "60-65",
-      "hits": 2,
-      "landed": 0.5,
-      "n": 4,
+      "hits": 0,
+      "landed": null,
+      "n": 0,
       "shown": 0.625
      },
      {
@@ -1099,86 +1099,86 @@
     "bins": [
      {
       "bin": "30-35",
-      "hits": 11613,
-      "landed": 0.3221,
-      "n": 36057,
+      "hits": 7387,
+      "landed": 0.3205,
+      "n": 23046,
       "shown": 0.325
      },
      {
       "bin": "35-40",
-      "hits": 11155,
-      "landed": 0.3709,
-      "n": 30073,
+      "hits": 6722,
+      "landed": 0.3682,
+      "n": 18254,
       "shown": 0.375
      },
      {
       "bin": "40-45",
-      "hits": 13962,
-      "landed": 0.4246,
-      "n": 32883,
+      "hits": 8780,
+      "landed": 0.42,
+      "n": 20904,
       "shown": 0.425
      },
      {
       "bin": "45-50",
-      "hits": 17835,
-      "landed": 0.4781,
-      "n": 37304,
+      "hits": 11880,
+      "landed": 0.4802,
+      "n": 24739,
       "shown": 0.475
      },
      {
       "bin": "50-55",
-      "hits": 19469,
-      "landed": 0.5219,
-      "n": 37304,
+      "hits": 12859,
+      "landed": 0.5198,
+      "n": 24739,
       "shown": 0.525
      },
      {
       "bin": "55-60",
-      "hits": 18921,
-      "landed": 0.5754,
-      "n": 32883,
+      "hits": 12124,
+      "landed": 0.58,
+      "n": 20904,
       "shown": 0.575
      },
      {
       "bin": "60-65",
-      "hits": 18918,
-      "landed": 0.6291,
-      "n": 30073,
+      "hits": 11532,
+      "landed": 0.6318,
+      "n": 18254,
       "shown": 0.625
      },
      {
       "bin": "65-70",
-      "hits": 24444,
-      "landed": 0.6779,
-      "n": 36057,
+      "hits": 15659,
+      "landed": 0.6795,
+      "n": 23046,
       "shown": 0.675
      },
      {
       "bin": "70-75",
-      "hits": 32094,
-      "landed": 0.7253,
-      "n": 44249,
+      "hits": 21490,
+      "landed": 0.7297,
+      "n": 29449,
       "shown": 0.725
      },
      {
       "bin": "75-80",
-      "hits": 31624,
-      "landed": 0.7753,
-      "n": 40792,
+      "hits": 21016,
+      "landed": 0.7791,
+      "n": 26974,
       "shown": 0.775
      },
      {
       "bin": "80-85",
-      "hits": 17860,
-      "landed": 0.8126,
-      "n": 21980,
+      "hits": 10931,
+      "landed": 0.8264,
+      "n": 13227,
       "shown": 0.825
      },
      {
       "bin": "85-90",
-      "hits": 4956,
-      "landed": 0.8537,
-      "n": 5805,
+      "hits": 2691,
+      "landed": 0.8814,
+      "n": 3053,
       "shown": 0.875
      }
     ]
@@ -1187,86 +1187,86 @@
     "bins": [
      {
       "bin": "30-35",
-      "hits": 15696,
-      "landed": 0.3284,
-      "n": 47802,
+      "hits": 12602,
+      "landed": 0.3275,
+      "n": 38477,
       "shown": 0.325
      },
      {
       "bin": "35-40",
-      "hits": 18707,
-      "landed": 0.3782,
-      "n": 49460,
+      "hits": 15321,
+      "landed": 0.3777,
+      "n": 40559,
       "shown": 0.375
      },
      {
       "bin": "40-45",
-      "hits": 20039,
-      "landed": 0.4237,
-      "n": 47299,
+      "hits": 16645,
+      "landed": 0.4229,
+      "n": 39355,
       "shown": 0.425
      },
      {
       "bin": "45-50",
-      "hits": 18767,
-      "landed": 0.479,
-      "n": 39178,
+      "hits": 15572,
+      "landed": 0.4798,
+      "n": 32453,
       "shown": 0.475
      },
      {
       "bin": "50-55",
-      "hits": 16395,
-      "landed": 0.5277,
-      "n": 31069,
+      "hits": 12936,
+      "landed": 0.5257,
+      "n": 24606,
       "shown": 0.525
      },
      {
       "bin": "55-60",
-      "hits": 15940,
-      "landed": 0.5931,
-      "n": 26875,
+      "hits": 11588,
+      "landed": 0.5896,
+      "n": 19654,
       "shown": 0.575
      },
      {
       "bin": "60-65",
-      "hits": 18240,
-      "landed": 0.6344,
-      "n": 28753,
+      "hits": 12593,
+      "landed": 0.6308,
+      "n": 19963,
       "shown": 0.625
      },
      {
       "bin": "65-70",
-      "hits": 22718,
-      "landed": 0.68,
-      "n": 33411,
+      "hits": 15170,
+      "landed": 0.6795,
+      "n": 22324,
       "shown": 0.675
      },
      {
       "bin": "70-75",
-      "hits": 25226,
-      "landed": 0.731,
-      "n": 34507,
+      "hits": 16564,
+      "landed": 0.733,
+      "n": 22598,
       "shown": 0.725
      },
      {
       "bin": "75-80",
-      "hits": 23512,
-      "landed": 0.7795,
-      "n": 30164,
+      "hits": 15112,
+      "landed": 0.7801,
+      "n": 19372,
       "shown": 0.775
      },
      {
       "bin": "80-85",
-      "hits": 17213,
-      "landed": 0.8243,
-      "n": 20882,
+      "hits": 10843,
+      "landed": 0.8277,
+      "n": 13100,
       "shown": 0.825
      },
      {
       "bin": "85-90",
-      "hits": 9626,
-      "landed": 0.8768,
-      "n": 10979,
+      "hits": 6393,
+      "landed": 0.8861,
+      "n": 7215,
       "shown": 0.875
      }
     ]
@@ -1275,86 +1275,86 @@
     "bins": [
      {
       "bin": "30-35",
-      "hits": 15671,
-      "landed": 0.3183,
-      "n": 49236,
+      "hits": 10070,
+      "landed": 0.3193,
+      "n": 31533,
       "shown": 0.325
      },
      {
       "bin": "35-40",
-      "hits": 11724,
-      "landed": 0.3698,
-      "n": 31706,
+      "hits": 7215,
+      "landed": 0.3711,
+      "n": 19442,
       "shown": 0.375
      },
      {
       "bin": "40-45",
-      "hits": 17583,
-      "landed": 0.4342,
-      "n": 40497,
+      "hits": 11092,
+      "landed": 0.4338,
+      "n": 25570,
       "shown": 0.425
      },
      {
       "bin": "45-50",
-      "hits": 39127,
-      "landed": 0.472,
-      "n": 82889,
+      "hits": 25494,
+      "landed": 0.4745,
+      "n": 53723,
       "shown": 0.475
      },
      {
       "bin": "50-55",
-      "hits": 9384,
-      "landed": 0.5238,
-      "n": 17915,
+      "hits": 6070,
+      "landed": 0.5178,
+      "n": 11723,
       "shown": 0.525
      },
      {
       "bin": "55-60",
-      "hits": 8294,
-      "landed": 0.5765,
-      "n": 14386,
+      "hits": 5031,
+      "landed": 0.5794,
+      "n": 8683,
       "shown": 0.575
      },
      {
       "bin": "60-65",
-      "hits": 8266,
-      "landed": 0.6324,
-      "n": 13070,
+      "hits": 4953,
+      "landed": 0.6356,
+      "n": 7793,
       "shown": 0.625
      },
      {
       "bin": "65-70",
-      "hits": 11990,
-      "landed": 0.6832,
-      "n": 17551,
+      "hits": 7801,
+      "landed": 0.6779,
+      "n": 11507,
       "shown": 0.675
      },
      {
       "bin": "70-75",
-      "hits": 17172,
-      "landed": 0.728,
-      "n": 23589,
+      "hits": 11579,
+      "landed": 0.725,
+      "n": 15970,
       "shown": 0.725
      },
      {
       "bin": "75-80",
-      "hits": 17314,
-      "landed": 0.7814,
-      "n": 22157,
+      "hits": 11299,
+      "landed": 0.7815,
+      "n": 14459,
       "shown": 0.775
      },
      {
       "bin": "80-85",
-      "hits": 10969,
-      "landed": 0.8216,
-      "n": 13351,
+      "hits": 6535,
+      "landed": 0.8305,
+      "n": 7869,
       "shown": 0.825
      },
      {
       "bin": "85-90",
-      "hits": 15549,
-      "landed": 0.8873,
-      "n": 17523,
+      "hits": 9103,
+      "landed": 0.884,
+      "n": 10298,
       "shown": 0.875
      }
     ]
@@ -1364,86 +1364,86 @@
    "bins": [
     {
      "bin": "30-35",
-     "hits": 115476,
-     "landed": 0.324,
-     "n": 356402,
+     "hits": 88098,
+     "landed": 0.3223,
+     "n": 273339,
      "shown": 0.325
     },
     {
      "bin": "35-40",
-     "hits": 111567,
-     "landed": 0.377,
-     "n": 295922,
+     "hits": 83298,
+     "landed": 0.3761,
+     "n": 221496,
      "shown": 0.375
     },
     {
      "bin": "40-45",
-     "hits": 142005,
-     "landed": 0.4278,
-     "n": 331977,
+     "hits": 109939,
+     "landed": 0.4266,
+     "n": 257693,
      "shown": 0.425
     },
     {
      "bin": "45-50",
-     "hits": 194737,
-     "landed": 0.4785,
-     "n": 406984,
+     "hits": 140748,
+     "landed": 0.4786,
+     "n": 294086,
      "shown": 0.475
     },
     {
      "bin": "50-55",
-     "hits": 145404,
-     "landed": 0.5178,
-     "n": 280794,
+     "hits": 102480,
+     "landed": 0.5189,
+     "n": 197496,
      "shown": 0.525
     },
     {
      "bin": "55-60",
-     "hits": 87441,
-     "landed": 0.5774,
-     "n": 151436,
+     "hits": 61145,
+     "landed": 0.5815,
+     "n": 105142,
      "shown": 0.575
     },
     {
      "bin": "60-65",
-     "hits": 80128,
-     "landed": 0.6303,
-     "n": 127125,
+     "hits": 54789,
+     "landed": 0.633,
+     "n": 86554,
      "shown": 0.625
     },
     {
      "bin": "65-70",
-     "hits": 98843,
-     "landed": 0.6808,
-     "n": 145196,
+     "hits": 69751,
+     "landed": 0.682,
+     "n": 102273,
      "shown": 0.675
     },
     {
      "bin": "70-75",
-     "hits": 145912,
-     "landed": 0.7263,
-     "n": 200897,
+     "hits": 104181,
+     "landed": 0.7283,
+     "n": 143051,
      "shown": 0.725
     },
     {
      "bin": "75-80",
-     "hits": 127378,
-     "landed": 0.7762,
-     "n": 164112,
+     "hits": 89538,
+     "landed": 0.7787,
+     "n": 114985,
      "shown": 0.775
     },
     {
      "bin": "80-85",
-     "hits": 70315,
-     "landed": 0.821,
-     "n": 85649,
+     "hits": 48045,
+     "landed": 0.8274,
+     "n": 58070,
      "shown": 0.825
     },
     {
      "bin": "85-90",
-     "hits": 39456,
-     "landed": 0.876,
-     "n": 45042,
+     "hits": 25718,
+     "landed": 0.8824,
+     "n": 29146,
      "shown": 0.875
     }
    ]
@@ -1516,7 +1516,7 @@
   "Over/Under": {
    "keep_calibration": false,
    "keep_counts": false,
-   "keep_goals": false,
+   "keep_goals": true,
    "keep_odds": true,
    "live_component": "odds"
   },
@@ -1530,106 +1530,106 @@
   "Total goals": {
    "keep_calibration": false,
    "keep_counts": false,
-   "keep_goals": false,
+   "keep_goals": true,
    "keep_odds": true,
    "live_component": "odds"
   }
  },
- "full_worse_than_base_count": 7,
+ "full_worse_than_base_count": 6,
  "hyperparameters": {
   "best": {
    "half_life_days": 365.0,
    "k": 20.0,
-   "logloss": 0.649075
+   "logloss": 0.65118
   },
   "grid": [
    {
     "half_life_days": 365.0,
     "k": 5.0,
-    "logloss": 0.65771
+    "logloss": 0.658173
    },
    {
     "half_life_days": 365.0,
     "k": 10.0,
-    "logloss": 0.652378
+    "logloss": 0.654056
    },
    {
     "half_life_days": 365.0,
     "k": 20.0,
-    "logloss": 0.649075
+    "logloss": 0.65118
    },
    {
     "half_life_days": 730.0,
     "k": 5.0,
-    "logloss": 0.658707
+    "logloss": 0.6588
    },
    {
     "half_life_days": 730.0,
     "k": 10.0,
-    "logloss": 0.653196
+    "logloss": 0.65504
    },
    {
     "half_life_days": 730.0,
     "k": 20.0,
-    "logloss": 0.649424
+    "logloss": 0.651726
    },
    {
     "half_life_days": 1095.0,
     "k": 5.0,
-    "logloss": 0.659607
+    "logloss": 0.659361
    },
    {
     "half_life_days": 1095.0,
     "k": 10.0,
-    "logloss": 0.653883
+    "logloss": 0.655763
    },
    {
     "half_life_days": 1095.0,
     "k": 20.0,
-    "logloss": 0.64989
+    "logloss": 0.652307
    }
   ]
  },
  "missing_odds": {
   "brier_with_odds": 0.188174,
-  "brier_without_odds": 0.208625,
-  "fixtures": 83324,
-  "fixtures_without_odds": 30054,
-  "fixtures_without_odds_share": 0.3607,
-  "rows_without_odds": 1022676
+  "brier_without_odds": 0.181832,
+  "fixtures": 53330,
+  "fixtures_without_odds": 60,
+  "fixtures_without_odds_share": 0.0011,
+  "rows_without_odds": 2880
  },
  "ranking_backtest": {
   "before": [
    {
-    "break_even": 0.3017,
+    "break_even": 0.2991,
     "calibrated": false,
     "ci": [
-     0.2489,
-     0.3084
+     0.2447,
+     0.3046
     ],
     "group": "BTTS",
-    "hit_rate": 0.2776,
-    "hits": 241,
+    "hit_rate": 0.2736,
+    "hits": 232,
     "level": "2.00+",
-    "mean_fair_odds": 3.315,
-    "mean_probability": 0.3082,
-    "picks": 868,
+    "mean_fair_odds": 3.343,
+    "mean_probability": 0.3042,
+    "picks": 848,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2971,
+    "break_even": 0.2972,
     "calibrated": false,
     "ci": [
-     0.2409,
-     0.2968
+     0.2406,
+     0.2965
     ],
     "group": "BTTS",
-    "hit_rate": 0.2679,
+    "hit_rate": 0.2676,
     "hits": 258,
     "level": "2.50+",
-    "mean_fair_odds": 3.366,
+    "mean_fair_odds": 3.365,
     "mean_probability": 0.3005,
-    "picks": 963,
+    "picks": 964,
     "strategy": "lean"
    },
    {
@@ -1649,595 +1649,595 @@
     "strategy": "lean"
    },
    {
-    "break_even": 0.3903,
-    "calibrated": false,
-    "ci": [
-     0.3789,
-     0.432
-    ],
-    "group": "BTTS",
-    "hit_rate": 0.4052,
-    "hits": 532,
-    "level": "any",
-    "mean_fair_odds": 2.562,
-    "mean_probability": 0.438,
-    "picks": 1313,
-    "strategy": "lean"
-   },
-   {
-    "break_even": 0.344,
-    "calibrated": false,
-    "ci": [
-     0.3435,
-     0.3638
-    ],
-    "group": "Combos",
-    "hit_rate": 0.3536,
-    "hits": 2986,
-    "level": "2.00+",
-    "mean_fair_odds": 2.907,
-    "mean_probability": 0.3571,
-    "picks": 8445,
-    "strategy": "lean"
-   },
-   {
-    "break_even": 0.3133,
-    "calibrated": false,
-    "ci": [
-     0.3002,
-     0.3212
-    ],
-    "group": "Combos",
-    "hit_rate": 0.3106,
-    "hits": 2326,
-    "level": "2.50+",
-    "mean_fair_odds": 3.192,
-    "mean_probability": 0.3187,
-    "picks": 7488,
-    "strategy": "lean"
-   },
-   {
-    "break_even": 0.287,
-    "calibrated": false,
-    "ci": [
-     0.2693,
-     0.2903
-    ],
-    "group": "Combos",
-    "hit_rate": 0.2797,
-    "hits": 1965,
-    "level": "3.00+",
-    "mean_fair_odds": 3.484,
-    "mean_probability": 0.2887,
-    "picks": 7025,
-    "strategy": "lean"
-   },
-   {
     "break_even": 0.372,
     "calibrated": false,
     "ci": [
-     0.3896,
-     0.4128
+     0.3616,
+     0.4181
     ],
-    "group": "Combos",
-    "hit_rate": 0.4011,
-    "hits": 2745,
+    "group": "BTTS",
+    "hit_rate": 0.3895,
+    "hits": 444,
     "level": "any",
     "mean_fair_odds": 2.688,
-    "mean_probability": 0.4003,
-    "picks": 6843,
+    "mean_probability": 0.4159,
+    "picks": 1140,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3385,
+    "break_even": 0.3414,
     "calibrated": false,
     "ci": [
-     0.3136,
-     0.3458
+     0.3441,
+     0.3677
     ],
-    "group": "Goals",
-    "hit_rate": 0.3295,
-    "hits": 1077,
+    "group": "Combos",
+    "hit_rate": 0.3558,
+    "hits": 2248,
     "level": "2.00+",
-    "mean_fair_odds": 2.954,
-    "mean_probability": 0.3507,
-    "picks": 3269,
+    "mean_fair_odds": 2.929,
+    "mean_probability": 0.3541,
+    "picks": 6318,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3153,
+    "break_even": 0.3141,
     "calibrated": false,
     "ci": [
-     0.2822,
-     0.3125
+     0.3015,
+     0.3259
     ],
-    "group": "Goals",
-    "hit_rate": 0.2971,
-    "hits": 1036,
+    "group": "Combos",
+    "hit_rate": 0.3136,
+    "hits": 1738,
     "level": "2.50+",
-    "mean_fair_odds": 3.171,
-    "mean_probability": 0.3205,
-    "picks": 3487,
+    "mean_fair_odds": 3.184,
+    "mean_probability": 0.3194,
+    "picks": 5542,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2883,
+    "break_even": 0.2874,
     "calibrated": false,
     "ci": [
-     0.2542,
-     0.2842
+     0.2677,
+     0.2925
     ],
-    "group": "Goals",
-    "hit_rate": 0.2689,
-    "hits": 899,
+    "group": "Combos",
+    "hit_rate": 0.28,
+    "hits": 1416,
     "level": "3.00+",
-    "mean_fair_odds": 3.469,
-    "mean_probability": 0.2904,
-    "picks": 3343,
+    "mean_fair_odds": 3.48,
+    "mean_probability": 0.2891,
+    "picks": 5058,
     "strategy": "lean"
    },
    {
-    "break_even": 0.4002,
+    "break_even": 0.3689,
     "calibrated": false,
     "ci": [
-     0.4046,
-     0.4363
+     0.3899,
+     0.4175
+    ],
+    "group": "Combos",
+    "hit_rate": 0.4036,
+    "hits": 1968,
+    "level": "any",
+    "mean_fair_odds": 2.711,
+    "mean_probability": 0.3969,
+    "picks": 4876,
+    "strategy": "lean"
+   },
+   {
+    "break_even": 0.3274,
+    "calibrated": false,
+    "ci": [
+     0.3132,
+     0.3541
     ],
     "group": "Goals",
-    "hit_rate": 0.4204,
-    "hits": 1560,
-    "level": "any",
-    "mean_fair_odds": 2.499,
-    "mean_probability": 0.4434,
-    "picks": 3711,
-    "strategy": "lean"
-   },
-   {
-    "break_even": 0.3174,
-    "calibrated": false,
-    "ci": [
-     0.307,
-     0.3572
-    ],
-    "group": "HT/FT",
-    "hit_rate": 0.3316,
-    "hits": 447,
+    "hit_rate": 0.3333,
+    "hits": 677,
     "level": "2.00+",
-    "mean_fair_odds": 3.15,
-    "mean_probability": 0.3283,
-    "picks": 1348,
+    "mean_fair_odds": 3.054,
+    "mean_probability": 0.3375,
+    "picks": 2031,
     "strategy": "lean"
    },
    {
     "break_even": 0.3144,
     "calibrated": false,
     "ci": [
-     0.3042,
+     0.2872,
+     0.3255
+    ],
+    "group": "Goals",
+    "hit_rate": 0.306,
+    "hits": 680,
+    "level": "2.50+",
+    "mean_fair_odds": 3.181,
+    "mean_probability": 0.3191,
+    "picks": 2222,
+    "strategy": "lean"
+   },
+   {
+    "break_even": 0.2901,
+    "calibrated": false,
+    "ci": [
+     0.2653,
+     0.3038
+    ],
+    "group": "Goals",
+    "hit_rate": 0.2842,
+    "hits": 597,
+    "level": "3.00+",
+    "mean_fair_odds": 3.447,
+    "mean_probability": 0.2922,
+    "picks": 2101,
+    "strategy": "lean"
+   },
+   {
+    "break_even": 0.383,
+    "calibrated": false,
+    "ci": [
+     0.4078,
+     0.4483
+    ],
+    "group": "Goals",
+    "hit_rate": 0.4279,
+    "hits": 980,
+    "level": "any",
+    "mean_fair_odds": 2.611,
+    "mean_probability": 0.4258,
+    "picks": 2290,
+    "strategy": "lean"
+   },
+   {
+    "break_even": 0.3173,
+    "calibrated": false,
+    "ci": [
+     0.3067,
+     0.3569
+    ],
+    "group": "HT/FT",
+    "hit_rate": 0.3314,
+    "hits": 446,
+    "level": "2.00+",
+    "mean_fair_odds": 3.151,
+    "mean_probability": 0.3282,
+    "picks": 1346,
+    "strategy": "lean"
+   },
+   {
+    "break_even": 0.3143,
+    "calibrated": false,
+    "ci": [
+     0.3041,
      0.3454
     ],
     "group": "HT/FT",
     "hit_rate": 0.3244,
-    "hits": 643,
+    "hits": 642,
     "level": "2.50+",
     "mean_fair_odds": 3.181,
     "mean_probability": 0.3203,
-    "picks": 1982,
+    "picks": 1979,
     "strategy": "lean"
    },
    {
     "break_even": 0.2892,
     "calibrated": false,
     "ci": [
-     0.2853,
-     0.3147
+     0.2859,
+     0.3153
     ],
     "group": "HT/FT",
-    "hit_rate": 0.2998,
-    "hits": 1114,
+    "hit_rate": 0.3004,
+    "hits": 1116,
     "level": "3.00+",
-    "mean_fair_odds": 3.457,
-    "mean_probability": 0.2911,
-    "picks": 3716,
+    "mean_fair_odds": 3.458,
+    "mean_probability": 0.291,
+    "picks": 3715,
     "strategy": "lean"
    },
    {
-    "break_even": 0.5015,
+    "break_even": 0.5018,
     "calibrated": false,
     "ci": [
-     0.5308,
-     0.5614
+     0.531,
+     0.5615
     ],
     "group": "HT/FT",
-    "hit_rate": 0.5461,
-    "hits": 2231,
+    "hit_rate": 0.5463,
+    "hits": 2235,
     "level": "any",
-    "mean_fair_odds": 1.994,
-    "mean_probability": 0.5455,
-    "picks": 4085,
+    "mean_fair_odds": 1.993,
+    "mean_probability": 0.5457,
+    "picks": 4091,
     "strategy": "lean"
    },
    {
     "break_even": 0.3328,
     "calibrated": false,
     "ci": [
-     0.3195,
-     0.3596
+     0.3198,
+     0.3599
     ],
     "group": "Half-time",
-    "hit_rate": 0.3392,
+    "hit_rate": 0.3396,
     "hits": 727,
     "level": "2.00+",
     "mean_fair_odds": 3.005,
     "mean_probability": 0.3429,
-    "picks": 2143,
+    "picks": 2141,
     "strategy": "lean"
    },
    {
     "break_even": 0.3156,
     "calibrated": false,
     "ci": [
-     0.2976,
-     0.3355
+     0.2975,
+     0.3353
     ],
     "group": "Half-time",
-    "hit_rate": 0.3162,
+    "hit_rate": 0.3161,
     "hits": 734,
     "level": "2.50+",
-    "mean_fair_odds": 3.169,
+    "mean_fair_odds": 3.168,
     "mean_probability": 0.3221,
-    "picks": 2321,
+    "picks": 2322,
     "strategy": "lean"
    },
    {
     "break_even": 0.2889,
     "calibrated": false,
     "ci": [
-     0.2532,
-     0.2871
+     0.2531,
+     0.287
     ],
     "group": "Half-time",
-    "hit_rate": 0.2698,
+    "hit_rate": 0.2697,
     "hits": 708,
     "level": "3.00+",
     "mean_fair_odds": 3.461,
     "mean_probability": 0.2905,
-    "picks": 2624,
+    "picks": 2625,
     "strategy": "lean"
    },
    {
     "break_even": 0.3418,
     "calibrated": false,
     "ci": [
-     0.3306,
-     0.3764
+     0.3308,
+     0.3766
     ],
     "group": "Half-time",
-    "hit_rate": 0.3532,
+    "hit_rate": 0.3534,
     "hits": 588,
     "level": "any",
     "mean_fair_odds": 2.925,
     "mean_probability": 0.3582,
-    "picks": 1665,
+    "picks": 1664,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3241,
+    "break_even": 0.3233,
     "calibrated": false,
     "ci": [
-     0.3102,
-     0.3265
+     0.3083,
+     0.3267
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.3183,
-    "hits": 3961,
+    "hit_rate": 0.3174,
+    "hits": 3112,
     "level": "2.00+",
-    "mean_fair_odds": 3.086,
-    "mean_probability": 0.3345,
-    "picks": 12445,
+    "mean_fair_odds": 3.093,
+    "mean_probability": 0.3338,
+    "picks": 9804,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3066,
+    "break_even": 0.3055,
     "calibrated": false,
     "ci": [
-     0.2898,
-     0.3057
+     0.287,
+     0.3051
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.2976,
-    "hits": 3778,
+    "hit_rate": 0.296,
+    "hits": 2893,
     "level": "2.50+",
-    "mean_fair_odds": 3.262,
-    "mean_probability": 0.3118,
-    "picks": 12693,
+    "mean_fair_odds": 3.273,
+    "mean_probability": 0.3108,
+    "picks": 9774,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2859,
+    "break_even": 0.2848,
     "calibrated": false,
     "ci": [
-     0.2644,
-     0.2811
+     0.2621,
+     0.2813
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.2727,
-    "hits": 2998,
+    "hit_rate": 0.2716,
+    "hits": 2231,
     "level": "3.00+",
-    "mean_fair_odds": 3.498,
-    "mean_probability": 0.2878,
-    "picks": 10995,
+    "mean_fair_odds": 3.511,
+    "mean_probability": 0.2867,
+    "picks": 8214,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3415,
+    "break_even": 0.339,
     "calibrated": false,
     "ci": [
-     0.3423,
-     0.3592
+     0.3361,
+     0.3551
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.3507,
-    "hits": 4341,
+    "hit_rate": 0.3455,
+    "hits": 3338,
     "level": "any",
-    "mean_fair_odds": 2.929,
-    "mean_probability": 0.3661,
-    "picks": 12378,
+    "mean_fair_odds": 2.95,
+    "mean_probability": 0.362,
+    "picks": 9660,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3484,
+    "break_even": 0.3459,
     "calibrated": false,
     "ci": [
-     0.3282,
-     0.3489
+     0.3277,
+     0.3522
     ],
     "group": "Team goals",
-    "hit_rate": 0.3385,
-    "hits": 2705,
+    "hit_rate": 0.3399,
+    "hits": 1943,
     "level": "2.00+",
-    "mean_fair_odds": 2.87,
-    "mean_probability": 0.3611,
-    "picks": 7992,
+    "mean_fair_odds": 2.891,
+    "mean_probability": 0.3584,
+    "picks": 5717,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3232,
+    "break_even": 0.3223,
     "calibrated": false,
     "ci": [
-     0.2983,
-     0.3198
+     0.2988,
+     0.3241
     ],
     "group": "Team goals",
-    "hit_rate": 0.3089,
-    "hits": 2204,
+    "hit_rate": 0.3113,
+    "hits": 1592,
     "level": "2.50+",
-    "mean_fair_odds": 3.094,
-    "mean_probability": 0.3283,
-    "picks": 7134,
+    "mean_fair_odds": 3.103,
+    "mean_probability": 0.3274,
+    "picks": 5114,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2947,
+    "break_even": 0.2953,
     "calibrated": false,
     "ci": [
-     0.2733,
-     0.2961
+     0.2706,
+     0.2972
     ],
     "group": "Team goals",
-    "hit_rate": 0.2846,
-    "hits": 1723,
+    "hit_rate": 0.2837,
+    "hits": 1253,
     "level": "3.00+",
-    "mean_fair_odds": 3.393,
-    "mean_probability": 0.2966,
-    "picks": 6055,
+    "mean_fair_odds": 3.386,
+    "mean_probability": 0.2971,
+    "picks": 4417,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3701,
+    "break_even": 0.3682,
     "calibrated": false,
     "ci": [
-     0.3525,
-     0.375
+     0.3542,
+     0.3813
     ],
     "group": "Team goals",
-    "hit_rate": 0.3637,
-    "hits": 2554,
+    "hit_rate": 0.3677,
+    "hits": 1782,
     "level": "any",
-    "mean_fair_odds": 2.702,
-    "mean_probability": 0.3928,
-    "picks": 7022,
+    "mean_fair_odds": 2.716,
+    "mean_probability": 0.3916,
+    "picks": 4847,
     "strategy": "lean"
    },
    {
-    "break_even": 0.4974,
+    "break_even": 0.4977,
     "calibrated": false,
     "ci": [
-     0.4926,
-     0.5353
+     0.4775,
+     0.5262
     ],
     "group": "BTTS",
-    "hit_rate": 0.514,
-    "hits": 1085,
+    "hit_rate": 0.5019,
+    "hits": 810,
+    "level": "2.00+",
+    "mean_fair_odds": 2.009,
+    "mean_probability": 0.4977,
+    "picks": 1614,
+    "strategy": "probability"
+   },
+   {
+    "break_even": 0.3964,
+    "calibrated": false,
+    "ci": [
+     0.3503,
+     0.4423
+    ],
+    "group": "BTTS",
+    "hit_rate": 0.3953,
+    "hits": 170,
+    "level": "2.50+",
+    "mean_fair_odds": 2.523,
+    "mean_probability": 0.3965,
+    "picks": 430,
+    "strategy": "probability"
+   },
+   {
+    "break_even": 0.3304,
+    "calibrated": false,
+    "ci": [
+     0.253,
+     0.3575
+    ],
+    "group": "BTTS",
+    "hit_rate": 0.3027,
+    "hits": 89,
+    "level": "3.00+",
+    "mean_fair_odds": 3.026,
+    "mean_probability": 0.3305,
+    "picks": 294,
+    "strategy": "probability"
+   },
+   {
+    "break_even": 0.6607,
+    "calibrated": false,
+    "ci": [
+     0.6143,
+     0.6916
+    ],
+    "group": "BTTS",
+    "hit_rate": 0.654,
+    "hits": 378,
+    "level": "any",
+    "mean_fair_odds": 1.514,
+    "mean_probability": 0.6607,
+    "picks": 578,
+    "strategy": "probability"
+   },
+   {
+    "break_even": 0.4975,
+    "calibrated": false,
+    "ci": [
+     0.4868,
+     0.5232
+    ],
+    "group": "Combos",
+    "hit_rate": 0.505,
+    "hits": 1460,
     "level": "2.00+",
     "mean_fair_odds": 2.01,
-    "mean_probability": 0.4975,
-    "picks": 2111,
+    "mean_probability": 0.4976,
+    "picks": 2891,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3961,
+    "break_even": 0.395,
     "calibrated": false,
     "ci": [
-     0.384,
-     0.4583
-    ],
-    "group": "BTTS",
-    "hit_rate": 0.4207,
-    "hits": 284,
-    "level": "2.50+",
-    "mean_fair_odds": 2.524,
-    "mean_probability": 0.3962,
-    "picks": 675,
-    "strategy": "probability"
-   },
-   {
-    "break_even": 0.3303,
-    "calibrated": false,
-    "ci": [
-     0.2609,
-     0.3599
-    ],
-    "group": "BTTS",
-    "hit_rate": 0.3082,
-    "hits": 102,
-    "level": "3.00+",
-    "mean_fair_odds": 3.028,
-    "mean_probability": 0.3303,
-    "picks": 331,
-    "strategy": "probability"
-   },
-   {
-    "break_even": 0.6602,
-    "calibrated": false,
-    "ci": [
-     0.6074,
-     0.6788
-    ],
-    "group": "BTTS",
-    "hit_rate": 0.6439,
-    "hits": 443,
-    "level": "any",
-    "mean_fair_odds": 1.515,
-    "mean_probability": 0.6602,
-    "picks": 688,
-    "strategy": "probability"
-   },
-   {
-    "break_even": 0.4973,
-    "calibrated": false,
-    "ci": [
-     0.4881,
-     0.5209
+     0.3827,
+     0.4117
     ],
     "group": "Combos",
-    "hit_rate": 0.5045,
-    "hits": 1795,
+    "hit_rate": 0.3971,
+    "hits": 1740,
+    "level": "2.50+",
+    "mean_fair_odds": 2.532,
+    "mean_probability": 0.395,
+    "picks": 4382,
+    "strategy": "probability"
+   },
+   {
+    "break_even": 0.3302,
+    "calibrated": false,
+    "ci": [
+     0.3405,
+     0.3572
+    ],
+    "group": "Combos",
+    "hit_rate": 0.3488,
+    "hits": 4383,
+    "level": "3.00+",
+    "mean_fair_odds": 3.029,
+    "mean_probability": 0.3302,
+    "picks": 12566,
+    "strategy": "probability"
+   },
+   {
+    "break_even": 0.6585,
+    "calibrated": false,
+    "ci": [
+     0.6344,
+     0.6868
+    ],
+    "group": "Combos",
+    "hit_rate": 0.6611,
+    "hits": 827,
+    "level": "any",
+    "mean_fair_odds": 1.519,
+    "mean_probability": 0.6586,
+    "picks": 1251,
+    "strategy": "probability"
+   },
+   {
+    "break_even": 0.4961,
+    "calibrated": false,
+    "ci": [
+     0.4963,
+     0.511
+    ],
+    "group": "Goals",
+    "hit_rate": 0.5036,
+    "hits": 9044,
     "level": "2.00+",
-    "mean_fair_odds": 2.011,
-    "mean_probability": 0.4973,
-    "picks": 3558,
+    "mean_fair_odds": 2.016,
+    "mean_probability": 0.4961,
+    "picks": 17957,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3948,
+    "break_even": 0.395,
     "calibrated": false,
     "ci": [
-     0.3855,
-     0.4111
+     0.3921,
+     0.4194
     ],
-    "group": "Combos",
-    "hit_rate": 0.3983,
-    "hits": 2241,
+    "group": "Goals",
+    "hit_rate": 0.4056,
+    "hits": 2016,
     "level": "2.50+",
-    "mean_fair_odds": 2.533,
-    "mean_probability": 0.3949,
-    "picks": 5627,
+    "mean_fair_odds": 2.532,
+    "mean_probability": 0.395,
+    "picks": 4970,
     "strategy": "probability"
    },
    {
-    "break_even": 0.33,
+    "break_even": 0.3294,
     "calibrated": false,
     "ci": [
-     0.3395,
-     0.3554
+     0.2967,
+     0.3293
     ],
-    "group": "Combos",
-    "hit_rate": 0.3474,
-    "hits": 4769,
+    "group": "Goals",
+    "hit_rate": 0.3127,
+    "hits": 971,
     "level": "3.00+",
-    "mean_fair_odds": 3.03,
-    "mean_probability": 0.33,
-    "picks": 13728,
+    "mean_fair_odds": 3.036,
+    "mean_probability": 0.3294,
+    "picks": 3105,
     "strategy": "probability"
    },
    {
-    "break_even": 0.6573,
+    "break_even": 0.6591,
     "calibrated": false,
     "ci": [
-     0.6332,
-     0.6781
+     0.6551,
+     0.6754
     ],
-    "group": "Combos",
-    "hit_rate": 0.656,
-    "hits": 1129,
+    "group": "Goals",
+    "hit_rate": 0.6653,
+    "hits": 5511,
     "level": "any",
-    "mean_fair_odds": 1.521,
-    "mean_probability": 0.6574,
-    "picks": 1721,
-    "strategy": "probability"
-   },
-   {
-    "break_even": 0.4957,
-    "calibrated": false,
-    "ci": [
-     0.4945,
-     0.5076
-    ],
-    "group": "Goals",
-    "hit_rate": 0.501,
-    "hits": 11183,
-    "level": "2.00+",
-    "mean_fair_odds": 2.018,
-    "mean_probability": 0.4957,
-    "picks": 22320,
-    "strategy": "probability"
-   },
-   {
-    "break_even": 0.3946,
-    "calibrated": false,
-    "ci": [
-     0.3857,
-     0.4091
-    ],
-    "group": "Goals",
-    "hit_rate": 0.3973,
-    "hits": 2678,
-    "level": "2.50+",
-    "mean_fair_odds": 2.534,
-    "mean_probability": 0.3947,
-    "picks": 6740,
-    "strategy": "probability"
-   },
-   {
-    "break_even": 0.329,
-    "calibrated": false,
-    "ci": [
-     0.304,
-     0.3322
-    ],
-    "group": "Goals",
-    "hit_rate": 0.3179,
-    "hits": 1329,
-    "level": "3.00+",
-    "mean_fair_odds": 3.039,
-    "mean_probability": 0.3291,
-    "picks": 4180,
-    "strategy": "probability"
-   },
-   {
-    "break_even": 0.6589,
-    "calibrated": false,
-    "ci": [
-     0.6532,
-     0.6715
-    ],
-    "group": "Goals",
-    "hit_rate": 0.6624,
-    "hits": 6822,
-    "level": "any",
-    "mean_fair_odds": 1.518,
-    "mean_probability": 0.659,
-    "picks": 10299,
+    "mean_fair_odds": 1.517,
+    "mean_probability": 0.6592,
+    "picks": 8283,
     "strategy": "probability"
    },
    {
@@ -2369,175 +2369,175 @@
     "strategy": "probability"
    },
    {
-    "break_even": 0.4976,
+    "break_even": 0.4977,
     "calibrated": false,
     "ci": [
-     0.463,
-     0.546
+     0.4445,
+     0.5429
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.5045,
-    "hits": 279,
+    "hit_rate": 0.4936,
+    "hits": 194,
     "level": "2.00+",
-    "mean_fair_odds": 2.01,
-    "mean_probability": 0.4976,
-    "picks": 553,
+    "mean_fair_odds": 2.009,
+    "mean_probability": 0.4977,
+    "picks": 393,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3937,
+    "break_even": 0.3938,
     "calibrated": false,
     "ci": [
-     0.3589,
-     0.4189
+     0.3548,
+     0.4235
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.3885,
-    "hits": 392,
+    "hit_rate": 0.3886,
+    "hits": 300,
     "level": "2.50+",
-    "mean_fair_odds": 2.54,
-    "mean_probability": 0.3938,
-    "picks": 1009,
+    "mean_fair_odds": 2.539,
+    "mean_probability": 0.3939,
+    "picks": 772,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3289,
+    "break_even": 0.3297,
     "calibrated": false,
     "ci": [
-     0.278,
-     0.3322
+     0.2606,
+     0.3286
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.3044,
-    "hits": 337,
+    "hit_rate": 0.2934,
+    "hits": 201,
     "level": "3.00+",
-    "mean_fair_odds": 3.04,
-    "mean_probability": 0.329,
-    "picks": 1107,
+    "mean_fair_odds": 3.033,
+    "mean_probability": 0.3297,
+    "picks": 685,
     "strategy": "probability"
    },
    {
-    "break_even": 0.6571,
+    "break_even": 0.6563,
     "calibrated": false,
     "ci": [
-     0.6536,
-     0.693
+     0.6519,
+     0.696
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.6736,
-    "hits": 1463,
+    "hit_rate": 0.6744,
+    "hits": 1170,
     "level": "any",
-    "mean_fair_odds": 1.522,
-    "mean_probability": 0.6572,
-    "picks": 2172,
+    "mean_fair_odds": 1.524,
+    "mean_probability": 0.6565,
+    "picks": 1735,
     "strategy": "probability"
    },
    {
     "break_even": 0.4976,
     "calibrated": false,
     "ci": [
-     0.483,
-     0.5138
+     0.4845,
+     0.5162
     ],
     "group": "Team goals",
-    "hit_rate": 0.4984,
-    "hits": 2013,
+    "hit_rate": 0.5004,
+    "hits": 1911,
     "level": "2.00+",
     "mean_fair_odds": 2.01,
     "mean_probability": 0.4976,
-    "picks": 4039,
+    "picks": 3819,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3947,
+    "break_even": 0.3949,
     "calibrated": false,
     "ci": [
-     0.381,
-     0.406
+     0.3832,
+     0.4099
     ],
     "group": "Team goals",
-    "hit_rate": 0.3934,
-    "hits": 2298,
+    "hit_rate": 0.3965,
+    "hits": 2042,
     "level": "2.50+",
-    "mean_fair_odds": 2.533,
-    "mean_probability": 0.3948,
-    "picks": 5841,
+    "mean_fair_odds": 2.532,
+    "mean_probability": 0.395,
+    "picks": 5150,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3296,
+    "break_even": 0.3299,
     "calibrated": false,
     "ci": [
-     0.3061,
-     0.3367
+     0.3019,
+     0.3363
     ],
     "group": "Team goals",
-    "hit_rate": 0.3212,
-    "hits": 1147,
+    "hit_rate": 0.3189,
+    "hits": 897,
     "level": "3.00+",
-    "mean_fair_odds": 3.034,
-    "mean_probability": 0.3296,
-    "picks": 3571,
+    "mean_fair_odds": 3.031,
+    "mean_probability": 0.33,
+    "picks": 2813,
     "strategy": "probability"
    },
    {
-    "break_even": 0.6583,
+    "break_even": 0.6581,
     "calibrated": false,
     "ci": [
-     0.6448,
-     0.6696
+     0.6374,
+     0.6637
     ],
     "group": "Team goals",
-    "hit_rate": 0.6573,
-    "hits": 3706,
+    "hit_rate": 0.6507,
+    "hits": 3297,
     "level": "any",
     "mean_fair_odds": 1.519,
-    "mean_probability": 0.6583,
-    "picks": 5638,
+    "mean_probability": 0.6582,
+    "picks": 5067,
     "strategy": "probability"
    }
   ],
   "calibration": {
-   "lean|BTTS|2.00+": 0.9009,
-   "lean|BTTS|2.50+": 0.8917,
+   "lean|BTTS|2.00+": 0.8992,
+   "lean|BTTS|2.50+": 0.8906,
    "lean|BTTS|3.00+": 0.9254,
-   "lean|BTTS|any": 0.9251,
-   "lean|Combos|2.00+": 0.9902,
-   "lean|Combos|2.50+": 0.9748,
-   "lean|Combos|3.00+": 0.9688,
-   "lean|Combos|any": 1.0022,
-   "lean|Goals|2.00+": 0.9394,
-   "lean|Goals|2.50+": 0.927,
-   "lean|Goals|3.00+": 0.9262,
-   "lean|Goals|any": 0.9481,
-   "lean|HT/FT|2.00+": 1.01,
-   "lean|HT/FT|2.50+": 1.0127,
-   "lean|HT/FT|3.00+": 1.03,
+   "lean|BTTS|any": 0.9365,
+   "lean|Combos|2.00+": 1.0049,
+   "lean|Combos|2.50+": 0.9818,
+   "lean|Combos|3.00+": 0.9685,
+   "lean|Combos|any": 1.0169,
+   "lean|Goals|2.00+": 0.9878,
+   "lean|Goals|2.50+": 0.9591,
+   "lean|Goals|3.00+": 0.9725,
+   "lean|Goals|any": 1.005,
+   "lean|HT/FT|2.00+": 1.0096,
+   "lean|HT/FT|2.50+": 1.0129,
+   "lean|HT/FT|3.00+": 1.0322,
    "lean|HT/FT|any": 1.0012,
-   "lean|Half-time|2.00+": 0.9893,
-   "lean|Half-time|2.50+": 0.9818,
-   "lean|Half-time|3.00+": 0.9287,
-   "lean|Half-time|any": 0.986,
-   "lean|Result & double chance|2.00+": 0.9516,
-   "lean|Result & double chance|2.50+": 0.9545,
-   "lean|Result & double chance|3.00+": 0.9474,
-   "lean|Result & double chance|any": 0.958,
-   "lean|Team goals|2.00+": 0.9373,
-   "lean|Team goals|2.50+": 0.941,
-   "lean|Team goals|3.00+": 0.9595,
-   "lean|Team goals|any": 0.9259,
-   "probability|BTTS|2.00+": 1.0332,
-   "probability|BTTS|2.50+": 1.062,
-   "probability|BTTS|3.00+": 0.9329,
-   "probability|BTTS|any": 0.9752,
-   "probability|Combos|2.00+": 1.0144,
-   "probability|Combos|2.50+": 1.0086,
-   "probability|Combos|3.00+": 1.0526,
-   "probability|Combos|any": 0.9979,
-   "probability|Goals|2.00+": 1.0108,
-   "probability|Goals|2.50+": 1.0067,
-   "probability|Goals|3.00+": 0.9661,
-   "probability|Goals|any": 1.0051,
+   "lean|Half-time|2.00+": 0.9902,
+   "lean|Half-time|2.50+": 0.9813,
+   "lean|Half-time|3.00+": 0.9283,
+   "lean|Half-time|any": 0.9866,
+   "lean|Result & double chance|2.00+": 0.951,
+   "lean|Result & double chance|2.50+": 0.9523,
+   "lean|Result & double chance|3.00+": 0.9472,
+   "lean|Result & double chance|any": 0.9546,
+   "lean|Team goals|2.00+": 0.9483,
+   "lean|Team goals|2.50+": 0.9508,
+   "lean|Team goals|3.00+": 0.9547,
+   "lean|Team goals|any": 0.9389,
+   "probability|BTTS|2.00+": 1.0083,
+   "probability|BTTS|2.50+": 0.9972,
+   "probability|BTTS|3.00+": 0.9161,
+   "probability|BTTS|any": 0.9898,
+   "probability|Combos|2.00+": 1.015,
+   "probability|Combos|2.50+": 1.0052,
+   "probability|Combos|3.00+": 1.0563,
+   "probability|Combos|any": 1.0038,
+   "probability|Goals|2.00+": 1.0152,
+   "probability|Goals|2.50+": 1.0268,
+   "probability|Goals|3.00+": 0.9493,
+   "probability|Goals|any": 1.0094,
    "probability|HT/FT|2.00+": 1.0092,
    "probability|HT/FT|2.50+": 1.0241,
    "probability|HT/FT|3.00+": 1.0205,
@@ -2546,46 +2546,46 @@
    "probability|Half-time|2.50+": 0.9476,
    "probability|Half-time|3.00+": 0.9817,
    "probability|Half-time|any": 1.0024,
-   "probability|Result & double chance|2.00+": 1.014,
-   "probability|Result & double chance|2.50+": 0.9866,
-   "probability|Result & double chance|3.00+": 0.9254,
-   "probability|Result & double chance|any": 1.0249,
-   "probability|Team goals|2.00+": 1.0017,
-   "probability|Team goals|2.50+": 0.9966,
-   "probability|Team goals|3.00+": 0.9744,
-   "probability|Team goals|any": 0.9985
+   "probability|Result & double chance|2.00+": 0.9919,
+   "probability|Result & double chance|2.50+": 0.9865,
+   "probability|Result & double chance|3.00+": 0.8899,
+   "probability|Result & double chance|any": 1.0273,
+   "probability|Team goals|2.00+": 1.0056,
+   "probability|Team goals|2.50+": 1.0039,
+   "probability|Team goals|3.00+": 0.9664,
+   "probability|Team goals|any": 0.9885
   },
   "groups": [
    {
-    "break_even": 0.2918,
+    "break_even": 0.2887,
     "calibrated": true,
     "ci": [
-     0.2483,
-     0.3289
+     0.2413,
+     0.3254
     ],
     "group": "BTTS",
-    "hit_rate": 0.2869,
-    "hits": 138,
+    "hit_rate": 0.2815,
+    "hits": 123,
     "level": "2.00+",
-    "mean_fair_odds": 3.427,
-    "mean_probability": 0.2975,
-    "picks": 481,
+    "mean_fair_odds": 3.464,
+    "mean_probability": 0.2934,
+    "picks": 437,
     "strategy": "lean"
    },
    {
-    "break_even": 0.283,
+    "break_even": 0.2829,
     "calibrated": true,
     "ci": [
-     0.2367,
-     0.3218
+     0.2361,
+     0.3211
     ],
     "group": "BTTS",
-    "hit_rate": 0.2773,
+    "hit_rate": 0.2766,
     "hits": 117,
     "level": "2.50+",
-    "mean_fair_odds": 3.534,
-    "mean_probability": 0.2856,
-    "picks": 422,
+    "mean_fair_odds": 3.535,
+    "mean_probability": 0.2855,
+    "picks": 423,
     "strategy": "lean"
    },
    {
@@ -2605,595 +2605,595 @@
     "strategy": "lean"
    },
    {
-    "break_even": 0.3896,
+    "break_even": 0.3685,
     "calibrated": true,
     "ci": [
-     0.3997,
-     0.4572
+     0.3713,
+     0.4306
     ],
     "group": "BTTS",
-    "hit_rate": 0.4282,
-    "hits": 486,
+    "hit_rate": 0.4006,
+    "hits": 419,
     "level": "any",
-    "mean_fair_odds": 2.566,
-    "mean_probability": 0.4314,
-    "picks": 1135,
+    "mean_fair_odds": 2.714,
+    "mean_probability": 0.4108,
+    "picks": 1046,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3434,
+    "break_even": 0.3394,
     "calibrated": true,
     "ci": [
      0.344,
-     0.3645
+     0.3678
     ],
     "group": "Combos",
-    "hit_rate": 0.3542,
-    "hits": 2961,
+    "hit_rate": 0.3558,
+    "hits": 2221,
     "level": "2.00+",
-    "mean_fair_odds": 2.912,
-    "mean_probability": 0.3561,
-    "picks": 8360,
+    "mean_fair_odds": 2.946,
+    "mean_probability": 0.3517,
+    "picks": 6242,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3088,
+    "break_even": 0.3072,
     "calibrated": true,
     "ci": [
-     0.3013,
-     0.3228
+     0.3033,
+     0.3288
     ],
     "group": "Combos",
-    "hit_rate": 0.3119,
-    "hits": 2227,
+    "hit_rate": 0.3159,
+    "hits": 1611,
     "level": "2.50+",
-    "mean_fair_odds": 3.238,
-    "mean_probability": 0.3136,
-    "picks": 7139,
+    "mean_fair_odds": 3.256,
+    "mean_probability": 0.3117,
+    "picks": 5100,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2827,
+    "break_even": 0.2792,
     "calibrated": true,
     "ci": [
-     0.2717,
-     0.2936
+     0.267,
+     0.2944
     ],
     "group": "Combos",
-    "hit_rate": 0.2825,
-    "hits": 1834,
+    "hit_rate": 0.2805,
+    "hits": 1162,
     "level": "3.00+",
-    "mean_fair_odds": 3.537,
-    "mean_probability": 0.2842,
-    "picks": 6492,
+    "mean_fair_odds": 3.582,
+    "mean_probability": 0.2805,
+    "picks": 4143,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3752,
+    "break_even": 0.3699,
     "calibrated": true,
     "ci": [
-     0.3885,
-     0.4117
+     0.3894,
+     0.417
     ],
     "group": "Combos",
-    "hit_rate": 0.4001,
-    "hits": 2726,
+    "hit_rate": 0.4031,
+    "hits": 1962,
     "level": "any",
-    "mean_fair_odds": 2.665,
-    "mean_probability": 0.4034,
-    "picks": 6814,
+    "mean_fair_odds": 2.704,
+    "mean_probability": 0.3979,
+    "picks": 4867,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3265,
+    "break_even": 0.3245,
     "calibrated": true,
     "ci": [
-     0.3179,
-     0.3519
+     0.3128,
+     0.3545
     ],
     "group": "Goals",
-    "hit_rate": 0.3347,
-    "hits": 988,
+    "hit_rate": 0.3333,
+    "hits": 654,
     "level": "2.00+",
-    "mean_fair_odds": 3.062,
-    "mean_probability": 0.3366,
-    "picks": 2952,
+    "mean_fair_odds": 3.082,
+    "mean_probability": 0.3337,
+    "picks": 1962,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3064,
+    "break_even": 0.3102,
     "calibrated": true,
     "ci": [
-     0.2855,
-     0.3172
+     0.2873,
+     0.3263
     ],
     "group": "Goals",
-    "hit_rate": 0.3011,
-    "hits": 965,
+    "hit_rate": 0.3065,
+    "hits": 658,
     "level": "2.50+",
-    "mean_fair_odds": 3.264,
-    "mean_probability": 0.3105,
-    "picks": 3205,
+    "mean_fair_odds": 3.224,
+    "mean_probability": 0.3144,
+    "picks": 2147,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2799,
+    "break_even": 0.2873,
     "calibrated": true,
     "ci": [
-     0.2583,
-     0.2922
+     0.2626,
+     0.3032
     ],
     "group": "Goals",
-    "hit_rate": 0.2749,
-    "hits": 728,
+    "hit_rate": 0.2824,
+    "hits": 531,
     "level": "3.00+",
-    "mean_fair_odds": 3.572,
-    "mean_probability": 0.2813,
-    "picks": 2648,
+    "mean_fair_odds": 3.48,
+    "mean_probability": 0.2891,
+    "picks": 1880,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3934,
+    "break_even": 0.3847,
     "calibrated": true,
     "ci": [
-     0.4095,
-     0.4418
+     0.4018,
+     0.4428
     ],
     "group": "Goals",
-    "hit_rate": 0.4255,
-    "hits": 1529,
+    "hit_rate": 0.4222,
+    "hits": 941,
     "level": "any",
-    "mean_fair_odds": 2.542,
-    "mean_probability": 0.4333,
-    "picks": 3593,
+    "mean_fair_odds": 2.599,
+    "mean_probability": 0.4242,
+    "picks": 2229,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3296,
+    "break_even": 0.3303,
     "calibrated": true,
     "ci": [
-     0.3048,
-     0.3557
+     0.3045,
+     0.3555
     ],
     "group": "HT/FT",
-    "hit_rate": 0.3298,
-    "hits": 431,
+    "hit_rate": 0.3295,
+    "hits": 430,
     "level": "2.00+",
-    "mean_fair_odds": 3.034,
-    "mean_probability": 0.3394,
-    "picks": 1307,
+    "mean_fair_odds": 3.027,
+    "mean_probability": 0.3402,
+    "picks": 1305,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3182,
+    "break_even": 0.3184,
     "calibrated": true,
     "ci": [
-     0.3012,
-     0.3435
+     0.3006,
+     0.3429
     ],
     "group": "HT/FT",
-    "hit_rate": 0.322,
-    "hits": 605,
+    "hit_rate": 0.3214,
+    "hits": 601,
     "level": "2.50+",
-    "mean_fair_odds": 3.142,
-    "mean_probability": 0.3237,
-    "picks": 1879,
+    "mean_fair_odds": 3.141,
+    "mean_probability": 0.3238,
+    "picks": 1870,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2948,
+    "break_even": 0.2953,
     "calibrated": true,
     "ci": [
-     0.2801,
-     0.3116
+     0.2785,
+     0.3103
     ],
     "group": "HT/FT",
-    "hit_rate": 0.2956,
-    "hits": 950,
+    "hit_rate": 0.2941,
+    "hits": 928,
     "level": "3.00+",
-    "mean_fair_odds": 3.392,
-    "mean_probability": 0.2964,
-    "picks": 3214,
+    "mean_fair_odds": 3.386,
+    "mean_probability": 0.2968,
+    "picks": 3155,
     "strategy": "lean"
    },
    {
-    "break_even": 0.5,
+    "break_even": 0.5002,
     "calibrated": true,
     "ci": [
-     0.5315,
-     0.5622
+     0.5314,
+     0.562
     ],
     "group": "HT/FT",
-    "hit_rate": 0.5469,
-    "hits": 2205,
+    "hit_rate": 0.5467,
+    "hits": 2211,
     "level": "any",
-    "mean_fair_odds": 2.0,
-    "mean_probability": 0.5426,
-    "picks": 4032,
+    "mean_fair_odds": 1.999,
+    "mean_probability": 0.5427,
+    "picks": 4044,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3414,
+    "break_even": 0.3415,
     "calibrated": true,
     "ci": [
-     0.3186,
-     0.3587
+     0.3189,
+     0.359
     ],
     "group": "Half-time",
-    "hit_rate": 0.3383,
+    "hit_rate": 0.3387,
     "hits": 721,
     "level": "2.00+",
-    "mean_fair_odds": 2.929,
+    "mean_fair_odds": 2.928,
     "mean_probability": 0.3511,
-    "picks": 2131,
+    "picks": 2129,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3194,
+    "break_even": 0.3191,
     "calibrated": true,
     "ci": [
-     0.2932,
-     0.3317
+     0.2937,
+     0.3321
     ],
     "group": "Half-time",
-    "hit_rate": 0.3121,
-    "hits": 692,
+    "hit_rate": 0.3126,
+    "hits": 697,
     "level": "2.50+",
-    "mean_fair_odds": 3.131,
-    "mean_probability": 0.3252,
-    "picks": 2217,
+    "mean_fair_odds": 3.134,
+    "mean_probability": 0.325,
+    "picks": 2230,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2864,
+    "break_even": 0.2863,
     "calibrated": true,
     "ci": [
-     0.2524,
-     0.2887
+     0.2544,
+     0.2905
     ],
     "group": "Half-time",
-    "hit_rate": 0.2702,
-    "hits": 623,
+    "hit_rate": 0.2721,
+    "hits": 632,
     "level": "3.00+",
-    "mean_fair_odds": 3.492,
-    "mean_probability": 0.288,
-    "picks": 2306,
+    "mean_fair_odds": 3.493,
+    "mean_probability": 0.2878,
+    "picks": 2323,
     "strategy": "lean"
    },
    {
     "break_even": 0.3451,
     "calibrated": true,
     "ci": [
-     0.3275,
-     0.3738
+     0.3283,
+     0.3746
     ],
     "group": "Half-time",
-    "hit_rate": 0.3503,
-    "hits": 571,
+    "hit_rate": 0.3511,
+    "hits": 572,
     "level": "any",
-    "mean_fair_odds": 2.897,
+    "mean_fair_odds": 2.898,
     "mean_probability": 0.3596,
-    "picks": 1630,
+    "picks": 1629,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3197,
+    "break_even": 0.3193,
     "calibrated": true,
     "ci": [
-     0.3147,
-     0.3317
+     0.3129,
+     0.332
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.3231,
-    "hits": 3753,
+    "hit_rate": 0.3224,
+    "hits": 2942,
     "level": "2.00+",
-    "mean_fair_odds": 3.127,
-    "mean_probability": 0.3291,
-    "picks": 11614,
+    "mean_fair_odds": 3.132,
+    "mean_probability": 0.3288,
+    "picks": 9126,
     "strategy": "lean"
    },
    {
-    "break_even": 0.303,
+    "break_even": 0.3027,
     "calibrated": true,
     "ci": [
-     0.2928,
-     0.3093
+     0.291,
+     0.3099
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.301,
-    "hits": 3572,
+    "hit_rate": 0.3004,
+    "hits": 2721,
     "level": "2.50+",
-    "mean_fair_odds": 3.3,
-    "mean_probability": 0.3077,
-    "picks": 11867,
+    "mean_fair_odds": 3.304,
+    "mean_probability": 0.3075,
+    "picks": 9059,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2829,
+    "break_even": 0.2814,
     "calibrated": true,
     "ci": [
-     0.2671,
-     0.2846
+     0.2649,
+     0.2853
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.2757,
-    "hits": 2779,
+    "hit_rate": 0.275,
+    "hits": 2011,
     "level": "3.00+",
-    "mean_fair_odds": 3.535,
-    "mean_probability": 0.2845,
-    "picks": 10078,
+    "mean_fair_odds": 3.554,
+    "mean_probability": 0.283,
+    "picks": 7313,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3382,
+    "break_even": 0.3354,
     "calibrated": true,
     "ci": [
-     0.3464,
-     0.3636
+     0.34,
+     0.3596
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.355,
-    "hits": 4216,
+    "hit_rate": 0.3497,
+    "hits": 3197,
     "level": "any",
-    "mean_fair_odds": 2.956,
-    "mean_probability": 0.362,
-    "picks": 11877,
+    "mean_fair_odds": 2.981,
+    "mean_probability": 0.3576,
+    "picks": 9141,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3316,
+    "break_even": 0.3304,
     "calibrated": true,
     "ci": [
-     0.3373,
-     0.3593
+     0.3386,
+     0.3646
     ],
     "group": "Team goals",
-    "hit_rate": 0.3482,
-    "hits": 2501,
+    "hit_rate": 0.3515,
+    "hits": 1821,
     "level": "2.00+",
-    "mean_fair_odds": 3.016,
-    "mean_probability": 0.3421,
-    "picks": 7183,
+    "mean_fair_odds": 3.027,
+    "mean_probability": 0.341,
+    "picks": 5181,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3069,
+    "break_even": 0.3083,
     "calibrated": true,
     "ci": [
-     0.3042,
-     0.327
+     0.3065,
+     0.3333
     ],
     "group": "Team goals",
-    "hit_rate": 0.3155,
-    "hits": 2012,
+    "hit_rate": 0.3197,
+    "hits": 1483,
     "level": "2.50+",
-    "mean_fair_odds": 3.258,
-    "mean_probability": 0.3107,
-    "picks": 6378,
+    "mean_fair_odds": 3.244,
+    "mean_probability": 0.3121,
+    "picks": 4638,
     "strategy": "lean"
    },
    {
-    "break_even": 0.2818,
+    "break_even": 0.2817,
     "calibrated": true,
     "ci": [
-     0.277,
-     0.3024
+     0.2749,
+     0.3053
     ],
     "group": "Team goals",
-    "hit_rate": 0.2895,
-    "hits": 1426,
+    "hit_rate": 0.2899,
+    "hits": 989,
     "level": "3.00+",
-    "mean_fair_odds": 3.549,
+    "mean_fair_odds": 3.55,
     "mean_probability": 0.2831,
-    "picks": 4925,
+    "picks": 3412,
     "strategy": "lean"
    },
    {
-    "break_even": 0.3538,
+    "break_even": 0.3556,
     "calibrated": true,
     "ci": [
-     0.3619,
-     0.3856
+     0.3648,
+     0.3932
     ],
     "group": "Team goals",
-    "hit_rate": 0.3736,
-    "hits": 2385,
+    "hit_rate": 0.3789,
+    "hits": 1691,
     "level": "any",
-    "mean_fair_odds": 2.826,
-    "mean_probability": 0.373,
-    "picks": 6383,
+    "mean_fair_odds": 2.812,
+    "mean_probability": 0.3764,
+    "picks": 4463,
     "strategy": "lean"
    },
    {
-    "break_even": 0.4975,
+    "break_even": 0.498,
     "calibrated": true,
     "ci": [
-     0.4575,
-     0.5748
+     0.459,
+     0.564
     ],
     "group": "BTTS",
-    "hit_rate": 0.5164,
-    "hits": 142,
+    "hit_rate": 0.5116,
+    "hits": 176,
     "level": "2.00+",
-    "mean_fair_odds": 2.01,
-    "mean_probability": 0.4975,
-    "picks": 275,
+    "mean_fair_odds": 2.008,
+    "mean_probability": 0.498,
+    "picks": 344,
     "strategy": "probability"
    },
    {
-    "break_even": 0.396,
+    "break_even": 0.3936,
     "calibrated": true,
     "ci": [
-     0.4127,
-     0.6069
+     0.3801,
+     0.5188
     ],
     "group": "BTTS",
-    "hit_rate": 0.5102,
-    "hits": 50,
+    "hit_rate": 0.4485,
+    "hits": 87,
     "level": "2.50+",
-    "mean_fair_odds": 2.525,
-    "mean_probability": 0.396,
-    "picks": 98,
+    "mean_fair_odds": 2.541,
+    "mean_probability": 0.3936,
+    "picks": 194,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3055,
+    "break_even": 0.299,
     "calibrated": true,
     "ci": [
-     0.2609,
-     0.3599
+     0.253,
+     0.3575
     ],
     "group": "BTTS",
-    "hit_rate": 0.3082,
-    "hits": 102,
+    "hit_rate": 0.3027,
+    "hits": 89,
     "level": "3.00+",
-    "mean_fair_odds": 3.273,
-    "mean_probability": 0.3063,
-    "picks": 331,
+    "mean_fair_odds": 3.344,
+    "mean_probability": 0.3002,
+    "picks": 294,
     "strategy": "probability"
    },
    {
-    "break_even": 0.6543,
+    "break_even": 0.6606,
     "calibrated": true,
     "ci": [
-     0.6092,
-     0.6844
+     0.6067,
+     0.7173
     ],
     "group": "BTTS",
-    "hit_rate": 0.6477,
-    "hits": 399,
+    "hit_rate": 0.6643,
+    "hits": 184,
     "level": "any",
-    "mean_fair_odds": 1.528,
-    "mean_probability": 0.6544,
-    "picks": 616,
+    "mean_fair_odds": 1.514,
+    "mean_probability": 0.6607,
+    "picks": 277,
     "strategy": "probability"
    },
    {
-    "break_even": 0.4947,
+    "break_even": 0.496,
     "calibrated": true,
     "ci": [
-     0.4836,
-     0.5265
+     0.4781,
+     0.5329
     ],
     "group": "Combos",
-    "hit_rate": 0.5051,
-    "hits": 1050,
+    "hit_rate": 0.5055,
+    "hits": 644,
     "level": "2.00+",
-    "mean_fair_odds": 2.021,
-    "mean_probability": 0.4947,
-    "picks": 2079,
+    "mean_fair_odds": 2.016,
+    "mean_probability": 0.496,
+    "picks": 1274,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3938,
+    "break_even": 0.3925,
     "calibrated": true,
     "ci": [
-     0.3856,
-     0.4208
+     0.3883,
+     0.4236
     ],
     "group": "Combos",
-    "hit_rate": 0.4031,
-    "hits": 1202,
+    "hit_rate": 0.4059,
+    "hits": 1205,
     "level": "2.50+",
-    "mean_fair_odds": 2.539,
-    "mean_probability": 0.3939,
-    "picks": 2982,
+    "mean_fair_odds": 2.548,
+    "mean_probability": 0.3926,
+    "picks": 2969,
     "strategy": "probability"
    },
    {
     "break_even": 0.3299,
     "calibrated": true,
     "ci": [
-     0.3147,
-     0.3544
+     0.3195,
+     0.3654
     ],
     "group": "Combos",
-    "hit_rate": 0.3343,
-    "hits": 724,
+    "hit_rate": 0.3421,
+    "hits": 560,
     "level": "3.00+",
     "mean_fair_odds": 3.031,
     "mean_probability": 0.3299,
-    "picks": 2166,
+    "picks": 1637,
     "strategy": "probability"
    },
    {
-    "break_even": 0.65,
+    "break_even": 0.6556,
     "calibrated": true,
     "ci": [
-     0.6338,
-     0.6787
+     0.6278,
+     0.6856
     ],
     "group": "Combos",
-    "hit_rate": 0.6566,
-    "hits": 1128,
+    "hit_rate": 0.6573,
+    "hits": 677,
     "level": "any",
-    "mean_fair_odds": 1.538,
-    "mean_probability": 0.6502,
-    "picks": 1718,
+    "mean_fair_odds": 1.525,
+    "mean_probability": 0.6558,
+    "picks": 1030,
     "strategy": "probability"
    },
    {
-    "break_even": 0.4942,
+    "break_even": 0.4949,
     "calibrated": true,
     "ci": [
-     0.4938,
-     0.508
+     0.4949,
+     0.512
     ],
     "group": "Goals",
-    "hit_rate": 0.5009,
-    "hits": 9448,
+    "hit_rate": 0.5034,
+    "hits": 6664,
     "level": "2.00+",
-    "mean_fair_odds": 2.023,
-    "mean_probability": 0.4943,
-    "picks": 18862,
+    "mean_fair_odds": 2.021,
+    "mean_probability": 0.4949,
+    "picks": 13237,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3924,
+    "break_even": 0.3908,
     "calibrated": true,
     "ci": [
-     0.3894,
-     0.4154
+     0.3925,
+     0.4259
     ],
     "group": "Goals",
-    "hit_rate": 0.4023,
-    "hits": 2212,
+    "hit_rate": 0.4091,
+    "hits": 1362,
     "level": "2.50+",
-    "mean_fair_odds": 2.548,
-    "mean_probability": 0.3925,
-    "picks": 5498,
+    "mean_fair_odds": 2.559,
+    "mean_probability": 0.3909,
+    "picks": 3329,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3157,
+    "break_even": 0.3068,
     "calibrated": true,
     "ci": [
-     0.3038,
-     0.3321
+     0.2967,
+     0.3293
     ],
     "group": "Goals",
-    "hit_rate": 0.3178,
-    "hits": 1328,
+    "hit_rate": 0.3127,
+    "hits": 971,
     "level": "3.00+",
-    "mean_fair_odds": 3.167,
-    "mean_probability": 0.316,
-    "picks": 4179,
+    "mean_fair_odds": 3.259,
+    "mean_probability": 0.3074,
+    "picks": 3105,
     "strategy": "probability"
    },
    {
-    "break_even": 0.6592,
+    "break_even": 0.6571,
     "calibrated": true,
     "ci": [
-     0.6484,
-     0.6724
+     0.6503,
+     0.6782
     ],
     "group": "Goals",
-    "hit_rate": 0.6605,
-    "hits": 3947,
+    "hit_rate": 0.6644,
+    "hits": 2918,
     "level": "any",
-    "mean_fair_odds": 1.517,
-    "mean_probability": 0.6592,
-    "picks": 5976,
+    "mean_fair_odds": 1.522,
+    "mean_probability": 0.6571,
+    "picks": 4392,
     "strategy": "probability"
    },
    {
@@ -3325,236 +3325,236 @@
     "strategy": "probability"
    },
    {
-    "break_even": 0.4817,
+    "break_even": 0.4846,
     "calibrated": true,
     "ci": [
-     0.4471,
-     0.5739
+     0.4242,
+     0.5453
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.5106,
-    "hits": 120,
+    "hit_rate": 0.4845,
+    "hits": 125,
     "level": "2.00+",
-    "mean_fair_odds": 2.076,
-    "mean_probability": 0.482,
-    "picks": 235,
+    "mean_fair_odds": 2.064,
+    "mean_probability": 0.4856,
+    "picks": 258,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3935,
+    "break_even": 0.394,
     "calibrated": true,
     "ci": [
-     0.3525,
-     0.4554
+     0.3549,
+     0.4644
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.4029,
-    "hits": 139,
+    "hit_rate": 0.4085,
+    "hits": 125,
     "level": "2.50+",
-    "mean_fair_odds": 2.541,
-    "mean_probability": 0.3936,
-    "picks": 345,
+    "mean_fair_odds": 2.538,
+    "mean_probability": 0.3941,
+    "picks": 306,
     "strategy": "probability"
    },
    {
-    "break_even": 0.2939,
+    "break_even": 0.304,
     "calibrated": true,
     "ci": [
-     0.2781,
-     0.3324
+     0.2587,
+     0.3291
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.3045,
-    "hits": 335,
+    "hit_rate": 0.2926,
+    "hits": 187,
     "level": "3.00+",
-    "mean_fair_odds": 3.402,
-    "mean_probability": 0.295,
-    "picks": 1100,
+    "mean_fair_odds": 3.29,
+    "mean_probability": 0.3047,
+    "picks": 639,
     "strategy": "probability"
    },
    {
-    "break_even": 0.6572,
+    "break_even": 0.6565,
     "calibrated": true,
     "ci": [
-     0.6432,
-     0.719
+     0.631,
+     0.713
     ],
     "group": "Result & double chance",
-    "hit_rate": 0.6823,
-    "hits": 393,
+    "hit_rate": 0.6733,
+    "hits": 336,
     "level": "any",
-    "mean_fair_odds": 1.522,
-    "mean_probability": 0.6574,
-    "picks": 576,
+    "mean_fair_odds": 1.523,
+    "mean_probability": 0.6567,
+    "picks": 499,
     "strategy": "probability"
    },
    {
-    "break_even": 0.498,
+    "break_even": 0.4981,
     "calibrated": true,
     "ci": [
-     0.4833,
-     0.5413
+     0.496,
+     0.5668
     ],
     "group": "Team goals",
-    "hit_rate": 0.5123,
-    "hits": 582,
+    "hit_rate": 0.5316,
+    "hits": 404,
     "level": "2.00+",
     "mean_fair_odds": 2.008,
-    "mean_probability": 0.498,
-    "picks": 1136,
+    "mean_probability": 0.4981,
+    "picks": 760,
     "strategy": "probability"
    },
    {
-    "break_even": 0.395,
+    "break_even": 0.3954,
     "calibrated": true,
     "ci": [
-     0.3757,
-     0.4072
+     0.384,
+     0.4325
     ],
     "group": "Team goals",
-    "hit_rate": 0.3914,
-    "hits": 1448,
+    "hit_rate": 0.408,
+    "hits": 641,
     "level": "2.50+",
-    "mean_fair_odds": 2.532,
-    "mean_probability": 0.395,
-    "picks": 3700,
+    "mean_fair_odds": 2.529,
+    "mean_probability": 0.3954,
+    "picks": 1571,
     "strategy": "probability"
    },
    {
-    "break_even": 0.3251,
+    "break_even": 0.3244,
     "calibrated": true,
     "ci": [
-     0.3046,
-     0.3405
+     0.3019,
+     0.3428
     ],
     "group": "Team goals",
-    "hit_rate": 0.3223,
-    "hits": 839,
+    "hit_rate": 0.322,
+    "hits": 646,
     "level": "3.00+",
-    "mean_fair_odds": 3.076,
-    "mean_probability": 0.3252,
-    "picks": 2603,
+    "mean_fair_odds": 3.083,
+    "mean_probability": 0.3245,
+    "picks": 2006,
     "strategy": "probability"
    },
    {
-    "break_even": 0.6576,
+    "break_even": 0.6534,
     "calibrated": true,
     "ci": [
-     0.6394,
-     0.6684
+     0.6373,
+     0.6637
     ],
     "group": "Team goals",
-    "hit_rate": 0.654,
-    "hits": 2694,
+    "hit_rate": 0.6506,
+    "hits": 3263,
     "level": "any",
-    "mean_fair_odds": 1.521,
-    "mean_probability": 0.6577,
-    "picks": 4119,
+    "mean_fair_odds": 1.53,
+    "mean_probability": 0.6535,
+    "picks": 5015,
     "strategy": "probability"
    }
   ],
   "level_summary": [
    {
-    "hit_rate": 0.3377,
+    "hit_rate": 0.3378,
     "level": "2.00+",
-    "mean_fair_odds": 3.034,
-    "mean_return": -0.0074,
-    "mean_shown": 0.3404,
-    "picks": 34050,
+    "mean_fair_odds": 3.047,
+    "mean_return": -0.0017,
+    "mean_shown": 0.3388,
+    "picks": 26382,
     "return_ci": [
-     -0.023,
-     0.0086
+     -0.0191,
+     0.0157
     ],
     "strategy": "lean"
    },
    {
-    "hit_rate": 0.3077,
+    "hit_rate": 0.3097,
     "level": "2.50+",
-    "mean_fair_odds": 3.258,
-    "mean_return": -0.013,
-    "mean_shown": 0.3116,
-    "picks": 33128,
+    "mean_fair_odds": 3.254,
+    "mean_return": -0.0077,
+    "mean_shown": 0.3121,
+    "picks": 25467,
     "return_ci": [
-     -0.0294,
-     0.0028
+     -0.0258,
+     0.0108
     ],
     "strategy": "lean"
    },
    {
-    "hit_rate": 0.2809,
+    "hit_rate": 0.2811,
     "level": "3.00+",
     "mean_fair_odds": 3.524,
-    "mean_return": -0.015,
+    "mean_return": -0.0143,
     "mean_shown": 0.2853,
-    "picks": 30159,
+    "picks": 22705,
     "return_ci": [
-     -0.0317,
-     0.0021
+     -0.0332,
+     0.0051
     ],
     "strategy": "lean"
    },
    {
-    "hit_rate": 0.398,
+    "hit_rate": 0.4009,
     "level": "any",
-    "mean_fair_odds": 2.711,
-    "mean_return": -0.0104,
-    "mean_shown": 0.4018,
-    "picks": 35469,
+    "mean_fair_odds": 2.713,
+    "mean_return": -0.0043,
+    "mean_shown": 0.4027,
+    "picks": 27419,
     "return_ci": [
-     -0.0249,
-     0.0043
+     -0.0207,
+     0.0115
     ],
     "strategy": "lean"
    },
    {
-    "hit_rate": 0.5009,
+    "hit_rate": 0.5027,
     "level": "2.00+",
     "mean_fair_odds": 2.028,
-    "mean_return": 0.0156,
-    "mean_shown": 0.4932,
-    "picks": 25032,
+    "mean_return": 0.0192,
+    "mean_shown": 0.4933,
+    "picks": 18318,
     "return_ci": [
-     0.0032,
-     0.0281
+     0.005,
+     0.0351
     ],
     "strategy": "probability"
    },
    {
-    "hit_rate": 0.3894,
+    "hit_rate": 0.3907,
     "level": "2.50+",
-    "mean_fair_odds": 2.598,
-    "mean_return": 0.011,
-    "mean_shown": 0.3853,
-    "picks": 22637,
+    "mean_fair_odds": 2.615,
+    "mean_return": 0.0207,
+    "mean_shown": 0.3829,
+    "picks": 18383,
     "return_ci": [
-     -0.0062,
-     0.0273
+     0.0008,
+     0.0392
     ],
     "strategy": "probability"
    },
    {
-    "hit_rate": 0.3238,
+    "hit_rate": 0.3237,
     "level": "3.00+",
-    "mean_fair_odds": 3.123,
-    "mean_return": 0.0111,
-    "mean_shown": 0.3206,
-    "picks": 20751,
+    "mean_fair_odds": 3.131,
+    "mean_return": 0.0132,
+    "mean_shown": 0.3198,
+    "picks": 18053,
     "return_ci": [
-     -0.0096,
-     0.0318
+     -0.0083,
+     0.0349
     ],
     "strategy": "probability"
    },
    {
     "hit_rate": 0.6599,
     "level": "any",
-    "mean_fair_odds": 1.523,
-    "mean_return": 0.005,
-    "mean_shown": 0.6567,
-    "picks": 22142,
+    "mean_fair_odds": 1.525,
+    "mean_return": 0.0065,
+    "mean_shown": 0.6557,
+    "picks": 20350,
     "return_ci": [
-     -0.0047,
-     0.0146
+     -0.0034,
+     0.0158
     ],
     "strategy": "probability"
    }

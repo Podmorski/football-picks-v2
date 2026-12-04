@@ -8,25 +8,24 @@
   "2024-25",
   "2025-26"
  ],
- "fixtures": 83324,
+ "fixtures": 53330,
  "full_worse_than_base": [
   "tg_2_3",
-  "tg_1plus",
   "odd",
   "even",
   "mg_1h",
   "mg_2h",
   "c9"
  ],
- "full_worse_than_base_count": 7,
+ "full_worse_than_base_count": 6,
  "groups": {
   "BTTS": {
    "brier": {
-    "base": 0.225407,
-    "counts": 0.227279,
-    "full": 0.225011,
-    "goals": 0.226563,
-    "odds": 0.224819
+    "base": 0.217247,
+    "counts": 0.219046,
+    "full": 0.215881,
+    "goals": 0.217918,
+    "odds": 0.21552
    },
    "keep_calibration": false,
    "keep_counts": false,
@@ -34,21 +33,21 @@
    "keep_odds": true,
    "live_component": "odds",
    "logloss": {
-    "base": 0.640408,
-    "counts": 0.645424,
-    "full": 0.639801,
-    "goals": 0.643397,
-    "odds": 0.639568
+    "base": 0.622763,
+    "counts": 0.628024,
+    "full": 0.62003,
+    "goals": 0.624221,
+    "odds": 0.618956
    },
-   "n": 219936
+   "n": 159948
   },
   "Combos": {
    "brier": {
-    "base": 0.212994,
-    "counts": 0.212586,
-    "full": 0.209157,
-    "goals": 0.211252,
-    "odds": 0.208495
+    "base": 0.21342,
+    "counts": 0.213035,
+    "full": 0.208312,
+    "goals": 0.211569,
+    "odds": 0.207882
    },
    "keep_calibration": false,
    "keep_counts": true,
@@ -56,21 +55,21 @@
    "keep_odds": true,
    "live_component": "odds",
    "logloss": {
-    "base": 0.616213,
-    "counts": 0.615944,
-    "full": 0.607511,
-    "goals": 0.612746,
-    "odds": 0.606115
+    "base": 0.61722,
+    "counts": 0.616768,
+    "full": 0.605164,
+    "goals": 0.61297,
+    "odds": 0.604101
    },
-   "n": 713096
+   "n": 533132
   },
   "Double chance": {
    "brier": {
-    "base": 0.216889,
-    "counts": 0.210666,
-    "full": 0.203518,
-    "goals": 0.207594,
-    "odds": 0.202943
+    "base": 0.217321,
+    "counts": 0.210443,
+    "full": 0.200333,
+    "goals": 0.207125,
+    "odds": 0.199859
    },
    "keep_calibration": false,
    "keep_counts": true,
@@ -78,21 +77,21 @@
    "keep_odds": true,
    "live_component": "odds",
    "logloss": {
-    "base": 0.624639,
-    "counts": 0.611478,
-    "full": 0.594428,
-    "goals": 0.603819,
-    "odds": 0.592989
+    "base": 0.625572,
+    "counts": 0.610788,
+    "full": 0.586654,
+    "goals": 0.602364,
+    "odds": 0.585444
    },
-   "n": 249972
+   "n": 159990
   },
   "FT result": {
    "brier": {
-    "base": 0.216889,
-    "counts": 0.210666,
-    "full": 0.203518,
-    "goals": 0.207594,
-    "odds": 0.202943
+    "base": 0.217321,
+    "counts": 0.210443,
+    "full": 0.200333,
+    "goals": 0.207125,
+    "odds": 0.199859
    },
    "keep_calibration": false,
    "keep_counts": true,
@@ -100,13 +99,13 @@
    "keep_odds": true,
    "live_component": "odds",
    "logloss": {
-    "base": 0.624639,
-    "counts": 0.611478,
-    "full": 0.594428,
-    "goals": 0.603819,
-    "odds": 0.592989
+    "base": 0.625572,
+    "counts": 0.610788,
+    "full": 0.586654,
+    "goals": 0.602364,
+    "odds": 0.585444
    },
-   "n": 249972
+   "n": 159990
   },
   "HT result": {
    "brier": {
@@ -198,11 +197,11 @@
   },
   "Odd/Even": {
    "brier": {
-    "base": 0.250197,
-    "counts": 0.252872,
-    "full": 0.250869,
-    "goals": 0.24999,
-    "odds": 0.249983
+    "base": 0.250177,
+    "counts": 0.252825,
+    "full": 0.250681,
+    "goals": 0.249968,
+    "odds": 0.249956
    },
    "keep_calibration": false,
    "keep_counts": false,
@@ -210,43 +209,43 @@
    "keep_odds": true,
    "live_component": "odds",
    "logloss": {
-    "base": 0.693543,
-    "counts": 0.699015,
-    "full": 0.694936,
-    "goals": 0.693128,
-    "odds": 0.693113
+    "base": 0.693502,
+    "counts": 0.69891,
+    "full": 0.694546,
+    "goals": 0.693083,
+    "odds": 0.69306
    },
-   "n": 166648
+   "n": 106660
   },
   "Over/Under": {
    "brier": {
-    "base": 0.211749,
-    "counts": 0.212214,
-    "full": 0.209242,
-    "goals": 0.211764,
-    "odds": 0.209175
+    "base": 0.211998,
+    "counts": 0.212349,
+    "full": 0.207814,
+    "goals": 0.21155,
+    "odds": 0.207505
    },
    "keep_calibration": false,
    "keep_counts": false,
-   "keep_goals": false,
+   "keep_goals": true,
    "keep_odds": true,
    "live_component": "odds",
    "logloss": {
-    "base": 0.613058,
-    "counts": 0.615203,
-    "full": 0.607415,
-    "goals": 0.613237,
-    "odds": 0.607104
+    "base": 0.613653,
+    "counts": 0.615236,
+    "full": 0.603892,
+    "goals": 0.612687,
+    "odds": 0.603104
    },
-   "n": 499944
+   "n": 319980
   },
   "Team goals": {
    "brier": {
-    "base": 0.213916,
-    "counts": 0.21046,
-    "full": 0.204769,
-    "goals": 0.20853,
-    "odds": 0.204187
+    "base": 0.214076,
+    "counts": 0.21055,
+    "full": 0.203184,
+    "goals": 0.208383,
+    "odds": 0.202818
    },
    "keep_calibration": false,
    "keep_counts": true,
@@ -254,98 +253,98 @@
    "keep_odds": true,
    "live_component": "odds",
    "logloss": {
-    "base": 0.617661,
-    "counts": 0.610521,
-    "full": 0.596559,
-    "goals": 0.605537,
-    "odds": 0.59515
+    "base": 0.617925,
+    "counts": 0.610581,
+    "full": 0.592409,
+    "goals": 0.604768,
+    "odds": 0.59146
    },
-   "n": 546448
+   "n": 426472
   },
   "Total goals": {
    "brier": {
-    "base": 0.181135,
-    "counts": 0.182043,
-    "full": 0.179804,
-    "goals": 0.181163,
-    "odds": 0.179515
+    "base": 0.181056,
+    "counts": 0.181864,
+    "full": 0.178474,
+    "goals": 0.180779,
+    "odds": 0.178204
    },
    "keep_calibration": false,
    "keep_counts": false,
-   "keep_goals": false,
+   "keep_goals": true,
    "keep_odds": true,
    "live_component": "odds",
    "logloss": {
-    "base": 0.540178,
-    "counts": 0.545905,
-    "full": 0.536838,
-    "goals": 0.540285,
-    "odds": 0.535775
+    "base": 0.539996,
+    "counts": 0.545222,
+    "full": 0.533088,
+    "goals": 0.539278,
+    "odds": 0.532232
    },
-   "n": 666592
+   "n": 426640
   }
  },
  "hyperparameters": {
   "best": {
    "half_life_days": 365.0,
    "k": 20.0,
-   "logloss": 0.649075
+   "logloss": 0.65118
   },
   "grid": [
    {
     "half_life_days": 365.0,
     "k": 5.0,
-    "logloss": 0.65771
+    "logloss": 0.658173
    },
    {
     "half_life_days": 365.0,
     "k": 10.0,
-    "logloss": 0.652378
+    "logloss": 0.654056
    },
    {
     "half_life_days": 365.0,
     "k": 20.0,
-    "logloss": 0.649075
+    "logloss": 0.65118
    },
    {
     "half_life_days": 730.0,
     "k": 5.0,
-    "logloss": 0.658707
+    "logloss": 0.6588
    },
    {
     "half_life_days": 730.0,
     "k": 10.0,
-    "logloss": 0.653196
+    "logloss": 0.65504
    },
    {
     "half_life_days": 730.0,
     "k": 20.0,
-    "logloss": 0.649424
+    "logloss": 0.651726
    },
    {
     "half_life_days": 1095.0,
     "k": 5.0,
-    "logloss": 0.659607
+    "logloss": 0.659361
    },
    {
     "half_life_days": 1095.0,
     "k": 10.0,
-    "logloss": 0.653883
+    "logloss": 0.655763
    },
    {
     "half_life_days": 1095.0,
     "k": 20.0,
-    "logloss": 0.64989
+    "logloss": 0.652307
    }
   ]
  },
  "missing_odds": {
   "brier_with_odds": 0.188174,
-  "brier_without_odds": 0.208625,
-  "fixtures": 83324,
-  "fixtures_without_odds": 30054,
-  "fixtures_without_odds_share": 0.3607,
-  "rows_without_odds": 1022676
+  "brier_without_odds": 0.181832,
+  "fixtures": 53330,
+  "fixtures_without_odds": 60,
+  "fixtures_without_odds_share": 0.0011,
+  "rows_without_odds": 2880
  },
  "outcomes": {
   "away_1h_1plus": {
@@ -357,20 +356,20 @@
    "odds": 0.233437
   },
   "away_1plus": {
-   "base": 0.213883,
-   "counts": 0.211296,
-   "full": 0.207165,
-   "goals": 0.209991,
-   "n": 83324,
-   "odds": 0.206737
+   "base": 0.214137,
+   "counts": 0.211089,
+   "full": 0.204493,
+   "goals": 0.209264,
+   "n": 53330,
+   "odds": 0.20418
   },
   "away_2plus": {
-   "base": 0.2212,
-   "counts": 0.216604,
-   "full": 0.210958,
-   "goals": 0.214512,
-   "n": 83324,
-   "odds": 0.210113
+   "base": 0.222669,
+   "counts": 0.217416,
+   "full": 0.208437,
+   "goals": 0.214945,
+   "n": 53330,
+   "odds": 0.208072
   },
   "away_both_halves": {
    "base": 0.162555,
@@ -389,28 +388,28 @@
    "odds": 0.153258
   },
   "btts_no": {
-   "base": 0.248225,
-   "counts": 0.250215,
-   "full": 0.247704,
-   "goals": 0.2497,
-   "n": 83324,
-   "odds": 0.247701
+   "base": 0.248823,
+   "counts": 0.250768,
+   "full": 0.246799,
+   "goals": 0.249749,
+   "n": 53330,
+   "odds": 0.246626
   },
   "btts_yes": {
-   "base": 0.248225,
-   "counts": 0.250215,
-   "full": 0.247761,
-   "goals": 0.2497,
-   "n": 83324,
-   "odds": 0.247701
+   "base": 0.248823,
+   "counts": 0.250768,
+   "full": 0.246843,
+   "goals": 0.249749,
+   "n": 53330,
+   "odds": 0.246626
   },
   "c1": {
-   "base": 0.219241,
-   "counts": 0.214397,
-   "full": 0.208645,
-   "goals": 0.212411,
-   "n": 83324,
-   "odds": 0.207601
+   "base": 0.218412,
+   "counts": 0.213174,
+   "full": 0.204041,
+   "goals": 0.211071,
+   "n": 53330,
+   "odds": 0.203557
   },
   "c10": {
    "base": 0.220767,
@@ -429,36 +428,36 @@
    "odds": 0.212479
   },
   "c3": {
-   "base": 0.206341,
-   "counts": 0.206734,
-   "full": 0.204278,
-   "goals": 0.205953,
-   "n": 83324,
-   "odds": 0.203708
+   "base": 0.205027,
+   "counts": 0.205257,
+   "full": 0.201268,
+   "goals": 0.204418,
+   "n": 53330,
+   "odds": 0.20091
   },
   "c4": {
-   "base": 0.239331,
-   "counts": 0.240845,
-   "full": 0.23889,
-   "goals": 0.240459,
-   "n": 83324,
-   "odds": 0.238178
+   "base": 0.23948,
+   "counts": 0.240933,
+   "full": 0.237252,
+   "goals": 0.240157,
+   "n": 53330,
+   "odds": 0.236594
   },
   "c5": {
-   "base": 0.236399,
-   "counts": 0.237081,
-   "full": 0.234581,
-   "goals": 0.235486,
-   "n": 83324,
-   "odds": 0.233797
+   "base": 0.235686,
+   "counts": 0.236211,
+   "full": 0.231937,
+   "goals": 0.234429,
+   "n": 53330,
+   "odds": 0.231788
   },
   "c6": {
-   "base": 0.182881,
-   "counts": 0.179736,
-   "full": 0.175218,
-   "goals": 0.177581,
-   "n": 83324,
-   "odds": 0.174351
+   "base": 0.185038,
+   "counts": 0.181376,
+   "full": 0.174371,
+   "goals": 0.178932,
+   "n": 53330,
+   "odds": 0.173885
   },
   "c7": {
    "base": 0.245425,
@@ -469,12 +468,12 @@
    "odds": 0.242457
   },
   "c8": {
-   "base": 0.186823,
-   "counts": 0.187022,
-   "full": 0.184449,
-   "goals": 0.185788,
-   "n": 83324,
-   "odds": 0.183864
+   "base": 0.187719,
+   "counts": 0.187888,
+   "full": 0.183746,
+   "goals": 0.186313,
+   "n": 53330,
+   "odds": 0.183306
   },
   "c9": {
    "base": 0.180625,
@@ -485,60 +484,60 @@
    "odds": 0.180458
   },
   "dc_12": {
-   "base": 0.193473,
-   "counts": 0.19471,
-   "full": 0.192341,
-   "goals": 0.192558,
-   "n": 83324,
-   "odds": 0.191989
+   "base": 0.193435,
+   "counts": 0.19454,
+   "full": 0.191729,
+   "goals": 0.192296,
+   "n": 53330,
+   "odds": 0.191407
   },
   "dc_1x": {
-   "base": 0.211424,
-   "counts": 0.202799,
-   "full": 0.193829,
-   "goals": 0.199382,
-   "n": 83324,
-   "odds": 0.193515
+   "base": 0.213157,
+   "counts": 0.203683,
+   "full": 0.190815,
+   "goals": 0.199722,
+   "n": 53330,
+   "odds": 0.190554
   },
   "dc_x2": {
-   "base": 0.24577,
-   "counts": 0.234488,
-   "full": 0.224383,
-   "goals": 0.230843,
-   "n": 83324,
-   "odds": 0.223327
+   "base": 0.245371,
+   "counts": 0.233107,
+   "full": 0.218454,
+   "goals": 0.229358,
+   "n": 53330,
+   "odds": 0.217614
   },
   "even": {
-   "base": 0.250197,
-   "counts": 0.252872,
-   "full": 0.250869,
-   "goals": 0.24999,
-   "n": 83324,
-   "odds": 0.249983
+   "base": 0.250177,
+   "counts": 0.252825,
+   "full": 0.250681,
+   "goals": 0.249968,
+   "n": 53330,
+   "odds": 0.249956
   },
   "ft_1": {
-   "base": 0.24577,
-   "counts": 0.234488,
-   "full": 0.224383,
-   "goals": 0.230843,
-   "n": 83324,
-   "odds": 0.223327
+   "base": 0.245371,
+   "counts": 0.233107,
+   "full": 0.218454,
+   "goals": 0.229358,
+   "n": 53330,
+   "odds": 0.217614
   },
   "ft_2": {
-   "base": 0.211424,
-   "counts": 0.202799,
-   "full": 0.193829,
-   "goals": 0.199382,
-   "n": 83324,
-   "odds": 0.193515
+   "base": 0.213157,
+   "counts": 0.203683,
+   "full": 0.190815,
+   "goals": 0.199722,
+   "n": 53330,
+   "odds": 0.190554
   },
   "ft_x": {
-   "base": 0.193473,
-   "counts": 0.19471,
-   "full": 0.192341,
-   "goals": 0.192558,
-   "n": 83324,
-   "odds": 0.191989
+   "base": 0.193435,
+   "counts": 0.19454,
+   "full": 0.191729,
+   "goals": 0.192296,
+   "n": 53330,
+   "odds": 0.191407
   },
   "h1_1plus": {
    "base": 0.209087,
@@ -581,20 +580,20 @@
    "odds": 0.239568
   },
   "home_1plus": {
-   "base": 0.179536,
-   "counts": 0.177432,
-   "full": 0.173294,
-   "goals": 0.175887,
-   "n": 83324,
-   "odds": 0.172718
+   "base": 0.180781,
+   "counts": 0.178597,
+   "full": 0.171958,
+   "goals": 0.176541,
+   "n": 53330,
+   "odds": 0.171589
   },
   "home_2plus": {
-   "base": 0.244005,
-   "counts": 0.237224,
-   "full": 0.230091,
-   "goals": 0.235123,
-   "n": 83324,
-   "odds": 0.229023
+   "base": 0.243984,
+   "counts": 0.236576,
+   "full": 0.225318,
+   "goals": 0.234369,
+   "n": 53330,
+   "odds": 0.224837
   },
   "home_both_halves": {
    "base": 0.19748,
@@ -725,124 +724,124 @@
    "odds": 0.195528
   },
   "odd": {
-   "base": 0.250197,
-   "counts": 0.252872,
-   "full": 0.250869,
-   "goals": 0.24999,
-   "n": 83324,
-   "odds": 0.249983
+   "base": 0.250177,
+   "counts": 0.252825,
+   "full": 0.250681,
+   "goals": 0.249968,
+   "n": 53330,
+   "odds": 0.249956
   },
   "ou_o15": {
-   "base": 0.187254,
-   "counts": 0.188006,
-   "full": 0.185827,
-   "goals": 0.187618,
-   "n": 83324,
-   "odds": 0.185689
+   "base": 0.187152,
+   "counts": 0.187942,
+   "full": 0.184402,
+   "goals": 0.187153,
+   "n": 53330,
+   "odds": 0.184139
   },
   "ou_o25": {
-   "base": 0.247324,
-   "counts": 0.247468,
-   "full": 0.243663,
-   "goals": 0.2472,
-   "n": 83324,
-   "odds": 0.243886
+   "base": 0.247967,
+   "counts": 0.247991,
+   "full": 0.242377,
+   "goals": 0.247226,
+   "n": 53330,
+   "odds": 0.242049
   },
   "ou_o35": {
-   "base": 0.20067,
-   "counts": 0.201168,
-   "full": 0.198237,
-   "goals": 0.200473,
-   "n": 83324,
-   "odds": 0.197948
+   "base": 0.200876,
+   "counts": 0.201115,
+   "full": 0.196664,
+   "goals": 0.200271,
+   "n": 53330,
+   "odds": 0.196326
   },
   "ou_u15": {
-   "base": 0.187254,
-   "counts": 0.188006,
-   "full": 0.185827,
-   "goals": 0.187618,
-   "n": 83324,
-   "odds": 0.185689
+   "base": 0.187152,
+   "counts": 0.187942,
+   "full": 0.184402,
+   "goals": 0.187153,
+   "n": 53330,
+   "odds": 0.184139
   },
   "ou_u25": {
-   "base": 0.247324,
-   "counts": 0.247468,
-   "full": 0.243663,
-   "goals": 0.2472,
-   "n": 83324,
-   "odds": 0.243886
+   "base": 0.247967,
+   "counts": 0.247991,
+   "full": 0.242377,
+   "goals": 0.247226,
+   "n": 53330,
+   "odds": 0.242049
   },
   "ou_u35": {
-   "base": 0.20067,
-   "counts": 0.201168,
-   "full": 0.198237,
-   "goals": 0.200473,
-   "n": 83324,
-   "odds": 0.197948
+   "base": 0.200876,
+   "counts": 0.201115,
+   "full": 0.196664,
+   "goals": 0.200271,
+   "n": 53330,
+   "odds": 0.196326
   },
   "tg_0_1": {
-   "base": 0.187254,
-   "counts": 0.188006,
-   "full": 0.185661,
-   "goals": 0.187618,
-   "n": 83324,
-   "odds": 0.185689
+   "base": 0.187152,
+   "counts": 0.187942,
+   "full": 0.184213,
+   "goals": 0.187153,
+   "n": 53330,
+   "odds": 0.184139
   },
   "tg_1plus": {
-   "base": 0.068476,
-   "counts": 0.06921,
-   "full": 0.068535,
-   "goals": 0.068588,
-   "n": 83324,
-   "odds": 0.068258
+   "base": 0.067935,
+   "counts": 0.068622,
+   "full": 0.067633,
+   "goals": 0.067917,
+   "n": 53330,
+   "odds": 0.067401
   },
   "tg_2_3": {
-   "base": 0.248966,
-   "counts": 0.251641,
-   "full": 0.249434,
-   "goals": 0.248999,
-   "n": 83324,
-   "odds": 0.248873
+   "base": 0.249,
+   "counts": 0.251552,
+   "full": 0.249049,
+   "goals": 0.248875,
+   "n": 53330,
+   "odds": 0.248678
   },
   "tg_2plus": {
-   "base": 0.187254,
-   "counts": 0.188006,
-   "full": 0.18616,
-   "goals": 0.187618,
-   "n": 83324,
-   "odds": 0.185689
+   "base": 0.187152,
+   "counts": 0.187942,
+   "full": 0.184648,
+   "goals": 0.187153,
+   "n": 53330,
+   "odds": 0.184139
   },
   "tg_3plus": {
-   "base": 0.247324,
-   "counts": 0.247468,
-   "full": 0.244158,
-   "goals": 0.2472,
-   "n": 83324,
-   "odds": 0.243886
+   "base": 0.247967,
+   "counts": 0.247991,
+   "full": 0.242499,
+   "goals": 0.247226,
+   "n": 53330,
+   "odds": 0.242049
   },
   "tg_4_6": {
-   "base": 0.192011,
-   "counts": 0.193032,
-   "full": 0.190412,
-   "goals": 0.191945,
-   "n": 83324,
-   "odds": 0.190116
+   "base": 0.19232,
+   "counts": 0.193136,
+   "full": 0.189325,
+   "goals": 0.191992,
+   "n": 53330,
+   "odds": 0.189134
   },
   "tg_4plus": {
-   "base": 0.20067,
-   "counts": 0.201168,
-   "full": 0.198198,
-   "goals": 0.200473,
-   "n": 83324,
-   "odds": 0.197948
+   "base": 0.200876,
+   "counts": 0.201115,
+   "full": 0.196528,
+   "goals": 0.200271,
+   "n": 53330,
+   "odds": 0.196326
   },
   "tg_5plus": {
-   "base": 0.117124,
-   "counts": 0.117813,
-   "full": 0.115875,
-   "goals": 0.11686,
-   "n": 83324,
-   "odds": 0.115658
+   "base": 0.116045,
+   "counts": 0.116609,
+   "full": 0.113899,
+   "goals": 0.115643,
+   "n": 53330,
+   "odds": 0.113765
   }
  }
 }
