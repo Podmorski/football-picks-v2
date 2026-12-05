@@ -340,7 +340,7 @@
  },
  "missing_odds": {
   "brier_with_odds": 0.188174,
-  "brier_without_odds": 0.181832,
+  "brier_without_odds": 0.181833,
   "fixtures": 53330,
   "fixtures_without_odds": 60,
   "fixtures_without_odds_share": 0.0011,
