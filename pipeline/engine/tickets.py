@@ -26,7 +26,7 @@ def _combine(legs: list[dict]) -> tuple[float, float, float]:
     return chance, fair, est_odds
 
 
-def build_ticket(picks: list[dict], spec: dict) -> dict:
+def build_ticket(picks: list[dict], spec: dict, min_price: bool = False) -> dict:
     name = spec["name"]
     min_legs, max_legs = int(spec["min_legs"]), int(spec["max_legs"])
     fair_min, fair_max = spec["fair_min"], spec["fair_max"]
@@ -75,7 +75,7 @@ def build_ticket(picks: list[dict], spec: dict) -> dict:
         return {"type": name, "status": "unavailable", "reason": reason}
 
     legs, chance, fair, est_odds = best
-    return {
+    payload = {
         "type": name,
         "status": "available",
         "legs_count": len(legs),
@@ -84,6 +84,9 @@ def build_ticket(picks: list[dict], spec: dict) -> dict:
         "combined_fair": round(fair, 6),
         "est_odds": round(est_odds, 6),
     }
+    if min_price:
+        payload["min_price"] = round(1.0 / chance, 6)
+    return payload
 
 
 def _leg_payload(leg: dict) -> dict:
@@ -101,7 +104,7 @@ def _leg_payload(leg: dict) -> dict:
     }
 
 
-def build_tickets(picks: list[dict]) -> list[dict]:
+def build_tickets(picks: list[dict], min_price: bool = False) -> list[dict]:
     """Sure, then Medium and Lucky from the remaining disjoint legs."""
     used: set[tuple] = set()
     built = []
@@ -110,7 +113,7 @@ def build_tickets(picks: list[dict]) -> list[dict]:
             pick for pick in picks
             if (pick["d"], pick["h"], pick["a"], pick["m"]) not in used
         ]
-        ticket = build_ticket(available, spec)
+        ticket = build_ticket(available, spec, min_price=min_price)
         built.append(ticket)
         if ticket["status"] == "available":
             for leg in ticket["legs"]:

@@ -336,3 +336,86 @@ def test_check_audit_is_outcome_blind_and_deterministic(tmp_path):
         assert changed["cumulative"][group]["mean_pc"] == values["mean_pc"]
     assert first["cumulative"]["passed_not_picked"]["landed_rate"] == 1.0
     assert changed["cumulative"]["passed_not_picked"]["landed_rate"] == 0.0
+
+
+def write_custom_round(picks_dir, round_date, fixtures):
+    """Write a round whose rows have p != pc to expose which field the engine uses."""
+    rows = []
+    for index, (league, home, away) in enumerate(fixtures):
+        p = PCS[index]
+        pc = round(p * 0.9, 4)
+        rows.append({
+            "d": league, "h": home, "a": away, "k": "12:00", "m": MARKET,
+            "p": p, "pc": pc, "pl": pc, "pp": pc,
+            "lr": p / 1.2, "ln": 300, "hr": p, "hn": 20, "ar": p, "an": 20,
+            "c": "Medium", "s": 0.1, "st": "pending", "ht": None, "ft": None,
+        })
+    document = {
+        "date": round_date, "label": round_date, "weekday": "Saturday",
+        "kind": "round", "rows": rows,
+    }
+    picks_dir.mkdir(parents=True, exist_ok=True)
+    (picks_dir / f"{round_date}.json").write_text(
+        json.dumps(ranking.encode(document), sort_keys=True) + "\n", encoding="utf-8",
+    )
+
+
+def _setup_custom(picks_dir, form_dir, round_date, fixtures):
+    write_custom_round(picks_dir, round_date, fixtures)
+    form_dir.mkdir(parents=True, exist_ok=True)
+    (form_dir / f"{round_date}.json").write_text(
+        json.dumps(
+            {"fixtures": [fixture(league, home, away) for league, home, away in fixtures]},
+            sort_keys=True,
+        ) + "\n",
+        encoding="utf-8",
+    )
+
+
+def test_v2_round_before_v3_from_uses_v2_code_path(tmp_path):
+    picks_dir, form_dir, engine_dir = tmp_path / "picks", tmp_path / "form", tmp_path / "engine"
+    round_date = "2026-12-05"
+    fixtures = [(MAIN_CODES[index], f"Home{index}", f"Away{index}") for index in range(6)]
+    _setup_custom(picks_dir, form_dir, round_date, fixtures)
+    run_once(picks_dir, form_dir, engine_dir, today="2026-12-05",
+             now=datetime(2026, 12, 5, 10, 0, tzinfo=timezone.utc))
+    payload = decision(engine_dir, round_date)
+    assert payload["engine"] == "engine-v2"
+    assert payload["learning"]["version"] == "engine-learning-v2"
+    pc_by_key = {
+        (league, home, away): round(PCS[index] * 0.9, 4)
+        for index, (league, home, away) in enumerate(fixtures)
+    }
+    for pick in payload["picks"]:
+        assert "min_price" not in pick
+        assert pick["pc_raw"] == pytest.approx(pc_by_key[(pick["d"], pick["h"], pick["a"])])
+    assert all("min_price" not in ticket for ticket in payload["tickets"])
+
+    before = (engine_dir / "rounds" / f"{round_date}.json").read_bytes()
+    run_once(picks_dir, form_dir, engine_dir, today="2026-12-05",
+             now=datetime(2026, 12, 5, 10, 0, tzinfo=timezone.utc))
+    assert (engine_dir / "rounds" / f"{round_date}.json").read_bytes() == before
+
+
+def test_v3_round_uses_p_and_min_price(tmp_path):
+    picks_dir, form_dir, engine_dir = tmp_path / "picks", tmp_path / "form", tmp_path / "engine"
+    round_date = "2026-12-08"
+    fixtures = [(MAIN_CODES[index], f"Home{index}", f"Away{index}") for index in range(6)]
+    _setup_custom(picks_dir, form_dir, round_date, fixtures)
+    run_once(picks_dir, form_dir, engine_dir, today="2026-12-08",
+             now=datetime(2026, 12, 8, 10, 0, tzinfo=timezone.utc))
+    payload = decision(engine_dir, round_date)
+    assert payload["engine"] == "engine-v3"
+    assert payload["learning"]["version"] == "engine-learning-v3-seeded"
+    p_by_key = {
+        (league, home, away): PCS[index]
+        for index, (league, home, away) in enumerate(fixtures)
+    }
+    for pick in payload["picks"]:
+        raw_p = p_by_key[(pick["d"], pick["h"], pick["a"])]
+        assert pick["pc_raw"] == pytest.approx(raw_p)
+        assert pick["fair"] == pytest.approx(round(1 / raw_p, 6))
+        assert pick["min_price"] == pytest.approx(round(1 / pick["pc"], 6))
+    for ticket in payload["tickets"]:
+        if ticket["status"] == "available":
+            assert ticket["min_price"] * ticket["combined_chance"] == pytest.approx(1.0, abs=1e-5)

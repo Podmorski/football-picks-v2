@@ -62,8 +62,9 @@ proposals, value, reports, backtests or preview apps are part of the product.
 
 ## Engine rules and constants
 
-- Engine version `engine-v2` for new decisions. The 2026-11-28/29 decisions are frozen v1; v1 and v2
-  settle through their own paths. A frozen decision is never rewritten.
+- Engine version `engine-v3` for rounds dated >= `2026-12-08` (`V3_FROM`); earlier rounds (incl. the
+  5/6 Dec decisions) stay `engine-v2`. The 2026-11-28/29 decisions are frozen v1. Ledger and settlement
+  handle v1, v2 and v3; a frozen decision is never rewritten.
 - Daily pool: every production market in `pipeline/markets.py`; HT-dependent markets need historical
   HT data in the division. The fair band (1.35-3.50) does the practical filtering; no family or
   goal-condition whitelist.
@@ -78,6 +79,10 @@ proposals, value, reports, backtests or preview apps are part of the product.
   total 20, 1 per fixture, max 4 per league, max 8 per family, Upside <= 4. No tier minimums;
   fewer than 20 is allowed. Strength = (pc-lr) + (0.08-|te-pc|) + form points. A guarded family is
   excluded from the pool.
+- Raw chance (v3): rounds >= `V3_FROM` use row field `p` (raw model chance) wherever v2 used `pc`;
+  picker factors no longer affect selection, tiers, fair odds, est price or edge. Every v3 pick stores
+  `min_price = 1/learned_pc` and every v3 ticket stores `min_price = 1/combined learned chance` (the
+  break-even price the web renders as "Bet at >= X.XX").
 - Tickets are disjoint, built Sure -> Medium -> Lucky. Sure 1-3 legs, fair >= 1.60, leg pc >= 0.60.
   Medium 2-5 legs, fair 2.00-5.00, leg pc >= 0.50, no Upside legs. Lucky 2-8 legs, fair >= 5.00,
   leg pc >= 0.45. Choose max combined pc, min-leg pc, strength sum, fewer legs, identity.
@@ -89,8 +94,11 @@ proposals, value, reports, backtests or preview apps are part of the product.
   at 1% of available bankroll; otherwise floor share; all singles scaled to the 60% budget.
 - Bet-type guard: per family, n >= 300 and >= 10 dates and shrunk residual <= -0.03 excludes the
   family until it recovers. Guard state is written to learning.json and new decisions.
-- Learning: version `engine-learning-v2`; family x raw-pc tier, adjustments from settled rows before
-  the target date, shrunk by n/(n+200), capped at +/-0.05; inactive below 50 rows or 10 dates.
+- Learning: version `engine-learning-v2` (family x raw-pc tier, adjustments from settled rows before
+  the target date) for v2 rounds; version `engine-learning-v3-seeded` for v3 rounds, seeded from
+  `pipeline/engine/learning_seed.json` (cutoff 2026-05-31, residual `landed - p`) plus settled rows from
+  published round files dated > 2026-05-31 and < T. Both shrink by n/(n+200), cap at +/-0.05 and share
+  the same gates (inactive below 50 rows or 10 dates; guard below 300 rows or 10 dates).
   `learning.json` also carries the check audit: every Daily-pool candidate re-scored with st/ht/ft
   stripped, grouped picked / passed_not_picked / failed_<check> with n, mean pc, landed and residual.
 - Postponed: a pending/missing leg becomes void after round date + 1 day when another fixture in the

@@ -85,6 +85,7 @@ export type EnginePick = {
   dev_home: number | null;
   dev_away: number | null;
   strength: number;
+  min_price?: number | null;
   form: EngineForm;
   checks: Record<string, EngineCheck>;
   passing: boolean;
@@ -112,6 +113,7 @@ export type EngineTicket = {
   combined_chance?: number;
   combined_fair?: number;
   est_odds?: number;
+  min_price?: number | null;
   stake?: number;
   reason?: string;
 };

@@ -5,7 +5,7 @@
   "peak": 1000.4152,
   "unresolved": 39.05
  },
- "engine": "engine-v2",
+ "engine": "engine-v3",
  "learning": {
   "cutoff": "2026-12-07",
   "version": "engine-learning-v2"

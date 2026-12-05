@@ -76,6 +76,7 @@ SINGLES_MAX_BANKROLL_SHARE = 0.01
 
 # --- walk-forward learning --------------------------------------------------
 LEARNING_VERSION = "engine-learning-v2"
+LEARNING_VERSION_V3 = "engine-learning-v3-seeded"
 LEARN_MIN_ROWS = 50
 LEARN_MIN_DATES = 10
 LEARN_SHRINK_K = 200

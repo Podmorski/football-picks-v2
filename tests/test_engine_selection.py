@@ -97,6 +97,18 @@ def test_zero_adjustment_edge_is_exactly_minus_seven_percent():
     assert candidate["edge"] == -0.07
 
 
+def test_v3_prob_field_uses_p_not_pc():
+    row = make_row(pc=0.45, lr=0.4, hr=0.55, ar=0.55)
+    row["p"] = 0.55
+    result = selection.select(document([row]), sidecar(form_fixture()), None, {"E0"}, prob_field="p")
+    assert len(result["picks"]) == 1
+    pick = result["picks"][0]
+    assert pick["pc_raw"] == 0.55
+    assert pick["pc"] == pytest.approx(0.55)
+    assert pick["fair"] == pytest.approx(1 / 0.55)
+    assert pick["tier"] == "Value"
+
+
 def test_market_pool_is_every_production_market():
     pool = selection.market_pool()
     assert len(pool) == len(MARKETS) == 178

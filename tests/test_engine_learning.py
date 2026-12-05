@@ -96,6 +96,74 @@ def test_cohorts_and_families_cover_non_goal_markets():
     assert state["families"]["RESULT"]["dates"] == 10
 
 
+def v3_row(p=0.5, st="landed", market=MARKET):
+    return {"m": market, "p": p, "pc": p, "st": st}
+
+
+def seed(cutoff="2026-05-31", cohorts=None, families=None):
+    return {"cutoff": cutoff, "cohorts": cohorts or {}, "families": families or {}}
+
+
+def test_seeded_learning_combines_seed_and_later_rows():
+    pool = selection.market_pool()
+    state_seed = seed(
+        cohorts={"GOAL_RANGE_FT|Value": {"n": 100, "resid_sum": 5.0, "dates": 20}},
+        families={"GOAL_RANGE_FT": {"n": 100, "resid_sum": 5.0, "dates": 20}},
+    )
+    docs = [
+        document("2026-06-05", [v3_row(st="landed") for _ in range(10)]),
+        document("2026-06-06", [v3_row(st="lost") for _ in range(10)]),
+    ]
+    state = learning.build_state_v3("2026-06-10", docs, pool, state_seed)
+    cohort = state["cohorts"]["GOAL_RANGE_FT|Value"]
+    assert cohort["n"] == 120
+    assert cohort["dates"] == 22
+    assert cohort["residual"] == pytest.approx(round(5.0 / 120, 6))
+    assert cohort["adj"] == pytest.approx(round((5.0 / 120) * 120 / (120 + config.LEARN_SHRINK_K), 6))
+    assert state["families"]["GOAL_RANGE_FT"]["n"] == 120
+    assert state["families"]["GOAL_RANGE_FT"]["dates"] == 22
+
+
+def test_seeded_learning_ignores_rows_at_or_after_target():
+    pool = selection.market_pool()
+    base = [document("2026-06-05", [v3_row() for _ in range(10)])]
+    target = "2026-06-10"
+    baseline = learning.build_state_v3(target, base, pool, seed())
+    extra = base + [
+        document("2026-06-10", [v3_row(st="lost") for _ in range(200)]),
+        document("2026-06-11", [v3_row(st="lost") for _ in range(200)]),
+    ]
+    changed = learning.build_state_v3(target, extra, pool, seed())
+    assert baseline == changed
+
+
+def test_seeded_learning_ignores_rows_on_or_before_seed_cutoff():
+    pool = selection.market_pool()
+    state_seed = seed(
+        cohorts={"GOAL_RANGE_FT|Value": {"n": 100, "resid_sum": 0.0, "dates": 20}},
+    )
+    docs = [document("2026-05-31", [v3_row(st="landed") for _ in range(1000)])]
+    state = learning.build_state_v3("2026-06-10", docs, pool, state_seed)
+    assert state["cohorts"]["GOAL_RANGE_FT|Value"]["n"] == 100
+
+
+def test_seeded_learning_guard_thresholds_unchanged():
+    pool = selection.market_pool()
+    guarded = learning.build_state_v3(
+        "2026-06-10", [], pool,
+        seed(families={"GOAL_RANGE_FT": {"n": 300, "resid_sum": -18.0, "dates": 10}}),
+    )
+    assert guarded["families"]["GOAL_RANGE_FT"]["guard"] is True
+    assert guarded["guarded_families"] == ["GOAL_RANGE_FT"]
+
+    recovered = learning.build_state_v3(
+        "2026-06-10", [], pool,
+        seed(families={"GOAL_RANGE_FT": {"n": 300, "resid_sum": -12.0, "dates": 10}}),
+    )
+    assert recovered["families"]["GOAL_RANGE_FT"]["guard"] is False
+    assert recovered["guarded_families"] == []
+
+
 def _guard_state(landed, lost, days=10):
     total = landed + lost
     base, remainder = divmod(total, days)

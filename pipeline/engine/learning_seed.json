@@ -1,0 +1,518 @@
+{
+ "cohorts": {
+  "BTTS_1H|Solid": {
+   "dates": 471,
+   "n": 1444,
+   "resid_sum": 3.731
+  },
+  "BTTS_1H|Upside": {
+   "dates": 190,
+   "n": 338,
+   "resid_sum": 0.1244
+  },
+  "BTTS_1H|Value": {
+   "dates": 1,
+   "n": 1,
+   "resid_sum": -0.608
+  },
+  "BTTS_2H|Solid": {
+   "dates": 864,
+   "n": 21314,
+   "resid_sum": 337.8149
+  },
+  "BTTS_2H|Upside": {
+   "dates": 823,
+   "n": 12357,
+   "resid_sum": -272.28
+  },
+  "BTTS_2H|Value": {
+   "dates": 237,
+   "n": 404,
+   "resid_sum": 29.2967
+  },
+  "BTTS|Solid": {
+   "dates": 608,
+   "n": 2130,
+   "resid_sum": -30.0133
+  },
+  "BTTS|Upside": {
+   "dates": 866,
+   "n": 20139,
+   "resid_sum": 196.8249
+  },
+  "BTTS|Value": {
+   "dates": 891,
+   "n": 63518,
+   "resid_sum": -168.8442
+  },
+  "DC_AND_GOALS|Solid": {
+   "dates": 817,
+   "n": 16098,
+   "resid_sum": 101.0733
+  },
+  "DC_AND_GOALS|Upside": {
+   "dates": 891,
+   "n": 114311,
+   "resid_sum": 824.7165
+  },
+  "DC_AND_GOALS|Value": {
+   "dates": 889,
+   "n": 74405,
+   "resid_sum": -127.1639
+  },
+  "DOUBLE_CHANCE|Solid": {
+   "dates": 873,
+   "n": 42352,
+   "resid_sum": -90.8951
+  },
+  "DOUBLE_CHANCE|Upside": {
+   "dates": 827,
+   "n": 10160,
+   "resid_sum": -50.1483
+  },
+  "DOUBLE_CHANCE|Value": {
+   "dates": 880,
+   "n": 27084,
+   "resid_sum": 282.4308
+  },
+  "GOAL_RANGE_1H|Solid": {
+   "dates": 881,
+   "n": 61660,
+   "resid_sum": 489.8714
+  },
+  "GOAL_RANGE_1H|Upside": {
+   "dates": 891,
+   "n": 135896,
+   "resid_sum": 175.8139
+  },
+  "GOAL_RANGE_1H|Value": {
+   "dates": 891,
+   "n": 59831,
+   "resid_sum": 762.7268
+  },
+  "GOAL_RANGE_2H|Solid": {
+   "dates": 848,
+   "n": 23194,
+   "resid_sum": 226.9744
+  },
+  "GOAL_RANGE_2H|Upside": {
+   "dates": 891,
+   "n": 115997,
+   "resid_sum": 901.3339
+  },
+  "GOAL_RANGE_2H|Value": {
+   "dates": 891,
+   "n": 95575,
+   "resid_sum": 934.173
+  },
+  "GOAL_RANGE_FT|Solid": {
+   "dates": 891,
+   "n": 143884,
+   "resid_sum": 1067.9388
+  },
+  "GOAL_RANGE_FT|Upside": {
+   "dates": 891,
+   "n": 166515,
+   "resid_sum": 303.4556
+  },
+  "GOAL_RANGE_FT|Value": {
+   "dates": 891,
+   "n": 187799,
+   "resid_sum": 1355.7717
+  },
+  "HALF_DC|Solid": {
+   "dates": 885,
+   "n": 37780,
+   "resid_sum": -95.9312
+  },
+  "HALF_DC|Upside": {
+   "dates": 615,
+   "n": 2179,
+   "resid_sum": -9.22
+  },
+  "HALF_DC|Value": {
+   "dates": 891,
+   "n": 52018,
+   "resid_sum": 300.7742
+  },
+  "HALF_GOAL_COMBOS|Solid": {
+   "dates": 650,
+   "n": 3596,
+   "resid_sum": 139.7461
+  },
+  "HALF_GOAL_COMBOS|Upside": {
+   "dates": 891,
+   "n": 105604,
+   "resid_sum": 1767.5725
+  },
+  "HALF_GOAL_COMBOS|Value": {
+   "dates": 885,
+   "n": 60874,
+   "resid_sum": 1711.7853
+  },
+  "HALF_RESULT|Solid": {
+   "dates": 381,
+   "n": 674,
+   "resid_sum": -3.5754
+  },
+  "HALF_RESULT|Upside": {
+   "dates": 890,
+   "n": 67033,
+   "resid_sum": -170.1101
+  },
+  "HALF_RESULT|Value": {
+   "dates": 837,
+   "n": 14712,
+   "resid_sum": 25.955
+  },
+  "HTFT_AND_GOALS|Solid": {
+   "dates": 186,
+   "n": 268,
+   "resid_sum": 2.3414
+  },
+  "HTFT_AND_GOALS|Upside": {
+   "dates": 837,
+   "n": 16152,
+   "resid_sum": -85.1937
+  },
+  "HTFT_AND_GOALS|Value": {
+   "dates": 638,
+   "n": 3114,
+   "resid_sum": -9.8832
+  },
+  "HTFT_COMBO|Solid": {
+   "dates": 1,
+   "n": 1,
+   "resid_sum": 0.3702
+  },
+  "HTFT_COMBO|Upside": {
+   "dates": 690,
+   "n": 3324,
+   "resid_sum": -34.5389
+  },
+  "HTFT_COMBO|Value": {
+   "dates": 185,
+   "n": 224,
+   "resid_sum": -0.8822
+  },
+  "HTFT_DC|Solid": {
+   "dates": 879,
+   "n": 31122,
+   "resid_sum": -3.7744
+  },
+  "HTFT_DC|Upside": {
+   "dates": 891,
+   "n": 166674,
+   "resid_sum": 705.0143
+  },
+  "HTFT_DC|Value": {
+   "dates": 891,
+   "n": 125757,
+   "resid_sum": -754.3597
+  },
+  "HTFT|Solid": {
+   "dates": 300,
+   "n": 441,
+   "resid_sum": -3.8987
+  },
+  "HTFT|Upside": {
+   "dates": 866,
+   "n": 17609,
+   "resid_sum": -94.917
+  },
+  "HTFT|Value": {
+   "dates": 707,
+   "n": 3591,
+   "resid_sum": -31.0741
+  },
+  "MARGIN|Solid": {
+   "dates": 407,
+   "n": 729,
+   "resid_sum": -22.5128
+  },
+  "MARGIN|Upside": {
+   "dates": 843,
+   "n": 13403,
+   "resid_sum": -281.0994
+  },
+  "MARGIN|Value": {
+   "dates": 699,
+   "n": 3583,
+   "resid_sum": -119.4847
+  },
+  "MORE_GOALS_HALF|Upside": {
+   "dates": 884,
+   "n": 71016,
+   "resid_sum": -249.0626
+  },
+  "MORE_GOALS_HALF|Value": {
+   "dates": 824,
+   "n": 11828,
+   "resid_sum": -223.4888
+  },
+  "PARITY|Value": {
+   "dates": 891,
+   "n": 85878,
+   "resid_sum": 0.0
+  },
+  "RESULT_AND_GOALS|Solid": {
+   "dates": 653,
+   "n": 2648,
+   "resid_sum": 17.3732
+  },
+  "RESULT_AND_GOALS|Upside": {
+   "dates": 887,
+   "n": 43792,
+   "resid_sum": -269.4832
+  },
+  "RESULT_AND_GOALS|Value": {
+   "dates": 823,
+   "n": 12235,
+   "resid_sum": 29.7743
+  },
+  "RESULT|Solid": {
+   "dates": 756,
+   "n": 4650,
+   "resid_sum": 44.1914
+  },
+  "RESULT|Upside": {
+   "dates": 861,
+   "n": 38688,
+   "resid_sum": -255.6122
+  },
+  "RESULT|Value": {
+   "dates": 864,
+   "n": 18094,
+   "resid_sum": -156.5882
+  },
+  "SECOND_HALF_DC|Solid": {
+   "dates": 889,
+   "n": 53301,
+   "resid_sum": 134.8301
+  },
+  "SECOND_HALF_DC|Upside": {
+   "dates": 712,
+   "n": 3968,
+   "resid_sum": -5.374
+  },
+  "SECOND_HALF_DC|Value": {
+   "dates": 889,
+   "n": 40625,
+   "resid_sum": 272.2727
+  },
+  "SECOND_HALF_RESULT|Solid": {
+   "dates": 558,
+   "n": 1518,
+   "resid_sum": -30.9949
+  },
+  "SECOND_HALF_RESULT|Upside": {
+   "dates": 891,
+   "n": 78120,
+   "resid_sum": -491.8808
+  },
+  "SECOND_HALF_RESULT|Value": {
+   "dates": 818,
+   "n": 9225,
+   "resid_sum": 119.6251
+  },
+  "TEAM_GOALS_HALF|Solid": {
+   "dates": 871,
+   "n": 40541,
+   "resid_sum": -201.6835
+  },
+  "TEAM_GOALS_HALF|Upside": {
+   "dates": 891,
+   "n": 118628,
+   "resid_sum": 73.1145
+  },
+  "TEAM_GOALS_HALF|Value": {
+   "dates": 891,
+   "n": 179414,
+   "resid_sum": -31.2319
+  },
+  "TEAM_GOALS|Solid": {
+   "dates": 885,
+   "n": 37614,
+   "resid_sum": 144.6996
+  },
+  "TEAM_GOALS|Upside": {
+   "dates": 891,
+   "n": 84706,
+   "resid_sum": -429.9826
+  },
+  "TEAM_GOALS|Value": {
+   "dates": 875,
+   "n": 39112,
+   "resid_sum": 91.4384
+  },
+  "WIN_BOTH_HALVES|Solid": {
+   "dates": 13,
+   "n": 13,
+   "resid_sum": 0.5785
+  },
+  "WIN_BOTH_HALVES|Upside": {
+   "dates": 675,
+   "n": 3114,
+   "resid_sum": -57.073
+  },
+  "WIN_BOTH_HALVES|Value": {
+   "dates": 304,
+   "n": 471,
+   "resid_sum": -17.3214
+  },
+  "WIN_TO_NIL|Solid": {
+   "dates": 89,
+   "n": 99,
+   "resid_sum": -1.0063
+  },
+  "WIN_TO_NIL|Upside": {
+   "dates": 847,
+   "n": 15007,
+   "resid_sum": -60.6229
+  },
+  "WIN_TO_NIL|Value": {
+   "dates": 606,
+   "n": 1803,
+   "resid_sum": -39.2435
+  }
+ },
+ "cutoff": "2026-05-31",
+ "families": {
+  "BTTS": {
+   "dates": 891,
+   "n": 85878,
+   "resid_sum": 0.0
+  },
+  "BTTS_1H": {
+   "dates": 891,
+   "n": 85808,
+   "resid_sum": -0.0
+  },
+  "BTTS_2H": {
+   "dates": 891,
+   "n": 85808,
+   "resid_sum": -0.0
+  },
+  "CORRECT_SCORE": {
+   "dates": 891,
+   "n": 987597,
+   "resid_sum": 375.0456
+  },
+  "DC_AND_GOALS": {
+   "dates": 891,
+   "n": 257634,
+   "resid_sum": 825.9055
+  },
+  "DOUBLE_CHANCE": {
+   "dates": 891,
+   "n": 128817,
+   "resid_sum": -0.0164
+  },
+  "GOAL_RANGE_1H": {
+   "dates": 891,
+   "n": 471944,
+   "resid_sum": 1309.5894
+  },
+  "GOAL_RANGE_2H": {
+   "dates": 891,
+   "n": 471944,
+   "resid_sum": 2439.5093
+  },
+  "GOAL_RANGE_FT": {
+   "dates": 891,
+   "n": 1073475,
+   "resid_sum": 4227.9421
+  },
+  "HALF_DC": {
+   "dates": 891,
+   "n": 128712,
+   "resid_sum": -0.0137
+  },
+  "HALF_GOAL_COMBOS": {
+   "dates": 891,
+   "n": 343232,
+   "resid_sum": 3820.5144
+  },
+  "HALF_RESULT": {
+   "dates": 891,
+   "n": 128712,
+   "resid_sum": 0.0137
+  },
+  "HTFT": {
+   "dates": 891,
+   "n": 386136,
+   "resid_sum": 0.0187
+  },
+  "HTFT_AND_GOALS": {
+   "dates": 891,
+   "n": 171616,
+   "resid_sum": -911.8635
+  },
+  "HTFT_COMBO": {
+   "dates": 891,
+   "n": 386136,
+   "resid_sum": -1130.032
+  },
+  "HTFT_DC": {
+   "dates": 891,
+   "n": 386136,
+   "resid_sum": 0.0087
+  },
+  "MARGIN": {
+   "dates": 891,
+   "n": 171756,
+   "resid_sum": -1421.1654
+  },
+  "MORE_GOALS_HALF": {
+   "dates": 891,
+   "n": 128712,
+   "resid_sum": 0.0203
+  },
+  "PARITY": {
+   "dates": 891,
+   "n": 85878,
+   "resid_sum": 0.0
+  },
+  "RESULT": {
+   "dates": 891,
+   "n": 128817,
+   "resid_sum": 0.0164
+  },
+  "RESULT_AND_GOALS": {
+   "dates": 891,
+   "n": 257634,
+   "resid_sum": -253.4372
+  },
+  "SECOND_HALF_DC": {
+   "dates": 891,
+   "n": 128712,
+   "resid_sum": -0.0117
+  },
+  "SECOND_HALF_RESULT": {
+   "dates": 891,
+   "n": 128712,
+   "resid_sum": 0.0117
+  },
+  "TEAM_GOALS": {
+   "dates": 891,
+   "n": 343512,
+   "resid_sum": -530.6713
+  },
+  "TEAM_GOALS_HALF": {
+   "dates": 891,
+   "n": 514848,
+   "resid_sum": -474.3802
+  },
+  "WIN_BOTH_HALVES": {
+   "dates": 891,
+   "n": 85808,
+   "resid_sum": -200.9418
+  },
+  "WIN_TO_NIL": {
+   "dates": 891,
+   "n": 85878,
+   "resid_sum": -508.5275
+  }
+ },
+ "version": "engine-learning-v3-seeded"
+}

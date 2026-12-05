@@ -4,6 +4,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ResultBadge, ResultIcon } from '@/components/lean/ResultBadge';
+import BetAtPrice from '@/components/lean/BetAtPrice';
 import type { EngineTicket, EngineTicketOutcome } from '@/lib/engine';
 import { cn } from '@/lib/utils';
 
@@ -95,6 +96,10 @@ export default function BetSlip({ ticket, outcome }: { ticket: EngineTicket; out
                 <span className="tabular-nums font-medium">{pct(ticket.combined_chance)}</span>
               </div>
               <Progress value={(ticket.combined_chance ?? 0) * 100} indicatorClassName={theme.progress} />
+            </div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-muted-foreground">Bet at</span>
+              <BetAtPrice minPrice={ticket.min_price} />
             </div>
             <dl className="grid grid-cols-3 gap-2 border-t pt-3 text-xs">
               <div><dt className="text-muted-foreground">Est. odds</dt><dd className="tabular-nums font-medium">{money(ticket.est_odds)}</dd></div>

@@ -24,10 +24,17 @@ from ..markets import MARKET_BY_ID
 from ..settlement import TERMINAL_STATUSES
 from . import bank, config, learning, replay, selection, tickets
 
-ENGINE_VERSION = "engine-v2"
+ENGINE_VERSION = "engine-v3"
+ENGINE_VERSION_V2 = "engine-v2"
+V3_FROM = "2026-12-08"
 START_DATE = "2026-11-28"
 REPLAY_DATES = ("2026-11-28", "2026-11-29")
 LONDON = ZoneInfo("Europe/London")
+
+
+def is_v3(round_date: str) -> bool:
+    """True for rounds that use the v3 raw-chance / seeded-learning code path."""
+    return round_date >= V3_FROM
 
 
 def _decision_path(engine_dir: Path, round_date: str) -> Path:
@@ -194,16 +201,19 @@ def freeze_round(
         0.0, float(bank_state["bankroll"]) - float(bank_state["unresolved"]),
     )
     active = learning_active_for(learning_state, chosen["picks"])
+    if is_v3(round_date):
+        for pick in chosen["picks"]:
+            pick["min_price"] = round(1.0 / float(pick["pc"]), 6)
     singles, singles_staked = bank.build_singles(
         chosen["picks"], stake_pool, available_bankroll, active,
     )
-    built = tickets.build_tickets(chosen["picks"])
+    built = tickets.build_tickets(chosen["picks"], min_price=is_v3(round_date))
     built, stakes, tickets_staked = bank.build_ticket_stakes(built, stake_pool)
     staked = round(singles_staked + tickets_staked, 2)
 
     drawdown = bank.drawdown_of(bank_state["bankroll"], bank_state["peak"])
     payload = {
-        "engine": ENGINE_VERSION,
+        "engine": ENGINE_VERSION if is_v3(round_date) else ENGINE_VERSION_V2,
         "date": round_date,
         "label": label,
         "round_label": document.get("label"),
@@ -263,8 +273,8 @@ def settle_decision(
 ) -> tuple[dict, dict, dict]:
     keys = decision_keys(decision)
     statuses = effective_statuses(document, today, keys)
-    is_v2 = decision.get("engine") == "engine-v2" or "singles" in decision
-    if is_v2:
+    has_singles = decision.get("engine") in ("engine-v2", "engine-v3") or "singles" in decision
+    if has_singles:
         record, new_state = bank.settle_frozen_round_v2(
             bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
             decision["date"], decision, statuses, decision.get("label", "live"),
@@ -337,7 +347,7 @@ def settle_decision(
         "picks": pick_record,
         "pick_results": pick_results,
     }
-    if is_v2:
+    if has_singles:
         round_record.update({
             "singles_staked": record["singles_staked"],
             "tickets_staked": record["tickets_staked"],
@@ -404,6 +414,7 @@ def build_check_audit(
         decision = decisions[round_date]
         if document is None:
             continue
+        prob_field = "p" if decision.get("engine") == "engine-v3" else "pc"
         sidecar_path = form_dir / f"{round_date}.json"
         sidecar = json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else None
         fixtures = selection.form_index(sidecar)
@@ -421,11 +432,11 @@ def build_check_audit(
             market = MARKET_BY_ID[market_id]
             if market.needs_ht and row.get("d") not in ht_divisions:
                 continue
-            pc = row.get("pc")
+            pc = row.get(prob_field)
             if pc is None or not 0 < float(pc) < 1:
                 continue
             fixture = fixtures.get((row.get("d"), row.get("h"), row.get("a")))
-            candidate = selection.evaluate_candidate(row, market, float(pc), fixture)
+            candidate = selection.evaluate_candidate(row, market, float(pc), fixture, prob_field=prob_field)
             identity = (row.get("d"), row.get("h"), row.get("a"), market_id)
             status = bank.normalise_status(source.get("st"))
             if identity in picked:
@@ -482,6 +493,7 @@ def run_engine(
     learning_docs = [documents[round_date] for round_date in sorted(documents)]
     pool = selection.market_pool()
     eligible = sorted(round_date for round_date in documents if round_date >= START_DATE)
+    seed = learning.load_seed()
 
     bank_state = {
         "bankroll": config.INITIAL_BANKROLL,
@@ -512,8 +524,12 @@ def run_engine(
             sidecar_path = form_dir / f"{round_date}.json"
             sidecar = json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else None
             ht_divisions = selection.ht_divisions_from_form(sidecar)
-            learning_state = learning.build_state(round_date, learning_docs, pool)
-            chosen = selection.select(document, sidecar, learning_state, ht_divisions)
+            if is_v3(round_date):
+                learning_state = learning.build_state_v3(round_date, learning_docs, pool, seed)
+                chosen = selection.select(document, sidecar, learning_state, ht_divisions, prob_field="p")
+            else:
+                learning_state = learning.build_state(round_date, learning_docs, pool)
+                chosen = selection.select(document, sidecar, learning_state, ht_divisions)
             decision = freeze_round(
                 round_date, document, chosen, learning_state, bank_state, label,
                 provenance_records.get(round_date),
@@ -568,10 +584,14 @@ def run_engine(
         next_target = (date.fromisoformat(eligible[-1]) + timedelta(days=1)).isoformat()
     else:
         next_target = today_date.isoformat()
+    if is_v3(next_target):
+        learning_state = learning.build_state_v3(next_target, learning_docs, pool, seed)
+    else:
+        learning_state = learning.build_state(next_target, learning_docs, pool)
     learning_payload = {
         "engine": ENGINE_VERSION,
         "next_target": next_target,
-        **learning.build_state(next_target, learning_docs, pool),
+        **learning_state,
     }
     learning_payload["check_audit"] = build_check_audit(
         decisions, documents, round_states, form_dir, pool,

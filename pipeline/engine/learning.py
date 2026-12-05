@@ -6,10 +6,14 @@ probability).  Adjustments are shrunk residual means, capped at +/- LEARN_CAP.
 """
 from __future__ import annotations
 
+import json
 from collections import defaultdict
+from pathlib import Path
 
 from ..markets import MARKET_BY_ID
 from . import config
+
+SEED_PATH = Path(__file__).resolve().parent / "learning_seed.json"
 
 
 def tier_for_fair(fair: float | None) -> str | None:
@@ -47,6 +51,71 @@ def _clamp(value: float, low: float, high: float) -> float:
     return max(low, min(high, value))
 
 
+def _state_from_aggregates(
+    target_date: str,
+    pool_ids,
+    version: str,
+    counts: dict,
+    residual: dict,
+    dates: dict,
+    family_counts: dict,
+    family_residual: dict,
+    family_dates: dict,
+) -> dict:
+    """Finalise cohorts/families from n, residual-sum and distinct-date counts."""
+    cohorts = {}
+    for key in sorted(counts):
+        n = counts[key]
+        n_dates = dates[key]
+        mean = residual[key] / n if n else 0.0
+        if n >= config.LEARN_MIN_ROWS and n_dates >= config.LEARN_MIN_DATES:
+            adj = _clamp(
+                mean * n / (n + config.LEARN_SHRINK_K),
+                -config.LEARN_CAP,
+                config.LEARN_CAP,
+            )
+        else:
+            adj = 0.0
+        cohorts[key] = {
+            "n": n,
+            "dates": n_dates,
+            "residual": round(mean, 6),
+            "adj": round(adj, 6),
+        }
+
+    families = {}
+    guarded = []
+    for family in sorted(family_counts):
+        n = family_counts[family]
+        n_dates = family_dates[family]
+        mean = family_residual[family] / n if n else 0.0
+        shrunk = _clamp(mean * n / (n + config.LEARN_SHRINK_K), -config.LEARN_CAP, config.LEARN_CAP)
+        guard = (
+            n >= config.GUARD_MIN_ROWS
+            and n_dates >= config.GUARD_MIN_DATES
+            and shrunk <= config.GUARD_RESIDUAL_MAX
+        )
+        families[family] = {
+            "n": n,
+            "dates": n_dates,
+            "residual": round(mean, 6),
+            "shrunk": round(shrunk, 6),
+            "guard": guard,
+        }
+        if guard:
+            guarded.append(family)
+
+    return {
+        "version": version,
+        "cutoff": target_date,
+        "pool": list(pool_ids),
+        "cohorts": cohorts,
+        "families": families,
+        "guarded_families": guarded,
+        "rows": sum(counts.values()),
+    }
+
+
 def build_state(target_date: str, documents: list[dict], pool_ids) -> dict:
     """Versioned walk-forward state fitted on rows dated strictly before T."""
     pool = set(pool_ids)
@@ -81,57 +150,75 @@ def build_state(target_date: str, documents: list[dict], pool_ids) -> dict:
             residual[key] += (1.0 if status == "landed" else 0.0) - float(pc)
             dates[key].add(document["date"])
 
-    cohorts = {}
-    for key in sorted(counts):
-        n = counts[key]
-        n_dates = len(dates[key])
-        mean = residual[key] / n if n else 0.0
-        if n >= config.LEARN_MIN_ROWS and n_dates >= config.LEARN_MIN_DATES:
-            adj = _clamp(
-                mean * n / (n + config.LEARN_SHRINK_K),
-                -config.LEARN_CAP,
-                config.LEARN_CAP,
-            )
-        else:
-            adj = 0.0
-        cohorts[key] = {
-            "n": n,
-            "dates": n_dates,
-            "residual": round(mean, 6),
-            "adj": round(adj, 6),
-        }
+    date_counts = {key: len(values) for key, values in dates.items()}
+    family_date_counts = {key: len(values) for key, values in family_dates.items()}
+    return _state_from_aggregates(
+        target_date, pool_ids, config.LEARNING_VERSION,
+        counts, residual, date_counts, family_counts, family_residual, family_date_counts,
+    )
 
-    families = {}
-    guarded = []
-    for family in sorted(family_counts):
-        n = family_counts[family]
-        n_dates = len(family_dates[family])
-        mean = family_residual[family] / n if n else 0.0
-        shrunk = _clamp(mean * n / (n + config.LEARN_SHRINK_K), -config.LEARN_CAP, config.LEARN_CAP)
-        guard = (
-            n >= config.GUARD_MIN_ROWS
-            and n_dates >= config.GUARD_MIN_DATES
-            and shrunk <= config.GUARD_RESIDUAL_MAX
-        )
-        families[family] = {
-            "n": n,
-            "dates": n_dates,
-            "residual": round(mean, 6),
-            "shrunk": round(shrunk, 6),
-            "guard": guard,
-        }
-        if guard:
-            guarded.append(family)
 
-    return {
-        "version": config.LEARNING_VERSION,
-        "cutoff": target_date,
-        "pool": list(pool_ids),
-        "cohorts": cohorts,
-        "families": families,
-        "guarded_families": guarded,
-        "rows": sum(counts.values()),
+def build_state_v3(target_date: str, documents: list[dict], pool_ids, seed: dict) -> dict:
+    """Seeded walk-forward state: lab seed plus rows dated > seed cutoff and < T."""
+    pool = set(pool_ids)
+    seed_cutoff = seed.get("cutoff", "")
+    counts = defaultdict(int)
+    residual = defaultdict(float)
+    seed_dates = defaultdict(int)
+    new_dates = defaultdict(set)
+    family_counts = defaultdict(int)
+    family_residual = defaultdict(float)
+    family_seed_dates = defaultdict(int)
+    family_new_dates = defaultdict(set)
+
+    for key, agg in (seed.get("cohorts") or {}).items():
+        counts[key] = int(agg.get("n", 0))
+        residual[key] = float(agg.get("resid_sum", 0.0))
+        seed_dates[key] = int(agg.get("dates", 0))
+    for family, agg in (seed.get("families") or {}).items():
+        family_counts[family] = int(agg.get("n", 0))
+        family_residual[family] = float(agg.get("resid_sum", 0.0))
+        family_seed_dates[family] = int(agg.get("dates", 0))
+
+    for document in documents:
+        if document.get("kind") != "round":
+            continue
+        doc_date = document.get("date", "")
+        if not doc_date or doc_date <= seed_cutoff or doc_date >= target_date:
+            continue
+        for row in document.get("rows", []):
+            market_id = row.get("m")
+            status = row.get("st")
+            if market_id not in pool or status not in ("landed", "lost"):
+                continue
+            p = row.get("p")
+            if p is None or not 0 < float(p) < 1:
+                continue
+            family = family_of(market_id)
+            family_counts[family] += 1
+            family_residual[family] += (1.0 if status == "landed" else 0.0) - float(p)
+            family_new_dates[family].add(doc_date)
+
+            key = cohort_key(market_id, p)
+            if key is None:
+                continue
+            counts[key] += 1
+            residual[key] += (1.0 if status == "landed" else 0.0) - float(p)
+            new_dates[key].add(doc_date)
+
+    date_counts = {key: seed_dates[key] + len(new_dates[key]) for key in counts}
+    family_date_counts = {
+        family: family_seed_dates[family] + len(family_new_dates[family])
+        for family in family_counts
     }
+    return _state_from_aggregates(
+        target_date, pool_ids, config.LEARNING_VERSION_V3,
+        counts, residual, date_counts, family_counts, family_residual, family_date_counts,
+    )
+
+
+def load_seed() -> dict:
+    return json.loads(SEED_PATH.read_text(encoding="utf-8"))
 
 
 def guarded_families(state: dict | None) -> set[str]:

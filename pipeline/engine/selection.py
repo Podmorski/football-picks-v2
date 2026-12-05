@@ -14,7 +14,7 @@ from . import config, learning
 _POOL_CACHE: tuple[str, ...] | None = None
 
 # Only these fields reach selection; status/score columns are deliberately absent.
-ROW_FIELDS = ("d", "h", "a", "k", "m", "pc", "lr", "ln", "hr", "hn", "ar", "an")
+ROW_FIELDS = ("d", "h", "a", "k", "m", "p", "pc", "lr", "ln", "hr", "hn", "ar", "an")
 MAIN_DIVISIONS = frozenset(league.code for league in load_divisions())
 
 
@@ -347,8 +347,8 @@ def evaluate_form(family: str, code: str, fixture: dict | None) -> dict:
     }
 
 
-def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> dict:
-    raw_pc = row.get("pc")
+def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None, prob_field: str = "pc") -> dict:
+    raw_pc = row.get(prob_field)
     fair = 1.0 / float(raw_pc) if raw_pc is not None and float(raw_pc) > 0 else None
     lr = row.get("lr")
     ln = row.get("ln")
@@ -415,7 +415,6 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None) -> di
     dev_part = (config.TEAM_DEV_MAX - dev_team) if dev_team is not None else 0.0
     strength = lift_part + dev_part + float(form["points"])
 
-    raw_pc = row.get("pc")
     tier = learning.tier_for_fair(fair)
     raw_tier = learning.tier_for_pc(raw_pc)
     est_price = fair * config.EST_MARGIN if fair is not None else None
@@ -550,6 +549,7 @@ def select(
     sidecar: dict | None,
     learning_state: dict | None,
     ht_divisions: set[str] | None = None,
+    prob_field: str = "pc",
 ) -> dict:
     """Run the hard checks and the single chance-ranked selection pass."""
     pool = market_pool()
@@ -582,7 +582,7 @@ def select(
         if market.needs_ht and row.get("d") not in ht_divisions:
             skipped_ht += 1
             continue
-        raw_pc = row.get("pc")
+        raw_pc = row.get(prob_field)
         if raw_pc is None or not 0 < float(raw_pc) < 1:
             skipped_invalid_pc += 1
             continue
@@ -591,7 +591,7 @@ def select(
         adj = learning.adjustment(learning_state, market_id, raw_pc)
         pc = max(1e-6, min(1.0 - 1e-6, float(raw_pc) + adj))
         fixture = fixtures.get((row.get("d"), row.get("h"), row.get("a")))
-        candidate = evaluate_candidate(row, market, pc, fixture)
+        candidate = evaluate_candidate(row, market, pc, fixture, prob_field=prob_field)
         for name, check in candidate["checks"].items():
             if not check["pass"]:
                 rejections[name] += 1

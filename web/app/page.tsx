@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import MatchStats from '@/components/MatchStats';
 import BetSlip from '@/components/lean/BetSlip';
+import BetAtPrice from '@/components/lean/BetAtPrice';
 import ChanceBar from '@/components/lean/ChanceBar';
 import EmptyState from '@/components/lean/EmptyState';
 import KickoffCountdown from '@/components/lean/KickoffCountdown';
@@ -43,6 +44,7 @@ function DetailRow({ pick, date }: { pick: EnginePick; date: string }) {
           <dt className="text-muted-foreground">Chance</dt><dd className="tabular-nums">{pct(pick.pc)}</dd>
           <dt className="text-muted-foreground">Fair odds</dt><dd className="tabular-nums">{odds(pick.fair)}</dd>
           <dt className="text-muted-foreground">Est. price</dt><dd className="tabular-nums">{odds(pick.est_price)}</dd>
+          <dt className="text-muted-foreground">Bet at</dt><dd><BetAtPrice minPrice={pick.min_price} /></dd>
           <dt className="text-muted-foreground">Tier</dt><dd>{pick.tier}</dd>
           <dt className="text-muted-foreground">Strength</dt><dd className="tabular-nums">{num(pick.strength, 4)}</dd>
           <dt className="text-muted-foreground">League usual</dt><dd className="tabular-nums">{pct(pick.lr)}</dd>
@@ -178,6 +180,7 @@ export default async function DailyPage({
                   <TableHead>Chance</TableHead>
                   <TableHead className="text-right">Fair</TableHead>
                   <TableHead className="text-right">Est.</TableHead>
+                  <TableHead className="text-right">Bet at</TableHead>
                   <TableHead className="text-right">Single</TableHead>
                   <TableHead>Tier</TableHead>
                   <TableHead>Result</TableHead>
@@ -187,7 +190,7 @@ export default async function DailyPage({
                 {groups.map((group) => (
                   <Fragment key={group.tier}>
                     <TableRow className="bg-muted/40 hover:bg-muted/40">
-                      <TableCell colSpan={8} className="py-2">
+                      <TableCell colSpan={9} className="py-2">
                         <div className="flex items-center justify-between gap-2">
                           <TierChip tier={group.tier} />
                           <span className="text-xs text-muted-foreground">{group.picks.length} picks</span>
@@ -208,6 +211,7 @@ export default async function DailyPage({
                             <TableCell className="align-top"><ChanceBar value={pick.pc} indicatorClassName={TIER_BAR[pick.tier]} /></TableCell>
                             <TableCell className="tabular-nums text-right align-top">{odds(pick.fair)}</TableCell>
                             <TableCell className="tabular-nums text-right align-top">{odds(pick.est_price)}</TableCell>
+                            <TableCell className="text-right align-top"><BetAtPrice minPrice={pick.min_price} /></TableCell>
                             <TableCell className="tabular-nums text-right align-top">{num(singlesByKey.get(`${pick.d}|${pick.h}|${pick.a}|${pick.m}`)?.stake)}</TableCell>
                             <TableCell className="align-top"><TierChip tier={pick.tier} /></TableCell>
                             <TableCell className="align-top">
@@ -216,7 +220,7 @@ export default async function DailyPage({
                             </TableCell>
                           </TableRow>
                           <TableRow>
-                            <TableCell colSpan={8} className="p-2">
+                            <TableCell colSpan={9} className="p-2">
                               <WhyDisclosure pick={pick} date={selected.date} />
                             </TableCell>
                           </TableRow>
@@ -262,6 +266,7 @@ export default async function DailyPage({
                         <div className="text-right"><dt className="text-muted-foreground">Est. price</dt><dd className="tabular-nums font-medium">{odds(pick.est_price)}</dd></div>
                         <div><dt className="text-muted-foreground">Single stake</dt><dd className="tabular-nums font-medium">{num(singlesByKey.get(`${pick.d}|${pick.h}|${pick.a}|${pick.m}`)?.stake)}</dd></div>
                       </dl>
+                      <BetAtPrice minPrice={pick.min_price} />
                       <WhyDisclosure pick={pick} date={selected.date} />
                     </CardContent>
                   </Card>
