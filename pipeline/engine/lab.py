@@ -13,6 +13,7 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 from collections import Counter, defaultdict
 from contextlib import contextmanager
@@ -676,6 +677,63 @@ def build_summary(state):
     }
 
 
+def _season_of_date(iso):
+    """Season start year for a round date, matching compute_round_dates."""
+    year = int(iso[:4])
+    month = int(iso[5:7])
+    return year if month >= 7 else year - 1
+
+
+def summarise(out_dir):
+    """Rebuild summary.json and learning-seed.json from the cached replay.
+
+    Reads the per-date round records from ``out_dir/cache/*.json`` and the
+    walk-forward learning checkpoint from ``out_dir/state.json``. It never
+    re-reads raw CSVs or refits the predictor, so it is a cheap, deterministic
+    way to regenerate the two derived artefacts after a replay has finished.
+    """
+    out_dir = Path(out_dir)
+    cache_dir = out_dir / "cache"
+    if not cache_dir.is_dir():
+        raise FileNotFoundError(f"lab cache not found: {cache_dir}")
+
+    rounds = {period: {name: [] for name in RULESET_BY_NAME} for period in ("tune", "holdout")}
+    completed_dates = []
+    for path in sorted(cache_dir.glob("*.json")):
+        iso = path.stem
+        per_rule_set = json.loads(path.read_text(encoding="utf-8"))
+        period = "tune" if _season_of_date(iso) in TUNE_STARTS else "holdout"
+        completed_dates.append(iso)
+        for name, record in per_rule_set.items():
+            rounds[period][name].append(record)
+
+    completed_dates.sort()
+    tune_dates = [dt.date.fromisoformat(d) for d in completed_dates if _season_of_date(d) in TUNE_STARTS]
+    holdout_dates = [dt.date.fromisoformat(d) for d in completed_dates if _season_of_date(d) in HOLDOUT_STARTS]
+    cutoff = completed_dates[-1] if completed_dates else None
+
+    summary = build_summary({
+        "tune_dates": tune_dates,
+        "holdout_dates": holdout_dates,
+        "rounds": rounds,
+        "learning_seed_cutoff": cutoff,
+    })
+    _write_json(out_dir / "summary.json", summary)
+
+    state_path = out_dir / "state.json"
+    if not state_path.exists():
+        raise FileNotFoundError(f"lab state checkpoint not found: {state_path}")
+    checkpoint = json.loads(state_path.read_text(encoding="utf-8"))
+    pool = selection.market_pool()
+    accum = IncrementalLearning.from_json(checkpoint.get("learning", {}), pool)
+    seed = accum.state(cutoff)
+    seed["engine"] = "engine-v2"
+    seed["version"] = "engine-learning-v2-seeded"
+    seed["cutoff"] = cutoff
+    _write_json(out_dir / "learning-seed.json", seed)
+    return summary
+
+
 def run_lab(out_dir, limit=None, resume=False, progress=None):
     out_dir = Path(out_dir)
     divisions = load_divisions()
@@ -806,7 +864,12 @@ def main(argv=None):
     parser.add_argument("--out", default=str(RAW_DIR / "lab"))
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--summarise", action="store_true", help="rebuild summary.json and learning-seed.json from the cache (no replay)")
     args = parser.parse_args(argv)
+
+    if args.summarise:
+        summarise(args.out)
+        return 0
 
     def progress(iso, period, counts):
         print(f"{iso} {period} " + " ".join(f"{n}:{c}" for n, c in counts.items()))

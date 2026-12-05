@@ -9,7 +9,7 @@ import numpy as np
 from pipeline import descriptive
 from pipeline.engine import learning as engine_learning
 from pipeline.engine import selection
-from pipeline.engine.lab import IncrementalLearning, build_summary
+from pipeline.engine.lab import IncrementalLearning, build_summary, summarise
 from pipeline.engine.rulesets import RULESETS, RULESET_BY_NAME
 from pipeline.model import live
 from pipeline.parse import Match
@@ -165,3 +165,35 @@ def test_summary_promotion_verdict_present_for_non_live():
             assert "promotion" not in result
         else:
             assert set(result["promotion"]) == {"beats_live", "singles_return_pp_diff", "bootstrap_p", "max_drawdown_diff_pp", "tune_not_worse"}
+
+
+def _write_cache_and_state(out_dir):
+    names = [spec["name"] for spec in RULESETS]
+    cache_dir = out_dir / "cache"
+    cache_dir.mkdir()
+    for index, day in enumerate(("2019-08-03", "2019-08-06", "2023-08-05")):
+        per_rule_set = {name: _synthetic_round(day, index + 1) for name in names}
+        (cache_dir / f"{day}.json").write_text(
+            json.dumps(per_rule_set, sort_keys=True), encoding="utf-8",
+        )
+    pool = tuple(sorted(selection.market_pool()))
+    accumulator = IncrementalLearning(pool)
+    accumulator.add_document(make_doc("2019-08-02", [make_row("GOAL_RANGE_FT:2+", 0.55, "landed")]))
+    (out_dir / "state.json").write_text(
+        json.dumps({"learning": accumulator.to_json()}), encoding="utf-8",
+    )
+
+
+def test_summarise_rebuilds_from_cache(tmp_path):
+    _write_cache_and_state(tmp_path)
+    summary = summarise(tmp_path)
+    assert (tmp_path / "summary.json").exists()
+    assert (tmp_path / "learning-seed.json").exists()
+    assert summary["rounds"]["tune"]["count"] == 2
+    assert summary["rounds"]["holdout"]["count"] == 1
+    assert summary["learning_seed_cutoff"] == "2023-08-05"
+    assert summary["tune"]["results"]["LIVE"]["picks"] == 20
+    seed = json.loads((tmp_path / "learning-seed.json").read_text(encoding="utf-8"))
+    assert seed["engine"] == "engine-v2"
+    assert seed["version"] == "engine-learning-v2-seeded"
+    assert seed["cutoff"] == "2023-08-05"
