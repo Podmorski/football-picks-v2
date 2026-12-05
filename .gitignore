@@ -22,3 +22,6 @@ npm-debug.log*
 Thumbs.db
 .vercel
 .env*
+
+# local research scratch (never committed)
+research/

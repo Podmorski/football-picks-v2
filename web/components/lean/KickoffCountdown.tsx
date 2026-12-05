@@ -53,7 +53,7 @@ export default function KickoffCountdown({ date, time }: { date: string; time: s
   return (
     <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
       <Clock3 className="h-3.5 w-3.5" aria-hidden />
-      <span className="tabular-nums">Kickoff in {hours}h {minutes}m {seconds}s</span>
+      <span className="tabular-nums">First pick kicks off in {hours}h {minutes}m {seconds}s</span>
       <span aria-hidden>·</span>
       <span className="tabular-nums">{time} London</span>
     </span>

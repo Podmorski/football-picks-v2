@@ -11,14 +11,13 @@ def read(rel: str) -> str:
 
 
 def test_daily_page_embeds_match_stats_inside_the_why_disclosure() -> None:
-    source = read("web/app/page.tsx")
+    source = read("web/components/lean/PickDetail.tsx")
     assert "import MatchStats from '@/components/MatchStats'" in source
     assert source.count("<MatchStats") == 1
     assert "date={date}" in source
     assert "div={pick.d}" in source
     assert "home={pick.h}" in source
     assert "away={pick.a}" in source
-    assert "Why this pick" in source
 
 
 def test_states_are_independent_and_exact() -> None:

@@ -99,7 +99,7 @@ export default function BetSlip({ ticket, outcome }: { ticket: EngineTicket; out
             </div>
             <div className="flex items-center justify-between text-xs">
               <span className="text-muted-foreground">Bet at</span>
-              <BetAtPrice minPrice={ticket.min_price} />
+              <BetAtPrice price={ticket.min_price ?? (ticket.combined_chance ? 1 / ticket.combined_chance : null)} />
             </div>
             <dl className="grid grid-cols-3 gap-2 border-t pt-3 text-xs">
               <div><dt className="text-muted-foreground">Est. odds</dt><dd className="tabular-nums font-medium">{money(ticket.est_odds)}</dd></div>

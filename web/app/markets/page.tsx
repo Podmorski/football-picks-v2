@@ -204,6 +204,17 @@ export default async function MarketsPage({
                   );
                 })}
               </div>
+
+              {showMoreHref ? (
+                <div className="flex justify-center px-2 pt-1">
+                  <Link
+                    href={showMoreHref}
+                    className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
+                  >
+                    Show more ({nextLimit})
+                  </Link>
+                </div>
+              ) : null}
             </>
           )}
         </CardContent>
