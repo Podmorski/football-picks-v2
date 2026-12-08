@@ -7,8 +7,8 @@
  },
  "engine": "engine-v3",
  "learning": {
-  "cutoff": "2026-12-07",
-  "version": "engine-learning-v2"
+  "cutoff": "2026-12-08",
+  "version": "engine-learning-v3-seeded"
  },
  "rounds": [
   {
@@ -66,6 +66,20 @@
    "staked": 19.35,
    "state": "settled",
    "tickets": 3
+  },
+  {
+   "bankroll_after": null,
+   "date": "2026-12-08",
+   "decision": false,
+   "fixtures": 21,
+   "label": null,
+   "net": null,
+   "picks": null,
+   "returned": null,
+   "settled_fixtures": 0,
+   "staked": null,
+   "state": "missed",
+   "tickets": null
   }
  ],
  "start_date": "2026-11-28"

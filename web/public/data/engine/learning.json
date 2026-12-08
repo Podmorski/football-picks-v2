@@ -238,627 +238,651 @@
  },
  "cohorts": {
   "BTTS_1H|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 61,
-   "residual": 0.032962
+   "adj": 0.001227,
+   "dates": 478,
+   "n": 1530,
+   "residual": 0.001387
   },
   "BTTS_1H|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 34,
-   "residual": -0.099371
+   "adj": -0.005689,
+   "dates": 197,
+   "n": 372,
+   "residual": -0.008748
   },
   "BTTS_1H|Value": {
    "adj": 0.0,
    "dates": 1,
    "n": 1,
-   "residual": -0.6222
+   "residual": -0.608
   },
   "BTTS_2H|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 253,
-   "residual": 0.045322
+   "adj": 0.015878,
+   "dates": 871,
+   "n": 21656,
+   "residual": 0.016025
   },
   "BTTS_2H|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 289,
-   "residual": -0.03599
+   "adj": -0.022005,
+   "dates": 830,
+   "n": 12646,
+   "residual": -0.022353
   },
   "BTTS_2H|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 102,
-   "residual": 0.026547
+   "adj": 0.042233,
+   "dates": 244,
+   "n": 441,
+   "residual": 0.061386
   },
   "BTTS|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 34,
-   "residual": 0.018574
+   "adj": -0.011073,
+   "dates": 615,
+   "n": 2218,
+   "residual": -0.012071
   },
   "BTTS|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 299,
-   "residual": 0.006966
+   "adj": 0.009638,
+   "dates": 873,
+   "n": 20438,
+   "residual": 0.009732
   },
   "BTTS|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 616,
-   "residual": 0.001967
+   "adj": -0.002708,
+   "dates": 898,
+   "n": 64081,
+   "residual": -0.002716
   },
   "DC_AND_GOALS|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 396,
-   "residual": -0.032589
+   "adj": 0.005681,
+   "dates": 824,
+   "n": 16448,
+   "residual": 0.00575
   },
   "DC_AND_GOALS|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1103,
-   "residual": 0.028518
+   "adj": 0.007317,
+   "dates": 898,
+   "n": 115339,
+   "residual": 0.00733
   },
   "DC_AND_GOALS|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 554,
-   "residual": -0.01959
+   "adj": -0.001859,
+   "dates": 896,
+   "n": 75083,
+   "residual": -0.001864
   },
   "DOUBLE_CHANCE|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 296,
-   "residual": 0.011153
+   "adj": -0.002242,
+   "dates": 880,
+   "n": 42659,
+   "residual": -0.002253
   },
   "DOUBLE_CHANCE|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 139,
-   "residual": 0.043763
+   "adj": -0.004197,
+   "dates": 834,
+   "n": 10299,
+   "residual": -0.004279
   },
   "DOUBLE_CHANCE|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 354,
-   "residual": 0.040427
+   "adj": 0.010576,
+   "dates": 887,
+   "n": 27365,
+   "residual": 0.010653
   },
   "GOAL_RANGE_1H|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 464,
-   "residual": -0.007998
+   "adj": 0.007801,
+   "dates": 888,
+   "n": 62124,
+   "residual": 0.007826
   },
   "GOAL_RANGE_1H|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1467,
-   "residual": -0.006616
+   "adj": 0.001208,
+   "dates": 898,
+   "n": 137363,
+   "residual": 0.001209
   },
   "GOAL_RANGE_1H|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 847,
-   "residual": 0.022276
+   "adj": 0.012839,
+   "dates": 898,
+   "n": 60678,
+   "residual": 0.012881
   },
   "GOAL_RANGE_2H|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 233,
-   "residual": 0.01975
+   "adj": 0.009801,
+   "dates": 855,
+   "n": 23427,
+   "residual": 0.009885
   },
   "GOAL_RANGE_2H|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1111,
-   "residual": -0.016895
+   "adj": 0.007523,
+   "dates": 898,
+   "n": 117108,
+   "residual": 0.007536
   },
   "GOAL_RANGE_2H|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1219,
-   "residual": 0.005832
+   "adj": 0.009705,
+   "dates": 898,
+   "n": 96794,
+   "residual": 0.009725
   },
   "GOAL_RANGE_FT|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1384,
-   "residual": 0.003876
+   "adj": 0.007378,
+   "dates": 898,
+   "n": 145268,
+   "residual": 0.007388
   },
   "GOAL_RANGE_FT|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 2017,
-   "residual": -0.001761
+   "adj": 0.001777,
+   "dates": 898,
+   "n": 168532,
+   "residual": 0.00178
   },
   "GOAL_RANGE_FT|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 2121,
-   "residual": 0.01463
+   "adj": 0.007294,
+   "dates": 898,
+   "n": 189920,
+   "residual": 0.007302
   },
   "HALF_DC|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 470,
-   "residual": 0.004918
+   "adj": -0.002435,
+   "dates": 892,
+   "n": 38250,
+   "residual": -0.002448
   },
   "HALF_DC|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 40,
-   "residual": 0.107172
+   "adj": -0.002039,
+   "dates": 622,
+   "n": 2219,
+   "residual": -0.002223
   },
   "HALF_DC|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 538,
-   "residual": 0.013068
+   "adj": 0.005834,
+   "dates": 898,
+   "n": 52556,
+   "residual": 0.005857
   },
   "HALF_GOAL_COMBOS|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 170,
-   "residual": -0.018456
+   "adj": 0.035761,
+   "dates": 657,
+   "n": 3727,
+   "residual": 0.03768
   },
   "HALF_GOAL_COMBOS|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1395,
-   "residual": -0.003055
+   "adj": 0.016393,
+   "dates": 898,
+   "n": 106874,
+   "residual": 0.016424
   },
   "HALF_GOAL_COMBOS|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 665,
-   "residual": 0.02573
+   "adj": 0.027763,
+   "dates": 892,
+   "n": 61705,
+   "residual": 0.027853
   },
   "HALF_RESULT|Solid": {
-   "adj": 0.0,
-   "dates": 5,
-   "n": 15,
-   "residual": -0.259073
+   "adj": -0.008393,
+   "dates": 386,
+   "n": 689,
+   "residual": -0.010829
   },
   "HALF_RESULT|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 820,
-   "residual": -0.002996
+   "adj": -0.002536,
+   "dates": 897,
+   "n": 67853,
+   "residual": -0.002543
   },
   "HALF_RESULT|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 118,
-   "residual": -0.044711
+   "adj": 0.001376,
+   "dates": 844,
+   "n": 14830,
+   "residual": 0.001394
   },
   "HTFT_AND_GOALS|Solid": {
-   "adj": 0.0,
-   "dates": 2,
-   "n": 4,
-   "residual": -0.65695
+   "adj": -0.001961,
+   "dates": 188,
+   "n": 273,
+   "residual": -0.003398
   },
   "HTFT_AND_GOALS|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 263,
-   "residual": -0.019669
+   "adj": -0.005439,
+   "dates": 844,
+   "n": 16415,
+   "residual": -0.005505
   },
   "HTFT_AND_GOALS|Value": {
+   "adj": -0.004225,
+   "dates": 645,
+   "n": 3180,
+   "residual": -0.00449
+  },
+  "HTFT_COMBO|Solid": {
    "adj": 0.0,
-   "dates": 7,
-   "n": 67,
-   "residual": -0.075321
+   "dates": 1,
+   "n": 1,
+   "residual": 0.3702
   },
   "HTFT_COMBO|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 49,
-   "residual": 0.007831
+   "adj": -0.009559,
+   "dates": 697,
+   "n": 3373,
+   "residual": -0.010126
+  },
+  "HTFT_COMBO|Value": {
+   "adj": -0.002081,
+   "dates": 185,
+   "n": 224,
+   "residual": -0.003938
   },
   "HTFT_DC|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 391,
-   "residual": 0.023076
+   "adj": 4.3e-05,
+   "dates": 886,
+   "n": 31517,
+   "residual": 4.4e-05
   },
   "HTFT_DC|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1702,
-   "residual": 0.019322
+   "adj": 0.004377,
+   "dates": 898,
+   "n": 168376,
+   "residual": 0.004382
   },
   "HTFT_DC|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1397,
-   "residual": -0.02661
+   "adj": -0.006215,
+   "dates": 898,
+   "n": 127140,
+   "residual": -0.006225
   },
   "HTFT|Solid": {
-   "adj": 0.0,
-   "dates": 4,
-   "n": 6,
-   "residual": -0.163517
+   "adj": -0.008535,
+   "dates": 304,
+   "n": 448,
+   "residual": -0.012346
   },
   "HTFT|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 233,
-   "residual": -0.023502
+   "adj": -0.005564,
+   "dates": 873,
+   "n": 17842,
+   "residual": -0.005627
   },
   "HTFT|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 59,
-   "residual": -0.074995
+   "adj": -0.009059,
+   "dates": 714,
+   "n": 3649,
+   "residual": -0.009556
   },
   "MARGIN|Solid": {
-   "adj": 0.0,
-   "dates": 4,
-   "n": 6,
-   "residual": -0.15525
+   "adj": -0.025484,
+   "dates": 413,
+   "n": 745,
+   "residual": -0.032326
   },
   "MARGIN|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 195,
-   "residual": -0.022419
+   "adj": -0.020689,
+   "dates": 850,
+   "n": 13598,
+   "residual": -0.020994
   },
   "MARGIN|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 67,
-   "residual": -0.008181
+   "adj": -0.031342,
+   "dates": 706,
+   "n": 3640,
+   "residual": -0.033064
   },
   "MORE_GOALS_HALF|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 712,
-   "residual": -0.022306
+   "adj": -0.003683,
+   "dates": 891,
+   "n": 71728,
+   "residual": -0.003694
   },
   "MORE_GOALS_HALF|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 240,
-   "residual": 0.015257
+   "adj": -0.017919,
+   "dates": 831,
+   "n": 12068,
+   "residual": -0.018216
   },
   "PARITY|Value": {
    "adj": 0.0,
-   "dates": 7,
-   "n": 954,
+   "dates": 898,
+   "n": 86832,
    "residual": 0.0
   },
   "RESULT_AND_GOALS|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 62,
-   "residual": -0.012563
+   "adj": 0.006611,
+   "dates": 660,
+   "n": 2694,
+   "residual": 0.007102
   },
   "RESULT_AND_GOALS|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 583,
-   "residual": -0.026074
+   "adj": -0.006494,
+   "dates": 894,
+   "n": 44336,
+   "residual": -0.006523
   },
   "RESULT_AND_GOALS|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 162,
-   "residual": -0.021999
+   "adj": 0.001843,
+   "dates": 830,
+   "n": 12452,
+   "residual": 0.001873
   },
   "RESULT|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 49,
-   "residual": -0.036935
+   "adj": 0.007472,
+   "dates": 763,
+   "n": 4719,
+   "residual": 0.007788
   },
   "RESULT|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 321,
-   "residual": -0.020424
+   "adj": -0.006686,
+   "dates": 868,
+   "n": 39009,
+   "residual": -0.006721
   },
   "RESULT|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 242,
-   "residual": -0.023706
+   "adj": -0.008615,
+   "dates": 871,
+   "n": 18312,
+   "residual": -0.008709
   },
   "SECOND_HALF_DC|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 656,
-   "residual": -0.00578
+   "adj": 0.00242,
+   "dates": 896,
+   "n": 53957,
+   "residual": 0.002429
   },
   "SECOND_HALF_DC|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 73,
-   "residual": -0.103662
+   "adj": -0.003051,
+   "dates": 719,
+   "n": 4041,
+   "residual": -0.003202
   },
   "SECOND_HALF_DC|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 340,
-   "residual": 0.022604
+   "adj": 0.006801,
+   "dates": 896,
+   "n": 40965,
+   "residual": 0.006834
   },
   "SECOND_HALF_RESULT|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 30,
-   "residual": 0.092593
+   "adj": -0.016143,
+   "dates": 565,
+   "n": 1548,
+   "residual": -0.018228
   },
   "SECOND_HALF_RESULT|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 822,
-   "residual": 0.009566
+   "adj": -0.006116,
+   "dates": 898,
+   "n": 78942,
+   "residual": -0.006131
   },
   "SECOND_HALF_RESULT|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 132,
-   "residual": 0.002573
+   "adj": 0.012553,
+   "dates": 825,
+   "n": 9357,
+   "residual": 0.012821
   },
   "TEAM_GOALS_HALF|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 524,
-   "residual": -0.026276
+   "adj": -0.004974,
+   "dates": 878,
+   "n": 41034,
+   "residual": -0.004998
   },
   "TEAM_GOALS_HALF|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1406,
-   "residual": 0.010109
+   "adj": 0.000726,
+   "dates": 898,
+   "n": 120034,
+   "residual": 0.000728
   },
   "TEAM_GOALS_HALF|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 1894,
-   "residual": -0.005971
+   "adj": -0.000266,
+   "dates": 898,
+   "n": 181351,
+   "residual": -0.000266
   },
   "TEAM_GOALS|Solid": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 399,
-   "residual": -0.03101
+   "adj": 0.00353,
+   "dates": 892,
+   "n": 38016,
+   "residual": 0.003548
   },
   "TEAM_GOALS|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 841,
-   "residual": -0.016292
+   "adj": -0.005174,
+   "dates": 898,
+   "n": 85547,
+   "residual": -0.005186
   },
   "TEAM_GOALS|Value": {
+   "adj": 0.00211,
+   "dates": 882,
+   "n": 39564,
+   "residual": 0.002121
+  },
+  "WIN_BOTH_HALVES|Solid": {
    "adj": 0.0,
-   "dates": 7,
-   "n": 436,
-   "residual": -0.013429
+   "dates": 13,
+   "n": 13,
+   "residual": 0.0445
   },
   "WIN_BOTH_HALVES|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 53,
-   "residual": 0.054487
+   "adj": -0.016093,
+   "dates": 682,
+   "n": 3167,
+   "residual": -0.017109
   },
   "WIN_BOTH_HALVES|Value": {
-   "adj": 0.0,
-   "dates": 4,
-   "n": 7,
-   "residual": -0.361357
+   "adj": -0.029279,
+   "dates": 308,
+   "n": 478,
+   "residual": -0.041529
+  },
+  "WIN_TO_NIL|Solid": {
+   "adj": -0.003366,
+   "dates": 89,
+   "n": 99,
+   "residual": -0.010165
   },
   "WIN_TO_NIL|Upside": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 141,
-   "residual": -0.016735
+   "adj": -0.004104,
+   "dates": 854,
+   "n": 15148,
+   "residual": -0.004158
   },
   "WIN_TO_NIL|Value": {
-   "adj": 0.0,
-   "dates": 7,
-   "n": 16,
-   "residual": 0.061331
+   "adj": -0.018951,
+   "dates": 613,
+   "n": 1819,
+   "residual": -0.021035
   }
  },
- "cutoff": "2026-12-07",
+ "cutoff": "2026-12-08",
  "engine": "engine-v3",
  "families": {
   "BTTS": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 954,
-   "residual": 0.004268,
-   "shrunk": 0.003529
+   "n": 86832,
+   "residual": 0.0,
+   "shrunk": 0.0
   },
   "BTTS_1H": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 954,
-   "residual": -0.002177,
-   "shrunk": -0.0018
+   "n": 86762,
+   "residual": 0.0,
+   "shrunk": 0.0
   },
   "BTTS_2H": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 954,
-   "residual": 0.005744,
-   "shrunk": 0.004749
+   "n": 86762,
+   "residual": 0.0,
+   "shrunk": 0.0
   },
   "CORRECT_SCORE": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 10971,
-   "residual": 0.000282,
-   "shrunk": 0.000277
+   "n": 998568,
+   "residual": 0.000379,
+   "shrunk": 0.000379
   },
   "DC_AND_GOALS": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 2862,
-   "residual": 0.003449,
-   "shrunk": 0.003224
+   "n": 260496,
+   "residual": 0.003182,
+   "shrunk": 0.00318
   },
   "DOUBLE_CHANCE": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 1431,
-   "residual": 0.008378,
-   "shrunk": 0.00735
+   "n": 130248,
+   "residual": -0.0,
+   "shrunk": -0.0
   },
   "GOAL_RANGE_1H": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 5247,
-   "residual": -0.001261,
-   "shrunk": -0.001215
+   "n": 477191,
+   "residual": 0.002731,
+   "shrunk": 0.002729
   },
   "GOAL_RANGE_2H": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 5247,
-   "residual": -0.0028,
-   "shrunk": -0.002697
+   "n": 477191,
+   "residual": 0.005081,
+   "shrunk": 0.005079
   },
   "GOAL_RANGE_FT": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 11925,
-   "residual": 0.002412,
-   "shrunk": 0.002372
+   "n": 1085400,
+   "residual": 0.003922,
+   "shrunk": 0.003921
   },
   "HALF_DC": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 1431,
-   "residual": 1e-06,
-   "shrunk": 1e-06
+   "n": 130143,
+   "residual": -0.0,
+   "shrunk": -0.0
   },
   "HALF_GOAL_COMBOS": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 3816,
-   "residual": -0.005364,
-   "shrunk": -0.005097
+   "n": 347048,
+   "residual": 0.010909,
+   "shrunk": 0.010903
   },
   "HALF_RESULT": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 1431,
-   "residual": -1e-06,
-   "shrunk": -1e-06
+   "n": 130143,
+   "residual": 0.0,
+   "shrunk": 0.0
   },
   "HTFT": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 4293,
-   "residual": 4e-06,
-   "shrunk": 4e-06
+   "n": 390429,
+   "residual": 0.0,
+   "shrunk": 0.0
   },
   "HTFT_AND_GOALS": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 1908,
-   "residual": -0.011341,
-   "shrunk": -0.010265
+   "n": 173524,
+   "residual": -0.00538,
+   "shrunk": -0.005373
   },
   "HTFT_COMBO": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 4293,
-   "residual": -0.002244,
-   "shrunk": -0.002144
+   "n": 390429,
+   "residual": -0.002919,
+   "shrunk": -0.002918
   },
   "HTFT_DC": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 4293,
-   "residual": 0.000361,
-   "shrunk": 0.000345
+   "n": 390429,
+   "residual": 0.0,
+   "shrunk": 0.0
   },
   "MARGIN": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 1908,
-   "residual": 0.000764,
-   "shrunk": 0.000691
+   "n": 173664,
+   "residual": -0.008181,
+   "shrunk": -0.008171
   },
   "MORE_GOALS_HALF": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 1431,
+   "n": 130143,
    "residual": 0.0,
    "shrunk": 0.0
   },
   "PARITY": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 954,
+   "n": 86832,
    "residual": 0.0,
    "shrunk": 0.0
   },
   "RESULT": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 1431,
-   "residual": 0.002008,
-   "shrunk": 0.001762
-  },
-  "RESULT_AND_GOALS": {
-   "dates": 7,
-   "guard": false,
-   "n": 2862,
-   "residual": -0.005703,
-   "shrunk": -0.00533
-  },
-  "SECOND_HALF_DC": {
-   "dates": 7,
-   "guard": false,
-   "n": 1431,
+   "n": 130248,
    "residual": 0.0,
    "shrunk": 0.0
   },
-  "SECOND_HALF_RESULT": {
-   "dates": 7,
+  "RESULT_AND_GOALS": {
+   "dates": 898,
    "guard": false,
-   "n": 1431,
+   "n": 260496,
+   "residual": -0.001054,
+   "shrunk": -0.001053
+  },
+  "SECOND_HALF_DC": {
+   "dates": 898,
+   "guard": false,
+   "n": 130143,
    "residual": -0.0,
    "shrunk": -0.0
   },
-  "TEAM_GOALS": {
-   "dates": 7,
+  "SECOND_HALF_RESULT": {
+   "dates": 898,
    "guard": false,
-   "n": 3816,
-   "residual": -0.007652,
-   "shrunk": -0.007271
+   "n": 130143,
+   "residual": 0.0,
+   "shrunk": 0.0
+  },
+  "TEAM_GOALS": {
+   "dates": 898,
+   "guard": false,
+   "n": 347328,
+   "residual": -0.001599,
+   "shrunk": -0.001598
   },
   "TEAM_GOALS_HALF": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 5724,
-   "residual": -0.005458,
-   "shrunk": -0.005273
+   "n": 520572,
+   "residual": -0.000962,
+   "shrunk": -0.000961
   },
   "WIN_BOTH_HALVES": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 954,
-   "residual": -0.001918,
-   "shrunk": -0.001586
+   "n": 86762,
+   "residual": -0.002337,
+   "shrunk": -0.002332
   },
   "WIN_TO_NIL": {
-   "dates": 7,
+   "dates": 898,
    "guard": false,
-   "n": 954,
-   "residual": 0.005038,
-   "shrunk": 0.004164
+   "n": 86832,
+   "residual": -0.005801,
+   "shrunk": -0.005788
   }
  },
  "guarded_families": [],
- "next_target": "2026-12-07",
+ "next_target": "2026-12-08",
  "pool": [
   "RESULT:1",
   "RESULT:X",
@@ -1039,6 +1063,6 @@
   "DC_AND_GOALS:X2&2+",
   "DC_AND_GOALS:12&2+"
  ],
- "rows": 35159,
- "version": "engine-learning-v2"
+ "rows": 3158144,
+ "version": "engine-learning-v3-seeded"
 }
