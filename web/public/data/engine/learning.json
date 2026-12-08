@@ -2,46 +2,46 @@
  "check_audit": {
   "cumulative": {
    "failed_fair_band": {
-    "landed_rate": 0.224307,
-    "mean_pc": 0.223629,
-    "n": 15612,
-    "residual": 0.00069,
-    "settled": 15510
+    "landed_rate": 0.22299,
+    "mean_pc": 0.223632,
+    "n": 29592,
+    "residual": -0.000638,
+    "settled": 29387
    },
    "failed_form": {
-    "landed_rate": 0.384171,
-    "mean_pc": 0.377309,
-    "n": 9069,
-    "residual": 0.006729,
-    "settled": 9009
+    "landed_rate": 0.382033,
+    "mean_pc": 0.379873,
+    "n": 17488,
+    "residual": 0.002165,
+    "settled": 17365
    },
    "failed_stand_out": {
-    "landed_rate": 0.346109,
-    "mean_pc": 0.342521,
-    "n": 18796,
-    "residual": 0.003636,
-    "settled": 18682
+    "landed_rate": 0.347575,
+    "mean_pc": 0.341113,
+    "n": 35557,
+    "residual": 0.006574,
+    "settled": 35296
    },
    "failed_team_records": {
-    "landed_rate": 0.383048,
-    "mean_pc": 0.391868,
-    "n": 7673,
-    "residual": -0.008741,
-    "settled": 7657
+    "landed_rate": 0.390143,
+    "mean_pc": 0.396334,
+    "n": 14176,
+    "residual": -0.006006,
+    "settled": 14082
    },
    "passed_not_picked": {
-    "landed_rate": 0.484928,
-    "mean_pc": 0.457538,
-    "n": 784,
-    "residual": 0.027866,
-    "settled": 763
+    "landed_rate": 0.449725,
+    "mean_pc": 0.454834,
+    "n": 1473,
+    "residual": -0.00482,
+    "settled": 1452
    },
    "picked": {
-    "landed_rate": 0.666667,
-    "mean_pc": 0.542732,
-    "n": 40,
-    "residual": 0.125874,
-    "settled": 39
+    "landed_rate": 0.721519,
+    "mean_pc": 0.618402,
+    "n": 80,
+    "residual": 0.103116,
+    "settled": 79
    }
   },
   "rounds": [
@@ -138,6 +138,100 @@
       "settled": 20
      }
     }
+   },
+   {
+    "date": "2026-12-05",
+    "groups": {
+     "failed_fair_band": {
+      "landed_rate": 0.223459,
+      "mean_pc": 0.224187,
+      "n": 9165,
+      "residual": -0.000728,
+      "settled": 9165
+     },
+     "failed_form": {
+      "landed_rate": 0.383963,
+      "mean_pc": 0.382604,
+      "n": 5662,
+      "residual": 0.00136,
+      "settled": 5662
+     },
+     "failed_stand_out": {
+      "landed_rate": 0.351376,
+      "mean_pc": 0.341312,
+      "n": 10900,
+      "residual": 0.010064,
+      "settled": 10900
+     },
+     "failed_team_records": {
+      "landed_rate": 0.400356,
+      "mean_pc": 0.406936,
+      "n": 3929,
+      "residual": -0.00658,
+      "settled": 3929
+     },
+     "passed_not_picked": {
+      "landed_rate": 0.451745,
+      "mean_pc": 0.455626,
+      "n": 487,
+      "residual": -0.003881,
+      "settled": 487
+     },
+     "picked": {
+      "landed_rate": 0.65,
+      "mean_pc": 0.71766,
+      "n": 20,
+      "residual": -0.06766,
+      "settled": 20
+     }
+    }
+   },
+   {
+    "date": "2026-12-06",
+    "groups": {
+     "failed_fair_band": {
+      "landed_rate": 0.217742,
+      "mean_pc": 0.222584,
+      "n": 4815,
+      "residual": -0.004836,
+      "settled": 4712
+     },
+     "failed_form": {
+      "landed_rate": 0.370824,
+      "mean_pc": 0.382698,
+      "n": 2757,
+      "residual": -0.011404,
+      "settled": 2694
+     },
+     "failed_stand_out": {
+      "landed_rate": 0.345117,
+      "mean_pc": 0.33623,
+      "n": 5861,
+      "residual": 0.009523,
+      "settled": 5714
+     },
+     "failed_team_records": {
+      "landed_rate": 0.395833,
+      "mean_pc": 0.393464,
+      "n": 2574,
+      "residual": 0.003289,
+      "settled": 2496
+     },
+     "passed_not_picked": {
+      "landed_rate": 0.311881,
+      "mean_pc": 0.442429,
+      "n": 202,
+      "residual": -0.130548,
+      "settled": 202
+     },
+     "picked": {
+      "landed_rate": 0.9,
+      "mean_pc": 0.670485,
+      "n": 20,
+      "residual": 0.229515,
+      "settled": 20
+     }
+    }
    }
   ],
   "version": "engine-audit-v1"
@@ -145,15 +239,15 @@
  "cohorts": {
   "BTTS_1H|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 39,
-   "residual": 0.042669
+   "dates": 7,
+   "n": 61,
+   "residual": 0.032962
   },
   "BTTS_1H|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 23,
-   "residual": -0.133252
+   "dates": 7,
+   "n": 34,
+   "residual": -0.099371
   },
   "BTTS_1H|Value": {
    "adj": 0.0,
@@ -163,183 +257,183 @@
   },
   "BTTS_2H|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 192,
-   "residual": 0.067237
+   "dates": 7,
+   "n": 253,
+   "residual": 0.045322
   },
   "BTTS_2H|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 214,
-   "residual": -0.032967
+   "dates": 7,
+   "n": 289,
+   "residual": -0.03599
   },
   "BTTS_2H|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 73,
-   "residual": -0.013048
+   "dates": 7,
+   "n": 102,
+   "residual": 0.026547
   },
   "BTTS|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 23,
-   "residual": -0.006683
+   "dates": 7,
+   "n": 34,
+   "residual": 0.018574
   },
   "BTTS|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 218,
-   "residual": 0.031013
+   "dates": 7,
+   "n": 299,
+   "residual": 0.006966
   },
   "BTTS|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 442,
-   "residual": -0.008757
+   "dates": 7,
+   "n": 616,
+   "residual": 0.001967
   },
   "DC_AND_GOALS|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 288,
-   "residual": -0.028029
+   "dates": 7,
+   "n": 396,
+   "residual": -0.032589
   },
   "DC_AND_GOALS|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 786,
-   "residual": 0.020646
+   "dates": 7,
+   "n": 1103,
+   "residual": 0.028518
   },
   "DC_AND_GOALS|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 406,
-   "residual": -0.018995
+   "dates": 7,
+   "n": 554,
+   "residual": -0.01959
   },
   "DOUBLE_CHANCE|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 209,
-   "residual": 0.005115
+   "dates": 7,
+   "n": 296,
+   "residual": 0.011153
   },
   "DOUBLE_CHANCE|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 99,
-   "residual": 0.01439
+   "dates": 7,
+   "n": 139,
+   "residual": 0.043763
   },
   "DOUBLE_CHANCE|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 257,
-   "residual": 0.032652
+   "dates": 7,
+   "n": 354,
+   "residual": 0.040427
   },
   "GOAL_RANGE_1H|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 336,
-   "residual": -0.01425
+   "dates": 7,
+   "n": 464,
+   "residual": -0.007998
   },
   "GOAL_RANGE_1H|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 1061,
-   "residual": -0.005733
+   "dates": 7,
+   "n": 1467,
+   "residual": -0.006616
   },
   "GOAL_RANGE_1H|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 612,
-   "residual": 0.022215
+   "dates": 7,
+   "n": 847,
+   "residual": 0.022276
   },
   "GOAL_RANGE_2H|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 160,
-   "residual": 0.007492
+   "dates": 7,
+   "n": 233,
+   "residual": 0.01975
   },
   "GOAL_RANGE_2H|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 790,
-   "residual": -0.018881
+   "dates": 7,
+   "n": 1111,
+   "residual": -0.016895
   },
   "GOAL_RANGE_2H|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 890,
-   "residual": 0.022147
+   "dates": 7,
+   "n": 1219,
+   "residual": 0.005832
   },
   "GOAL_RANGE_FT|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 981,
-   "residual": -0.005794
+   "dates": 7,
+   "n": 1384,
+   "residual": 0.003876
   },
   "GOAL_RANGE_FT|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 1463,
-   "residual": -0.006744
+   "dates": 7,
+   "n": 2017,
+   "residual": -0.001761
   },
   "GOAL_RANGE_FT|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 1532,
-   "residual": 0.012903
+   "dates": 7,
+   "n": 2121,
+   "residual": 0.01463
   },
   "HALF_DC|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 330,
-   "residual": 0.001667
+   "dates": 7,
+   "n": 470,
+   "residual": 0.004918
   },
   "HALF_DC|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 27,
-   "residual": 0.089996
+   "dates": 7,
+   "n": 40,
+   "residual": 0.107172
   },
   "HALF_DC|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 394,
-   "residual": 0.004434
+   "dates": 7,
+   "n": 538,
+   "residual": 0.013068
   },
   "HALF_GOAL_COMBOS|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 120,
-   "residual": -0.023095
+   "dates": 7,
+   "n": 170,
+   "residual": -0.018456
   },
   "HALF_GOAL_COMBOS|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 1006,
-   "residual": -0.000791
+   "dates": 7,
+   "n": 1395,
+   "residual": -0.003055
   },
   "HALF_GOAL_COMBOS|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 490,
-   "residual": 0.031549
+   "dates": 7,
+   "n": 665,
+   "residual": 0.02573
   },
   "HALF_RESULT|Solid": {
    "adj": 0.0,
-   "dates": 3,
-   "n": 11,
-   "residual": -0.391236
+   "dates": 5,
+   "n": 15,
+   "residual": -0.259073
   },
   "HALF_RESULT|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 594,
-   "residual": 0.003617
+   "dates": 7,
+   "n": 820,
+   "residual": -0.002996
   },
   "HALF_RESULT|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 83,
-   "residual": -0.015255
+   "dates": 7,
+   "n": 118,
+   "residual": -0.044711
   },
   "HTFT_AND_GOALS|Solid": {
    "adj": 0.0,
@@ -349,418 +443,418 @@
   },
   "HTFT_AND_GOALS|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 191,
-   "residual": -0.008097
+   "dates": 7,
+   "n": 263,
+   "residual": -0.019669
   },
   "HTFT_AND_GOALS|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 48,
-   "residual": -0.083535
+   "dates": 7,
+   "n": 67,
+   "residual": -0.075321
   },
   "HTFT_COMBO|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 30,
-   "residual": -0.015397
+   "dates": 7,
+   "n": 49,
+   "residual": 0.007831
   },
   "HTFT_DC|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 283,
-   "residual": 0.04622
+   "dates": 7,
+   "n": 391,
+   "residual": 0.023076
   },
   "HTFT_DC|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 1234,
-   "residual": 0.012516
+   "dates": 7,
+   "n": 1702,
+   "residual": 0.019322
   },
   "HTFT_DC|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 996,
-   "residual": -0.023364
+   "dates": 7,
+   "n": 1397,
+   "residual": -0.02661
   },
   "HTFT|Solid": {
    "adj": 0.0,
-   "dates": 3,
-   "n": 5,
-   "residual": -0.26912
+   "dates": 4,
+   "n": 6,
+   "residual": -0.163517
   },
   "HTFT|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 174,
-   "residual": -0.009143
+   "dates": 7,
+   "n": 233,
+   "residual": -0.023502
   },
   "HTFT|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 40,
-   "residual": -0.082135
+   "dates": 7,
+   "n": 59,
+   "residual": -0.074995
   },
   "MARGIN|Solid": {
    "adj": 0.0,
-   "dates": 3,
-   "n": 4,
-   "residual": -0.4106
+   "dates": 4,
+   "n": 6,
+   "residual": -0.15525
   },
   "MARGIN|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 139,
-   "residual": 0.005934
+   "dates": 7,
+   "n": 195,
+   "residual": -0.022419
   },
   "MARGIN|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 48,
-   "residual": -0.007735
+   "dates": 7,
+   "n": 67,
+   "residual": -0.008181
   },
   "MORE_GOALS_HALF|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 505,
-   "residual": -0.026515
+   "dates": 7,
+   "n": 712,
+   "residual": -0.022306
   },
   "MORE_GOALS_HALF|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 182,
-   "residual": 0.039588
+   "dates": 7,
+   "n": 240,
+   "residual": 0.015257
   },
   "PARITY|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 688,
+   "dates": 7,
+   "n": 954,
    "residual": 0.0
   },
   "RESULT_AND_GOALS|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 43,
-   "residual": 0.048493
+   "dates": 7,
+   "n": 62,
+   "residual": -0.012563
   },
   "RESULT_AND_GOALS|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 427,
-   "residual": -0.015111
+   "dates": 7,
+   "n": 583,
+   "residual": -0.026074
   },
   "RESULT_AND_GOALS|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 120,
-   "residual": 0.013088
+   "dates": 7,
+   "n": 162,
+   "residual": -0.021999
   },
   "RESULT|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 35,
-   "residual": 0.049546
+   "dates": 7,
+   "n": 49,
+   "residual": -0.036935
   },
   "RESULT|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 222,
-   "residual": -0.012131
+   "dates": 7,
+   "n": 321,
+   "residual": -0.020424
   },
   "RESULT|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 178,
-   "residual": -0.009817
+   "dates": 7,
+   "n": 242,
+   "residual": -0.023706
   },
   "SECOND_HALF_DC|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 475,
-   "residual": -0.009905
+   "dates": 7,
+   "n": 656,
+   "residual": -0.00578
   },
   "SECOND_HALF_DC|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 52,
-   "residual": -0.105733
+   "dates": 7,
+   "n": 73,
+   "residual": -0.103662
   },
   "SECOND_HALF_DC|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 245,
-   "residual": 0.024028
+   "dates": 7,
+   "n": 340,
+   "residual": 0.022604
   },
   "SECOND_HALF_RESULT|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 20,
-   "residual": 0.02671
+   "dates": 7,
+   "n": 30,
+   "residual": 0.092593
   },
   "SECOND_HALF_RESULT|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 592,
-   "residual": 0.002247
+   "dates": 7,
+   "n": 822,
+   "residual": 0.009566
   },
   "SECOND_HALF_RESULT|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 99,
-   "residual": 0.047179
+   "dates": 7,
+   "n": 132,
+   "residual": 0.002573
   },
   "TEAM_GOALS_HALF|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 375,
-   "residual": -0.015514
+   "dates": 7,
+   "n": 524,
+   "residual": -0.026276
   },
   "TEAM_GOALS_HALF|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 1018,
-   "residual": -0.000836
+   "dates": 7,
+   "n": 1406,
+   "residual": 0.010109
   },
   "TEAM_GOALS_HALF|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 1369,
-   "residual": 0.001488
+   "dates": 7,
+   "n": 1894,
+   "residual": -0.005971
   },
   "TEAM_GOALS|Solid": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 299,
-   "residual": -0.032949
+   "dates": 7,
+   "n": 399,
+   "residual": -0.03101
   },
   "TEAM_GOALS|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 607,
-   "residual": -0.015468
+   "dates": 7,
+   "n": 841,
+   "residual": -0.016292
   },
   "TEAM_GOALS|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 308,
-   "residual": -0.016093
+   "dates": 7,
+   "n": 436,
+   "residual": -0.013429
   },
   "WIN_BOTH_HALVES|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 36,
-   "residual": 0.058803
+   "dates": 7,
+   "n": 53,
+   "residual": 0.054487
   },
   "WIN_BOTH_HALVES|Value": {
    "adj": 0.0,
-   "dates": 3,
-   "n": 6,
-   "residual": -0.50825
+   "dates": 4,
+   "n": 7,
+   "residual": -0.361357
   },
   "WIN_TO_NIL|Upside": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 104,
-   "residual": 0.018571
+   "dates": 7,
+   "n": 141,
+   "residual": -0.016735
   },
   "WIN_TO_NIL|Value": {
    "adj": 0.0,
-   "dates": 5,
-   "n": 11,
-   "residual": -0.052764
+   "dates": 7,
+   "n": 16,
+   "residual": 0.061331
   }
  },
  "cutoff": "2026-12-07",
  "engine": "engine-v3",
  "families": {
   "BTTS": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 688,
-   "residual": 0.00419,
-   "shrunk": 0.003247
+   "n": 954,
+   "residual": 0.004268,
+   "shrunk": 0.003529
   },
   "BTTS_1H": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 688,
-   "residual": -0.002189,
-   "shrunk": -0.001696
+   "n": 954,
+   "residual": -0.002177,
+   "shrunk": -0.0018
   },
   "BTTS_2H": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 688,
-   "residual": 0.006015,
-   "shrunk": 0.004661
+   "n": 954,
+   "residual": 0.005744,
+   "shrunk": 0.004749
   },
   "CORRECT_SCORE": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 7912,
-   "residual": -0.000212,
-   "shrunk": -0.000207
+   "n": 10971,
+   "residual": 0.000282,
+   "shrunk": 0.000277
   },
   "DC_AND_GOALS": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 2064,
-   "residual": -0.003268,
-   "shrunk": -0.002979
+   "n": 2862,
+   "residual": 0.003449,
+   "shrunk": 0.003224
   },
   "DOUBLE_CHANCE": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1032,
-   "residual": 0.008241,
-   "shrunk": 0.006903
+   "n": 1431,
+   "residual": 0.008378,
+   "shrunk": 0.00735
   },
   "GOAL_RANGE_1H": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 3784,
-   "residual": -0.002142,
-   "shrunk": -0.002034
+   "n": 5247,
+   "residual": -0.001261,
+   "shrunk": -0.001215
   },
   "GOAL_RANGE_2H": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 3784,
-   "residual": -0.000809,
-   "shrunk": -0.000768
+   "n": 5247,
+   "residual": -0.0028,
+   "shrunk": -0.002697
   },
   "GOAL_RANGE_FT": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 8600,
-   "residual": 0.001051,
-   "shrunk": 0.001027
+   "n": 11925,
+   "residual": 0.002412,
+   "shrunk": 0.002372
   },
   "HALF_DC": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1032,
+   "n": 1431,
    "residual": 1e-06,
    "shrunk": 1e-06
   },
   "HALF_GOAL_COMBOS": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 2752,
-   "residual": -0.000427,
-   "shrunk": -0.000398
+   "n": 3816,
+   "residual": -0.005364,
+   "shrunk": -0.005097
   },
   "HALF_RESULT": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1032,
+   "n": 1431,
    "residual": -1e-06,
    "shrunk": -1e-06
   },
   "HTFT": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 3096,
-   "residual": 5e-06,
+   "n": 4293,
+   "residual": 4e-06,
    "shrunk": 4e-06
   },
   "HTFT_AND_GOALS": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1376,
-   "residual": -0.007048,
-   "shrunk": -0.006153
+   "n": 1908,
+   "residual": -0.011341,
+   "shrunk": -0.010265
   },
   "HTFT_COMBO": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 3096,
-   "residual": -0.000204,
-   "shrunk": -0.000191
+   "n": 4293,
+   "residual": -0.002244,
+   "shrunk": -0.002144
   },
   "HTFT_DC": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 3096,
-   "residual": 0.000367,
+   "n": 4293,
+   "residual": 0.000361,
    "shrunk": 0.000345
   },
   "MARGIN": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1376,
-   "residual": 0.009515,
-   "shrunk": 0.008308
+   "n": 1908,
+   "residual": 0.000764,
+   "shrunk": 0.000691
   },
   "MORE_GOALS_HALF": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1032,
+   "n": 1431,
    "residual": 0.0,
    "shrunk": 0.0
   },
   "PARITY": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 688,
+   "n": 954,
    "residual": 0.0,
    "shrunk": 0.0
   },
   "RESULT": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1032,
-   "residual": 0.00209,
-   "shrunk": 0.001751
+   "n": 1431,
+   "residual": 0.002008,
+   "shrunk": 0.001762
   },
   "RESULT_AND_GOALS": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 2064,
-   "residual": -0.005045,
-   "shrunk": -0.0046
+   "n": 2862,
+   "residual": -0.005703,
+   "shrunk": -0.00533
   },
   "SECOND_HALF_DC": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1032,
-   "residual": 1e-06,
-   "shrunk": 1e-06
+   "n": 1431,
+   "residual": 0.0,
+   "shrunk": 0.0
   },
   "SECOND_HALF_RESULT": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 1032,
-   "residual": -1e-06,
-   "shrunk": -1e-06
+   "n": 1431,
+   "residual": -0.0,
+   "shrunk": -0.0
   },
   "TEAM_GOALS": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 2752,
-   "residual": -0.006111,
-   "shrunk": -0.005697
+   "n": 3816,
+   "residual": -0.007652,
+   "shrunk": -0.007271
   },
   "TEAM_GOALS_HALF": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 4128,
-   "residual": -0.00542,
-   "shrunk": -0.00517
+   "n": 5724,
+   "residual": -0.005458,
+   "shrunk": -0.005273
   },
   "WIN_BOTH_HALVES": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 688,
-   "residual": 0.003299,
-   "shrunk": 0.002556
+   "n": 954,
+   "residual": -0.001918,
+   "shrunk": -0.001586
   },
   "WIN_TO_NIL": {
-   "dates": 5,
+   "dates": 7,
    "guard": false,
-   "n": 688,
-   "residual": 0.014321,
-   "shrunk": 0.011096
+   "n": 954,
+   "residual": 0.005038,
+   "shrunk": 0.004164
   }
  },
  "guarded_families": [],
@@ -945,6 +1039,6 @@
   "DC_AND_GOALS:X2&2+",
   "DC_AND_GOALS:12&2+"
  ],
- "rows": 25362,
+ "rows": 35159,
  "version": "engine-learning-v2"
 }
