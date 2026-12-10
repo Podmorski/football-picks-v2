@@ -9,11 +9,11 @@
     "settled": 29387
    },
    "failed_form": {
-    "landed_rate": 0.382033,
-    "mean_pc": 0.379873,
-    "n": 17488,
-    "residual": 0.002165,
-    "settled": 17365
+    "landed_rate": 0.382338,
+    "mean_pc": 0.379872,
+    "n": 17516,
+    "residual": 0.002471,
+    "settled": 17393
    },
    "failed_stand_out": {
     "landed_rate": 0.347575,
@@ -30,11 +30,11 @@
     "settled": 14082
    },
    "passed_not_picked": {
-    "landed_rate": 0.449725,
-    "mean_pc": 0.454834,
-    "n": 1473,
-    "residual": -0.00482,
-    "settled": 1452
+    "landed_rate": 0.448656,
+    "mean_pc": 0.454944,
+    "n": 1472,
+    "residual": -0.006001,
+    "settled": 1451
    },
    "picked": {
     "landed_rate": 0.721519,
@@ -56,11 +56,11 @@
       "settled": 10232
      },
      "failed_form": {
-      "landed_rate": 0.410064,
-      "mean_pc": 0.385325,
-      "n": 5803,
-      "residual": 0.024447,
-      "settled": 5743
+      "landed_rate": 0.410807,
+      "mean_pc": 0.38535,
+      "n": 5834,
+      "residual": 0.025166,
+      "settled": 5774
      },
      "failed_stand_out": {
       "landed_rate": 0.354568,
@@ -77,11 +77,11 @@
       "settled": 5136
      },
      "passed_not_picked": {
-      "landed_rate": 0.44898,
-      "mean_pc": 0.456194,
-      "n": 511,
-      "residual": -0.006416,
-      "settled": 490
+      "landed_rate": 0.446502,
+      "mean_pc": 0.456316,
+      "n": 507,
+      "residual": -0.009014,
+      "settled": 486
      },
      "picked": {
       "landed_rate": 0.684211,
@@ -197,11 +197,11 @@
       "settled": 4712
      },
      "failed_form": {
-      "landed_rate": 0.370824,
-      "mean_pc": 0.382698,
-      "n": 2757,
-      "residual": -0.011404,
-      "settled": 2694
+      "landed_rate": 0.370866,
+      "mean_pc": 0.382581,
+      "n": 2754,
+      "residual": -0.011242,
+      "settled": 2691
      },
      "failed_stand_out": {
       "landed_rate": 0.345117,
@@ -218,11 +218,11 @@
       "settled": 2496
      },
      "passed_not_picked": {
-      "landed_rate": 0.311881,
-      "mean_pc": 0.442429,
-      "n": 202,
-      "residual": -0.130548,
-      "settled": 202
+      "landed_rate": 0.312195,
+      "mean_pc": 0.44313,
+      "n": 205,
+      "residual": -0.130935,
+      "settled": 205
      },
      "picked": {
       "landed_rate": 0.9,
