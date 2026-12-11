@@ -207,12 +207,26 @@ def settle_round_files(
     outcome = settle_documents(document, full, results, today)
     if not outcome["eligible"]:
         return outcome
-    engine_decision = web_dir / "engine" / "rounds" / f"{round_date.isoformat()}.json"
-    web_target = web_dir if engine_decision.exists() else None
-    if write and outcome["main_changed"]:
-        ranking.publish(document, picks_dir, web_target, fields=main_fields)
-    if write and outcome["full_changed"] and full is not None:
-        ranking.publish_full(full, picks_dir, web_target, fields=full_fields)
+    outcome["web_synced"] = False
+    if write:
+        if outcome["main_changed"]:
+            ranking.publish(document, picks_dir, None, fields=main_fields)
+        if outcome["full_changed"] and full is not None:
+            ranking.publish_full(full, picks_dir, None, fields=full_fields)
+
+        web_path = web_dir / f"{round_date.isoformat()}.json"
+        if web_path.exists():
+            text = json.dumps(ranking.encode(document, main_fields), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+            if web_path.read_bytes() != text.encode("utf-8"):
+                ranking.publish_web(document, web_dir, fields=main_fields)
+                outcome["web_synced"] = True
+
+        web_full_path = web_dir / f"{round_date.isoformat()}.full.json"
+        if full is not None and web_full_path.exists():
+            text = json.dumps(ranking.encode(full, full_fields), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+            if web_full_path.read_bytes() != text.encode("utf-8"):
+                web_full_path.write_text(text, encoding="utf-8")
+                outcome["web_synced"] = True
     return outcome
 
 

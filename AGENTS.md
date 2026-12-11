@@ -7,11 +7,35 @@ Web: Daily, Markets, Tickets and Rounds behind a server-side login. The engine f
 per round, settles it, keeps a bank ledger and a walk-forward learning state. No bookmaker prices,
 proposals, value, reports, backtests or preview apps are part of the product.
 
+## Stack
+
+Python 3.12 pipeline; TypeScript, Next.js 16 and React 19 web app in `web/`.
+Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
+
+## Checks (definition of done)
+
+- Tests: `/home/nikola/.venvs/picks-v2/bin/python -m pytest -q`
+- Build: `npm --prefix web run build`
+
+## Release
+
+- Main release branch: `main` · Remote: `Podmorski/football-picks-v2`.
+- Local preview: `npm --prefix web run dev` → http://localhost:3000 (default; `PORT` can override).
+- Production: push to `main` → Vercel deploys → https://keciksdva.vercel.app.
+- Vercel Root Directory: `web`; deployments for `sprint/*` and `fix/*` are disabled.
+
+## Agent limits
+
+- Never edit `.env*`, secrets, credentials, lockfiles, or deploy config without explicit instruction.
+- Never commit `data/raw/`; the v1 repo `/home/nikola/code/Work/Betting` is read-only.
+- Round files with picks may only be edited for settlement (`st`, `ht`, `ft`); frozen engine decisions are never overwritten.
+- Generated data JSON under `web/public/data/` and `picks/` is written only by the pipeline.
+
 ## Locations
 
 - Repo: `/home/nikola/code/Work/football-picks-v2` (GitHub `Podmorski/football-picks-v2`, PUBLIC, `main`).
-- Python venv: `/home/nikola/.venvs/picks-v2` (Python 3.12). Node 24. Next.js app in `web/`.
-- Live: https://football-picks-v2.vercel.app — Vercel project `football-picks-v2`, Root Directory `web`.
+- Python venv: `/home/nikola/.venvs/picks-v2` (Python 3.12); interpreter `/home/nikola/.venvs/picks-v2/bin/python` (`python` is not on PATH). Node 24. Next.js app in `web/`.
+- Live: https://keciksdva.vercel.app — Vercel project `football-picks-v2`, Root Directory `web`.
   Push to `main` deploys through Vercel's git integration. `VERCEL_DEPLOY_HOOK` is POSTed after
   github-actions data commits. Never print secrets or tokens.
 - v1 `/home/nikola/code/Work/Betting` is READ-ONLY reference. Never modify it.

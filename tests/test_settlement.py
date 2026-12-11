@@ -153,3 +153,82 @@ def test_data_refresh_preserves_upcoming_predictions_for_settle_only(tmp_path: P
     path = tmp_path / "E0.json"
     path.write_text('{"upcoming":[{"date":"2026-11-22"}]}', encoding="utf-8")
     assert existing_upcoming(path) == [{"date": "2026-11-22"}]
+
+
+def test_settlement_updates_existing_web_copies(tmp_path: Path) -> None:
+    picks, web = tmp_path / "picks", tmp_path / "web"
+    ranking.publish(document([row("RESULT:1"), row("RESULT:2")]), picks, web)
+    ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, web)
+
+    outcome = settle_round_files(SAT, result(), SUN, picks, web)
+    assert outcome and outcome["web_synced"] is True
+    for name in ("2026-11-21.json", "2026-11-21.full.json"):
+        assert ranking.load(web / name)["rows"] == ranking.load(picks / name)["rows"]
+        assert (web / name).read_bytes() == (picks / name).read_bytes()
+
+
+def test_settlement_does_not_create_absent_web_copies(tmp_path: Path) -> None:
+    picks, web = tmp_path / "picks", tmp_path / "web"
+    ranking.publish(document([row()]), picks, None)
+    ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, None)
+
+    outcome = settle_round_files(SAT, result(), SUN, picks, web)
+    assert outcome and outcome["changed"] is True and outcome["web_synced"] is False
+    assert not web.exists()
+
+
+def test_settlement_repairs_stale_web_copies_idempotently(tmp_path: Path) -> None:
+    picks, web = tmp_path / "picks", tmp_path / "web"
+    main = document([row("RESULT:1"), row("RESULT:2")])
+    full = document([row("HALF_RESULT:I1")])
+    ranking.publish(main, picks, None)
+    ranking.publish_full(full, picks, None)
+    pending_full = (picks / "2026-11-21.full.json").read_bytes()
+    settle_round_files(SAT, result(), SUN, picks, web)
+    ranking.publish_web(main, web)
+    (web / "2026-11-21.full.json").write_bytes(pending_full)
+
+    outcome = settle_round_files(SAT, result(), SUN, picks, web)
+    assert outcome and outcome["changed"] is False and outcome["web_synced"] is True
+    names = ("2026-11-21.json", "2026-11-21.full.json")
+    for name in names:
+        assert ranking.load(web / name)["rows"] == ranking.load(picks / name)["rows"]
+    web_bytes = [(web / name).read_bytes() for name in names]
+    second = settle_round_files(SAT, result(), SUN, picks, web)
+    assert second and second["changed"] is False and second["web_synced"] is False
+    assert [(web / name).read_bytes() for name in names] == web_bytes
+
+
+def test_settlement_dry_run_does_not_repair_stale_web_or_write_picks(tmp_path: Path) -> None:
+    picks, web = tmp_path / "picks", tmp_path / "web"
+    ranking.publish(document([row()]), picks, web)
+    ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, web)
+    names = ("2026-11-21.json", "2026-11-21.full.json")
+    before = [(directory / name).read_bytes() for directory in (picks, web) for name in names]
+
+    outcome = settle_round_files(SAT, result(), SUN, picks, web, write=False)
+    assert outcome and outcome["changed"] is True and outcome["web_synced"] is False
+    assert [(directory / name).read_bytes() for directory in (picks, web) for name in names] == before
+
+    settle_round_files(SAT, result(), SUN, picks, web)
+    ranking.publish_web(document([row()]), web)
+    before = [(directory / name).read_bytes() for directory in (picks, web) for name in names]
+    outcome = settle_round_files(SAT, result(), SUN, picks, web, write=False)
+    assert outcome and outcome["changed"] is False and outcome["web_synced"] is False
+    assert [(directory / name).read_bytes() for directory in (picks, web) for name in names] == before
+
+
+def test_web_main_and_full_existence_are_checked_independently(tmp_path: Path) -> None:
+    picks, web = tmp_path / "picks", tmp_path / "web"
+    ranking.publish(document([row()]), picks, web)
+    ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, None)
+    outcome = settle_round_files(SAT, result(), SUN, picks, web)
+    assert outcome and outcome["web_synced"] is True
+    assert not (web / "2026-11-21.full.json").exists()
+
+    (web / "2026-11-21.json").unlink()
+    ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, web)
+    outcome = settle_round_files(SAT, result(), SUN, picks, web)
+    assert outcome and outcome["web_synced"] is True
+    assert not (web / "2026-11-21.json").exists()
+    assert (web / "2026-11-21.full.json").read_bytes() == (picks / "2026-11-21.full.json").read_bytes()
