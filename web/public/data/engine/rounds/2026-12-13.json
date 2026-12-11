@@ -1,0 +1,6030 @@
+{
+ "bank_before": {
+  "available": 979.3312,
+  "bankroll": 999.2312,
+  "drawdown": 0.001183,
+  "peak": 1000.4152,
+  "singles_budget": 11.7,
+  "stake_fraction": 0.019911,
+  "stake_pool": 19.4997,
+  "tickets_budget": 7.8,
+  "unresolved": 19.9
+ },
+ "date": "2026-12-13",
+ "engine": "engine-v3",
+ "label": "live",
+ "learning": {
+  "active": true,
+  "cutoff": "2026-12-13",
+  "guard": {
+   "families": {
+    "BTTS": {
+     "dates": 899,
+     "guard": false,
+     "n": 86874,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "BTTS_1H": {
+     "dates": 899,
+     "guard": false,
+     "n": 86804,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "BTTS_2H": {
+     "dates": 899,
+     "guard": false,
+     "n": 86804,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "CORRECT_SCORE": {
+     "dates": 899,
+     "guard": false,
+     "n": 999051,
+     "residual": 0.000379,
+     "shrunk": 0.000379
+    },
+    "DC_AND_GOALS": {
+     "dates": 899,
+     "guard": false,
+     "n": 260622,
+     "residual": 0.003179,
+     "shrunk": 0.003177
+    },
+    "DOUBLE_CHANCE": {
+     "dates": 899,
+     "guard": false,
+     "n": 130311,
+     "residual": -0.0,
+     "shrunk": -0.0
+    },
+    "GOAL_RANGE_1H": {
+     "dates": 899,
+     "guard": false,
+     "n": 477422,
+     "residual": 0.002732,
+     "shrunk": 0.002731
+    },
+    "GOAL_RANGE_2H": {
+     "dates": 899,
+     "guard": false,
+     "n": 477422,
+     "residual": 0.005082,
+     "shrunk": 0.00508
+    },
+    "GOAL_RANGE_FT": {
+     "dates": 899,
+     "guard": false,
+     "n": 1085925,
+     "residual": 0.003918,
+     "shrunk": 0.003917
+    },
+    "HALF_DC": {
+     "dates": 899,
+     "guard": false,
+     "n": 130206,
+     "residual": -0.0,
+     "shrunk": -0.0
+    },
+    "HALF_GOAL_COMBOS": {
+     "dates": 899,
+     "guard": false,
+     "n": 347216,
+     "residual": 0.010935,
+     "shrunk": 0.010928
+    },
+    "HALF_RESULT": {
+     "dates": 899,
+     "guard": false,
+     "n": 130206,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "HTFT": {
+     "dates": 899,
+     "guard": false,
+     "n": 390618,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "HTFT_AND_GOALS": {
+     "dates": 899,
+     "guard": false,
+     "n": 173608,
+     "residual": -0.005434,
+     "shrunk": -0.005428
+    },
+    "HTFT_COMBO": {
+     "dates": 899,
+     "guard": false,
+     "n": 390618,
+     "residual": -0.002933,
+     "shrunk": -0.002931
+    },
+    "HTFT_DC": {
+     "dates": 899,
+     "guard": false,
+     "n": 390618,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "MARGIN": {
+     "dates": 899,
+     "guard": false,
+     "n": 173748,
+     "residual": -0.0082,
+     "shrunk": -0.00819
+    },
+    "MORE_GOALS_HALF": {
+     "dates": 899,
+     "guard": false,
+     "n": 130206,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "PARITY": {
+     "dates": 899,
+     "guard": false,
+     "n": 86874,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "RESULT": {
+     "dates": 899,
+     "guard": false,
+     "n": 130311,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "RESULT_AND_GOALS": {
+     "dates": 899,
+     "guard": false,
+     "n": 260622,
+     "residual": -0.001058,
+     "shrunk": -0.001057
+    },
+    "SECOND_HALF_DC": {
+     "dates": 899,
+     "guard": false,
+     "n": 130206,
+     "residual": -0.0,
+     "shrunk": -0.0
+    },
+    "SECOND_HALF_RESULT": {
+     "dates": 899,
+     "guard": false,
+     "n": 130206,
+     "residual": 0.0,
+     "shrunk": 0.0
+    },
+    "TEAM_GOALS": {
+     "dates": 899,
+     "guard": false,
+     "n": 347496,
+     "residual": -0.001584,
+     "shrunk": -0.001583
+    },
+    "TEAM_GOALS_HALF": {
+     "dates": 899,
+     "guard": false,
+     "n": 520824,
+     "residual": -0.000958,
+     "shrunk": -0.000958
+    },
+    "WIN_BOTH_HALVES": {
+     "dates": 899,
+     "guard": false,
+     "n": 86804,
+     "residual": -0.002378,
+     "shrunk": -0.002373
+    },
+    "WIN_TO_NIL": {
+     "dates": 899,
+     "guard": false,
+     "n": 86874,
+     "residual": -0.005811,
+     "shrunk": -0.005797
+    }
+   },
+   "guarded_families": []
+  },
+  "rows": 3159705,
+  "version": "engine-learning-v3-seeded"
+ },
+ "picks": [
+  {
+   "a": "Lille",
+   "an": 203,
+   "ar": 0.7742,
+   "checks": {
+    "fair_band": {
+     "fair": 1.365001,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 0.96,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.145778,
+     "lr": 0.6462,
+     "pass": true
+    },
+    "team_records": {
+     "an": 203,
+     "ar": 0.7742,
+     "dev_away": 0.033798,
+     "dev_home": 0.057602,
+     "dev_team": 0.020003,
+     "hn": 135,
+     "hr": 0.6828,
+     "pass": true,
+     "shrink_away": 0.76272,
+     "shrink_home": 0.678077,
+     "te": 0.720399
+    }
+   },
+   "code": "I0-1",
+   "d": "F1",
+   "dev_away": 0.033798,
+   "dev_home": 0.057602,
+   "dev_team": 0.020003,
+   "edge": -0.060096,
+   "est_price": 1.269451,
+   "fair": 1.365001,
+   "family": "GOAL_RANGE_1H",
+   "form": {
+    "available": true,
+    "direction": "fewer",
+    "mode": "total",
+    "over25_streak": 0,
+    "parts": [
+     {
+      "available": true,
+      "kind": "fewer",
+      "mode": "total",
+      "pass": true,
+      "points": 0.014003,
+      "ratio": 0.96,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 0.8695,
+        "side": "home",
+        "value12": 1.9167,
+        "value6": 1.6666
+       },
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 0.96,
+        "side": "away",
+        "value12": 2.0834,
+        "value6": 2.0
+       }
+      ],
+      "streak": 0
+     }
+    ],
+    "pass": true,
+    "points": 0.014003,
+    "ratio": 0.96,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 0.8695,
+      "side": "home",
+      "value12": 1.9167,
+      "value6": 1.6666
+     },
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 0.96,
+      "side": "away",
+      "value12": 2.0834,
+      "value6": 2.0
+     }
+    ],
+    "under25_streak": null
+   },
+   "h": "Lorient",
+   "hn": 135,
+   "hr": 0.6828,
+   "k": "14:00",
+   "lift": 1.145778,
+   "ln": 3973,
+   "lr": 0.6462,
+   "m": "GOAL_RANGE_1H:I0-1",
+   "min_price": 1.350618,
+   "passing": true,
+   "pc": 0.740402,
+   "pc_raw": 0.7326,
+   "plain": "0-1 goals in the first half",
+   "raw_tier": "Solid",
+   "strength": 0.168202,
+   "summary": "0-1 goals in the first half - chance 74.0%, fair 1.37, est 1.27; lift 1.15x; team est 0.720 (dev 0.020); form 0.96x",
+   "te": 0.720399,
+   "tier": "Solid"
+  },
+  {
+   "a": "Volos NFC",
+   "an": 124,
+   "ar": 0.6606,
+   "checks": {
+    "fair_band": {
+     "fair": 1.351899,
+     "pass": true
+    },
+    "form": {
+     "available": false,
+     "pass": true,
+     "ratio": null,
+     "reason": "not applicable"
+    },
+    "stand_out": {
+     "lift": 1.232226,
+     "lr": 0.5983,
+     "pass": true
+    },
+    "team_records": {
+     "an": 124,
+     "ar": 0.6606,
+     "dev_away": 0.076641,
+     "dev_home": 0.020659,
+     "dev_team": 0.03999,
+     "hn": 188,
+     "hr": 0.7579,
+     "pass": true,
+     "shrink_away": 0.651947,
+     "shrink_home": 0.742554,
+     "te": 0.697251
+    }
+   },
+   "code": "I12",
+   "d": "G1",
+   "dev_away": 0.076641,
+   "dev_home": 0.020659,
+   "dev_team": 0.03999,
+   "edge": -0.073092,
+   "est_price": 1.257266,
+   "fair": 1.351899,
+   "family": "HALF_DC",
+   "form": {
+    "available": false,
+    "direction": "not_applicable",
+    "mode": "none",
+    "over25_streak": null,
+    "parts": [],
+    "pass": true,
+    "points": 0.0,
+    "ratio": null,
+    "reason": "not applicable",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "AEK",
+   "hn": 188,
+   "hr": 0.7579,
+   "k": "17:00",
+   "lift": 1.232226,
+   "ln": 2713,
+   "lr": 0.5983,
+   "m": "HALF_DC:I12",
+   "min_price": 1.356409,
+   "passing": true,
+   "pc": 0.737241,
+   "pc_raw": 0.7397,
+   "plain": "No draw at half-time",
+   "raw_tier": "Solid",
+   "strength": 0.178951,
+   "summary": "No draw at half-time - chance 73.7%, fair 1.35, est 1.26; lift 1.23x; team est 0.697 (dev 0.040); form n/a",
+   "te": 0.697251,
+   "tier": "Solid"
+  },
+  {
+   "a": "Westerlo",
+   "an": 112,
+   "ar": 0.6789,
+   "checks": {
+    "fair_band": {
+     "fair": 1.366867,
+     "pass": true
+    },
+    "form": {
+     "available": false,
+     "pass": true,
+     "ratio": null,
+     "reason": "not applicable"
+    },
+    "stand_out": {
+     "lift": 1.205989,
+     "lr": 0.6046,
+     "pass": true
+    },
+    "team_records": {
+     "an": 112,
+     "ar": 0.6789,
+     "dev_away": 0.050241,
+     "dev_home": 0.067341,
+     "dev_team": 0.067118,
+     "hn": 192,
+     "hr": 0.6618,
+     "pass": true,
+     "shrink_away": 0.667642,
+     "shrink_home": 0.656404,
+     "te": 0.662023
+    }
+   },
+   "code": "I12",
+   "d": "B1",
+   "dev_away": 0.050241,
+   "dev_home": 0.067341,
+   "dev_team": 0.067118,
+   "edge": -0.073126,
+   "est_price": 1.271186,
+   "fair": 1.366867,
+   "family": "HALF_DC",
+   "form": {
+    "available": false,
+    "direction": "not_applicable",
+    "mode": "none",
+    "over25_streak": null,
+    "parts": [],
+    "pass": true,
+    "points": 0.0,
+    "ratio": null,
+    "reason": "not applicable",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Club Brugge",
+   "hn": 192,
+   "hr": 0.6618,
+   "k": "15:00",
+   "lift": 1.205989,
+   "ln": 3157,
+   "lr": 0.6046,
+   "m": "HALF_DC:I12",
+   "min_price": 1.371477,
+   "passing": true,
+   "pc": 0.729141,
+   "pc_raw": 0.7316,
+   "plain": "No draw at half-time",
+   "raw_tier": "Solid",
+   "strength": 0.137423,
+   "summary": "No draw at half-time - chance 72.9%, fair 1.37, est 1.27; lift 1.21x; team est 0.662 (dev 0.067); form n/a",
+   "te": 0.662023,
+   "tier": "Solid"
+  },
+  {
+   "a": "Genclerbirligi",
+   "an": 111,
+   "ar": 0.7957,
+   "checks": {
+    "fair_band": {
+     "fair": 1.374948,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.1429,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.165907,
+     "lr": 0.6238,
+     "pass": true
+    },
+    "team_records": {
+     "an": 111,
+     "ar": 0.7957,
+     "dev_away": 0.068407,
+     "dev_home": 0.071593,
+     "dev_team": 0.022134,
+     "hn": 23,
+     "hr": 0.6557,
+     "pass": true,
+     "shrink_away": 0.769456,
+     "shrink_home": 0.640863,
+     "te": 0.705159
+    }
+   },
+   "code": "1X-1X",
+   "d": "T1",
+   "dev_away": 0.068407,
+   "dev_home": 0.071593,
+   "dev_team": 0.022134,
+   "edge": -0.070009,
+   "est_price": 1.278702,
+   "fair": 1.374948,
+   "family": "HTFT_DC",
+   "form": {
+    "available": true,
+    "direction": "result",
+    "mode": "result",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "result",
+      "pass": true,
+      "points": 0.024286,
+      "ratio": 1.1429,
+      "reason": "ok",
+      "side": "home"
+     }
+    ],
+    "pass": true,
+    "points": 0.024286,
+    "ratio": 1.1429,
+    "reason": "ok",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Kocaelispor",
+   "hn": 23,
+   "hr": 0.6557,
+   "k": "10:30",
+   "lift": 1.165907,
+   "ln": 3795,
+   "lr": 0.6238,
+   "m": "HTFT_DC:1X-1X",
+   "min_price": 1.374962,
+   "passing": true,
+   "pc": 0.727293,
+   "pc_raw": 0.7273,
+   "plain": "1X at half-time, 1X at full-time",
+   "raw_tier": "Solid",
+   "strength": 0.185645,
+   "summary": "1X at half-time, 1X at full-time - chance 72.7%, fair 1.37, est 1.28; lift 1.17x; team est 0.705 (dev 0.022); form 1.14x",
+   "te": 0.705159,
+   "tier": "Solid"
+  },
+  {
+   "a": "Empoli",
+   "an": 86,
+   "ar": 0.7489,
+   "checks": {
+    "fair_band": {
+     "fair": 1.37798,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.0,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.119897,
+     "lr": 0.648,
+     "pass": true
+    },
+    "team_records": {
+     "an": 86,
+     "ar": 0.7489,
+     "dev_away": 0.023207,
+     "dev_home": 0.023407,
+     "dev_team": 0.004597,
+     "hn": 90,
+     "hr": 0.7491,
+     "pass": true,
+     "shrink_away": 0.729862,
+     "shrink_home": 0.730718,
+     "te": 0.73029
+    }
+   },
+   "code": "1X-1X",
+   "d": "I2",
+   "dev_away": 0.023207,
+   "dev_home": 0.023407,
+   "dev_team": 0.004597,
+   "edge": -0.070009,
+   "est_price": 1.281521,
+   "fair": 1.37798,
+   "family": "HTFT_DC",
+   "form": {
+    "available": true,
+    "direction": "result",
+    "mode": "result",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "result",
+      "pass": true,
+      "points": 0.01,
+      "ratio": 1.0,
+      "reason": "ok",
+      "side": "home"
+     }
+    ],
+    "pass": true,
+    "points": 0.01,
+    "ratio": 1.0,
+    "reason": "ok",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Avellino",
+   "hn": 90,
+   "hr": 0.7491,
+   "k": "16:15",
+   "lift": 1.119897,
+   "ln": 4546,
+   "lr": 0.648,
+   "m": "HTFT_DC:1X-1X",
+   "min_price": 1.377993,
+   "passing": true,
+   "pc": 0.725693,
+   "pc_raw": 0.7257,
+   "plain": "1X at half-time, 1X at full-time",
+   "raw_tier": "Solid",
+   "strength": 0.163096,
+   "summary": "1X at half-time, 1X at full-time - chance 72.6%, fair 1.38, est 1.28; lift 1.12x; team est 0.730 (dev 0.005); form 1.00x",
+   "te": 0.73029,
+   "tier": "Solid"
+  },
+  {
+   "a": "Leverkusen",
+   "an": 193,
+   "ar": 0.7014,
+   "checks": {
+    "fair_band": {
+     "fair": 1.398601,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 0.9333,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.136835,
+     "lr": 0.6354,
+     "pass": true
+    },
+    "team_records": {
+     "an": 193,
+     "ar": 0.7014,
+     "dev_away": 0.020945,
+     "dev_home": 0.101445,
+     "dev_team": 0.063554,
+     "hn": 176,
+     "hr": 0.6209,
+     "pass": true,
+     "shrink_away": 0.695203,
+     "shrink_home": 0.62238,
+     "te": 0.658791
+    }
+   },
+   "code": "3+",
+   "d": "D1",
+   "dev_away": 0.020945,
+   "dev_home": 0.101445,
+   "dev_team": 0.063554,
+   "edge": -0.060446,
+   "est_price": 1.300699,
+   "fair": 1.398601,
+   "family": "GOAL_RANGE_FT",
+   "form": {
+    "available": true,
+    "direction": "more",
+    "mode": "total",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "more",
+      "mode": "total",
+      "pass": true,
+      "points": 0.003333,
+      "ratio": 0.9333,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 0.9333,
+        "side": "home",
+        "value12": 3.75,
+        "value6": 3.5
+       },
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 0.9584,
+        "side": "away",
+        "value12": 4.0,
+        "value6": 3.8334
+       }
+      ],
+      "streak": 0
+     }
+    ],
+    "pass": true,
+    "points": 0.003333,
+    "ratio": 0.9333,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 0.9333,
+      "side": "home",
+      "value12": 3.75,
+      "value6": 3.5
+     },
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 0.9584,
+      "side": "away",
+      "value12": 4.0,
+      "value6": 3.8334
+     }
+    ],
+    "under25_streak": 0
+   },
+   "h": "Werder Bremen",
+   "hn": 176,
+   "hr": 0.6209,
+   "k": "18:30",
+   "lift": 1.136835,
+   "ln": 3474,
+   "lr": 0.6354,
+   "m": "GOAL_RANGE_FT:3+",
+   "min_price": 1.38438,
+   "passing": true,
+   "pc": 0.722345,
+   "pc_raw": 0.715,
+   "plain": "3+ goals in the match",
+   "raw_tier": "Solid",
+   "strength": 0.106724,
+   "summary": "3+ goals in the match - chance 72.2%, fair 1.40, est 1.30; lift 1.14x; team est 0.659 (dev 0.064); form 0.93x",
+   "te": 0.658791,
+   "tier": "Solid"
+  },
+  {
+   "a": "Man United",
+   "an": 216,
+   "ar": 0.7077,
+   "checks": {
+    "fair_band": {
+     "fair": 1.38217,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.0,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.135319,
+     "lr": 0.6351,
+     "pass": true
+    },
+    "team_records": {
+     "an": 216,
+     "ar": 0.7077,
+     "dev_away": 0.013341,
+     "dev_home": 0.055259,
+     "dev_team": 0.011874,
+     "hn": 215,
+     "hr": 0.7763,
+     "pass": true,
+     "shrink_away": 0.701547,
+     "shrink_home": 0.764283,
+     "te": 0.732915
+    }
+   },
+   "code": "IX2",
+   "d": "E0",
+   "dev_away": 0.013341,
+   "dev_home": 0.055259,
+   "dev_team": 0.011874,
+   "edge": -0.073161,
+   "est_price": 1.285418,
+   "fair": 1.38217,
+   "family": "HALF_DC",
+   "form": {
+    "available": true,
+    "direction": "result",
+    "mode": "result",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "result",
+      "pass": true,
+      "points": 0.01,
+      "ratio": 1.0,
+      "reason": "ok",
+      "side": "away"
+     }
+    ],
+    "pass": true,
+    "points": 0.01,
+    "ratio": 1.0,
+    "reason": "ok",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Crystal Palace",
+   "hn": 215,
+   "hr": 0.7763,
+   "k": "19:00",
+   "lift": 1.135319,
+   "ln": 4320,
+   "lr": 0.6351,
+   "m": "HALF_DC:IX2",
+   "min_price": 1.386884,
+   "passing": true,
+   "pc": 0.721041,
+   "pc_raw": 0.7235,
+   "plain": "Level or away ahead at half-time",
+   "raw_tier": "Solid",
+   "strength": 0.164067,
+   "summary": "Level or away ahead at half-time - chance 72.1%, fair 1.38, est 1.29; lift 1.14x; team est 0.733 (dev 0.012); form 1.00x",
+   "te": 0.732915,
+   "tier": "Solid"
+  },
+  {
+   "a": "Den Haag",
+   "an": 105,
+   "ar": 0.5553,
+   "checks": {
+    "fair_band": {
+     "fair": 1.3837,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.3333,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.113717,
+     "lr": 0.6467,
+     "pass": true
+    },
+    "team_records": {
+     "an": 105,
+     "ar": 0.5553,
+     "dev_away": 0.164941,
+     "dev_home": 0.048859,
+     "dev_team": 0.058427,
+     "hn": 139,
+     "hr": 0.7691,
+     "pass": true,
+     "shrink_away": 0.569924,
+     "shrink_home": 0.753704,
+     "te": 0.661814
+    }
+   },
+   "code": "IX2",
+   "d": "N1",
+   "dev_away": 0.164941,
+   "dev_home": 0.048859,
+   "dev_team": 0.058427,
+   "edge": -0.073164,
+   "est_price": 1.286841,
+   "fair": 1.3837,
+   "family": "HALF_DC",
+   "form": {
+    "available": true,
+    "direction": "result",
+    "mode": "result",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "result",
+      "pass": true,
+      "points": 0.03,
+      "ratio": 1.3333,
+      "reason": "ok",
+      "side": "away"
+     }
+    ],
+    "pass": true,
+    "points": 0.03,
+    "ratio": 1.3333,
+    "reason": "ok",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Willem II",
+   "hn": 139,
+   "hr": 0.7691,
+   "k": "13:30",
+   "lift": 1.113717,
+   "ln": 3426,
+   "lr": 0.6467,
+   "m": "HALF_DC:IX2",
+   "min_price": 1.388424,
+   "passing": true,
+   "pc": 0.720241,
+   "pc_raw": 0.7227,
+   "plain": "Level or away ahead at half-time",
+   "raw_tier": "Solid",
+   "strength": 0.125114,
+   "summary": "Level or away ahead at half-time - chance 72.0%, fair 1.38, est 1.29; lift 1.11x; team est 0.662 (dev 0.058); form 1.33x",
+   "te": 0.661814,
+   "tier": "Solid"
+  },
+  {
+   "a": "Burgos",
+   "an": 112,
+   "ar": 0.7046,
+   "checks": {
+    "fair_band": {
+     "fair": 1.396258,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.0588,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.141734,
+     "lr": 0.6229,
+     "pass": true
+    },
+    "team_records": {
+     "an": 112,
+     "ar": 0.7046,
+     "dev_away": 0.006586,
+     "dev_home": 0.034714,
+     "dev_team": 0.003108,
+     "hn": 92,
+     "hr": 0.7459,
+     "pass": true,
+     "shrink_away": 0.692221,
+     "shrink_home": 0.723936,
+     "te": 0.708078
+    }
+   },
+   "code": "I2 0",
+   "d": "SP2",
+   "dev_away": 0.006586,
+   "dev_home": 0.034714,
+   "dev_team": 0.003108,
+   "edge": -0.076511,
+   "est_price": 1.29852,
+   "fair": 1.396258,
+   "family": "TEAM_GOALS_HALF",
+   "form": {
+    "available": true,
+    "direction": "fewer",
+    "mode": "scored",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "fewer",
+      "mode": "scored",
+      "pass": true,
+      "points": 0.00412,
+      "ratio": 1.0588,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 1.0588,
+        "side": "away",
+        "value12": 1.4167,
+        "value6": 1.5
+       }
+      ],
+      "streak": null
+     }
+    ],
+    "pass": true,
+    "points": 0.00412,
+    "ratio": 1.0588,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 1.0588,
+      "side": "away",
+      "value12": 1.4167,
+      "value6": 1.5
+     }
+    ],
+    "under25_streak": null
+   },
+   "h": "Mallorca",
+   "hn": 92,
+   "hr": 0.7459,
+   "k": "17:30",
+   "lift": 1.141734,
+   "ln": 5248,
+   "lr": 0.6229,
+   "m": "TEAM_GOALS_HALF:I2 0",
+   "min_price": 1.406102,
+   "passing": true,
+   "pc": 0.711186,
+   "pc_raw": 0.7162,
+   "plain": "Away team does not score in the 1st half",
+   "raw_tier": "Solid",
+   "strength": 0.169298,
+   "summary": "Away team does not score in the 1st half - chance 71.1%, fair 1.40, est 1.30; lift 1.14x; team est 0.708 (dev 0.003); form 1.06x",
+   "te": 0.708078,
+   "tier": "Solid"
+  },
+  {
+   "a": "Torino",
+   "an": 216,
+   "ar": 0.6341,
+   "checks": {
+    "fair_band": {
+     "fair": 1.409443,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 0.625,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.201579,
+     "lr": 0.5863,
+     "pass": true
+    },
+    "team_records": {
+     "an": 216,
+     "ar": 0.6341,
+     "dev_away": 0.070386,
+     "dev_home": 0.011614,
+     "dev_team": 0.036911,
+     "hn": 216,
+     "hr": 0.7161,
+     "pass": true,
+     "shrink_away": 0.630049,
+     "shrink_home": 0.7051,
+     "te": 0.667575
+    }
+   },
+   "code": "I2 0",
+   "d": "I1",
+   "dev_away": 0.070386,
+   "dev_home": 0.011614,
+   "dev_team": 0.036911,
+   "edge": -0.076572,
+   "est_price": 1.310782,
+   "fair": 1.409443,
+   "family": "TEAM_GOALS_HALF",
+   "form": {
+    "available": true,
+    "direction": "fewer",
+    "mode": "scored",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "fewer",
+      "mode": "scored",
+      "pass": true,
+      "points": 0.03,
+      "ratio": 0.625,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 0.625,
+        "side": "away",
+        "value12": 1.3333,
+        "value6": 0.8333
+       }
+      ],
+      "streak": null
+     }
+    ],
+    "pass": true,
+    "points": 0.03,
+    "ratio": 0.625,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 0.625,
+      "side": "away",
+      "value12": 1.3333,
+      "value6": 0.8333
+     }
+    ],
+    "under25_streak": null
+   },
+   "h": "Inter",
+   "hn": 216,
+   "hr": 0.7161,
+   "k": "14:00",
+   "lift": 1.201579,
+   "ln": 4319,
+   "lr": 0.5863,
+   "m": "TEAM_GOALS_HALF:I2 0",
+   "min_price": 1.419475,
+   "passing": true,
+   "pc": 0.704486,
+   "pc_raw": 0.7095,
+   "plain": "Away team does not score in the 1st half",
+   "raw_tier": "Solid",
+   "strength": 0.191275,
+   "summary": "Away team does not score in the 1st half - chance 70.4%, fair 1.41, est 1.31; lift 1.20x; team est 0.668 (dev 0.037); form 0.62x",
+   "te": 0.667575,
+   "tier": "Solid"
+  },
+  {
+   "a": "Trabzonspor",
+   "an": 203,
+   "ar": 0.533,
+   "checks": {
+    "fair_band": {
+     "fair": 1.506478,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 0.9412,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.19271,
+     "lr": 0.5868,
+     "pass": true
+    },
+    "team_records": {
+     "an": 203,
+     "ar": 0.533,
+     "dev_away": 0.166882,
+     "dev_home": 0.022318,
+     "dev_team": 0.075969,
+     "hn": 202,
+     "hr": 0.7222,
+     "pass": true,
+     "shrink_away": 0.537825,
+     "shrink_home": 0.710002,
+     "te": 0.623913
+    }
+   },
+   "code": "I1+&II1+",
+   "d": "T1",
+   "dev_away": 0.166882,
+   "dev_home": 0.022318,
+   "dev_team": 0.075969,
+   "edge": -0.019448,
+   "est_price": 1.401024,
+   "fair": 1.506478,
+   "family": "HALF_GOAL_COMBOS",
+   "form": {
+    "available": true,
+    "direction": "more",
+    "mode": "total",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "more",
+      "mode": "total",
+      "pass": true,
+      "points": 0.00412,
+      "ratio": 0.9412,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 1.0732,
+        "side": "home",
+        "value12": 3.4166,
+        "value6": 3.6666
+       },
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 0.9412,
+        "side": "away",
+        "value12": 2.8333,
+        "value6": 2.6667
+       }
+      ],
+      "streak": 0
+     }
+    ],
+    "pass": true,
+    "points": 0.00412,
+    "ratio": 0.9412,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 1.0732,
+      "side": "home",
+      "value12": 3.4166,
+      "value6": 3.6666
+     },
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 0.9412,
+      "side": "away",
+      "value12": 2.8333,
+      "value6": 2.6667
+     }
+    ],
+    "under25_streak": 0
+   },
+   "h": "Fenerbahce",
+   "hn": 202,
+   "hr": 0.7222,
+   "k": "16:00",
+   "lift": 1.19271,
+   "ln": 3795,
+   "lr": 0.5868,
+   "m": "HALF_GOAL_COMBOS:I1+&II1+",
+   "min_price": 1.428812,
+   "passing": true,
+   "pc": 0.699882,
+   "pc_raw": 0.6638,
+   "plain": "1+ goals in the first half and 1+ in the second",
+   "raw_tier": "Solid",
+   "strength": 0.121233,
+   "summary": "1+ goals in the first half and 1+ in the second - chance 70.0%, fair 1.51, est 1.40; lift 1.19x; team est 0.624 (dev 0.076); form 0.94x",
+   "te": 0.623913,
+   "tier": "Solid"
+  },
+  {
+   "a": "Getafe",
+   "an": 197,
+   "ar": 0.7975,
+   "checks": {
+    "fair_band": {
+     "fair": 1.43082,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 0.8572,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.147678,
+     "lr": 0.6046,
+     "pass": true
+    },
+    "team_records": {
+     "an": 197,
+     "ar": 0.7975,
+     "dev_away": 0.103614,
+     "dev_home": 0.103686,
+     "dev_team": 0.008318,
+     "hn": 217,
+     "hr": 0.5902,
+     "pass": true,
+     "shrink_away": 0.779721,
+     "shrink_home": 0.591415,
+     "te": 0.685568
+    }
+   },
+   "code": "I2 0",
+   "d": "SP1",
+   "dev_away": 0.103614,
+   "dev_home": 0.103686,
+   "dev_team": 0.008318,
+   "edge": -0.076672,
+   "est_price": 1.330662,
+   "fair": 1.43082,
+   "family": "TEAM_GOALS_HALF",
+   "form": {
+    "available": true,
+    "direction": "fewer",
+    "mode": "scored",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "fewer",
+      "mode": "scored",
+      "pass": true,
+      "points": 0.024281,
+      "ratio": 0.8572,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 0.8572,
+        "side": "away",
+        "value12": 0.5833,
+        "value6": 0.5
+       }
+      ],
+      "streak": null
+     }
+    ],
+    "pass": true,
+    "points": 0.024281,
+    "ratio": 0.8572,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 0.8572,
+      "side": "away",
+      "value12": 0.5833,
+      "value6": 0.5
+     }
+    ],
+    "under25_streak": null
+   },
+   "h": "Sociedad",
+   "hn": 217,
+   "hr": 0.5902,
+   "k": "17:30",
+   "lift": 1.147678,
+   "ln": 4332,
+   "lr": 0.6046,
+   "m": "TEAM_GOALS_HALF:I2 0",
+   "min_price": 1.441159,
+   "passing": true,
+   "pc": 0.693886,
+   "pc_raw": 0.6989,
+   "plain": "Away team does not score in the 1st half",
+   "raw_tier": "Solid",
+   "strength": 0.185249,
+   "summary": "Away team does not score in the 1st half - chance 69.4%, fair 1.43, est 1.33; lift 1.15x; team est 0.686 (dev 0.008); form 0.86x",
+   "te": 0.685568,
+   "tier": "Solid"
+  },
+  {
+   "a": "Motherwell",
+   "an": 213,
+   "ar": 0.5817,
+   "checks": {
+    "fair_band": {
+     "fair": 1.432254,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.3333,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.207852,
+     "lr": 0.5739,
+     "pass": true
+    },
+    "team_records": {
+     "an": 213,
+     "ar": 0.5817,
+     "dev_away": 0.111486,
+     "dev_home": 0.028414,
+     "dev_team": 0.048805,
+     "hn": 193,
+     "hr": 0.7216,
+     "pass": true,
+     "shrink_away": 0.58103,
+     "shrink_home": 0.707731,
+     "te": 0.644381
+    }
+   },
+   "code": "II1 1+",
+   "d": "SC0",
+   "dev_away": 0.111486,
+   "dev_home": 0.028414,
+   "dev_team": 0.048805,
+   "edge": -0.076679,
+   "est_price": 1.331997,
+   "fair": 1.432254,
+   "family": "TEAM_GOALS_HALF",
+   "form": {
+    "available": true,
+    "direction": "more",
+    "mode": "scored",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "more",
+      "mode": "scored",
+      "pass": true,
+      "points": 0.03,
+      "ratio": 1.3333,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 1.3333,
+        "side": "home",
+        "value12": 3.0,
+        "value6": 4.0
+       }
+      ],
+      "streak": null
+     }
+    ],
+    "pass": true,
+    "points": 0.03,
+    "ratio": 1.3333,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 1.3333,
+      "side": "home",
+      "value12": 3.0,
+      "value6": 4.0
+     }
+    ],
+    "under25_streak": null
+   },
+   "h": "Hearts",
+   "hn": 193,
+   "hr": 0.7216,
+   "k": "15:00",
+   "lift": 1.207852,
+   "ln": 2560,
+   "lr": 0.5739,
+   "m": "TEAM_GOALS_HALF:II1 1+",
+   "min_price": 1.442614,
+   "passing": true,
+   "pc": 0.693186,
+   "pc_raw": 0.6982,
+   "plain": "Home team scores in the 2nd half",
+   "raw_tier": "Solid",
+   "strength": 0.180481,
+   "summary": "Home team scores in the 2nd half - chance 69.3%, fair 1.43, est 1.33; lift 1.21x; team est 0.644 (dev 0.049); form 1.33x",
+   "te": 0.644381,
+   "tier": "Solid"
+  },
+  {
+   "a": "Catanzaro",
+   "an": 66,
+   "ar": 0.6453,
+   "checks": {
+    "fair_band": {
+     "fair": 1.43246,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 0.9565,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.217222,
+     "lr": 0.5694,
+     "pass": true
+    },
+    "team_records": {
+     "an": 66,
+     "ar": 0.6453,
+     "dev_away": 0.047786,
+     "dev_home": 0.033486,
+     "dev_team": 0.056678,
+     "hn": 105,
+     "hr": 0.6596,
+     "pass": true,
+     "shrink_away": 0.627649,
+     "shrink_home": 0.645168,
+     "te": 0.636408
+    }
+   },
+   "code": "II1 1+",
+   "d": "I2",
+   "dev_away": 0.047786,
+   "dev_home": 0.033486,
+   "dev_team": 0.056678,
+   "edge": -0.07668,
+   "est_price": 1.332187,
+   "fair": 1.43246,
+   "family": "TEAM_GOALS_HALF",
+   "form": {
+    "available": true,
+    "direction": "more",
+    "mode": "scored",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "more",
+      "mode": "scored",
+      "pass": true,
+      "points": 0.005649,
+      "ratio": 0.9565,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 0.9565,
+        "side": "home",
+        "value12": 1.9167,
+        "value6": 1.8333
+       }
+      ],
+      "streak": null
+     }
+    ],
+    "pass": true,
+    "points": 0.005649,
+    "ratio": 0.9565,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 0.9565,
+      "side": "home",
+      "value12": 1.9167,
+      "value6": 1.8333
+     }
+    ],
+    "under25_streak": null
+   },
+   "h": "Modena",
+   "hn": 105,
+   "hr": 0.6596,
+   "k": "18:30",
+   "lift": 1.217222,
+   "ln": 4546,
+   "lr": 0.5694,
+   "m": "TEAM_GOALS_HALF:II1 1+",
+   "min_price": 1.442822,
+   "passing": true,
+   "pc": 0.693086,
+   "pc_raw": 0.6981,
+   "plain": "Home team scores in the 2nd half",
+   "raw_tier": "Solid",
+   "strength": 0.152657,
+   "summary": "Home team scores in the 2nd half - chance 69.3%, fair 1.43, est 1.33; lift 1.22x; team est 0.636 (dev 0.057); form 0.96x",
+   "te": 0.636408,
+   "tier": "Solid"
+  },
+  {
+   "a": "Konyaspor",
+   "an": 202,
+   "ar": 0.7311,
+   "checks": {
+    "fair_band": {
+     "fair": 1.445922,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.1111,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.108677,
+     "lr": 0.6238,
+     "pass": true
+    },
+    "team_records": {
+     "an": 202,
+     "ar": 0.7311,
+     "dev_away": 0.039507,
+     "dev_home": 0.012393,
+     "dev_team": 0.005055,
+     "hn": 131,
+     "hr": 0.6792,
+     "pass": true,
+     "shrink_away": 0.721433,
+     "shrink_home": 0.671862,
+     "te": 0.696648
+    }
+   },
+   "code": "1X-1X",
+   "d": "T1",
+   "dev_away": 0.039507,
+   "dev_home": 0.012393,
+   "dev_team": 0.005055,
+   "edge": -0.070009,
+   "est_price": 1.344708,
+   "fair": 1.445922,
+   "family": "HTFT_DC",
+   "form": {
+    "available": true,
+    "direction": "result",
+    "mode": "result",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "result",
+      "pass": true,
+      "points": 0.021113,
+      "ratio": 1.1111,
+      "reason": "ok",
+      "side": "home"
+     }
+    ],
+    "pass": true,
+    "points": 0.021113,
+    "ratio": 1.1111,
+    "reason": "ok",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Goztep",
+   "hn": 131,
+   "hr": 0.6792,
+   "k": "13:00",
+   "lift": 1.108677,
+   "ln": 3795,
+   "lr": 0.6238,
+   "m": "HTFT_DC:1X-1X",
+   "min_price": 1.445937,
+   "passing": true,
+   "pc": 0.691593,
+   "pc_raw": 0.6916,
+   "plain": "1X at half-time, 1X at full-time",
+   "raw_tier": "Solid",
+   "strength": 0.163851,
+   "summary": "1X at half-time, 1X at full-time - chance 69.2%, fair 1.45, est 1.34; lift 1.11x; team est 0.697 (dev 0.005); form 1.11x",
+   "te": 0.696648,
+   "tier": "Solid"
+  },
+  {
+   "a": "Alverca",
+   "an": 23,
+   "ar": 0.6344,
+   "checks": {
+    "fair_band": {
+     "fair": 1.465846,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.0909,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.133776,
+     "lr": 0.6017,
+     "pass": true
+    },
+    "team_records": {
+     "an": 23,
+     "ar": 0.6344,
+     "dev_away": 0.047793,
+     "dev_home": 0.020193,
+     "dev_team": 0.044415,
+     "hn": 194,
+     "hr": 0.662,
+     "pass": true,
+     "shrink_away": 0.619191,
+     "shrink_home": 0.656364,
+     "te": 0.637778
+    }
+   },
+   "code": "1X-1X",
+   "d": "P1",
+   "dev_away": 0.047793,
+   "dev_home": 0.020193,
+   "dev_team": 0.044415,
+   "edge": -0.07001,
+   "est_price": 1.363237,
+   "fair": 1.465846,
+   "family": "HTFT_DC",
+   "form": {
+    "available": true,
+    "direction": "result",
+    "mode": "result",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "result",
+      "pass": true,
+      "points": 0.019087,
+      "ratio": 1.0909,
+      "reason": "ok",
+      "side": "home"
+     }
+    ],
+    "pass": true,
+    "points": 0.019087,
+    "ratio": 1.0909,
+    "reason": "ok",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Guimaraes",
+   "hn": 194,
+   "hr": 0.662,
+   "k": "18:00",
+   "lift": 1.133776,
+   "ln": 3482,
+   "lr": 0.6017,
+   "m": "HTFT_DC:1X-1X",
+   "min_price": 1.465861,
+   "passing": true,
+   "pc": 0.682193,
+   "pc_raw": 0.6822,
+   "plain": "1X at half-time, 1X at full-time",
+   "raw_tier": "Solid",
+   "strength": 0.135165,
+   "summary": "1X at half-time, 1X at full-time - chance 68.2%, fair 1.47, est 1.36; lift 1.13x; team est 0.638 (dev 0.044); form 1.09x",
+   "te": 0.637778,
+   "tier": "Solid"
+  },
+  {
+   "a": "Bournemouth",
+   "an": 177,
+   "ar": 0.4194,
+   "checks": {
+    "fair_band": {
+     "fair": 1.48434,
+     "pass": true
+    },
+    "form": {
+     "available": false,
+     "pass": true,
+     "ratio": null,
+     "reason": "not applicable"
+    },
+    "stand_out": {
+     "lift": 1.244813,
+     "lr": 0.5412,
+     "pass": true
+    },
+    "team_records": {
+     "an": 177,
+     "ar": 0.4194,
+     "dev_away": 0.254293,
+     "dev_home": 0.134907,
+     "dev_team": 0.064889,
+     "hn": 215,
+     "hr": 0.8086,
+     "pass": true,
+     "shrink_away": 0.431765,
+     "shrink_home": 0.785843,
+     "te": 0.608804
+    }
+   },
+   "code": "1X-12",
+   "d": "E0",
+   "dev_away": 0.254293,
+   "dev_home": 0.134907,
+   "dev_team": 0.064889,
+   "edge": -0.07001,
+   "est_price": 1.380436,
+   "fair": 1.48434,
+   "family": "HTFT_DC",
+   "form": {
+    "available": false,
+    "direction": "not_applicable",
+    "mode": "none",
+    "over25_streak": null,
+    "parts": [],
+    "pass": true,
+    "points": 0.0,
+    "ratio": null,
+    "reason": "not applicable",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Arsenal",
+   "hn": 215,
+   "hr": 0.8086,
+   "k": "14:00",
+   "lift": 1.244813,
+   "ln": 4320,
+   "lr": 0.5412,
+   "m": "HTFT_DC:1X-12",
+   "min_price": 1.484356,
+   "passing": true,
+   "pc": 0.673693,
+   "pc_raw": 0.6737,
+   "plain": "1X at half-time, 12 at full-time",
+   "raw_tier": "Solid",
+   "strength": 0.147604,
+   "summary": "1X at half-time, 12 at full-time - chance 67.4%, fair 1.48, est 1.38; lift 1.24x; team est 0.609 (dev 0.065); form n/a",
+   "te": 0.608804,
+   "tier": "Solid"
+  },
+  {
+   "a": "Buyuksehyr",
+   "an": 202,
+   "ar": 0.73,
+   "checks": {
+    "fair_band": {
+     "fair": 1.500375,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 1.1579,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.108875,
+     "lr": 0.6061,
+     "pass": true
+    },
+    "team_records": {
+     "an": 202,
+     "ar": 0.73,
+     "dev_away": 0.057911,
+     "dev_home": 0.022989,
+     "dev_team": 0.00958,
+     "hn": 167,
+     "hr": 0.6491,
+     "pass": true,
+     "shrink_away": 0.718838,
+     "shrink_home": 0.644501,
+     "te": 0.681669
+    }
+   },
+   "code": "12&2+",
+   "d": "T1",
+   "dev_away": 0.057911,
+   "dev_home": 0.022989,
+   "dev_team": 0.00958,
+   "edge": -0.062201,
+   "est_price": 1.395349,
+   "fair": 1.500375,
+   "family": "DC_AND_GOALS",
+   "form": {
+    "available": true,
+    "direction": "more",
+    "mode": "total",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "more",
+      "mode": "total",
+      "pass": true,
+      "points": 0.025793,
+      "ratio": 1.1579,
+      "reason": "ok",
+      "sides": [
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 1.1579,
+        "side": "home",
+        "value12": 3.1666,
+        "value6": 3.6667
+       },
+       {
+        "n12": 12,
+        "n6": 6,
+        "ratio": 1.1915,
+        "side": "away",
+        "value12": 3.9167,
+        "value6": 4.6667
+       }
+      ],
+      "streak": 0
+     }
+    ],
+    "pass": true,
+    "points": 0.025793,
+    "ratio": 1.1579,
+    "reason": "ok",
+    "sides": [
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 1.1579,
+      "side": "home",
+      "value12": 3.1666,
+      "value6": 3.6667
+     },
+     {
+      "n12": 12,
+      "n6": 6,
+      "ratio": 1.1915,
+      "side": "away",
+      "value12": 3.9167,
+      "value6": 4.6667
+     }
+    ],
+    "under25_streak": 0
+   },
+   "h": "Rizespor",
+   "hn": 167,
+   "hr": 0.6491,
+   "k": "13:00",
+   "lift": 1.108875,
+   "ln": 3826,
+   "lr": 0.6061,
+   "m": "DC_AND_GOALS:12&2+",
+   "min_price": 1.487898,
+   "passing": true,
+   "pc": 0.672089,
+   "pc_raw": 0.6665,
+   "plain": "No draw with 2+ goals",
+   "raw_tier": "Solid",
+   "strength": 0.162202,
+   "summary": "No draw with 2+ goals - chance 67.2%, fair 1.50, est 1.40; lift 1.11x; team est 0.682 (dev 0.010); form 1.16x",
+   "te": 0.681669,
+   "tier": "Solid"
+  },
+  {
+   "a": "Bayern Munich",
+   "an": 193,
+   "ar": 0.7585,
+   "checks": {
+    "fair_band": {
+     "fair": 1.489425,
+     "pass": true
+    },
+    "form": {
+     "available": true,
+     "pass": true,
+     "ratio": 0.9231,
+     "reason": "ok"
+    },
+    "stand_out": {
+     "lift": 1.396699,
+     "lr": 0.4807,
+     "pass": true
+    },
+    "team_records": {
+     "an": 193,
+     "ar": 0.7585,
+     "dev_away": 0.087107,
+     "dev_home": 0.220193,
+     "dev_team": 0.0782,
+     "hn": 193,
+     "hr": 0.4512,
+     "pass": true,
+     "shrink_away": 0.732415,
+     "shrink_home": 0.45397,
+     "te": 0.593193
+    }
+   },
+   "code": "X2-X2",
+   "d": "D1",
+   "dev_away": 0.087107,
+   "dev_home": 0.220193,
+   "dev_team": 0.0782,
+   "edge": -0.07001,
+   "est_price": 1.385165,
+   "fair": 1.489425,
+   "family": "HTFT_DC",
+   "form": {
+    "available": true,
+    "direction": "result",
+    "mode": "result",
+    "over25_streak": null,
+    "parts": [
+     {
+      "available": true,
+      "kind": "result",
+      "pass": true,
+      "points": 0.002306,
+      "ratio": 0.9231,
+      "reason": "ok",
+      "side": "away"
+     }
+    ],
+    "pass": true,
+    "points": 0.002306,
+    "ratio": 0.9231,
+    "reason": "ok",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Hoffenheim",
+   "hn": 193,
+   "hr": 0.4512,
+   "k": "16:30",
+   "lift": 1.396699,
+   "ln": 3473,
+   "lr": 0.4807,
+   "m": "HTFT_DC:X2-X2",
+   "min_price": 1.489441,
+   "passing": true,
+   "pc": 0.671393,
+   "pc_raw": 0.6714,
+   "plain": "X2 at half-time, X2 at full-time",
+   "raw_tier": "Solid",
+   "strength": 0.194799,
+   "summary": "X2 at half-time, X2 at full-time - chance 67.1%, fair 1.49, est 1.39; lift 1.40x; team est 0.593 (dev 0.078); form 0.92x",
+   "te": 0.593193,
+   "tier": "Solid"
+  },
+  {
+   "a": "Castellon",
+   "an": 72,
+   "ar": 0.5464,
+   "checks": {
+    "fair_band": {
+     "fair": 1.509206,
+     "pass": true
+    },
+    "form": {
+     "available": false,
+     "pass": true,
+     "ratio": null,
+     "reason": "not applicable"
+    },
+    "stand_out": {
+     "lift": 1.11209,
+     "lr": 0.598,
+     "pass": true
+    },
+    "team_records": {
+     "an": 72,
+     "ar": 0.5464,
+     "dev_away": 0.11863,
+     "dev_home": 0.01307,
+     "dev_team": 0.052373,
+     "hn": 134,
+     "hr": 0.6781,
+     "pass": true,
+     "shrink_away": 0.557617,
+     "shrink_home": 0.667697,
+     "te": 0.612657
+    }
+   },
+   "code": "II12",
+   "d": "SP2",
+   "dev_away": 0.11863,
+   "dev_home": 0.01307,
+   "dev_team": 0.052373,
+   "edge": -0.066589,
+   "est_price": 1.403562,
+   "fair": 1.509206,
+   "family": "SECOND_HALF_DC",
+   "form": {
+    "available": false,
+    "direction": "not_applicable",
+    "mode": "none",
+    "over25_streak": null,
+    "parts": [],
+    "pass": true,
+    "points": 0.0,
+    "ratio": null,
+    "reason": "not applicable",
+    "sides": [],
+    "under25_streak": null
+   },
+   "h": "Cordoba",
+   "hn": 134,
+   "hr": 0.6781,
+   "k": "17:30",
+   "lift": 1.11209,
+   "ln": 5248,
+   "lr": 0.598,
+   "m": "SECOND_HALF_DC:II12",
+   "min_price": 1.503692,
+   "passing": true,
+   "pc": 0.66503,
+   "pc_raw": 0.6626,
+   "plain": "No draw in the second half",
+   "raw_tier": "Solid",
+   "strength": 0.094657,
+   "summary": "No draw in the second half - chance 66.5%, fair 1.51, est 1.40; lift 1.11x; team est 0.613 (dev 0.052); form n/a",
+   "te": 0.612657,
+   "tier": "Solid"
+  }
+ ],
+ "round_label": "Sunday 13 Dec",
+ "selection": {
+  "candidates": 9612,
+  "guarded_families": [],
+  "ht_divisions": [
+   "B1",
+   "D1",
+   "D2",
+   "E0",
+   "E1",
+   "F1",
+   "G1",
+   "I1",
+   "I2",
+   "N1",
+   "P1",
+   "SC0",
+   "SP1",
+   "SP2",
+   "T1"
+  ],
+  "passing": 331,
+  "rejections": {
+   "fair_band": 5717,
+   "form": 3086,
+   "stand_out": 6698,
+   "team_records": 2176
+  },
+  "skip_counts": {
+   "fixture cap": 169,
+   "total cap": 142
+  },
+  "skipped_guard": 0,
+  "skipped_ht": 0,
+  "skipped_invalid_pc": 0,
+  "skips": [
+   {
+    "a": "Volos NFC",
+    "d": "G1",
+    "family": "HTFT_DC",
+    "h": "AEK",
+    "m": "HTFT_DC:12-12",
+    "pc": 0.710293,
+    "reason": "fixture cap",
+    "strength": 0.213736,
+    "tier": "Solid"
+   },
+   {
+    "a": "Lille",
+    "d": "F1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Lorient",
+    "m": "GOAL_RANGE_FT:1-3",
+    "pc": 0.704745,
+    "reason": "fixture cap",
+    "strength": 0.184754,
+    "tier": "Solid"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "SECOND_HALF_DC",
+    "h": "Willem II",
+    "m": "SECOND_HALF_DC:IIX2",
+    "pc": 0.70253,
+    "reason": "fixture cap",
+    "strength": 0.1444,
+    "tier": "Solid"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "DOUBLE_CHANCE",
+    "h": "Crystal Palace",
+    "m": "DOUBLE_CHANCE:X2",
+    "pc": 0.692542,
+    "reason": "fixture cap",
+    "strength": 0.184425,
+    "tier": "Solid"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "DC_AND_GOALS",
+    "h": "Fenerbahce",
+    "m": "DC_AND_GOALS:12&2+",
+    "pc": 0.690189,
+    "reason": "fixture cap",
+    "strength": 0.141126,
+    "tier": "Solid"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Fenerbahce",
+    "m": "GOAL_RANGE_FT:3+",
+    "pc": 0.686645,
+    "reason": "fixture cap",
+    "strength": 0.181978,
+    "tier": "Solid"
+   },
+   {
+    "a": "Getafe",
+    "d": "SP1",
+    "family": "HTFT_DC",
+    "h": "Sociedad",
+    "m": "HTFT_DC:1X-12",
+    "pc": 0.683093,
+    "reason": "fixture cap",
+    "strength": 0.144593,
+    "tier": "Solid"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "BTTS",
+    "h": "Werder Bremen",
+    "m": "BTTS:GG",
+    "pc": 0.681417,
+    "reason": "fixture cap",
+    "strength": 0.097234,
+    "tier": "Solid"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "DC_AND_GOALS",
+    "h": "Werder Bremen",
+    "m": "DC_AND_GOALS:X2&2+",
+    "pc": 0.667489,
+    "reason": "fixture cap",
+    "strength": 0.240134,
+    "tier": "Solid"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Parma",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.662086,
+    "reason": "total cap",
+    "strength": 0.138794,
+    "tier": "Solid"
+   },
+   {
+    "a": "Arezzo",
+    "d": "I2",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Virtus Entella",
+    "m": "TEAM_GOALS_HALF:I2 0",
+    "pc": 0.655686,
+    "reason": "total cap",
+    "strength": 0.128689,
+    "tier": "Solid"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HTFT_DC",
+    "h": "Werder Bremen",
+    "m": "HTFT_DC:X2-X2",
+    "pc": 0.654993,
+    "reason": "fixture cap",
+    "strength": 0.224608,
+    "tier": "Solid"
+   },
+   {
+    "a": "Heidenheim",
+    "d": "D2",
+    "family": "GOAL_RANGE_FT",
+    "h": "Bochum",
+    "m": "GOAL_RANGE_FT:3+",
+    "pc": 0.650545,
+    "reason": "total cap",
+    "strength": 0.092138,
+    "tier": "Solid"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Mallorca",
+    "m": "TEAM_GOALS_HALF:II2 0",
+    "pc": 0.648186,
+    "reason": "fixture cap",
+    "strength": 0.147452,
+    "tier": "Solid"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "BTTS",
+    "h": "Fenerbahce",
+    "m": "BTTS:GG",
+    "pc": 0.647417,
+    "reason": "fixture cap",
+    "strength": 0.164067,
+    "tier": "Solid"
+   },
+   {
+    "a": "Nijmegen",
+    "d": "N1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "AZ Alkmaar",
+    "m": "TEAM_GOALS_HALF:I1 1+",
+    "pc": 0.646686,
+    "reason": "total cap",
+    "strength": 0.120965,
+    "tier": "Solid"
+   },
+   {
+    "a": "Bournemouth",
+    "d": "E0",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Arsenal",
+    "m": "TEAM_GOALS_HALF:II1 1+",
+    "pc": 0.642986,
+    "reason": "fixture cap",
+    "strength": 0.164985,
+    "tier": "Solid"
+   },
+   {
+    "a": "Lille",
+    "d": "F1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Lorient",
+    "m": "GOAL_RANGE_2H:II0-1",
+    "pc": 0.640156,
+    "reason": "fixture cap",
+    "strength": 0.154497,
+    "tier": "Solid"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Moreirense",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.639386,
+    "reason": "total cap",
+    "strength": 0.13931,
+    "tier": "Solid"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "DC_AND_GOALS",
+    "h": "Parma",
+    "m": "DC_AND_GOALS:12&2+",
+    "pc": 0.635289,
+    "reason": "total cap",
+    "strength": 0.079472,
+    "tier": "Solid"
+   },
+   {
+    "a": "Westerlo",
+    "d": "B1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Club Brugge",
+    "m": "TEAM_GOALS_HALF:I2 0",
+    "pc": 0.633186,
+    "reason": "fixture cap",
+    "strength": 0.154364,
+    "tier": "Solid"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "DOUBLE_CHANCE",
+    "h": "Cordoba",
+    "m": "DOUBLE_CHANCE:X2",
+    "pc": 0.631742,
+    "reason": "fixture cap",
+    "strength": 0.1443,
+    "tier": "Solid"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "BTTS",
+    "h": "Crystal Palace",
+    "m": "BTTS:GG",
+    "pc": 0.631517,
+    "reason": "fixture cap",
+    "strength": 0.146642,
+    "tier": "Solid"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "HTFT_DC",
+    "h": "Mallorca",
+    "m": "HTFT_DC:1X-12",
+    "pc": 0.627793,
+    "reason": "fixture cap",
+    "strength": 0.124116,
+    "tier": "Solid"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Werder Bremen",
+    "m": "GOAL_RANGE_2H:II2+",
+    "pc": 0.626086,
+    "reason": "fixture cap",
+    "strength": 0.117465,
+    "tier": "Value"
+   },
+   {
+    "a": "Catanzaro",
+    "d": "I2",
+    "family": "HALF_DC",
+    "h": "Modena",
+    "m": "HALF_DC:I12",
+    "pc": 0.624563,
+    "reason": "fixture cap",
+    "strength": 0.092259,
+    "tier": "Value"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "HALF_DC",
+    "h": "Cordoba",
+    "m": "HALF_DC:I12",
+    "pc": 0.620563,
+    "reason": "fixture cap",
+    "strength": 0.075286,
+    "tier": "Value"
+   },
+   {
+    "a": "Volos NFC",
+    "d": "G1",
+    "family": "BTTS",
+    "h": "AEK",
+    "m": "BTTS:NG",
+    "pc": 0.619617,
+    "reason": "fixture cap",
+    "strength": 0.163155,
+    "tier": "Solid"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "BTTS",
+    "h": "Rennes",
+    "m": "BTTS:GG",
+    "pc": 0.618819,
+    "reason": "total cap",
+    "strength": 0.126974,
+    "tier": "Value"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "HTFT_DC",
+    "h": "Kocaelispor",
+    "m": "HTFT_DC:1X-12",
+    "pc": 0.618252,
+    "reason": "fixture cap",
+    "strength": 0.087365,
+    "tier": "Value"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "HTFT_DC",
+    "h": "Fenerbahce",
+    "m": "HTFT_DC:1X-12",
+    "pc": 0.618052,
+    "reason": "fixture cap",
+    "strength": 0.110289,
+    "tier": "Value"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Casa Pia",
+    "m": "GOAL_RANGE_2H:II0-1",
+    "pc": 0.617386,
+    "reason": "total cap",
+    "strength": 0.106467,
+    "tier": "Value"
+   },
+   {
+    "a": "Getafe",
+    "d": "SP1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Sociedad",
+    "m": "TEAM_GOALS_HALF:II2 0",
+    "pc": 0.614032,
+    "reason": "fixture cap",
+    "strength": 0.200411,
+    "tier": "Value"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "HTFT_DC",
+    "h": "Avellino",
+    "m": "HTFT_DC:1X-12",
+    "pc": 0.613052,
+    "reason": "fixture cap",
+    "strength": 0.169317,
+    "tier": "Value"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Fenerbahce",
+    "m": "TEAM_GOALS_HALF:I1 1+",
+    "pc": 0.612532,
+    "reason": "fixture cap",
+    "strength": 0.133317,
+    "tier": "Value"
+   },
+   {
+    "a": "Roma",
+    "d": "I1",
+    "family": "BTTS",
+    "h": "Lazio",
+    "m": "BTTS:GG",
+    "pc": 0.608419,
+    "reason": "total cap",
+    "strength": 0.129867,
+    "tier": "Value"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "La Coruna",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.608232,
+    "reason": "total cap",
+    "strength": 0.14527,
+    "tier": "Value"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Rennes",
+    "m": "GOAL_RANGE_FT:3+",
+    "pc": 0.605681,
+    "reason": "total cap",
+    "strength": 0.135415,
+    "tier": "Value"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Fenerbahce",
+    "m": "GOAL_RANGE_2H:II2+",
+    "pc": 0.601986,
+    "reason": "fixture cap",
+    "strength": 0.124635,
+    "tier": "Value"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Parma",
+    "m": "HALF_GOAL_COMBOS:I1+&II1+",
+    "pc": 0.600707,
+    "reason": "total cap",
+    "strength": 0.124353,
+    "tier": "Value"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Rizespor",
+    "m": "TEAM_GOALS_HALF:II2 1+",
+    "pc": 0.600632,
+    "reason": "fixture cap",
+    "strength": 0.161483,
+    "tier": "Value"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HTFT_DC",
+    "h": "Werder Bremen",
+    "m": "HTFT_DC:X2-12",
+    "pc": 0.599752,
+    "reason": "fixture cap",
+    "strength": 0.169231,
+    "tier": "Value"
+   },
+   {
+    "a": "St Pauli",
+    "d": "D2",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Osnabruck",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.597932,
+    "reason": "total cap",
+    "strength": 0.17584,
+    "tier": "Value"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Rizespor",
+    "m": "GOAL_RANGE_2H:II2+",
+    "pc": 0.597586,
+    "reason": "fixture cap",
+    "strength": 0.177049,
+    "tier": "Value"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "HTFT_DC",
+    "h": "Crystal Palace",
+    "m": "HTFT_DC:X2-X2",
+    "pc": 0.596552,
+    "reason": "fixture cap",
+    "strength": 0.190555,
+    "tier": "Value"
+   },
+   {
+    "a": "Tenerife",
+    "d": "SP2",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Valladolid",
+    "m": "TEAM_GOALS_HALF:II2 0",
+    "pc": 0.594732,
+    "reason": "total cap",
+    "strength": 0.06854,
+    "tier": "Value"
+   },
+   {
+    "a": "Bournemouth",
+    "d": "E0",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Arsenal",
+    "m": "TEAM_GOALS_HALF:I1 1+",
+    "pc": 0.590132,
+    "reason": "fixture cap",
+    "strength": 0.133512,
+    "tier": "Value"
+   },
+   {
+    "a": "St Pauli",
+    "d": "D2",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Osnabruck",
+    "m": "TEAM_GOALS_HALF:II2 1+",
+    "pc": 0.589632,
+    "reason": "total cap",
+    "strength": 0.166492,
+    "tier": "Value"
+   },
+   {
+    "a": "St Truiden",
+    "d": "B1",
+    "family": "BTTS",
+    "h": "Gent",
+    "m": "BTTS:GG",
+    "pc": 0.586319,
+    "reason": "total cap",
+    "strength": 0.114037,
+    "tier": "Value"
+   },
+   {
+    "a": "Girona",
+    "d": "SP2",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Granada",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.586132,
+    "reason": "total cap",
+    "strength": 0.106493,
+    "tier": "Value"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "DC_AND_GOALS",
+    "h": "Crystal Palace",
+    "m": "DC_AND_GOALS:X2&2+",
+    "pc": 0.582905,
+    "reason": "fixture cap",
+    "strength": 0.175648,
+    "tier": "Value"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Casa Pia",
+    "m": "GOAL_RANGE_FT:0-2",
+    "pc": 0.581981,
+    "reason": "total cap",
+    "strength": 0.171192,
+    "tier": "Value"
+   },
+   {
+    "a": "Bournemouth",
+    "d": "E0",
+    "family": "TEAM_GOALS",
+    "h": "Arsenal",
+    "m": "TEAM_GOALS:I1 2+",
+    "pc": 0.578759,
+    "reason": "fixture cap",
+    "strength": 0.172306,
+    "tier": "Value"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "DC_AND_GOALS",
+    "h": "Avellino",
+    "m": "DC_AND_GOALS:12&2+",
+    "pc": 0.577705,
+    "reason": "fixture cap",
+    "strength": 0.117565,
+    "tier": "Value"
+   },
+   {
+    "a": "Feyenoord",
+    "d": "N1",
+    "family": "HTFT_DC",
+    "h": "Groningen",
+    "m": "HTFT_DC:X2-12",
+    "pc": 0.577052,
+    "reason": "total cap",
+    "strength": 0.143378,
+    "tier": "Value"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "La Coruna",
+    "m": "TEAM_GOALS_HALF:II2 1+",
+    "pc": 0.574832,
+    "reason": "total cap",
+    "strength": 0.100789,
+    "tier": "Value"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "BTTS",
+    "h": "Mallorca",
+    "m": "BTTS:NG",
+    "pc": 0.573519,
+    "reason": "fixture cap",
+    "strength": 0.16522,
+    "tier": "Value"
+   },
+   {
+    "a": "Arezzo",
+    "d": "I2",
+    "family": "HTFT_DC",
+    "h": "Virtus Entella",
+    "m": "HTFT_DC:1X-12",
+    "pc": 0.571652,
+    "reason": "total cap",
+    "strength": 0.088568,
+    "tier": "Value"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "HTFT_DC",
+    "h": "Willem II",
+    "m": "HTFT_DC:X2-X2",
+    "pc": 0.571552,
+    "reason": "fixture cap",
+    "strength": 0.131402,
+    "tier": "Value"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Lincoln",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.568032,
+    "reason": "total cap",
+    "strength": 0.119465,
+    "tier": "Value"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Parma",
+    "m": "GOAL_RANGE_FT:3+",
+    "pc": 0.564981,
+    "reason": "total cap",
+    "strength": 0.114107,
+    "tier": "Value"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "GOAL_RANGE_2H",
+    "h": "Crystal Palace",
+    "m": "GOAL_RANGE_2H:II2+",
+    "pc": 0.564286,
+    "reason": "fixture cap",
+    "strength": 0.173474,
+    "tier": "Value"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Rennes",
+    "m": "TEAM_GOALS_HALF:II2 1+",
+    "pc": 0.563232,
+    "reason": "total cap",
+    "strength": 0.146216,
+    "tier": "Value"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "DC_AND_GOALS",
+    "h": "Guimaraes",
+    "m": "DC_AND_GOALS:1X&2+",
+    "pc": 0.559205,
+    "reason": "fixture cap",
+    "strength": 0.101445,
+    "tier": "Value"
+   },
+   {
+    "a": "Bayern Munich",
+    "d": "D1",
+    "family": "RESULT",
+    "h": "Hoffenheim",
+    "m": "RESULT:2",
+    "pc": 0.558887,
+    "reason": "fixture cap",
+    "strength": 0.26842,
+    "tier": "Value"
+   },
+   {
+    "a": "St. Gilloise",
+    "d": "B1",
+    "family": "HTFT_DC",
+    "h": "Mechelen",
+    "m": "HTFT_DC:12-12",
+    "pc": 0.556752,
+    "reason": "total cap",
+    "strength": 0.078783,
+    "tier": "Value"
+   },
+   {
+    "a": "Valencia",
+    "d": "SP1",
+    "family": "BTTS",
+    "h": "Ath Madrid",
+    "m": "BTTS:NG",
+    "pc": 0.555919,
+    "reason": "total cap",
+    "strength": 0.131025,
+    "tier": "Value"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "RESULT",
+    "h": "Mallorca",
+    "m": "RESULT:1",
+    "pc": 0.555287,
+    "reason": "fixture cap",
+    "strength": 0.148109,
+    "tier": "Value"
+   },
+   {
+    "a": "Osasuna",
+    "d": "SP1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Real Madrid",
+    "m": "GOAL_RANGE_FT:3-5",
+    "pc": 0.554481,
+    "reason": "total cap",
+    "strength": 0.13517,
+    "tier": "Value"
+   },
+   {
+    "a": "Nott'm Forest",
+    "d": "E0",
+    "family": "BTTS",
+    "h": "Sunderland",
+    "m": "BTTS:NG",
+    "pc": 0.551819,
+    "reason": "total cap",
+    "strength": 0.165435,
+    "tier": "Value"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "RESULT",
+    "h": "Avellino",
+    "m": "RESULT:1",
+    "pc": 0.551487,
+    "reason": "fixture cap",
+    "strength": 0.174772,
+    "tier": "Value"
+   },
+   {
+    "a": "Roma",
+    "d": "I1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Lazio",
+    "m": "TEAM_GOALS_HALF:I2 1+",
+    "pc": 0.550432,
+    "reason": "total cap",
+    "strength": 0.186378,
+    "tier": "Value"
+   },
+   {
+    "a": "Volos NFC",
+    "d": "G1",
+    "family": "GOAL_RANGE_FT",
+    "h": "AEK",
+    "m": "GOAL_RANGE_FT:3-5",
+    "pc": 0.550181,
+    "reason": "fixture cap",
+    "strength": 0.15272,
+    "tier": "Value"
+   },
+   {
+    "a": "Charleroi",
+    "d": "B1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Anderlecht",
+    "m": "TEAM_GOALS_HALF:I1 1+",
+    "pc": 0.549632,
+    "reason": "total cap",
+    "strength": 0.105086,
+    "tier": "Value"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "HTFT_DC",
+    "h": "Cordoba",
+    "m": "HTFT_DC:X2-X2",
+    "pc": 0.545552,
+    "reason": "fixture cap",
+    "strength": 0.121674,
+    "tier": "Value"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "HTFT_DC",
+    "h": "La Coruna",
+    "m": "HTFT_DC:X2-12",
+    "pc": 0.545352,
+    "reason": "total cap",
+    "strength": 0.096394,
+    "tier": "Value"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "RESULT",
+    "h": "Kocaelispor",
+    "m": "RESULT:1",
+    "pc": 0.542587,
+    "reason": "fixture cap",
+    "strength": 0.17066,
+    "tier": "Value"
+   },
+   {
+    "a": "Catanzaro",
+    "d": "I2",
+    "family": "HTFT_DC",
+    "h": "Modena",
+    "m": "HTFT_DC:12-12",
+    "pc": 0.537152,
+    "reason": "fixture cap",
+    "strength": 0.132145,
+    "tier": "Value"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "HTFT_DC",
+    "h": "Moreirense",
+    "m": "HTFT_DC:X2-12",
+    "pc": 0.536652,
+    "reason": "total cap",
+    "strength": 0.102355,
+    "tier": "Value"
+   },
+   {
+    "a": "Lille",
+    "d": "F1",
+    "family": "BTTS",
+    "h": "Lorient",
+    "m": "BTTS:NG",
+    "pc": 0.535019,
+    "reason": "fixture cap",
+    "strength": 0.099777,
+    "tier": "Value"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Rennes",
+    "m": "GOAL_RANGE_2H:II2+",
+    "pc": 0.534586,
+    "reason": "total cap",
+    "strength": 0.143326,
+    "tier": "Value"
+   },
+   {
+    "a": "Charleroi",
+    "d": "B1",
+    "family": "RESULT",
+    "h": "Anderlecht",
+    "m": "RESULT:1",
+    "pc": 0.533587,
+    "reason": "total cap",
+    "strength": 0.134814,
+    "tier": "Value"
+   },
+   {
+    "a": "Motherwell",
+    "d": "SC0",
+    "family": "HTFT_DC",
+    "h": "Hearts",
+    "m": "HTFT_DC:12-1X",
+    "pc": 0.533352,
+    "reason": "fixture cap",
+    "strength": 0.143347,
+    "tier": "Value"
+   },
+   {
+    "a": "Osasuna",
+    "d": "SP1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Real Madrid",
+    "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+    "pc": 0.533307,
+    "reason": "total cap",
+    "strength": 0.137487,
+    "tier": "Value"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Willem II",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.527832,
+    "reason": "fixture cap",
+    "strength": 0.168759,
+    "tier": "Value"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "DC_AND_GOALS",
+    "h": "La Coruna",
+    "m": "DC_AND_GOALS:X2&2+",
+    "pc": 0.527805,
+    "reason": "total cap",
+    "strength": 0.170801,
+    "tier": "Value"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Lincoln",
+    "m": "TEAM_GOALS_HALF:II1 0",
+    "pc": 0.525232,
+    "reason": "total cap",
+    "strength": 0.156744,
+    "tier": "Value"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Guimaraes",
+    "m": "GOAL_RANGE_FT:0-2",
+    "pc": 0.522381,
+    "reason": "fixture cap",
+    "strength": 0.105656,
+    "tier": "Value"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Lincoln",
+    "m": "TEAM_GOALS_HALF:I2 1+",
+    "pc": 0.522232,
+    "reason": "total cap",
+    "strength": 0.171615,
+    "tier": "Value"
+   },
+   {
+    "a": "Motherwell",
+    "d": "SC0",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Hearts",
+    "m": "SECOND_HALF_RESULT:II1",
+    "pc": 0.521868,
+    "reason": "fixture cap",
+    "strength": 0.199666,
+    "tier": "Value"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "TEAM_GOALS",
+    "h": "Avellino",
+    "m": "TEAM_GOALS:I1 2+",
+    "pc": 0.521759,
+    "reason": "fixture cap",
+    "strength": 0.161795,
+    "tier": "Value"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Werder Bremen",
+    "m": "HALF_GOAL_COMBOS:I1+&II2+",
+    "pc": 0.521007,
+    "reason": "fixture cap",
+    "strength": 0.102833,
+    "tier": "Value"
+   },
+   {
+    "a": "Getafe",
+    "d": "SP1",
+    "family": "HTFT_DC",
+    "h": "Sociedad",
+    "m": "HTFT_DC:12-12",
+    "pc": 0.515652,
+    "reason": "fixture cap",
+    "strength": 0.121118,
+    "tier": "Value"
+   },
+   {
+    "a": "Tenerife",
+    "d": "SP2",
+    "family": "RESULT",
+    "h": "Valladolid",
+    "m": "RESULT:1",
+    "pc": 0.514987,
+    "reason": "total cap",
+    "strength": 0.144875,
+    "tier": "Value"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Werder Bremen",
+    "m": "GOAL_RANGE_FT:4+",
+    "pc": 0.514781,
+    "reason": "fixture cap",
+    "strength": 0.098785,
+    "tier": "Value"
+   },
+   {
+    "a": "Panathinaikos",
+    "d": "G1",
+    "family": "HTFT_DC",
+    "h": "PAOK",
+    "m": "HTFT_DC:X2-12",
+    "pc": 0.514552,
+    "reason": "total cap",
+    "strength": 0.083417,
+    "tier": "Value"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "HTFT_DC",
+    "h": "Cordoba",
+    "m": "HTFT_DC:X2-12",
+    "pc": 0.513052,
+    "reason": "fixture cap",
+    "strength": 0.100142,
+    "tier": "Value"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Werder Bremen",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.512332,
+    "reason": "fixture cap",
+    "strength": 0.119315,
+    "tier": "Value"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Rennes",
+    "m": "GOAL_RANGE_FT:3-5",
+    "pc": 0.511581,
+    "reason": "total cap",
+    "strength": 0.083727,
+    "tier": "Value"
+   },
+   {
+    "a": "Nijmegen",
+    "d": "N1",
+    "family": "GOAL_RANGE_1H",
+    "h": "AZ Alkmaar",
+    "m": "GOAL_RANGE_1H:I2+",
+    "pc": 0.510307,
+    "reason": "total cap",
+    "strength": 0.123725,
+    "tier": "Value"
+   },
+   {
+    "a": "Feyenoord",
+    "d": "N1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Groningen",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.509932,
+    "reason": "total cap",
+    "strength": 0.129658,
+    "tier": "Value"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Werder Bremen",
+    "m": "GOAL_RANGE_1H:I2+",
+    "pc": 0.507707,
+    "reason": "fixture cap",
+    "strength": 0.090961,
+    "tier": "Value"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Kocaelispor",
+    "m": "GOAL_RANGE_FT:0-2",
+    "pc": 0.507581,
+    "reason": "fixture cap",
+    "strength": 0.14133,
+    "tier": "Value"
+   },
+   {
+    "a": "Girona",
+    "d": "SP2",
+    "family": "HTFT_DC",
+    "h": "Granada",
+    "m": "HTFT_DC:X2-12",
+    "pc": 0.506852,
+    "reason": "total cap",
+    "strength": 0.089124,
+    "tier": "Value"
+   },
+   {
+    "a": "Freiburg",
+    "d": "D1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Mainz",
+    "m": "TEAM_GOALS_HALF:I1 0",
+    "pc": 0.504632,
+    "reason": "total cap",
+    "strength": 0.130547,
+    "tier": "Value"
+   },
+   {
+    "a": "Heidenheim",
+    "d": "D2",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Bochum",
+    "m": "TEAM_GOALS_HALF:I2 1+",
+    "pc": 0.504432,
+    "reason": "total cap",
+    "strength": 0.113765,
+    "tier": "Value"
+   },
+   {
+    "a": "Lille",
+    "d": "F1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Lorient",
+    "m": "GOAL_RANGE_FT:1-2",
+    "pc": 0.502981,
+    "reason": "fixture cap",
+    "strength": 0.183186,
+    "tier": "Value"
+   },
+   {
+    "a": "Catanzaro",
+    "d": "I2",
+    "family": "GOAL_RANGE_FT",
+    "h": "Modena",
+    "m": "GOAL_RANGE_FT:3-5",
+    "pc": 0.501481,
+    "reason": "fixture cap",
+    "strength": 0.132837,
+    "tier": "Value"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Parma",
+    "m": "GOAL_RANGE_2H:II2+",
+    "pc": 0.500086,
+    "reason": "total cap",
+    "strength": 0.096851,
+    "tier": "Value"
+   },
+   {
+    "a": "Bayern Munich",
+    "d": "D1",
+    "family": "HTFT_DC",
+    "h": "Hoffenheim",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.495852,
+    "reason": "fixture cap",
+    "strength": 0.242686,
+    "tier": "Value"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Rizespor",
+    "m": "TEAM_GOALS_HALF:I2 1+",
+    "pc": 0.493032,
+    "reason": "fixture cap",
+    "strength": 0.13088,
+    "tier": "Value"
+   },
+   {
+    "a": "Bayern Munich",
+    "d": "D1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Hoffenheim",
+    "m": "SECOND_HALF_RESULT:II2",
+    "pc": 0.488568,
+    "reason": "fixture cap",
+    "strength": 0.228506,
+    "tier": "Value"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Fenerbahce",
+    "m": "HALF_GOAL_COMBOS:I1+&II2+",
+    "pc": 0.488107,
+    "reason": "fixture cap",
+    "strength": 0.139564,
+    "tier": "Value"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "RESULT",
+    "h": "Guimaraes",
+    "m": "RESULT:1",
+    "pc": 0.487787,
+    "reason": "fixture cap",
+    "strength": 0.149795,
+    "tier": "Value"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "HTFT_DC",
+    "h": "Avellino",
+    "m": "HTFT_DC:12-12",
+    "pc": 0.486952,
+    "reason": "fixture cap",
+    "strength": 0.078989,
+    "tier": "Value"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "DC_AND_GOALS",
+    "h": "Moreirense",
+    "m": "DC_AND_GOALS:X2&2+",
+    "pc": 0.486005,
+    "reason": "total cap",
+    "strength": 0.11673,
+    "tier": "Value"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "TEAM_GOALS",
+    "h": "Cordoba",
+    "m": "TEAM_GOALS:I1 2+",
+    "pc": 0.481259,
+    "reason": "fixture cap",
+    "strength": 0.09588,
+    "tier": "Value"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Rennes",
+    "m": "TEAM_GOALS_HALF:I2 1+",
+    "pc": 0.481032,
+    "reason": "total cap",
+    "strength": 0.098792,
+    "tier": "Value"
+   },
+   {
+    "a": "Osasuna",
+    "d": "SP1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Real Madrid",
+    "m": "GOAL_RANGE_2H:II2-3",
+    "pc": 0.480886,
+    "reason": "total cap",
+    "strength": 0.183356,
+    "tier": "Value"
+   },
+   {
+    "a": "Nott'm Forest",
+    "d": "E0",
+    "family": "HALF_RESULT",
+    "h": "Sunderland",
+    "m": "HALF_RESULT:IX",
+    "pc": 0.47911,
+    "reason": "total cap",
+    "strength": 0.126709,
+    "tier": "Value"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "TEAM_GOALS",
+    "h": "Rizespor",
+    "m": "TEAM_GOALS:I2 2+",
+    "pc": 0.476659,
+    "reason": "fixture cap",
+    "strength": 0.171574,
+    "tier": "Value"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "DC_AND_GOALS",
+    "h": "Rizespor",
+    "m": "DC_AND_GOALS:X2&2+",
+    "pc": 0.473105,
+    "reason": "fixture cap",
+    "strength": 0.124079,
+    "tier": "Value"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "HALF_RESULT",
+    "h": "Moreirense",
+    "m": "HALF_RESULT:IX",
+    "pc": 0.47101,
+    "reason": "total cap",
+    "strength": 0.115902,
+    "tier": "Value"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Fenerbahce",
+    "m": "GOAL_RANGE_1H:I2+",
+    "pc": 0.470607,
+    "reason": "fixture cap",
+    "strength": 0.162978,
+    "tier": "Value"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Rizespor",
+    "m": "HALF_GOAL_COMBOS:I1+&II2+",
+    "pc": 0.470382,
+    "reason": "fixture cap",
+    "strength": 0.153439,
+    "tier": "Upside"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "TEAM_GOALS",
+    "h": "Mallorca",
+    "m": "TEAM_GOALS:I2 0",
+    "pc": 0.470059,
+    "reason": "fixture cap",
+    "strength": 0.179822,
+    "tier": "Value"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HTFT_DC",
+    "h": "Werder Bremen",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.468752,
+    "reason": "fixture cap",
+    "strength": 0.21376,
+    "tier": "Value"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "TEAM_GOALS",
+    "h": "Guimaraes",
+    "m": "TEAM_GOALS:I1 2+",
+    "pc": 0.468359,
+    "reason": "fixture cap",
+    "strength": 0.083883,
+    "tier": "Value"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "La Coruna",
+    "m": "TEAM_GOALS_HALF:I2 1+",
+    "pc": 0.466732,
+    "reason": "total cap",
+    "strength": 0.157967,
+    "tier": "Value"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "HALF_RESULT",
+    "h": "Casa Pia",
+    "m": "HALF_RESULT:IX",
+    "pc": 0.46561,
+    "reason": "total cap",
+    "strength": 0.081597,
+    "tier": "Value"
+   },
+   {
+    "a": "St Pauli",
+    "d": "D2",
+    "family": "GOAL_RANGE_FT",
+    "h": "Osnabruck",
+    "m": "GOAL_RANGE_FT:0-2",
+    "pc": 0.465581,
+    "reason": "total cap",
+    "strength": 0.098081,
+    "tier": "Value"
+   },
+   {
+    "a": "Volos NFC",
+    "d": "G1",
+    "family": "GOAL_RANGE_2H",
+    "h": "AEK",
+    "m": "GOAL_RANGE_2H:II2-3",
+    "pc": 0.460962,
+    "reason": "fixture cap",
+    "strength": 0.104961,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "HTFT_DC",
+    "h": "Kocaelispor",
+    "m": "HTFT_DC:12-1X",
+    "pc": 0.457999,
+    "reason": "fixture cap",
+    "strength": 0.126452,
+    "tier": "Upside"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Rizespor",
+    "m": "GOAL_RANGE_1H:I2+",
+    "pc": 0.452108,
+    "reason": "fixture cap",
+    "strength": 0.123781,
+    "tier": "Upside"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Willem II",
+    "m": "TEAM_GOALS_HALF:II1 0",
+    "pc": 0.449135,
+    "reason": "fixture cap",
+    "strength": 0.138229,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "HTFT_DC",
+    "h": "Avellino",
+    "m": "HTFT_DC:12-1X",
+    "pc": 0.448952,
+    "reason": "fixture cap",
+    "strength": 0.084297,
+    "tier": "Value"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "HTFT_DC",
+    "h": "Mallorca",
+    "m": "HTFT_DC:12-1X",
+    "pc": 0.448899,
+    "reason": "fixture cap",
+    "strength": 0.127805,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Avellino",
+    "m": "SECOND_HALF_RESULT:II1",
+    "pc": 0.448352,
+    "reason": "fixture cap",
+    "strength": 0.123102,
+    "tier": "Upside"
+   },
+   {
+    "a": "Estrela",
+    "d": "P1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Porto",
+    "m": "GOAL_RANGE_2H:II2-3",
+    "pc": 0.448062,
+    "reason": "total cap",
+    "strength": 0.150853,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nijmegen",
+    "d": "N1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "AZ Alkmaar",
+    "m": "HALF_GOAL_COMBOS:I2+&II1+",
+    "pc": 0.447882,
+    "reason": "total cap",
+    "strength": 0.112497,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Werder Bremen",
+    "m": "HALF_GOAL_COMBOS:I2+&II1+",
+    "pc": 0.444882,
+    "reason": "fixture cap",
+    "strength": 0.081965,
+    "tier": "Upside"
+   },
+   {
+    "a": "Heidenheim",
+    "d": "D2",
+    "family": "GOAL_RANGE_1H",
+    "h": "Bochum",
+    "m": "GOAL_RANGE_1H:I2+",
+    "pc": 0.443908,
+    "reason": "total cap",
+    "strength": 0.124322,
+    "tier": "Upside"
+   },
+   {
+    "a": "Heidenheim",
+    "d": "D2",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Bochum",
+    "m": "HALF_GOAL_COMBOS:I1+&II2+",
+    "pc": 0.439582,
+    "reason": "total cap",
+    "strength": 0.088282,
+    "tier": "Upside"
+   },
+   {
+    "a": "Charleroi",
+    "d": "B1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Anderlecht",
+    "m": "SECOND_HALF_RESULT:II1",
+    "pc": 0.439352,
+    "reason": "total cap",
+    "strength": 0.113286,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Werder Bremen",
+    "m": "TEAM_GOALS_HALF:II1 0",
+    "pc": 0.437635,
+    "reason": "fixture cap",
+    "strength": 0.110058,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "DC_AND_GOALS",
+    "h": "Casa Pia",
+    "m": "DC_AND_GOALS:1X&0-2",
+    "pc": 0.435733,
+    "reason": "total cap",
+    "strength": 0.200502,
+    "tier": "Upside"
+   },
+   {
+    "a": "Roma",
+    "d": "I1",
+    "family": "HTFT_DC",
+    "h": "Lazio",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.435499,
+    "reason": "total cap",
+    "strength": 0.169526,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "RESULT_AND_GOALS",
+    "h": "Avellino",
+    "m": "RESULT_AND_GOALS:1&2+",
+    "pc": 0.435474,
+    "reason": "fixture cap",
+    "strength": 0.188218,
+    "tier": "Upside"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Crystal Palace",
+    "m": "HALF_GOAL_COMBOS:I1+&II2+",
+    "pc": 0.434382,
+    "reason": "fixture cap",
+    "strength": 0.139225,
+    "tier": "Upside"
+   },
+   {
+    "a": "Tenerife",
+    "d": "SP2",
+    "family": "HTFT_DC",
+    "h": "Valladolid",
+    "m": "HTFT_DC:12-1X",
+    "pc": 0.433299,
+    "reason": "total cap",
+    "strength": 0.128032,
+    "tier": "Upside"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "TEAM_GOALS",
+    "h": "Rennes",
+    "m": "TEAM_GOALS:I2 2+",
+    "pc": 0.432109,
+    "reason": "total cap",
+    "strength": 0.127948,
+    "tier": "Upside"
+   },
+   {
+    "a": "Bayern Munich",
+    "d": "D1",
+    "family": "HALF_RESULT",
+    "h": "Hoffenheim",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.431335,
+    "reason": "fixture cap",
+    "strength": 0.189181,
+    "tier": "Upside"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Mallorca",
+    "m": "SECOND_HALF_RESULT:II1",
+    "pc": 0.430952,
+    "reason": "fixture cap",
+    "strength": 0.165468,
+    "tier": "Upside"
+   },
+   {
+    "a": "Feyenoord",
+    "d": "N1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Groningen",
+    "m": "TEAM_GOALS_HALF:II1 0",
+    "pc": 0.430135,
+    "reason": "total cap",
+    "strength": 0.14683,
+    "tier": "Upside"
+   },
+   {
+    "a": "Bayern Munich",
+    "d": "D1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Hoffenheim",
+    "m": "GOAL_RANGE_1H:I2-3",
+    "pc": 0.429808,
+    "reason": "fixture cap",
+    "strength": 0.13075,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Kocaelispor",
+    "m": "GOAL_RANGE_FT:1-2",
+    "pc": 0.429774,
+    "reason": "fixture cap",
+    "strength": 0.140327,
+    "tier": "Upside"
+   },
+   {
+    "a": "Freiburg",
+    "d": "D1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Mainz",
+    "m": "TEAM_GOALS_HALF:II1 0",
+    "pc": 0.429535,
+    "reason": "total cap",
+    "strength": 0.166822,
+    "tier": "Upside"
+   },
+   {
+    "a": "Konyaspor",
+    "d": "T1",
+    "family": "HALF_RESULT",
+    "h": "Goztep",
+    "m": "HALF_RESULT:IX",
+    "pc": 0.428335,
+    "reason": "fixture cap",
+    "strength": 0.072839,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Kocaelispor",
+    "m": "SECOND_HALF_RESULT:II1",
+    "pc": 0.427652,
+    "reason": "fixture cap",
+    "strength": 0.106538,
+    "tier": "Upside"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "HTFT_DC",
+    "h": "Moreirense",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.426199,
+    "reason": "total cap",
+    "strength": 0.136367,
+    "tier": "Upside"
+   },
+   {
+    "a": "Bayern Munich",
+    "d": "D1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Hoffenheim",
+    "m": "TEAM_GOALS_HALF:II1 0",
+    "pc": 0.425735,
+    "reason": "fixture cap",
+    "strength": 0.152785,
+    "tier": "Upside"
+   },
+   {
+    "a": "Heidenheim",
+    "d": "D2",
+    "family": "GOAL_RANGE_FT",
+    "h": "Bochum",
+    "m": "GOAL_RANGE_FT:4+",
+    "pc": 0.425174,
+    "reason": "total cap",
+    "strength": 0.151844,
+    "tier": "Upside"
+   },
+   {
+    "a": "Getafe",
+    "d": "SP1",
+    "family": "TEAM_GOALS",
+    "h": "Sociedad",
+    "m": "TEAM_GOALS:I2 0",
+    "pc": 0.424109,
+    "reason": "fixture cap",
+    "strength": 0.222441,
+    "tier": "Upside"
+   },
+   {
+    "a": "Olympiakos",
+    "d": "G1",
+    "family": "HTFT_DC",
+    "h": "Atromitos",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.420599,
+    "reason": "total cap",
+    "strength": 0.127902,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "HTFT_DC",
+    "h": "Casa Pia",
+    "m": "HTFT_DC:X2-1X",
+    "pc": 0.418699,
+    "reason": "total cap",
+    "strength": 0.103727,
+    "tier": "Upside"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "HTFT_DC",
+    "h": "Guimaraes",
+    "m": "HTFT_DC:12-1X",
+    "pc": 0.417299,
+    "reason": "fixture cap",
+    "strength": 0.065971,
+    "tier": "Upside"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "HTFT_DC",
+    "h": "Lincoln",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.416099,
+    "reason": "total cap",
+    "strength": 0.151807,
+    "tier": "Upside"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "HTFT_DC",
+    "h": "Guimaraes",
+    "m": "HTFT_DC:X2-1X",
+    "pc": 0.415299,
+    "reason": "fixture cap",
+    "strength": 0.124399,
+    "tier": "Upside"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "GOAL_RANGE_FT",
+    "h": "Crystal Palace",
+    "m": "GOAL_RANGE_FT:4+",
+    "pc": 0.414774,
+    "reason": "fixture cap",
+    "strength": 0.1255,
+    "tier": "Upside"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "HTFT_DC",
+    "h": "La Coruna",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.413099,
+    "reason": "total cap",
+    "strength": 0.14499,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "DC_AND_GOALS",
+    "h": "Kocaelispor",
+    "m": "DC_AND_GOALS:1X&0-2",
+    "pc": 0.412433,
+    "reason": "fixture cap",
+    "strength": 0.174656,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "HTFT_DC",
+    "h": "Kocaelispor",
+    "m": "HTFT_DC:X2-1X",
+    "pc": 0.411099,
+    "reason": "fixture cap",
+    "strength": 0.088223,
+    "tier": "Upside"
+   },
+   {
+    "a": "Lille",
+    "d": "F1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Lorient",
+    "m": "SECOND_HALF_RESULT:IIX",
+    "pc": 0.409952,
+    "reason": "fixture cap",
+    "strength": 0.08558,
+    "tier": "Upside"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "HTFT_DC",
+    "h": "Crystal Palace",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.409599,
+    "reason": "fixture cap",
+    "strength": 0.13716,
+    "tier": "Upside"
+   },
+   {
+    "a": "Freiburg",
+    "d": "D1",
+    "family": "HALF_RESULT",
+    "h": "Mainz",
+    "m": "HALF_RESULT:IX",
+    "pc": 0.409435,
+    "reason": "total cap",
+    "strength": 0.109873,
+    "tier": "Upside"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "DC_AND_GOALS",
+    "h": "Guimaraes",
+    "m": "DC_AND_GOALS:1X&0-2",
+    "pc": 0.409433,
+    "reason": "fixture cap",
+    "strength": 0.156874,
+    "tier": "Upside"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Fenerbahce",
+    "m": "HALF_GOAL_COMBOS:I2+&II1+",
+    "pc": 0.407282,
+    "reason": "fixture cap",
+    "strength": 0.138945,
+    "tier": "Upside"
+   },
+   {
+    "a": "Tenerife",
+    "d": "SP2",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Valladolid",
+    "m": "SECOND_HALF_RESULT:II1",
+    "pc": 0.406652,
+    "reason": "total cap",
+    "strength": 0.150448,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HALF_RESULT",
+    "h": "Werder Bremen",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.406535,
+    "reason": "fixture cap",
+    "strength": 0.21956,
+    "tier": "Upside"
+   },
+   {
+    "a": "Konyaspor",
+    "d": "T1",
+    "family": "HTFT_DC",
+    "h": "Goztep",
+    "m": "HTFT_DC:X2-1X",
+    "pc": 0.406499,
+    "reason": "fixture cap",
+    "strength": 0.104575,
+    "tier": "Upside"
+   },
+   {
+    "a": "St. Gilloise",
+    "d": "B1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Mechelen",
+    "m": "GOAL_RANGE_1H:I2+",
+    "pc": 0.405608,
+    "reason": "total cap",
+    "strength": 0.066854,
+    "tier": "Upside"
+   },
+   {
+    "a": "Roma",
+    "d": "I1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Lazio",
+    "m": "GOAL_RANGE_1H:I2+",
+    "pc": 0.404708,
+    "reason": "total cap",
+    "strength": 0.113758,
+    "tier": "Upside"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "HTFT_DC",
+    "h": "Parma",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.404099,
+    "reason": "total cap",
+    "strength": 0.107556,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "DC_AND_GOALS",
+    "h": "Avellino",
+    "m": "DC_AND_GOALS:1X&3+",
+    "pc": 0.403433,
+    "reason": "fixture cap",
+    "strength": 0.158212,
+    "tier": "Upside"
+   },
+   {
+    "a": "Charleroi",
+    "d": "B1",
+    "family": "HTFT_DC",
+    "h": "Anderlecht",
+    "m": "HTFT_DC:X2-1X",
+    "pc": 0.403399,
+    "reason": "total cap",
+    "strength": 0.103663,
+    "tier": "Upside"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Rennes",
+    "m": "HALF_GOAL_COMBOS:I1+&II2+",
+    "pc": 0.402982,
+    "reason": "total cap",
+    "strength": 0.104642,
+    "tier": "Upside"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Moreirense",
+    "m": "SECOND_HALF_RESULT:IIX",
+    "pc": 0.401852,
+    "reason": "total cap",
+    "strength": 0.096445,
+    "tier": "Upside"
+   },
+   {
+    "a": "St. Gilloise",
+    "d": "B1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Mechelen",
+    "m": "HALF_GOAL_COMBOS:I1+&II2+",
+    "pc": 0.401382,
+    "reason": "total cap",
+    "strength": 0.119757,
+    "tier": "Upside"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "HALF_RESULT",
+    "h": "Willem II",
+    "m": "HALF_RESULT:IX",
+    "pc": 0.401135,
+    "reason": "fixture cap",
+    "strength": 0.096984,
+    "tier": "Upside"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Rennes",
+    "m": "GOAL_RANGE_1H:I2+",
+    "pc": 0.400308,
+    "reason": "total cap",
+    "strength": 0.134754,
+    "tier": "Upside"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Rizespor",
+    "m": "HALF_GOAL_COMBOS:I2+&II1+",
+    "pc": 0.400282,
+    "reason": "fixture cap",
+    "strength": 0.151599,
+    "tier": "Upside"
+   },
+   {
+    "a": "St Pauli",
+    "d": "D2",
+    "family": "GOAL_RANGE_FT",
+    "h": "Osnabruck",
+    "m": "GOAL_RANGE_FT:1-2",
+    "pc": 0.398874,
+    "reason": "total cap",
+    "strength": 0.089963,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Casa Pia",
+    "m": "SECOND_HALF_RESULT:IIX",
+    "pc": 0.397152,
+    "reason": "total cap",
+    "strength": 0.103488,
+    "tier": "Upside"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "HTFT_DC",
+    "h": "Lincoln",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.394199,
+    "reason": "total cap",
+    "strength": 0.088986,
+    "tier": "Upside"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "RESULT",
+    "h": "Cordoba",
+    "m": "RESULT:2",
+    "pc": 0.393816,
+    "reason": "fixture cap",
+    "strength": 0.145243,
+    "tier": "Upside"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "HALF_RESULT",
+    "h": "Mallorca",
+    "m": "HALF_RESULT:I1",
+    "pc": 0.391235,
+    "reason": "fixture cap",
+    "strength": 0.107837,
+    "tier": "Upside"
+   },
+   {
+    "a": "Tenerife",
+    "d": "SP2",
+    "family": "TEAM_GOALS",
+    "h": "Valladolid",
+    "m": "TEAM_GOALS:I2 0",
+    "pc": 0.390909,
+    "reason": "total cap",
+    "strength": 0.106629,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "HALF_RESULT",
+    "h": "Avellino",
+    "m": "HALF_RESULT:I1",
+    "pc": 0.390135,
+    "reason": "fixture cap",
+    "strength": 0.133523,
+    "tier": "Upside"
+   },
+   {
+    "a": "Charleroi",
+    "d": "B1",
+    "family": "HALF_RESULT",
+    "h": "Anderlecht",
+    "m": "HALF_RESULT:I1",
+    "pc": 0.387735,
+    "reason": "total cap",
+    "strength": 0.081428,
+    "tier": "Upside"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Lincoln",
+    "m": "SECOND_HALF_RESULT:II2",
+    "pc": 0.387252,
+    "reason": "total cap",
+    "strength": 0.183434,
+    "tier": "Upside"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "HTFT_DC",
+    "h": "Crystal Palace",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.386099,
+    "reason": "fixture cap",
+    "strength": 0.1242,
+    "tier": "Upside"
+   },
+   {
+    "a": "Heidenheim",
+    "d": "D2",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Bochum",
+    "m": "HALF_GOAL_COMBOS:I2+&II1+",
+    "pc": 0.384882,
+    "reason": "total cap",
+    "strength": 0.149173,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "BTTS_2H",
+    "h": "Werder Bremen",
+    "m": "BTTS_2H:IIGG",
+    "pc": 0.383325,
+    "reason": "fixture cap",
+    "strength": 0.121621,
+    "tier": "Upside"
+   },
+   {
+    "a": "St. Gilloise",
+    "d": "B1",
+    "family": "HTFT_DC",
+    "h": "Mechelen",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.383299,
+    "reason": "total cap",
+    "strength": 0.143933,
+    "tier": "Upside"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "HTFT_DC",
+    "h": "La Coruna",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.383199,
+    "reason": "total cap",
+    "strength": 0.172368,
+    "tier": "Upside"
+   },
+   {
+    "a": "Roma",
+    "d": "I1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Lazio",
+    "m": "GOAL_RANGE_FT:4+",
+    "pc": 0.381374,
+    "reason": "total cap",
+    "strength": 0.140941,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nott'm Forest",
+    "d": "E0",
+    "family": "GOAL_RANGE_1H",
+    "h": "Sunderland",
+    "m": "GOAL_RANGE_1H:I0",
+    "pc": 0.380608,
+    "reason": "total cap",
+    "strength": 0.13623,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "DC_AND_GOALS",
+    "h": "Casa Pia",
+    "m": "DC_AND_GOALS:X2&0-2",
+    "pc": 0.380033,
+    "reason": "total cap",
+    "strength": 0.166301,
+    "tier": "Upside"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "DC_AND_GOALS",
+    "h": "Parma",
+    "m": "DC_AND_GOALS:X2&0-2",
+    "pc": 0.378733,
+    "reason": "total cap",
+    "strength": 0.116766,
+    "tier": "Upside"
+   },
+   {
+    "a": "St. Gilloise",
+    "d": "B1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Mechelen",
+    "m": "GOAL_RANGE_FT:4+",
+    "pc": 0.377374,
+    "reason": "total cap",
+    "strength": 0.107835,
+    "tier": "Upside"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Rennes",
+    "m": "GOAL_RANGE_FT:4+",
+    "pc": 0.377174,
+    "reason": "total cap",
+    "strength": 0.140995,
+    "tier": "Upside"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "HTFT_DC",
+    "h": "Willem II",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.376799,
+    "reason": "fixture cap",
+    "strength": 0.090335,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nott'm Forest",
+    "d": "E0",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Sunderland",
+    "m": "SECOND_HALF_RESULT:II2",
+    "pc": 0.376452,
+    "reason": "total cap",
+    "strength": 0.159482,
+    "tier": "Upside"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "HTFT_DC",
+    "h": "Cordoba",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.374899,
+    "reason": "fixture cap",
+    "strength": 0.14072,
+    "tier": "Upside"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "RESULT_AND_GOALS",
+    "h": "Guimaraes",
+    "m": "RESULT_AND_GOALS:1&2+",
+    "pc": 0.374874,
+    "reason": "fixture cap",
+    "strength": 0.10774,
+    "tier": "Upside"
+   },
+   {
+    "a": "Motherwell",
+    "d": "SC0",
+    "family": "HTFT_DC",
+    "h": "Hearts",
+    "m": "HTFT_DC:X2-1X",
+    "pc": 0.373199,
+    "reason": "fixture cap",
+    "strength": 0.082865,
+    "tier": "Upside"
+   },
+   {
+    "a": "Tenerife",
+    "d": "SP2",
+    "family": "HALF_RESULT",
+    "h": "Valladolid",
+    "m": "HALF_RESULT:I1",
+    "pc": 0.372735,
+    "reason": "total cap",
+    "strength": 0.116987,
+    "tier": "Upside"
+   },
+   {
+    "a": "Estrela",
+    "d": "P1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Porto",
+    "m": "GOAL_RANGE_1H:I2-3",
+    "pc": 0.369808,
+    "reason": "total cap",
+    "strength": 0.083352,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nijmegen",
+    "d": "N1",
+    "family": "BTTS_2H",
+    "h": "AZ Alkmaar",
+    "m": "BTTS_2H:IIGG",
+    "pc": 0.369625,
+    "reason": "total cap",
+    "strength": 0.116048,
+    "tier": "Upside"
+   },
+   {
+    "a": "Roma",
+    "d": "I1",
+    "family": "HALF_RESULT",
+    "h": "Lazio",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.369235,
+    "reason": "total cap",
+    "strength": 0.16376,
+    "tier": "Upside"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "La Coruna",
+    "m": "SECOND_HALF_RESULT:II2",
+    "pc": 0.369052,
+    "reason": "total cap",
+    "strength": 0.153088,
+    "tier": "Upside"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Moreirense",
+    "m": "GOAL_RANGE_1H:I0",
+    "pc": 0.368808,
+    "reason": "total cap",
+    "strength": 0.131505,
+    "tier": "Upside"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Parma",
+    "m": "HALF_GOAL_COMBOS:I1+&II2+",
+    "pc": 0.368182,
+    "reason": "total cap",
+    "strength": 0.104529,
+    "tier": "Upside"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "HTFT_DC",
+    "h": "Moreirense",
+    "m": "HTFT_DC:12-X2",
+    "pc": 0.365899,
+    "reason": "total cap",
+    "strength": 0.093584,
+    "tier": "Upside"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "HTFT_DC",
+    "h": "Willem II",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.364299,
+    "reason": "fixture cap",
+    "strength": 0.069183,
+    "tier": "Upside"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "WIN_TO_NIL",
+    "h": "Mallorca",
+    "m": "WIN_TO_NIL:SP 1",
+    "pc": 0.362767,
+    "reason": "fixture cap",
+    "strength": 0.138731,
+    "tier": "Upside"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "BTTS_2H",
+    "h": "Fenerbahce",
+    "m": "BTTS_2H:IIGG",
+    "pc": 0.361925,
+    "reason": "fixture cap",
+    "strength": 0.100997,
+    "tier": "Upside"
+   },
+   {
+    "a": "Westerlo",
+    "d": "B1",
+    "family": "TEAM_GOALS",
+    "h": "Club Brugge",
+    "m": "TEAM_GOALS:I2 0",
+    "pc": 0.361709,
+    "reason": "fixture cap",
+    "strength": 0.150382,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HTFT_DC",
+    "h": "Werder Bremen",
+    "m": "HTFT_DC:1X-X2",
+    "pc": 0.360799,
+    "reason": "fixture cap",
+    "strength": 0.06933,
+    "tier": "Upside"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "TEAM_GOALS",
+    "h": "Moreirense",
+    "m": "TEAM_GOALS:I1 0",
+    "pc": 0.360709,
+    "reason": "total cap",
+    "strength": 0.143545,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Casa Pia",
+    "m": "GOAL_RANGE_1H:I0",
+    "pc": 0.360208,
+    "reason": "total cap",
+    "strength": 0.061124,
+    "tier": "Upside"
+   },
+   {
+    "a": "Bayern Munich",
+    "d": "D1",
+    "family": "HTFT",
+    "h": "Hoffenheim",
+    "m": "HTFT:2-2",
+    "pc": 0.358891,
+    "reason": "fixture cap",
+    "strength": 0.223069,
+    "tier": "Upside"
+   },
+   {
+    "a": "Arezzo",
+    "d": "I2",
+    "family": "GOAL_RANGE_1H",
+    "h": "Virtus Entella",
+    "m": "GOAL_RANGE_1H:I0",
+    "pc": 0.354808,
+    "reason": "total cap",
+    "strength": 0.093703,
+    "tier": "Upside"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "TEAM_GOALS",
+    "h": "Fenerbahce",
+    "m": "TEAM_GOALS:I1 3+",
+    "pc": 0.354609,
+    "reason": "fixture cap",
+    "strength": 0.199373,
+    "tier": "Upside"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "HALF_RESULT",
+    "h": "Guimaraes",
+    "m": "HALF_RESULT:I1",
+    "pc": 0.354535,
+    "reason": "fixture cap",
+    "strength": 0.055928,
+    "tier": "Upside"
+   },
+   {
+    "a": "Lille",
+    "d": "F1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Lorient",
+    "m": "GOAL_RANGE_2H:II1",
+    "pc": 0.352562,
+    "reason": "fixture cap",
+    "strength": 0.069775,
+    "tier": "Upside"
+   },
+   {
+    "a": "Verona",
+    "d": "I2",
+    "family": "TEAM_GOALS",
+    "h": "Sudtirol",
+    "m": "TEAM_GOALS:I1 0",
+    "pc": 0.352409,
+    "reason": "total cap",
+    "strength": 0.153348,
+    "tier": "Upside"
+   },
+   {
+    "a": "Westerlo",
+    "d": "B1",
+    "family": "WIN_TO_NIL",
+    "h": "Club Brugge",
+    "m": "WIN_TO_NIL:SP 1",
+    "pc": 0.349467,
+    "reason": "fixture cap",
+    "strength": 0.156071,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Werder Bremen",
+    "m": "GOAL_RANGE_2H:II3+",
+    "pc": 0.346962,
+    "reason": "fixture cap",
+    "strength": 0.11393,
+    "tier": "Upside"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "HALF_RESULT",
+    "h": "Lincoln",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.346835,
+    "reason": "total cap",
+    "strength": 0.15492,
+    "tier": "Upside"
+   },
+   {
+    "a": "St. Gilloise",
+    "d": "B1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Mechelen",
+    "m": "HALF_GOAL_COMBOS:I2+&II1+",
+    "pc": 0.346282,
+    "reason": "total cap",
+    "strength": 0.082612,
+    "tier": "Upside"
+   },
+   {
+    "a": "Westerlo",
+    "d": "B1",
+    "family": "BTTS_2H",
+    "h": "Club Brugge",
+    "m": "BTTS_2H:IIGG",
+    "pc": 0.345725,
+    "reason": "fixture cap",
+    "strength": 0.119086,
+    "tier": "Upside"
+   },
+   {
+    "a": "Catanzaro",
+    "d": "I2",
+    "family": "GOAL_RANGE_1H",
+    "h": "Modena",
+    "m": "GOAL_RANGE_1H:I2-3",
+    "pc": 0.345508,
+    "reason": "fixture cap",
+    "strength": 0.094949,
+    "tier": "Upside"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Moreirense",
+    "m": "SECOND_HALF_RESULT:II2",
+    "pc": 0.343752,
+    "reason": "total cap",
+    "strength": 0.133343,
+    "tier": "Upside"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Rennes",
+    "m": "HALF_GOAL_COMBOS:I2+&II1+",
+    "pc": 0.342582,
+    "reason": "total cap",
+    "strength": 0.130162,
+    "tier": "Upside"
+   },
+   {
+    "a": "Torino",
+    "d": "I1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Inter",
+    "m": "GOAL_RANGE_2H:II3+",
+    "pc": 0.340462,
+    "reason": "fixture cap",
+    "strength": 0.177426,
+    "tier": "Upside"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Cordoba",
+    "m": "SECOND_HALF_RESULT:II2",
+    "pc": 0.340352,
+    "reason": "fixture cap",
+    "strength": 0.129293,
+    "tier": "Upside"
+   },
+   {
+    "a": "Lille",
+    "d": "F1",
+    "family": "TEAM_GOALS",
+    "h": "Lorient",
+    "m": "TEAM_GOALS:I1 0",
+    "pc": 0.339509,
+    "reason": "fixture cap",
+    "strength": 0.144723,
+    "tier": "Upside"
+   },
+   {
+    "a": "Heidenheim",
+    "d": "D2",
+    "family": "BTTS_2H",
+    "h": "Bochum",
+    "m": "BTTS_2H:IIGG",
+    "pc": 0.339325,
+    "reason": "total cap",
+    "strength": 0.119988,
+    "tier": "Upside"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "HTFT",
+    "h": "Mallorca",
+    "m": "HTFT:1-1",
+    "pc": 0.339091,
+    "reason": "fixture cap",
+    "strength": 0.148237,
+    "tier": "Upside"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "SECOND_HALF_RESULT",
+    "h": "Willem II",
+    "m": "SECOND_HALF_RESULT:II2",
+    "pc": 0.338752,
+    "reason": "fixture cap",
+    "strength": 0.071349,
+    "tier": "Upside"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Lincoln",
+    "m": "GOAL_RANGE_1H:I2-3",
+    "pc": 0.338008,
+    "reason": "total cap",
+    "strength": 0.095984,
+    "tier": "Upside"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "BTTS_2H",
+    "h": "Crystal Palace",
+    "m": "BTTS_2H:IIGG",
+    "pc": 0.337825,
+    "reason": "fixture cap",
+    "strength": 0.125569,
+    "tier": "Upside"
+   },
+   {
+    "a": "Motherwell",
+    "d": "SC0",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Hearts",
+    "m": "TEAM_GOALS_HALF:II1 2+",
+    "pc": 0.337335,
+    "reason": "fixture cap",
+    "strength": 0.210353,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "HTFT",
+    "h": "Kocaelispor",
+    "m": "HTFT:1-1",
+    "pc": 0.336291,
+    "reason": "fixture cap",
+    "strength": 0.086244,
+    "tier": "Upside"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Parma",
+    "m": "GOAL_RANGE_FT:4+",
+    "pc": 0.336074,
+    "reason": "total cap",
+    "strength": 0.097266,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "HTFT",
+    "h": "Avellino",
+    "m": "HTFT:1-1",
+    "pc": 0.334791,
+    "reason": "fixture cap",
+    "strength": 0.126638,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "RESULT_AND_GOALS",
+    "h": "Avellino",
+    "m": "RESULT_AND_GOALS:1&3+",
+    "pc": 0.333474,
+    "reason": "fixture cap",
+    "strength": 0.174571,
+    "tier": "Upside"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "TEAM_GOALS_HALF",
+    "h": "Fenerbahce",
+    "m": "TEAM_GOALS_HALF:II1 2+",
+    "pc": 0.333135,
+    "reason": "fixture cap",
+    "strength": 0.17598,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HTFT",
+    "h": "Werder Bremen",
+    "m": "HTFT:2-2",
+    "pc": 0.332791,
+    "reason": "fixture cap",
+    "strength": 0.183009,
+    "tier": "Upside"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Parma",
+    "m": "GOAL_RANGE_1H:I2-3",
+    "pc": 0.331508,
+    "reason": "total cap",
+    "strength": 0.057829,
+    "tier": "Upside"
+   },
+   {
+    "a": "Man United",
+    "d": "E0",
+    "family": "HALF_RESULT",
+    "h": "Crystal Palace",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.330735,
+    "reason": "fixture cap",
+    "strength": 0.133817,
+    "tier": "Upside"
+   },
+   {
+    "a": "Telstar",
+    "d": "N1",
+    "family": "GOAL_RANGE_1H",
+    "h": "PSV Eindhoven",
+    "m": "GOAL_RANGE_1H:I3+",
+    "pc": 0.329308,
+    "reason": "total cap",
+    "strength": 0.171149,
+    "tier": "Upside"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "RESULT_AND_GOALS",
+    "h": "Willem II",
+    "m": "RESULT_AND_GOALS:2&2+",
+    "pc": 0.327574,
+    "reason": "fixture cap",
+    "strength": 0.084304,
+    "tier": "Upside"
+   },
+   {
+    "a": "Charleroi",
+    "d": "B1",
+    "family": "HTFT",
+    "h": "Anderlecht",
+    "m": "HTFT:1-1",
+    "pc": 0.325091,
+    "reason": "total cap",
+    "strength": 0.100992,
+    "tier": "Upside"
+   },
+   {
+    "a": "Trabzonspor",
+    "d": "T1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Fenerbahce",
+    "m": "GOAL_RANGE_2H:II3+",
+    "pc": 0.322762,
+    "reason": "fixture cap",
+    "strength": 0.126378,
+    "tier": "Upside"
+   },
+   {
+    "a": "Volos NFC",
+    "d": "G1",
+    "family": "MORE_GOALS_HALF",
+    "h": "AEK",
+    "m": "MORE_GOALS_HALF:I>II",
+    "pc": 0.321617,
+    "reason": "fixture cap",
+    "strength": 0.098396,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Werder Bremen",
+    "m": "HALF_GOAL_COMBOS:I2+&II2+",
+    "pc": 0.321382,
+    "reason": "fixture cap",
+    "strength": 0.079941,
+    "tier": "Upside"
+   },
+   {
+    "a": "Monaco",
+    "d": "F1",
+    "family": "BTTS_2H",
+    "h": "Rennes",
+    "m": "BTTS_2H:IIGG",
+    "pc": 0.320925,
+    "reason": "total cap",
+    "strength": 0.099372,
+    "tier": "Upside"
+   },
+   {
+    "a": "Milan",
+    "d": "I1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Napoli",
+    "m": "GOAL_RANGE_1H:I2-3",
+    "pc": 0.320008,
+    "reason": "total cap",
+    "strength": 0.104823,
+    "tier": "Upside"
+   },
+   {
+    "a": "Konyaspor",
+    "d": "T1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Goztep",
+    "m": "GOAL_RANGE_1H:I0",
+    "pc": 0.319508,
+    "reason": "fixture cap",
+    "strength": 0.118259,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nijmegen",
+    "d": "N1",
+    "family": "GOAL_RANGE_FT",
+    "h": "AZ Alkmaar",
+    "m": "GOAL_RANGE_FT:5+",
+    "pc": 0.319474,
+    "reason": "total cap",
+    "strength": 0.101192,
+    "tier": "Upside"
+   },
+   {
+    "a": "Ath Bilbao",
+    "d": "SP1",
+    "family": "HALF_RESULT",
+    "h": "La Coruna",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.318335,
+    "reason": "total cap",
+    "strength": 0.182928,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "GOAL_RANGE_1H",
+    "h": "Kocaelispor",
+    "m": "GOAL_RANGE_1H:I0",
+    "pc": 0.317208,
+    "reason": "fixture cap",
+    "strength": 0.11679,
+    "tier": "Upside"
+   },
+   {
+    "a": "Den Haag",
+    "d": "N1",
+    "family": "HALF_RESULT",
+    "h": "Willem II",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.316435,
+    "reason": "fixture cap",
+    "strength": 0.10813,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nacional",
+    "d": "P1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Casa Pia",
+    "m": "GOAL_RANGE_FT:0-1",
+    "pc": 0.315974,
+    "reason": "total cap",
+    "strength": 0.137149,
+    "tier": "Upside"
+   },
+   {
+    "a": "Getafe",
+    "d": "SP1",
+    "family": "GOAL_RANGE_FT",
+    "h": "Sociedad",
+    "m": "GOAL_RANGE_FT:4+",
+    "pc": 0.315974,
+    "reason": "fixture cap",
+    "strength": 0.042641,
+    "tier": "Upside"
+   },
+   {
+    "a": "Freiburg",
+    "d": "D1",
+    "family": "GOAL_RANGE_2H",
+    "h": "Mainz",
+    "m": "GOAL_RANGE_2H:II1",
+    "pc": 0.314862,
+    "reason": "total cap",
+    "strength": 0.087909,
+    "tier": "Upside"
+   },
+   {
+    "a": "Roma",
+    "d": "I1",
+    "family": "BTTS_2H",
+    "h": "Lazio",
+    "m": "BTTS_2H:IIGG",
+    "pc": 0.314125,
+    "reason": "total cap",
+    "strength": 0.151101,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "WIN_TO_NIL",
+    "h": "Avellino",
+    "m": "WIN_TO_NIL:SP 1",
+    "pc": 0.313567,
+    "reason": "fixture cap",
+    "strength": 0.105536,
+    "tier": "Upside"
+   },
+   {
+    "a": "Fiorentina",
+    "d": "I1",
+    "family": "HALF_GOAL_COMBOS",
+    "h": "Parma",
+    "m": "HALF_GOAL_COMBOS:I2+&II1+",
+    "pc": 0.313082,
+    "reason": "total cap",
+    "strength": 0.085842,
+    "tier": "Upside"
+   },
+   {
+    "a": "Tenerife",
+    "d": "SP2",
+    "family": "HTFT",
+    "h": "Valladolid",
+    "m": "HTFT:1-1",
+    "pc": 0.312691,
+    "reason": "total cap",
+    "strength": 0.112125,
+    "tier": "Upside"
+   },
+   {
+    "a": "Castellon",
+    "d": "SP2",
+    "family": "HALF_RESULT",
+    "h": "Cordoba",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.312335,
+    "reason": "fixture cap",
+    "strength": 0.108819,
+    "tier": "Upside"
+   },
+   {
+    "a": "Bayern Munich",
+    "d": "D1",
+    "family": "MORE_GOALS_HALF",
+    "h": "Hoffenheim",
+    "m": "MORE_GOALS_HALF:I>II",
+    "pc": 0.309417,
+    "reason": "fixture cap",
+    "strength": 0.069852,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "WIN_TO_NIL",
+    "h": "Kocaelispor",
+    "m": "WIN_TO_NIL:SP 1",
+    "pc": 0.308667,
+    "reason": "fixture cap",
+    "strength": 0.100029,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "MORE_GOALS_HALF",
+    "h": "Werder Bremen",
+    "m": "MORE_GOALS_HALF:I>II",
+    "pc": 0.308617,
+    "reason": "fixture cap",
+    "strength": 0.105941,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "HTFT_AND_GOALS",
+    "h": "Werder Bremen",
+    "m": "HTFT_AND_GOALS:2-2&2+",
+    "pc": 0.308375,
+    "reason": "fixture cap",
+    "strength": 0.188986,
+    "tier": "Upside"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "HALF_RESULT",
+    "h": "Moreirense",
+    "m": "HALF_RESULT:I2",
+    "pc": 0.307735,
+    "reason": "total cap",
+    "strength": 0.113561,
+    "tier": "Upside"
+   },
+   {
+    "a": "Tenerife",
+    "d": "SP2",
+    "family": "WIN_TO_NIL",
+    "h": "Valladolid",
+    "m": "WIN_TO_NIL:SP 1",
+    "pc": 0.306767,
+    "reason": "total cap",
+    "strength": 0.157378,
+    "tier": "Upside"
+   },
+   {
+    "a": "Motherwell",
+    "d": "SC0",
+    "family": "WIN_TO_NIL",
+    "h": "Hearts",
+    "m": "WIN_TO_NIL:SP 1",
+    "pc": 0.304567,
+    "reason": "fixture cap",
+    "strength": 0.133294,
+    "tier": "Upside"
+   },
+   {
+    "a": "Freiburg",
+    "d": "D1",
+    "family": "MORE_GOALS_HALF",
+    "h": "Mainz",
+    "m": "MORE_GOALS_HALF:I>II",
+    "pc": 0.303917,
+    "reason": "total cap",
+    "strength": 0.067143,
+    "tier": "Upside"
+   },
+   {
+    "a": "Leverkusen",
+    "d": "D1",
+    "family": "BTTS_1H",
+    "h": "Werder Bremen",
+    "m": "BTTS_1H:IGG",
+    "pc": 0.303911,
+    "reason": "fixture cap",
+    "strength": 0.104418,
+    "tier": "Upside"
+   },
+   {
+    "a": "Telstar",
+    "d": "N1",
+    "family": "HTFT_COMBO",
+    "h": "PSV Eindhoven",
+    "m": "HTFT_COMBO:1-1&gg",
+    "pc": 0.303761,
+    "reason": "total cap",
+    "strength": 0.229098,
+    "tier": "Upside"
+   },
+   {
+    "a": "St Pauli",
+    "d": "D2",
+    "family": "TEAM_GOALS",
+    "h": "Osnabruck",
+    "m": "TEAM_GOALS:I1 0",
+    "pc": 0.301709,
+    "reason": "total cap",
+    "strength": 0.189654,
+    "tier": "Upside"
+   },
+   {
+    "a": "Bournemouth",
+    "d": "E0",
+    "family": "TEAM_GOALS",
+    "h": "Arsenal",
+    "m": "TEAM_GOALS:I1 3+",
+    "pc": 0.301009,
+    "reason": "fixture cap",
+    "strength": 0.138033,
+    "tier": "Upside"
+   },
+   {
+    "a": "Famalicao",
+    "d": "P1",
+    "family": "RESULT_AND_GOALS",
+    "h": "Moreirense",
+    "m": "RESULT_AND_GOALS:2&2+",
+    "pc": 0.300374,
+    "reason": "total cap",
+    "strength": 0.091607,
+    "tier": "Upside"
+   },
+   {
+    "a": "Roma",
+    "d": "I1",
+    "family": "HTFT",
+    "h": "Lazio",
+    "m": "HTFT:2-2",
+    "pc": 0.296991,
+    "reason": "total cap",
+    "strength": 0.166414,
+    "tier": "Upside"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "TEAM_GOALS",
+    "h": "Lincoln",
+    "m": "TEAM_GOALS:I1 0",
+    "pc": 0.293509,
+    "reason": "total cap",
+    "strength": 0.13663,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nijmegen",
+    "d": "N1",
+    "family": "BTTS_1H",
+    "h": "AZ Alkmaar",
+    "m": "BTTS_1H:IGG",
+    "pc": 0.293111,
+    "reason": "total cap",
+    "strength": 0.112188,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "MARGIN",
+    "h": "Avellino",
+    "m": "MARGIN:HP 1",
+    "pc": 0.292009,
+    "reason": "fixture cap",
+    "strength": 0.141752,
+    "tier": "Upside"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "HTFT",
+    "h": "Guimaraes",
+    "m": "HTFT:1-1",
+    "pc": 0.290691,
+    "reason": "fixture cap",
+    "strength": 0.087921,
+    "tier": "Upside"
+   },
+   {
+    "a": "Olympiakos",
+    "d": "G1",
+    "family": "HTFT_COMBO",
+    "h": "Atromitos",
+    "m": "HTFT_COMBO:2-2&ng",
+    "pc": 0.288961,
+    "reason": "total cap",
+    "strength": 0.204596,
+    "tier": "Upside"
+   },
+   {
+    "a": "Nott'm Forest",
+    "d": "E0",
+    "family": "WIN_TO_NIL",
+    "h": "Sunderland",
+    "m": "WIN_TO_NIL:SP 2",
+    "pc": 0.287167,
+    "reason": "total cap",
+    "strength": 0.151698,
+    "tier": "Upside"
+   },
+   {
+    "a": "Charleroi",
+    "d": "B1",
+    "family": "MARGIN",
+    "h": "Anderlecht",
+    "m": "MARGIN:HP 1",
+    "pc": 0.286609,
+    "reason": "total cap",
+    "strength": 0.104926,
+    "tier": "Upside"
+   },
+   {
+    "a": "Alverca",
+    "d": "P1",
+    "family": "RESULT_AND_GOALS",
+    "h": "Guimaraes",
+    "m": "RESULT_AND_GOALS:1&3+",
+    "pc": 0.285074,
+    "reason": "fixture cap",
+    "strength": 0.097276,
+    "tier": "Upside"
+   },
+   {
+    "a": "Genclerbirligi",
+    "d": "T1",
+    "family": "MARGIN",
+    "h": "Kocaelispor",
+    "m": "MARGIN:HP 1",
+    "pc": 0.283509,
+    "reason": "fixture cap",
+    "strength": 0.146795,
+    "tier": "Upside"
+   },
+   {
+    "a": "Lille",
+    "d": "F1",
+    "family": "RESULT",
+    "h": "Lorient",
+    "m": "RESULT:X",
+    "pc": 0.283116,
+    "reason": "fixture cap",
+    "strength": 0.099892,
+    "tier": "Upside"
+   },
+   {
+    "a": "Empoli",
+    "d": "I2",
+    "family": "HTFT_AND_GOALS",
+    "h": "Avellino",
+    "m": "HTFT_AND_GOALS:1-1&2+",
+    "pc": 0.282675,
+    "reason": "fixture cap",
+    "strength": 0.148288,
+    "tier": "Upside"
+   },
+   {
+    "a": "Buyuksehyr",
+    "d": "T1",
+    "family": "TEAM_GOALS",
+    "h": "Rizespor",
+    "m": "TEAM_GOALS:I1 3+",
+    "pc": 0.280909,
+    "reason": "fixture cap",
+    "strength": 0.109784,
+    "tier": "Upside"
+   },
+   {
+    "a": "Norwich",
+    "d": "E1",
+    "family": "HTFT",
+    "h": "Lincoln",
+    "m": "HTFT:2-2",
+    "pc": 0.280391,
+    "reason": "total cap",
+    "strength": 0.137994,
+    "tier": "Upside"
+   },
+   {
+    "a": "Burgos",
+    "d": "SP2",
+    "family": "MARGIN",
+    "h": "Mallorca",
+    "m": "MARGIN:HP 1",
+    "pc": 0.279009,
+    "reason": "fixture cap",
+    "strength": 0.112117,
+    "tier": "Upside"
+   }
+  ],
+  "tier_counts": {
+   "Solid": 20,
+   "Upside": 0,
+   "Value": 0
+  }
+ },
+ "singles": [
+  {
+   "a": "Lille",
+   "d": "F1",
+   "edge": -0.060096,
+   "est_price": 1.269451,
+   "fair": 1.365001,
+   "h": "Lorient",
+   "k": "14:00",
+   "kelly_fraction": null,
+   "m": "GOAL_RANGE_1H:I0-1",
+   "pc": 0.740402,
+   "plain": "0-1 goals in the first half",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Volos NFC",
+   "d": "G1",
+   "edge": -0.073092,
+   "est_price": 1.257266,
+   "fair": 1.351899,
+   "h": "AEK",
+   "k": "17:00",
+   "kelly_fraction": null,
+   "m": "HALF_DC:I12",
+   "pc": 0.737241,
+   "plain": "No draw at half-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Westerlo",
+   "d": "B1",
+   "edge": -0.073126,
+   "est_price": 1.271186,
+   "fair": 1.366867,
+   "h": "Club Brugge",
+   "k": "15:00",
+   "kelly_fraction": null,
+   "m": "HALF_DC:I12",
+   "pc": 0.729141,
+   "plain": "No draw at half-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Genclerbirligi",
+   "d": "T1",
+   "edge": -0.070009,
+   "est_price": 1.278702,
+   "fair": 1.374948,
+   "h": "Kocaelispor",
+   "k": "10:30",
+   "kelly_fraction": null,
+   "m": "HTFT_DC:1X-1X",
+   "pc": 0.727293,
+   "plain": "1X at half-time, 1X at full-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Empoli",
+   "d": "I2",
+   "edge": -0.070009,
+   "est_price": 1.281521,
+   "fair": 1.37798,
+   "h": "Avellino",
+   "k": "16:15",
+   "kelly_fraction": null,
+   "m": "HTFT_DC:1X-1X",
+   "pc": 0.725693,
+   "plain": "1X at half-time, 1X at full-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Leverkusen",
+   "d": "D1",
+   "edge": -0.060447,
+   "est_price": 1.300699,
+   "fair": 1.398601,
+   "h": "Werder Bremen",
+   "k": "18:30",
+   "kelly_fraction": null,
+   "m": "GOAL_RANGE_FT:3+",
+   "pc": 0.722345,
+   "plain": "3+ goals in the match",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Man United",
+   "d": "E0",
+   "edge": -0.073161,
+   "est_price": 1.285418,
+   "fair": 1.38217,
+   "h": "Crystal Palace",
+   "k": "19:00",
+   "kelly_fraction": null,
+   "m": "HALF_DC:IX2",
+   "pc": 0.721041,
+   "plain": "Level or away ahead at half-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Den Haag",
+   "d": "N1",
+   "edge": -0.073164,
+   "est_price": 1.286841,
+   "fair": 1.3837,
+   "h": "Willem II",
+   "k": "13:30",
+   "kelly_fraction": null,
+   "m": "HALF_DC:IX2",
+   "pc": 0.720241,
+   "plain": "Level or away ahead at half-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Burgos",
+   "d": "SP2",
+   "edge": -0.076511,
+   "est_price": 1.29852,
+   "fair": 1.396258,
+   "h": "Mallorca",
+   "k": "17:30",
+   "kelly_fraction": null,
+   "m": "TEAM_GOALS_HALF:I2 0",
+   "pc": 0.711186,
+   "plain": "Away team does not score in the 1st half",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Torino",
+   "d": "I1",
+   "edge": -0.076572,
+   "est_price": 1.310782,
+   "fair": 1.409443,
+   "h": "Inter",
+   "k": "14:00",
+   "kelly_fraction": null,
+   "m": "TEAM_GOALS_HALF:I2 0",
+   "pc": 0.704486,
+   "plain": "Away team does not score in the 1st half",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Trabzonspor",
+   "d": "T1",
+   "edge": -0.019449,
+   "est_price": 1.401024,
+   "fair": 1.506478,
+   "h": "Fenerbahce",
+   "k": "16:00",
+   "kelly_fraction": null,
+   "m": "HALF_GOAL_COMBOS:I1+&II1+",
+   "pc": 0.699882,
+   "plain": "1+ goals in the first half and 1+ in the second",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Getafe",
+   "d": "SP1",
+   "edge": -0.076672,
+   "est_price": 1.330662,
+   "fair": 1.43082,
+   "h": "Sociedad",
+   "k": "17:30",
+   "kelly_fraction": null,
+   "m": "TEAM_GOALS_HALF:I2 0",
+   "pc": 0.693886,
+   "plain": "Away team does not score in the 1st half",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Motherwell",
+   "d": "SC0",
+   "edge": -0.076678,
+   "est_price": 1.331997,
+   "fair": 1.432254,
+   "h": "Hearts",
+   "k": "15:00",
+   "kelly_fraction": null,
+   "m": "TEAM_GOALS_HALF:II1 1+",
+   "pc": 0.693186,
+   "plain": "Home team scores in the 2nd half",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Catanzaro",
+   "d": "I2",
+   "edge": -0.07668,
+   "est_price": 1.332187,
+   "fair": 1.43246,
+   "h": "Modena",
+   "k": "18:30",
+   "kelly_fraction": null,
+   "m": "TEAM_GOALS_HALF:II1 1+",
+   "pc": 0.693086,
+   "plain": "Home team scores in the 2nd half",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Konyaspor",
+   "d": "T1",
+   "edge": -0.070009,
+   "est_price": 1.344708,
+   "fair": 1.445922,
+   "h": "Goztep",
+   "k": "13:00",
+   "kelly_fraction": null,
+   "m": "HTFT_DC:1X-1X",
+   "pc": 0.691593,
+   "plain": "1X at half-time, 1X at full-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Alverca",
+   "d": "P1",
+   "edge": -0.070009,
+   "est_price": 1.363237,
+   "fair": 1.465846,
+   "h": "Guimaraes",
+   "k": "18:00",
+   "kelly_fraction": null,
+   "m": "HTFT_DC:1X-1X",
+   "pc": 0.682193,
+   "plain": "1X at half-time, 1X at full-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Bournemouth",
+   "d": "E0",
+   "edge": -0.07001,
+   "est_price": 1.380436,
+   "fair": 1.48434,
+   "h": "Arsenal",
+   "k": "14:00",
+   "kelly_fraction": null,
+   "m": "HTFT_DC:1X-12",
+   "pc": 0.673693,
+   "plain": "1X at half-time, 12 at full-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Buyuksehyr",
+   "d": "T1",
+   "edge": -0.062201,
+   "est_price": 1.395349,
+   "fair": 1.500375,
+   "h": "Rizespor",
+   "k": "13:00",
+   "kelly_fraction": null,
+   "m": "DC_AND_GOALS:12&2+",
+   "pc": 0.672089,
+   "plain": "No draw with 2+ goals",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Bayern Munich",
+   "d": "D1",
+   "edge": -0.07001,
+   "est_price": 1.385165,
+   "fair": 1.489425,
+   "h": "Hoffenheim",
+   "k": "16:30",
+   "kelly_fraction": null,
+   "m": "HTFT_DC:X2-X2",
+   "pc": 0.671393,
+   "plain": "X2 at half-time, X2 at full-time",
+   "stake": 0.58,
+   "tier": "Solid"
+  },
+  {
+   "a": "Castellon",
+   "d": "SP2",
+   "edge": -0.066589,
+   "est_price": 1.403562,
+   "fair": 1.509206,
+   "h": "Cordoba",
+   "k": "17:30",
+   "kelly_fraction": null,
+   "m": "SECOND_HALF_DC:II12",
+   "pc": 0.66503,
+   "plain": "No draw in the second half",
+   "stake": 0.58,
+   "tier": "Solid"
+  }
+ ],
+ "singles_staked": 11.6,
+ "staked": 19.4,
+ "stakes": {
+  "Lucky": 1.56,
+  "Medium": 2.34,
+  "Sure": 3.9
+ },
+ "tickets": [
+  {
+   "combined_chance": 0.545855,
+   "combined_fair": 1.845343,
+   "est_odds": 1.596038,
+   "legs": [
+    {
+     "a": "Lille",
+     "d": "F1",
+     "est_price": 1.269451,
+     "fair": 1.365001,
+     "h": "Lorient",
+     "k": "14:00",
+     "m": "GOAL_RANGE_1H:I0-1",
+     "pc": 0.740402,
+     "plain": "0-1 goals in the first half",
+     "tier": "Solid"
+    },
+    {
+     "a": "Volos NFC",
+     "d": "G1",
+     "est_price": 1.257266,
+     "fair": 1.351899,
+     "h": "AEK",
+     "k": "17:00",
+     "m": "HALF_DC:I12",
+     "pc": 0.737241,
+     "plain": "No draw at half-time",
+     "tier": "Solid"
+    }
+   ],
+   "legs_count": 2,
+   "min_price": 1.831989,
+   "stake": 3.9,
+   "status": "available",
+   "type": "Sure"
+  },
+  {
+   "combined_chance": 0.510313,
+   "combined_fair": 2.059155,
+   "est_odds": 1.780962,
+   "legs": [
+    {
+     "a": "Westerlo",
+     "d": "B1",
+     "est_price": 1.271186,
+     "fair": 1.366867,
+     "h": "Club Brugge",
+     "k": "15:00",
+     "m": "HALF_DC:I12",
+     "pc": 0.729141,
+     "plain": "No draw at half-time",
+     "tier": "Solid"
+    },
+    {
+     "a": "Trabzonspor",
+     "d": "T1",
+     "est_price": 1.401024,
+     "fair": 1.506478,
+     "h": "Fenerbahce",
+     "k": "16:00",
+     "m": "HALF_GOAL_COMBOS:I1+&II1+",
+     "pc": 0.699882,
+     "plain": "1+ goals in the first half and 1+ in the second",
+     "tier": "Solid"
+    }
+   ],
+   "legs_count": 2,
+   "min_price": 1.959583,
+   "stake": 2.34,
+   "status": "available",
+   "type": "Medium"
+  },
+  {
+   "combined_chance": 0.202165,
+   "combined_fair": 5.00611,
+   "est_odds": 3.744831,
+   "legs": [
+    {
+     "a": "Bournemouth",
+     "d": "E0",
+     "est_price": 1.380436,
+     "fair": 1.48434,
+     "h": "Arsenal",
+     "k": "14:00",
+     "m": "HTFT_DC:1X-12",
+     "pc": 0.673693,
+     "plain": "1X at half-time, 12 at full-time",
+     "tier": "Solid"
+    },
+    {
+     "a": "Buyuksehyr",
+     "d": "T1",
+     "est_price": 1.395349,
+     "fair": 1.500375,
+     "h": "Rizespor",
+     "k": "13:00",
+     "m": "DC_AND_GOALS:12&2+",
+     "pc": 0.672089,
+     "plain": "No draw with 2+ goals",
+     "tier": "Solid"
+    },
+    {
+     "a": "Bayern Munich",
+     "d": "D1",
+     "est_price": 1.385165,
+     "fair": 1.489425,
+     "h": "Hoffenheim",
+     "k": "16:30",
+     "m": "HTFT_DC:X2-X2",
+     "pc": 0.671393,
+     "plain": "X2 at half-time, X2 at full-time",
+     "tier": "Solid"
+    },
+    {
+     "a": "Castellon",
+     "d": "SP2",
+     "est_price": 1.403562,
+     "fair": 1.509206,
+     "h": "Cordoba",
+     "k": "17:30",
+     "m": "SECOND_HALF_DC:II12",
+     "pc": 0.66503,
+     "plain": "No draw in the second half",
+     "tier": "Solid"
+    }
+   ],
+   "legs_count": 4,
+   "min_price": 4.946444,
+   "stake": 1.56,
+   "status": "available",
+   "type": "Lucky"
+  }
+ ],
+ "tickets_staked": 7.8
+}

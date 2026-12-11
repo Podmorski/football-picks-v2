@@ -3,7 +3,7 @@
   "bankroll": 999.2312,
   "drawdown": 0.001183,
   "peak": 1000.4152,
-  "unresolved": 0.0
+  "unresolved": 39.3
  },
  "engine": "engine-v3",
  "learning": {
@@ -80,6 +80,34 @@
    "staked": null,
    "state": "missed",
    "tickets": null
+  },
+  {
+   "bankroll_after": 999.2312,
+   "date": "2026-12-12",
+   "decision": true,
+   "fixtures": 103,
+   "label": "live",
+   "net": null,
+   "picks": 20,
+   "returned": 0.0,
+   "settled_fixtures": 0,
+   "staked": 19.9,
+   "state": "frozen",
+   "tickets": 3
+  },
+  {
+   "bankroll_after": 999.2312,
+   "date": "2026-12-13",
+   "decision": true,
+   "fixtures": 54,
+   "label": "live",
+   "net": null,
+   "picks": 20,
+   "returned": 0.0,
+   "settled_fixtures": 0,
+   "staked": 19.4,
+   "state": "frozen",
+   "tickets": 3
   }
  ],
  "start_date": "2026-11-28"
