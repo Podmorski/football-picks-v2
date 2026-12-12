@@ -2056,7 +2056,7 @@
    "stake_fraction": 0.019911,
    "stake_pool": 19.8959,
    "staked": 19.9,
-   "state": "frozen",
+   "state": "active",
    "terminal": false,
    "ticket_stakes": {
     "Lucky": 1.59,
