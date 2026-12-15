@@ -6,6 +6,7 @@ Every check must pass; nothing is ever relaxed.  The only neutral state is
 from __future__ import annotations
 
 from collections import Counter
+import math
 
 from ..config import load_divisions
 from ..markets import MARKET_BY_ID, MARKETS
@@ -29,6 +30,27 @@ def market_pool() -> tuple[str, ...]:
     if _POOL_CACHE is None:
         _POOL_CACHE = tuple(market.id for market in MARKETS)
     return _POOL_CACHE
+
+
+def v4_market(market) -> bool:
+    if market.family not in config.V4_FAMILIES:
+        return False
+    if market.family not in ("GOAL_RANGE_FT", "GOAL_RANGE_1H", "GOAL_RANGE_2H"):
+        return True
+    code = market.code
+    if code.startswith("II"):
+        code = code[2:]
+    elif code.startswith("I"):
+        code = code[1:]
+    return (
+        code == "0"
+        or (len(code) == 2 and code[0].isdigit() and code[1] == "+")
+        or (len(code) == 3 and code[:2] == "0-" and code[2].isdigit())
+    )
+
+
+def v4_market_pool() -> tuple[str, ...]:
+    return tuple(market.id for market in MARKETS if v4_market(market))
 
 
 def pool_family_counts() -> dict[str, int]:
@@ -347,7 +369,14 @@ def evaluate_form(family: str, code: str, fixture: dict | None) -> dict:
     }
 
 
-def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None, prob_field: str = "pc") -> dict:
+def evaluate_candidate(
+    row: dict, market, pc: float, fixture: dict | None, prob_field: str = "pc",
+    *, fair_min: float | None = None, fair_max: float | None = None,
+) -> dict:
+    explicit_min = fair_min is not None
+    explicit_max = fair_max is not None
+    fair_min = config.FAIR_MIN if fair_min is None else fair_min
+    fair_max = config.FAIR_MAX if fair_max is None else fair_max
     raw_pc = row.get(prob_field)
     fair = 1.0 / float(raw_pc) if raw_pc is not None and float(raw_pc) > 0 else None
     lr = row.get("lr")
@@ -372,7 +401,10 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None, prob_
     else:
         shrink_home = shrink_away = team_estimate = dev_team = None
 
-    fair_ok = fair is not None and config.FAIR_MIN <= fair <= config.FAIR_MAX
+    fair_ok = fair is not None and (
+        (fair >= fair_min or (explicit_min and math.isclose(fair, fair_min, rel_tol=1e-15)))
+        and (fair <= fair_max or (explicit_max and math.isclose(fair, fair_max, rel_tol=1e-15)))
+    )
     stand_ok = lr is not None and lr > 0 and lift is not None and lift >= config.LIFT_MIN
     team_ok = (
         hn is not None and an is not None
@@ -474,7 +506,12 @@ def evaluate_candidate(row: dict, market, pc: float, fixture: dict | None, prob_
     }
 
 
-def _choose(passing: list[dict]) -> tuple[list[dict], list[dict], dict]:
+def _choose(
+    passing: list[dict], *, total_picks: int = config.TOTAL_PICKS,
+    max_per_league: int = config.MAX_PER_LEAGUE,
+    max_per_family: int = config.MAX_PER_FAMILY,
+    upside_cap: int | None = config.UPSIDE_CAP,
+) -> tuple[list[dict], list[dict], dict]:
     fixtures_seen: set[tuple] = set()
     league_count: Counter = Counter()
     family_count: Counter = Counter()
@@ -497,15 +534,15 @@ def _choose(passing: list[dict]) -> tuple[list[dict], list[dict], dict]:
         selected.append(candidate)
 
     for candidate in passing:
-        if len(selected) >= config.TOTAL_PICKS:
+        if len(selected) >= total_picks:
             break
         if not fixture_open(candidate):
             continue
-        if league_count[candidate["d"]] >= config.MAX_PER_LEAGUE:
+        if league_count[candidate["d"]] >= max_per_league:
             continue
-        if family_count[candidate["family"]] >= config.MAX_PER_FAMILY:
+        if family_count[candidate["family"]] >= max_per_family:
             continue
-        if candidate["tier"] == "Upside" and upside_used >= config.UPSIDE_CAP:
+        if candidate["tier"] == "Upside" and upside_cap is not None and upside_used >= upside_cap:
             continue
         take(candidate)
 
@@ -518,13 +555,13 @@ def _choose(passing: list[dict]) -> tuple[list[dict], list[dict], dict]:
         fixture = (candidate["d"], candidate["h"], candidate["a"])
         if fixture in fixtures_seen:
             reason = "fixture cap"
-        elif league_count[candidate["d"]] >= config.MAX_PER_LEAGUE:
+        elif league_count[candidate["d"]] >= max_per_league:
             reason = "league cap"
-        elif family_count[candidate["family"]] >= config.MAX_PER_FAMILY:
+        elif family_count[candidate["family"]] >= max_per_family:
             reason = "family cap"
-        elif candidate["tier"] == "Upside" and upside_used >= config.UPSIDE_CAP:
+        elif candidate["tier"] == "Upside" and upside_cap is not None and upside_used >= upside_cap:
             reason = "upside cap"
-        elif len(selected) >= config.TOTAL_PICKS:
+        elif len(selected) >= total_picks:
             reason = "total cap"
         else:
             reason = "not selected"
@@ -550,9 +587,10 @@ def select(
     learning_state: dict | None,
     ht_divisions: set[str] | None = None,
     prob_field: str = "pc",
+    *, rules: str = "v3",
 ) -> dict:
-    """Run the hard checks and the single chance-ranked selection pass."""
-    pool = market_pool()
+    """Run the hard checks and the single selection pass."""
+    pool = v4_market_pool() if rules == "v4" else market_pool()
     pool_set = set(pool)
     fixtures = form_index(sidecar)
     if ht_divisions is None:
@@ -591,20 +629,32 @@ def select(
         adj = learning.adjustment(learning_state, market_id, raw_pc)
         pc = max(1e-6, min(1.0 - 1e-6, float(raw_pc) + adj))
         fixture = fixtures.get((row.get("d"), row.get("h"), row.get("a")))
-        candidate = evaluate_candidate(row, market, pc, fixture, prob_field=prob_field)
+        candidate = evaluate_candidate(
+            row, market, pc, fixture, prob_field=prob_field,
+            fair_min=config.V4_FAIR_MIN if rules == "v4" else None,
+            fair_max=config.V4_FAIR_MAX if rules == "v4" else None,
+        )
         for name, check in candidate["checks"].items():
             if not check["pass"]:
                 rejections[name] += 1
         if candidate["passing"]:
             passing.append(candidate)
 
-    passing.sort(key=lambda c: (-c["pc"], -c["strength"], c["d"], c["h"], c["a"], c["m"]))
-    picks, skips, skip_counts = _choose(passing)
+    if rules == "v4":
+        passing.sort(key=lambda c: (-c["strength"], -c["pc"], c["d"], c["h"], c["a"], c["m"]))
+        picks, skips, skip_counts = _choose(
+            passing, total_picks=config.V4_TOTAL_PICKS,
+            max_per_league=config.V4_MAX_PER_LEAGUE,
+            max_per_family=config.V4_MAX_PER_FAMILY, upside_cap=None,
+        )
+    else:
+        passing.sort(key=lambda c: (-c["pc"], -c["strength"], c["d"], c["h"], c["a"], c["m"]))
+        picks, skips, skip_counts = _choose(passing)
     tier_counts = {name: 0 for name in config.TIER_NAMES}
     for pick in picks:
         tier_counts[pick["tier"]] = tier_counts.get(pick["tier"], 0) + 1
 
-    return {
+    result = {
         "date": document.get("date"),
         "market_pool": list(pool),
         "ht_divisions": sorted(ht_divisions),
@@ -621,3 +671,6 @@ def select(
         "skip_counts": skip_counts,
         "skips": skips,
     }
+    if rules == "v4":
+        result["rules"] = "v4"
+    return result

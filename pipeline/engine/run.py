@@ -24,9 +24,12 @@ from ..markets import MARKET_BY_ID
 from ..settlement import TERMINAL_STATUSES
 from . import bank, config, learning, replay, selection, tickets
 
-ENGINE_VERSION = "engine-v3"
 ENGINE_VERSION_V2 = "engine-v2"
+ENGINE_VERSION_V3 = "engine-v3"
+ENGINE_VERSION_V4 = "engine-v4"
+ENGINE_VERSION = ENGINE_VERSION_V4
 V3_FROM = "2026-12-08"
+V4_FROM = "2026-12-19"
 START_DATE = "2026-11-28"
 REPLAY_DATES = ("2026-11-28", "2026-11-29")
 LONDON = ZoneInfo("Europe/London")
@@ -35,6 +38,10 @@ LONDON = ZoneInfo("Europe/London")
 def is_v3(round_date: str) -> bool:
     """True for rounds that use the v3 raw-chance / seeded-learning code path."""
     return round_date >= V3_FROM
+
+
+def is_v4(round_date: str) -> bool:
+    return round_date >= V4_FROM
 
 
 def _decision_path(engine_dir: Path, round_date: str) -> Path:
@@ -194,7 +201,9 @@ def freeze_round(
     label: str,
     provenance: dict | None,
 ) -> dict:
-    stake_pool = bank.round_stake(
+    v4 = is_v4(round_date)
+    stake_fn = bank.round_stake_v4 if v4 else bank.round_stake
+    stake_pool = stake_fn(
         bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
     )
     available_bankroll = max(
@@ -204,16 +213,21 @@ def freeze_round(
     if is_v3(round_date):
         for pick in chosen["picks"]:
             pick["min_price"] = round(1.0 / float(pick["pc"]), 6)
-    singles, singles_staked = bank.build_singles(
-        chosen["picks"], stake_pool, available_bankroll, active,
-    )
-    built = tickets.build_tickets(chosen["picks"], min_price=is_v3(round_date))
-    built, stakes, tickets_staked = bank.build_ticket_stakes(built, stake_pool)
+    if v4:
+        singles, singles_staked = [], 0.0
+        built = tickets.build_tickets_v4(chosen["picks"])
+        built, stakes, tickets_staked = bank.build_ticket_stakes_v4(built, stake_pool)
+    else:
+        singles, singles_staked = bank.build_singles(
+            chosen["picks"], stake_pool, available_bankroll, active,
+        )
+        built = tickets.build_tickets(chosen["picks"], min_price=is_v3(round_date))
+        built, stakes, tickets_staked = bank.build_ticket_stakes(built, stake_pool)
     staked = round(singles_staked + tickets_staked, 2)
 
     drawdown = bank.drawdown_of(bank_state["bankroll"], bank_state["peak"])
     payload = {
-        "engine": ENGINE_VERSION if is_v3(round_date) else ENGINE_VERSION_V2,
+        "engine": ENGINE_VERSION_V4 if v4 else ENGINE_VERSION_V3 if is_v3(round_date) else ENGINE_VERSION_V2,
         "date": round_date,
         "label": label,
         "round_label": document.get("label"),
@@ -233,10 +247,10 @@ def freeze_round(
             "unresolved": round(float(bank_state["unresolved"]), 4),
             "available": round(available_bankroll, 4),
             "drawdown": round(drawdown, 6),
-            "stake_fraction": round(bank.fraction_for_drawdown(drawdown), 6),
+            "stake_fraction": round((bank.fraction_for_drawdown_v4 if v4 else bank.fraction_for_drawdown)(drawdown), 6),
             "stake_pool": round(stake_pool, 4),
-            "singles_budget": round(stake_pool * config.SINGLES_SHARE, 2),
-            "tickets_budget": round(stake_pool * config.TICKETS_SHARE, 2),
+            "singles_budget": 0.0 if v4 else round(stake_pool * config.SINGLES_SHARE, 2),
+            "tickets_budget": round(stake_pool if v4 else stake_pool * config.TICKETS_SHARE, 2),
         },
         "selection": {
             "candidates": chosen["candidates"],
@@ -259,6 +273,8 @@ def freeze_round(
         "stakes": stakes,
         "staked": staked,
     }
+    if v4:
+        payload["rules"] = "v4"
     if provenance is not None:
         payload["provenance"] = provenance
     return payload
@@ -273,11 +289,14 @@ def settle_decision(
 ) -> tuple[dict, dict, dict]:
     keys = decision_keys(decision)
     statuses = effective_statuses(document, today, keys)
-    has_singles = decision.get("engine") in ("engine-v2", "engine-v3") or "singles" in decision
+    v4 = decision.get("engine") == ENGINE_VERSION_V4
+    has_singles = decision.get("engine") in (ENGINE_VERSION_V2, ENGINE_VERSION_V3, ENGINE_VERSION_V4) or "singles" in decision
     if has_singles:
+        settlement_options = {"price_key": "price", "fraction_fn": bank.fraction_for_drawdown_v4} if v4 else {}
         record, new_state = bank.settle_frozen_round_v2(
             bank_state["bankroll"], bank_state["peak"], bank_state["unresolved"],
             decision["date"], decision, statuses, decision.get("label", "live"),
+            **settlement_options,
         )
     else:
         record, new_state = bank.settle_frozen_round(
@@ -309,7 +328,7 @@ def settle_decision(
     singles_return = 0.0
     for pick, status in zip(decision.get("picks", []), pick_statuses):
         if status == "landed":
-            singles_return += float(pick["est_price"])
+            singles_return += float(pick["min_price" if v4 else "est_price"])
         elif status == "void":
             singles_return += 1.0
     pick_record = {
@@ -414,7 +433,9 @@ def build_check_audit(
         decision = decisions[round_date]
         if document is None:
             continue
-        prob_field = "p" if decision.get("engine") == "engine-v3" else "pc"
+        v4 = decision.get("engine") == ENGINE_VERSION_V4
+        round_pool = set(selection.v4_market_pool()) if v4 else pool_set
+        prob_field = "p" if decision.get("engine") in (ENGINE_VERSION_V3, ENGINE_VERSION_V4) else "pc"
         sidecar_path = form_dir / f"{round_date}.json"
         sidecar = json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else None
         fixtures = selection.form_index(sidecar)
@@ -427,7 +448,7 @@ def build_check_audit(
         for source in document.get("rows", []):
             row = selection.strip_row(source)
             market_id = row.get("m")
-            if market_id not in pool_set:
+            if market_id not in round_pool:
                 continue
             market = MARKET_BY_ID[market_id]
             if market.needs_ht and row.get("d") not in ht_divisions:
@@ -436,7 +457,8 @@ def build_check_audit(
             if pc is None or not 0 < float(pc) < 1:
                 continue
             fixture = fixtures.get((row.get("d"), row.get("h"), row.get("a")))
-            candidate = selection.evaluate_candidate(row, market, float(pc), fixture, prob_field=prob_field)
+            options = {"fair_min": config.V4_FAIR_MIN, "fair_max": config.V4_FAIR_MAX} if v4 else {}
+            candidate = selection.evaluate_candidate(row, market, float(pc), fixture, prob_field=prob_field, **options)
             identity = (row.get("d"), row.get("h"), row.get("a"), market_id)
             status = bank.normalise_status(source.get("st"))
             if identity in picked:
@@ -524,7 +546,10 @@ def run_engine(
             sidecar_path = form_dir / f"{round_date}.json"
             sidecar = json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else None
             ht_divisions = selection.ht_divisions_from_form(sidecar)
-            if is_v3(round_date):
+            if is_v4(round_date):
+                learning_state = learning.build_state_v3(round_date, learning_docs, pool, seed)
+                chosen = selection.select(document, sidecar, learning_state, ht_divisions, prob_field="p", rules="v4")
+            elif is_v3(round_date):
                 learning_state = learning.build_state_v3(round_date, learning_docs, pool, seed)
                 chosen = selection.select(document, sidecar, learning_state, ht_divisions, prob_field="p")
             else:

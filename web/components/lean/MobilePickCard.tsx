@@ -5,37 +5,19 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 
 import { Card, CardContent } from '@/components/ui/card';
 import BetAtPrice from '@/components/lean/BetAtPrice';
-import ChanceBar from '@/components/lean/ChanceBar';
 import PickDetail from '@/components/lean/PickDetail';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
-import TierChip from '@/components/lean/TierChip';
 import type { EnginePick, EnginePickResult } from '@/lib/engine';
-
-const TIER_BAR: Record<string, string> = {
-  Solid: 'bg-success',
-  Value: 'bg-blue-500',
-  Upside: 'bg-amber-500',
-};
-
-function odds(value: number | null | undefined): string {
-  return value === null || value === undefined ? '—' : value.toFixed(2);
-}
-
-function num(value: number | null | undefined, digits = 2): string {
-  return value === null || value === undefined ? '—' : value.toFixed(digits);
-}
 
 export default function MobilePickCard({
   pick,
   date,
   leagueText,
-  stake,
   result,
 }: {
   pick: EnginePick;
   date: string;
   leagueText: string;
-  stake: number | undefined;
   result: EnginePickResult | null;
 }) {
   const [open, setOpen] = useState(false);
@@ -65,16 +47,10 @@ export default function MobilePickCard({
           </div>
         </div>
         <p className="text-sm">{pick.plain}</p>
-        <div className="flex items-center justify-between gap-2">
-          <ChanceBar value={pick.pc} indicatorClassName={TIER_BAR[pick.tier]} />
-          <TierChip tier={pick.tier} />
+        <div className="flex items-center justify-between gap-2 border-t pt-2 text-xs">
+          <span className="text-muted-foreground">Take at</span>
+          <BetAtPrice price={betAt} />
         </div>
-        <dl className="grid grid-cols-3 gap-2 border-t pt-2 text-xs">
-          <div><dt className="text-muted-foreground">Fair odds</dt><dd className="tabular-nums font-medium">{odds(pick.fair)}</dd></div>
-          <div className="text-right"><dt className="text-muted-foreground">Est. price</dt><dd className="tabular-nums font-medium">{odds(pick.est_price)}</dd></div>
-          <div><dt className="text-muted-foreground">Single stake</dt><dd className="tabular-nums font-medium">{num(stake)}</dd></div>
-        </dl>
-        <BetAtPrice price={betAt} />
         {open ? <PickDetail pick={pick} date={date} /> : null}
       </CardContent>
     </Card>

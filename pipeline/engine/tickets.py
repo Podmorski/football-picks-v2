@@ -119,3 +119,66 @@ def build_tickets(picks: list[dict], min_price: bool = False) -> list[dict]:
             for leg in ticket["legs"]:
                 used.add((leg["d"], leg["h"], leg["a"], leg["m"]))
     return built
+
+
+def build_tickets_v4(picks: list[dict]) -> list[dict]:
+    """Build Double, then Treble from the remaining disjoint picks."""
+    used: set[tuple] = set()
+    built = []
+    for spec in config.V4_TICKET_TYPES:
+        available = [
+            pick for pick in picks
+            if (pick["d"], pick["h"], pick["a"], pick["m"]) not in used
+        ]
+        size = int(spec["legs"])
+        if len(available) < size:
+            built.append({
+                "type": spec["name"], "status": "unavailable",
+                "reason": f"only {len(available)} remaining leg(s), needs {size}",
+            })
+            continue
+
+        best = None
+        best_key = None
+        for combo in combinations(available, size):
+            chance = fair = price = 1.0
+            for leg in combo:
+                pc = float(leg["pc"])
+                chance *= pc
+                fair *= float(leg["fair"])
+                price *= float(leg["min_price"]) if "min_price" in leg else 1.0 / pc
+            if not spec["price_min"] <= price <= spec["price_max"]:
+                continue
+            key = (
+                -chance,
+                -min(float(leg["pc"]) for leg in combo),
+                -sum(float(leg.get("strength") or 0.0) for leg in combo),
+                _identity(combo),
+            )
+            if best_key is None or key < best_key:
+                best_key = key
+                best = (combo, chance, fair, price)
+
+        if best is None:
+            built.append({
+                "type": spec["name"], "status": "unavailable",
+                "reason": (
+                    f"no {size}-leg combination gives combined price in "
+                    f"[{spec['price_min']:.2f}, {spec['price_max']:.2f}]"
+                ),
+            })
+            continue
+
+        legs, chance, fair, price = best
+        payload_legs = []
+        for leg in legs:
+            leg_price = round(float(leg["min_price"]) if "min_price" in leg else 1.0 / float(leg["pc"]), 6)
+            payload_legs.append({**_leg_payload(leg), "min_price": leg_price, "price": leg_price})
+            used.add((leg["d"], leg["h"], leg["a"], leg["m"]))
+        price = round(price, 6)
+        built.append({
+            "type": spec["name"], "status": "available", "legs_count": size,
+            "legs": payload_legs, "combined_chance": round(chance, 6),
+            "combined_fair": round(fair, 6), "price": price, "min_price": price,
+        })
+    return built

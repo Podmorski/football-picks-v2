@@ -25,6 +25,13 @@ def fraction_for_drawdown(drawdown: float) -> float:
     return config.STAKE_FRACTION_MAX - span * (drawdown / config.DRAWDOWN_FLOOR)
 
 
+def fraction_for_drawdown_v4(drawdown: float) -> float:
+    """3% at 0% drawdown, falling linearly to 1% at >= 25%."""
+    drawdown = max(0.0, min(float(drawdown), config.V4_DRAWDOWN_FLOOR))
+    span = config.V4_STAKE_FRACTION_MAX - config.V4_STAKE_FRACTION_MIN
+    return config.V4_STAKE_FRACTION_MAX - span * (drawdown / config.V4_DRAWDOWN_FLOOR)
+
+
 def drawdown_of(bankroll: float, peak: float) -> float:
     peak = float(peak)
     if peak <= 0:
@@ -35,6 +42,11 @@ def drawdown_of(bankroll: float, peak: float) -> float:
 def round_stake(bankroll: float, peak: float, unresolved: float) -> float:
     available = max(0.0, float(bankroll) - float(unresolved))
     return fraction_for_drawdown(drawdown_of(bankroll, peak)) * available
+
+
+def round_stake_v4(bankroll: float, peak: float, unresolved: float) -> float:
+    available = max(0.0, float(bankroll) - float(unresolved))
+    return fraction_for_drawdown_v4(drawdown_of(bankroll, peak)) * available
 
 
 def _cap_to_budget(stakes: list[float], budget: float) -> list[float]:
@@ -126,6 +138,21 @@ def build_ticket_stakes(tickets: list[dict], stake_pool: float) -> tuple[list[di
     return tickets, stakes, round(sum(stakes.values()), 2)
 
 
+def build_ticket_stakes_v4(tickets: list[dict], stake_pool: float) -> tuple[list[dict], dict, float]:
+    budget = round(max(0.0, float(stake_pool)), 2)
+    available = [ticket for ticket in tickets if ticket.get("status") == "available"]
+    raw = [budget * config.V4_SPLITS[ticket["type"]] for ticket in available]
+    capped = _cap_to_budget(raw, budget)
+    stakes = {ticket["type"]: 0.0 for ticket in tickets}
+    for ticket, stake in zip(available, capped):
+        ticket["stake"] = stake
+        stakes[ticket["type"]] = stake
+    for ticket in tickets:
+        if ticket.get("status") != "available":
+            ticket["stake"] = 0.0
+    return tickets, stakes, round(sum(stakes.values()), 2)
+
+
 def settle_frozen_round_v2(
     bankroll: float,
     peak: float,
@@ -134,8 +161,13 @@ def settle_frozen_round_v2(
     decision: dict,
     statuses: dict[tuple, str],
     label: str,
+    *,
+    price_key: str = "est_price",
+    fraction_fn=None,
 ) -> tuple[dict, dict]:
     """Settle a v2 decision: singles plus disjoint tickets, round-atomic."""
+    if fraction_fn is None:
+        fraction_fn = fraction_for_drawdown
     singles = decision.get("singles", [])
     tickets = decision.get("tickets", [])
     singles_staked = 0.0
@@ -147,9 +179,9 @@ def settle_frozen_round_v2(
         stake = float(single.get("stake") or 0.0)
         leg = {
             "d": single["d"], "h": single["h"], "a": single["a"],
-            "m": single["m"], "est_price": single["est_price"],
+            "m": single["m"], price_key: single[price_key],
         }
-        outcome = ticket_outcome([leg], statuses, stake, price_key="est_price")
+        outcome = ticket_outcome([leg], statuses, stake, price_key=price_key)
         singles_staked += stake
         if outcome["status"] == "pending":
             exposure += stake
@@ -173,7 +205,7 @@ def settle_frozen_round_v2(
         stake = 0.0
         if ticket.get("status") == "available":
             stake = float(ticket.get("stake") or 0.0)
-            outcome = ticket_outcome(ticket.get("legs", []), statuses, stake, price_key="est_price")
+            outcome = ticket_outcome(ticket.get("legs", []), statuses, stake, price_key=price_key)
             tickets_staked += stake
             if outcome["status"] == "pending":
                 pending_tickets += 1
@@ -208,7 +240,7 @@ def settle_frozen_round_v2(
         "round_date": round_date,
         "label": label,
         "drawdown_before": round(drawdown_of(bankroll, peak), 6),
-        "stake_fraction": round(fraction_for_drawdown(drawdown_of(bankroll, peak)), 6),
+        "stake_fraction": round(fraction_fn(drawdown_of(bankroll, peak)), 6),
         "stake_pool": round(float(decision.get("bank_before", {}).get("stake_pool", staked)), 4),
         "singles_staked": round(singles_staked, 2),
         "tickets_staked": round(tickets_staked, 2),

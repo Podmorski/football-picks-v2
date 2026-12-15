@@ -42,6 +42,22 @@ MARKET_FAMILIES = (
     "HTFT_AND_GOALS",
 )
 
+# --- v4 rules ---------------------------------------------------------------
+V4_FAMILIES = ("RESULT", "DOUBLE_CHANCE", "BTTS", "GOAL_RANGE_FT", "GOAL_RANGE_1H", "GOAL_RANGE_2H", "TEAM_GOALS")
+V4_FAIR_MIN = 1.80
+V4_FAIR_MAX = 3.20
+V4_TOTAL_PICKS = 10
+V4_MAX_PER_LEAGUE = 3
+V4_MAX_PER_FAMILY = 3
+V4_TICKET_TYPES = (
+    {"name": "Double", "legs": 2, "price_min": 3.00, "price_max": 4.50},
+    {"name": "Treble", "legs": 3, "price_min": 5.00, "price_max": 12.00},
+)
+V4_STAKE_FRACTION_MAX = 0.03   # at 0% drawdown
+V4_STAKE_FRACTION_MIN = 0.01   # at >= 25% drawdown
+V4_DRAWDOWN_FLOOR = 0.25
+V4_SPLITS = {"Double": 0.60, "Treble": 0.40}
+
 # --- form -------------------------------------------------------------------
 FORM_SHORT_WINDOW = 6
 FORM_LONG_WINDOW = 12

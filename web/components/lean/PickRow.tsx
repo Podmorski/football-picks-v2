@@ -5,37 +5,19 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 
 import { TableCell, TableRow } from '@/components/ui/table';
 import BetAtPrice from '@/components/lean/BetAtPrice';
-import ChanceBar from '@/components/lean/ChanceBar';
 import PickDetail from '@/components/lean/PickDetail';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
-import TierChip from '@/components/lean/TierChip';
 import type { EnginePick, EnginePickResult } from '@/lib/engine';
-
-const TIER_BAR: Record<string, string> = {
-  Solid: 'bg-success',
-  Value: 'bg-blue-500',
-  Upside: 'bg-amber-500',
-};
-
-function odds(value: number | null | undefined): string {
-  return value === null || value === undefined ? '—' : value.toFixed(2);
-}
-
-function num(value: number | null | undefined, digits = 2): string {
-  return value === null || value === undefined ? '—' : value.toFixed(digits);
-}
 
 export default function PickRow({
   pick,
   date,
   leagueText,
-  stake,
   result,
 }: {
   pick: EnginePick;
   date: string;
   leagueText: string;
-  stake: number | undefined;
   result: EnginePickResult | null;
 }) {
   const [open, setOpen] = useState(false);
@@ -62,12 +44,7 @@ export default function PickRow({
           </div>
         </TableCell>
         <TableCell className="max-w-[22rem] whitespace-normal align-top">{pick.plain}</TableCell>
-        <TableCell className="align-top"><ChanceBar value={pick.pc} indicatorClassName={TIER_BAR[pick.tier]} /></TableCell>
-        <TableCell className="tabular-nums text-right align-top">{odds(pick.fair)}</TableCell>
-        <TableCell className="tabular-nums text-right align-top">{odds(pick.est_price)}</TableCell>
         <TableCell className="text-right align-top"><BetAtPrice price={betAt} /></TableCell>
-        <TableCell className="tabular-nums text-right align-top">{num(stake)}</TableCell>
-        <TableCell className="align-top"><TierChip tier={pick.tier} /></TableCell>
         <TableCell className="align-top">
           <ResultBadge status={result?.st} />
           <ScoreLine ht={result?.ht} ft={result?.ft} />
@@ -75,7 +52,7 @@ export default function PickRow({
       </TableRow>
       {open ? (
         <TableRow>
-          <TableCell colSpan={9} className="p-2">
+          <TableCell colSpan={4} className="p-2">
             <PickDetail pick={pick} date={date} />
           </TableCell>
         </TableRow>

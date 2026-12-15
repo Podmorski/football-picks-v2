@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Activity, CalendarDays, LineChart, ListChecks, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
+import { Activity, CalendarDays, ListChecks, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
 
 import ThemeToggle from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
@@ -11,10 +11,9 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const NAV = [
-  { href: '/', label: 'Daily', icon: CalendarDays },
-  { href: '/markets', label: 'Markets', icon: LineChart },
+  { href: '/', label: 'Today', icon: CalendarDays },
   { href: '/tickets', label: 'Tickets', icon: Ticket },
-  { href: '/rounds', label: 'Rounds', icon: ListChecks },
+  { href: '/rounds', label: 'History', icon: ListChecks },
 ];
 
 function active(pathname: string, href: string): boolean {

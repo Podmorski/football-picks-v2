@@ -86,9 +86,16 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
 
 ## Engine rules and constants
 
-- Engine version `engine-v3` for rounds dated >= `2026-12-08` (`V3_FROM`); earlier rounds (incl. the
-  5/6 Dec decisions) stay `engine-v2`. The 2026-11-28/29 decisions are frozen v1. Ledger and settlement
-  handle v1, v2 and v3; a frozen decision is never rewritten.
+- Engine version `engine-v4` for rounds dated >= `2026-12-19` (`V4_FROM`), `engine-v3` from
+  `2026-12-08` (`V3_FROM`) until then; earlier rounds (incl. the 5/6 Dec decisions) stay `engine-v2`.
+  The 2026-11-28/29 decisions are frozen v1. Ledger and settlement handle v1-v4; a frozen decision is never rewritten.
+- v4 pool: straight RESULT, DOUBLE_CHANCE, BTTS, GOAL_RANGE_FT/1H/2H over/under codes and TEAM_GOALS;
+  raw `p` fair odds 1.80-3.20, other hard checks unchanged. Rank by strength; max 10 picks, 1 per fixture,
+  3 per league and 3 per family, no Upside cap. Singles are listed but unstaked.
+- v4 tickets: disjoint Double (2 legs, price 3.00-4.50), then Treble (3 legs, price 5.00-12.00),
+  maximizing combined chance. Tickets-only bank: 3% of available bankroll at 0% drawdown, fading to 1%
+  at >= 25%; split 60/40, unavailable share unbet. Settle at take-at price, product of `1/learned_pc`.
+  Lab 2021-26 found no edge vs bookmaker prices, so "take at >= X" is a break-even guide, not a promise.
 - Daily pool: every production market in `pipeline/markets.py`; HT-dependent markets need historical
   HT data in the division. The fair band (1.35-3.50) does the practical filtering; no family or
   goal-condition whitelist.

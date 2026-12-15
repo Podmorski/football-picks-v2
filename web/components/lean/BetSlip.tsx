@@ -1,6 +1,5 @@
 import { Layers, ShieldCheck, Sparkles } from 'lucide-react';
 
-import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ResultBadge, ResultIcon } from '@/components/lean/ResultBadge';
@@ -22,6 +21,18 @@ const THEMES: Record<string, { border: string; icon: string; progress: string; i
     iconNode: Layers,
   },
   Lucky: {
+    border: 'border-t-amber-500',
+    icon: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+    progress: 'bg-amber-500',
+    iconNode: Sparkles,
+  },
+  Double: {
+    border: 'border-t-blue-500',
+    icon: 'bg-blue-500/15 text-blue-700 dark:text-blue-300',
+    progress: 'bg-blue-500',
+    iconNode: Layers,
+  },
+  Treble: {
     border: 'border-t-amber-500',
     icon: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
     progress: 'bg-amber-500',
@@ -53,7 +64,7 @@ export default function BetSlip({ ticket, outcome }: { ticket: EngineTicket; out
             <div>
               <CardTitle className="text-base">{ticket.type}</CardTitle>
               <p className="text-xs text-muted-foreground">
-                {ticket.status === 'available' ? `${legs.length} leg${legs.length === 1 ? '' : 's'}` : 'No bet'}
+                {ticket.status === 'available' ? `${legs.length} legs` : 'No bet this round'}
               </p>
             </div>
           </div>
@@ -90,19 +101,12 @@ export default function BetSlip({ ticket, outcome }: { ticket: EngineTicket; out
                 );
               })}
             </ul>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-muted-foreground">Combined chance</span>
-                <span className="tabular-nums font-medium">{pct(ticket.combined_chance)}</span>
-              </div>
-              <Progress value={(ticket.combined_chance ?? 0) * 100} indicatorClassName={theme.progress} />
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Bet at</span>
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2">
+              <span className="text-sm font-semibold">Take at</span>
               <BetAtPrice price={ticket.min_price ?? (ticket.combined_chance ? 1 / ticket.combined_chance : null)} />
             </div>
             <dl className="grid grid-cols-3 gap-2 border-t pt-3 text-xs">
-              <div><dt className="text-muted-foreground">Est. odds</dt><dd className="tabular-nums font-medium">{money(ticket.est_odds)}</dd></div>
+              <div><dt className="text-muted-foreground">Chance</dt><dd className="tabular-nums font-medium">{pct(ticket.combined_chance)}</dd></div>
               <div><dt className="text-muted-foreground">Stake</dt><dd className="tabular-nums font-medium">{money(ticket.stake)}</dd></div>
               <div><dt className="text-muted-foreground">Return</dt><dd className="tabular-nums font-medium">{money(outcome?.return)}</dd></div>
             </dl>
