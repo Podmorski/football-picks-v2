@@ -2,46 +2,46 @@
  "check_audit": {
   "cumulative": {
    "failed_fair_band": {
-    "landed_rate": 0.22299,
-    "mean_pc": 0.223632,
-    "n": 29592,
-    "residual": -0.000638,
-    "settled": 29387
+    "landed_rate": 0.22286,
+    "mean_pc": 0.223706,
+    "n": 45981,
+    "residual": -0.00082,
+    "settled": 45670
    },
    "failed_form": {
-    "landed_rate": 0.382338,
-    "mean_pc": 0.379872,
-    "n": 17516,
-    "residual": 0.002471,
-    "settled": 17393
+    "landed_rate": 0.384289,
+    "mean_pc": 0.381315,
+    "n": 27260,
+    "residual": 0.003007,
+    "settled": 27089
    },
    "failed_stand_out": {
-    "landed_rate": 0.347575,
-    "mean_pc": 0.341113,
-    "n": 35557,
-    "residual": 0.006574,
-    "settled": 35296
+    "landed_rate": 0.344503,
+    "mean_pc": 0.340333,
+    "n": 55018,
+    "residual": 0.00419,
+    "settled": 54641
    },
    "failed_team_records": {
-    "landed_rate": 0.390143,
-    "mean_pc": 0.396334,
-    "n": 14176,
-    "residual": -0.006006,
-    "settled": 14082
+    "landed_rate": 0.398546,
+    "mean_pc": 0.399573,
+    "n": 21077,
+    "residual": -0.000764,
+    "settled": 20906
    },
    "passed_not_picked": {
-    "landed_rate": 0.448656,
-    "mean_pc": 0.454944,
-    "n": 1472,
-    "residual": -0.006001,
-    "settled": 1451
+    "landed_rate": 0.447595,
+    "mean_pc": 0.452332,
+    "n": 2349,
+    "residual": -0.004535,
+    "settled": 2328
    },
    "picked": {
-    "landed_rate": 0.721519,
-    "mean_pc": 0.618402,
-    "n": 80,
-    "residual": 0.103116,
-    "settled": 79
+    "landed_rate": 0.756303,
+    "mean_pc": 0.647421,
+    "n": 120,
+    "residual": 0.108638,
+    "settled": 119
    }
   },
   "rounds": [
@@ -229,6 +229,100 @@
       "mean_pc": 0.670485,
       "n": 20,
       "residual": 0.229515,
+      "settled": 20
+     }
+    }
+   },
+   {
+    "date": "2026-12-12",
+    "groups": {
+     "failed_fair_band": {
+      "landed_rate": 0.219383,
+      "mean_pc": 0.222525,
+      "n": 10672,
+      "residual": -0.003023,
+      "settled": 10566
+     },
+     "failed_form": {
+      "landed_rate": 0.384115,
+      "mean_pc": 0.385,
+      "n": 6658,
+      "residual": -0.000764,
+      "settled": 6610
+     },
+     "failed_stand_out": {
+      "landed_rate": 0.344634,
+      "mean_pc": 0.343843,
+      "n": 12741,
+      "residual": 0.00051,
+      "settled": 12625
+     },
+     "failed_team_records": {
+      "landed_rate": 0.412804,
+      "mean_pc": 0.400014,
+      "n": 4716,
+      "residual": 0.013471,
+      "settled": 4639
+     },
+     "passed_not_picked": {
+      "landed_rate": 0.400716,
+      "mean_pc": 0.445316,
+      "n": 559,
+      "residual": -0.0446,
+      "settled": 559
+     },
+     "picked": {
+      "landed_rate": 0.85,
+      "mean_pc": 0.708375,
+      "n": 20,
+      "residual": 0.141625,
+      "settled": 20
+     }
+    }
+   },
+   {
+    "date": "2026-12-13",
+    "groups": {
+     "failed_fair_band": {
+      "landed_rate": 0.228616,
+      "mean_pc": 0.226299,
+      "n": 5717,
+      "residual": 0.002317,
+      "settled": 5717
+     },
+     "failed_form": {
+      "landed_rate": 0.395658,
+      "mean_pc": 0.381554,
+      "n": 3086,
+      "residual": 0.014103,
+      "settled": 3086
+     },
+     "failed_stand_out": {
+      "landed_rate": 0.328125,
+      "mean_pc": 0.329546,
+      "n": 6720,
+      "residual": -0.001421,
+      "settled": 6720
+     },
+     "failed_team_records": {
+      "landed_rate": 0.422426,
+      "mean_pc": 0.419636,
+      "n": 2185,
+      "residual": 0.00279,
+      "settled": 2185
+     },
+     "passed_not_picked": {
+      "landed_rate": 0.525157,
+      "mean_pc": 0.452574,
+      "n": 318,
+      "residual": 0.072583,
+      "settled": 318
+     },
+     "picked": {
+      "landed_rate": 0.8,
+      "mean_pc": 0.70254,
+      "n": 20,
+      "residual": 0.09746,
       "settled": 20
      }
     }

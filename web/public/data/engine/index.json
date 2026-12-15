@@ -1,9 +1,9 @@
 {
  "bank": {
-  "bankroll": 999.2312,
-  "drawdown": 0.001183,
-  "peak": 1000.4152,
-  "unresolved": 39.3
+  "bankroll": 1008.1512,
+  "drawdown": 0.0,
+  "peak": 1008.1512,
+  "unresolved": 0.0
  },
  "engine": "engine-v3",
  "learning": {
@@ -82,31 +82,31 @@
    "tickets": null
   },
   {
-   "bankroll_after": 999.2312,
+   "bankroll_after": 1004.8612,
    "date": "2026-12-12",
    "decision": true,
    "fixtures": 103,
    "label": "live",
-   "net": null,
+   "net": 5.63,
    "picks": 20,
-   "returned": 0.0,
-   "settled_fixtures": 0,
+   "returned": 25.53,
+   "settled_fixtures": 103,
    "staked": 19.9,
-   "state": "active",
+   "state": "settled",
    "tickets": 3
   },
   {
-   "bankroll_after": 999.2312,
+   "bankroll_after": 1008.1512,
    "date": "2026-12-13",
    "decision": true,
    "fixtures": 54,
    "label": "live",
-   "net": null,
+   "net": 3.29,
    "picks": 20,
-   "returned": 0.0,
-   "settled_fixtures": 0,
+   "returned": 22.69,
+   "settled_fixtures": 54,
    "staked": 19.4,
-   "state": "active",
+   "state": "settled",
    "tickets": 3
   }
  ],

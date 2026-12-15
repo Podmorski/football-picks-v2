@@ -1,9 +1,9 @@
 {
  "bank": {
-  "bankroll": 999.2312,
-  "drawdown": 0.001183,
-  "peak": 1000.4152,
-  "unresolved": 39.3
+  "bankroll": 1008.1512,
+  "drawdown": 0.0,
+  "peak": 1008.1512,
+  "unresolved": 0.0
  },
  "bank_series": [
   {
@@ -39,20 +39,20 @@
    "unresolved": 0.0
   },
   {
-   "bankroll": 999.2312,
+   "bankroll": 1004.8612,
    "date": "2026-12-12",
-   "drawdown": 0.001183,
+   "drawdown": 0.0,
    "label": "live",
-   "peak": 1000.4152,
-   "unresolved": 19.9
+   "peak": 1004.8612,
+   "unresolved": 0.0
   },
   {
-   "bankroll": 999.2312,
+   "bankroll": 1008.1512,
    "date": "2026-12-13",
-   "drawdown": 0.001183,
+   "drawdown": 0.0,
    "label": "live",
-   "peak": 1000.4152,
-   "unresolved": 39.3
+   "peak": 1008.1512,
+   "unresolved": 0.0
   }
  ],
  "engine": "engine-v3",
@@ -1587,477 +1587,477 @@
    "unresolved_before": 0.0
   },
   {
-   "bankroll_after": 999.2312,
+   "bankroll_after": 1004.8612,
    "bankroll_before": 999.2312,
    "date": "2026-12-12",
-   "drawdown_after": 0.001183,
+   "drawdown_after": 0.0,
    "drawdown_before": 0.001183,
-   "exposure": 19.9,
+   "exposure": 0.0,
    "fixtures": 103,
    "label": "live",
-   "net": null,
-   "peak_after": 1000.4152,
+   "net": 5.63,
+   "peak_after": 1004.8612,
    "pick_results": [
     {
      "a": "Brentford",
      "d": "E0",
-     "ft": null,
+     "ft": "0-2",
      "h": "Fulham",
-     "ht": null,
+     "ht": "0-2",
      "m": "SECOND_HALF_DC:IIX2",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Stirling",
      "d": "SC3",
-     "ft": null,
+     "ft": "4-1",
      "h": "Spartans",
-     "ht": null,
+     "ht": "1-1",
      "m": "HALF_GOAL_COMBOS:I1+&II1+",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Vallecano",
      "d": "SP1",
-     "ft": null,
+     "ft": "2-0",
      "h": "Villarreal",
-     "ht": null,
+     "ht": "1-0",
      "m": "HTFT_DC:1X-1X",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Union Berlin",
      "d": "D1",
-     "ft": null,
+     "ft": "2-1",
      "h": "Stuttgart",
-     "ht": null,
+     "ht": "1-0",
      "m": "HTFT_DC:1X-12",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "West Brom",
      "d": "E1",
-     "ft": null,
+     "ft": "1-0",
      "h": "Stoke",
-     "ht": null,
+     "ht": "1-0",
      "m": "SECOND_HALF_DC:IIX2",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Vicenza",
      "d": "I2",
-     "ft": null,
+     "ft": "2-1",
      "h": "Sampdoria",
-     "ht": null,
+     "ht": "1-0",
      "m": "HTFT_DC:1X-1X",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Edinburgh City",
      "d": "SC3",
-     "ft": null,
+     "ft": "1-2",
      "h": "Annan Athletic",
-     "ht": null,
+     "ht": "0-1",
      "m": "HALF_DC:IX2",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Ein Frankfurt",
      "d": "D1",
-     "ft": null,
+     "ft": "2-2",
      "h": "M'gladbach",
-     "ht": null,
+     "ht": "1-1",
      "m": "HALF_DC:IX2",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Troyes",
      "d": "F1",
-     "ft": null,
+     "ft": "0-1",
      "h": "Brest",
-     "ht": null,
+     "ht": "0-0",
      "m": "HTFT_DC:1X-1X",
-     "st": "pending"
+     "st": "lost"
     },
     {
      "a": "Paris FC",
      "d": "F1",
-     "ft": null,
+     "ft": "2-0",
      "h": "Paris SG",
-     "ht": null,
+     "ht": "2-0",
      "m": "HTFT_DC:1X-12",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "AFC Wimbledon",
      "d": "E2",
-     "ft": null,
+     "ft": "2-1",
      "h": "Bradford",
-     "ht": null,
+     "ht": "1-0",
      "m": "HTFT_DC:1X-12",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Airdrie Utd",
      "d": "SC2",
-     "ft": null,
+     "ft": "0-1",
      "h": "Montrose",
-     "ht": null,
+     "ht": "0-0",
      "m": "SECOND_HALF_DC:IIX2",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Millwall",
      "d": "E1",
-     "ft": null,
+     "ft": "1-1",
      "h": "Wolves",
-     "ht": null,
+     "ht": "0-0",
      "m": "HTFT_DC:1X-12",
-     "st": "pending"
+     "st": "lost"
     },
     {
      "a": "Galatasaray",
      "d": "T1",
-     "ft": null,
+     "ft": "0-4",
      "h": "Eyupspor",
-     "ht": null,
+     "ht": "0-3",
      "m": "HALF_DC:I12",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Gillingham",
      "d": "E3",
-     "ft": null,
+     "ft": "3-1",
      "h": "Oldham",
-     "ht": null,
+     "ht": "1-0",
      "m": "HTFT_DC:1X-1X",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Southampton",
      "d": "E1",
-     "ft": null,
+     "ft": "4-1",
      "h": "Cardiff",
-     "ht": null,
+     "ht": "0-0",
      "m": "BTTS:GG",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Venezia",
      "d": "I1",
-     "ft": null,
+     "ft": "0-0",
      "h": "Cagliari",
-     "ht": null,
+     "ht": "0-0",
      "m": "SECOND_HALF_DC:IIX2",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "RB Leipzig",
      "d": "D1",
-     "ft": null,
+     "ft": "4-1",
      "h": "FC Koln",
-     "ht": null,
+     "ht": "3-1",
      "m": "TEAM_GOALS_HALF:II2 1+",
-     "st": "pending"
+     "st": "lost"
     },
     {
      "a": "Hannover",
      "d": "D2",
-     "ft": null,
+     "ft": "4-0",
      "h": "Holstein Kiel",
-     "ht": null,
+     "ht": "4-0",
      "m": "SECOND_HALF_DC:IIX2",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Go Ahead Eagles",
      "d": "N1",
-     "ft": null,
+     "ft": "3-0",
      "h": "Heerenveen",
-     "ht": null,
+     "ht": "0-0",
      "m": "TEAM_GOALS:I1 2+",
-     "st": "pending"
+     "st": "landed"
     }
    ],
    "picks": {
     "expected": 14.195649,
-    "landed": 0,
-    "lost": 0,
-    "pending": 20,
-    "singles_return": 0.0,
+    "landed": 17,
+    "lost": 3,
+    "pending": 0,
+    "singles_return": 22.335445,
     "void": 0
    },
-   "returned": 0.0,
-   "settled_fixtures": 0,
+   "returned": 25.53,
+   "settled_fixtures": 103,
    "singles": [
     {
      "a": "Brentford",
      "d": "E0",
      "h": "Fulham",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "SECOND_HALF_DC:IIX2",
-     "profit": null,
-     "return": null,
+     "profit": 0.1534434,
+     "return": 0.7534434,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Stirling",
      "d": "SC3",
      "h": "Spartans",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HALF_GOAL_COMBOS:I1+&II1+",
-     "profit": null,
-     "return": null,
+     "profit": 0.20206980000000008,
+     "return": 0.8020698,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Vallecano",
      "d": "SP1",
      "h": "Villarreal",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-1X",
-     "profit": null,
-     "return": null,
+     "profit": 0.16271159999999996,
+     "return": 0.7627115999999999,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Union Berlin",
      "d": "D1",
      "h": "Stuttgart",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-12",
-     "profit": null,
-     "return": null,
+     "profit": 0.16438379999999997,
+     "return": 0.7643838,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "West Brom",
      "d": "E1",
      "h": "Stoke",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "SECOND_HALF_DC:IIX2",
-     "profit": null,
-     "return": null,
+     "profit": 0.169443,
+     "return": 0.769443,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Vicenza",
      "d": "I2",
      "h": "Sampdoria",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-1X",
-     "profit": null,
-     "return": null,
+     "profit": 0.17683439999999995,
+     "return": 0.7768343999999999,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Edinburgh City",
      "d": "SC3",
      "h": "Annan Athletic",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HALF_DC:IX2",
-     "profit": null,
-     "return": null,
+     "profit": 0.17629379999999994,
+     "return": 0.7762937999999999,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Ein Frankfurt",
      "d": "D1",
      "h": "M'gladbach",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HALF_DC:IX2",
-     "profit": null,
-     "return": null,
+     "profit": 0.17650980000000005,
+     "return": 0.7765098,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Troyes",
      "d": "F1",
      "h": "Brest",
      "leg_statuses": [
-      "pending"
+      "lost"
      ],
      "m": "HTFT_DC:1X-1X",
-     "profit": null,
-     "return": null,
+     "profit": -0.6,
+     "return": 0.0,
      "stake": 0.6,
-     "status": "pending"
+     "status": "lost"
     },
     {
      "a": "Paris FC",
      "d": "F1",
      "h": "Paris SG",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-12",
-     "profit": null,
-     "return": null,
+     "profit": 0.18195059999999996,
+     "return": 0.7819505999999999,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "AFC Wimbledon",
      "d": "E2",
      "h": "Bradford",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-12",
-     "profit": null,
-     "return": null,
+     "profit": 0.18602640000000004,
+     "return": 0.7860264,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Airdrie Utd",
      "d": "SC2",
      "h": "Montrose",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "SECOND_HALF_DC:IIX2",
-     "profit": null,
-     "return": null,
+     "profit": 0.1909284,
+     "return": 0.7909284,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Millwall",
      "d": "E1",
      "h": "Wolves",
      "leg_statuses": [
-      "pending"
+      "lost"
      ],
      "m": "HTFT_DC:1X-12",
-     "profit": null,
-     "return": null,
+     "profit": -0.6,
+     "return": 0.0,
      "stake": 0.6,
-     "status": "pending"
+     "status": "lost"
     },
     {
      "a": "Galatasaray",
      "d": "T1",
      "h": "Eyupspor",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HALF_DC:I12",
-     "profit": null,
-     "return": null,
+     "profit": 0.18680220000000003,
+     "return": 0.7868022,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Gillingham",
      "d": "E3",
      "h": "Oldham",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-1X",
-     "profit": null,
-     "return": null,
+     "profit": 0.19306440000000002,
+     "return": 0.7930644,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Southampton",
      "d": "E1",
      "h": "Cardiff",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "BTTS:GG",
-     "profit": null,
-     "return": null,
+     "profit": 0.18702419999999997,
+     "return": 0.7870242,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Venezia",
      "d": "I1",
      "h": "Cagliari",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "SECOND_HALF_DC:IIX2",
-     "profit": null,
-     "return": null,
+     "profit": 0.20542740000000004,
+     "return": 0.8054274,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "RB Leipzig",
      "d": "D1",
      "h": "FC Koln",
      "leg_statuses": [
-      "pending"
+      "lost"
      ],
      "m": "TEAM_GOALS_HALF:II2 1+",
-     "profit": null,
-     "return": null,
+     "profit": -0.6,
+     "return": 0.0,
      "stake": 0.6,
-     "status": "pending"
+     "status": "lost"
     },
     {
      "a": "Hannover",
      "d": "D2",
      "h": "Holstein Kiel",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "SECOND_HALF_DC:IIX2",
-     "profit": null,
-     "return": null,
+     "profit": 0.2430276,
+     "return": 0.8430276,
      "stake": 0.6,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Go Ahead Eagles",
      "d": "N1",
      "h": "Heerenveen",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "TEAM_GOALS:I1 2+",
-     "profit": null,
-     "return": null,
+     "profit": 0.22079357999999993,
+     "return": 0.76079358,
      "stake": 0.54,
-     "status": "pending"
+     "status": "landed"
     }
    ],
-   "singles_returned": 0.0,
+   "singles_returned": 13.32,
    "singles_staked": 11.94,
    "stake_fraction": 0.019911,
    "stake_pool": 19.8959,
    "staked": 19.9,
-   "state": "active",
-   "terminal": false,
+   "state": "settled",
+   "terminal": true,
    "ticket_stakes": {
     "Lucky": 1.59,
     "Medium": 2.39,
@@ -2066,515 +2066,515 @@
    "tickets": {
     "Lucky": {
      "leg_statuses": [
-      "pending",
-      "pending",
-      "pending",
-      "pending",
-      "pending"
+      "landed",
+      "landed",
+      "landed",
+      "landed",
+      "landed"
      ],
-     "profit": null,
-     "return": null,
+     "profit": 3.9415102021145145,
+     "return": 5.531510202114514,
      "stake": 1.59,
-     "status": "pending"
+     "status": "landed"
     },
     "Medium": {
      "leg_statuses": [
-      "pending",
-      "pending"
+      "landed",
+      "lost"
      ],
-     "profit": null,
-     "return": null,
+     "profit": -2.39,
+     "return": 0.0,
      "stake": 2.39,
-     "status": "pending"
+     "status": "lost"
     },
     "Sure": {
      "leg_statuses": [
-      "pending",
-      "pending"
+      "landed",
+      "landed"
      ],
-     "profit": null,
-     "return": null,
+     "profit": 2.70102917959526,
+     "return": 6.68102917959526,
      "stake": 3.98,
-     "status": "pending"
+     "status": "landed"
     }
    },
-   "tickets_returned": 0.0,
+   "tickets_returned": 12.21,
    "tickets_staked": 7.96,
-   "unresolved_after": 19.9,
+   "unresolved_after": 0.0,
    "unresolved_before": 0.0
   },
   {
-   "bankroll_after": 999.2312,
-   "bankroll_before": 999.2312,
+   "bankroll_after": 1008.1512,
+   "bankroll_before": 1004.8612,
    "date": "2026-12-13",
-   "drawdown_after": 0.001183,
-   "drawdown_before": 0.001183,
-   "exposure": 19.4,
+   "drawdown_after": 0.0,
+   "drawdown_before": 0.0,
+   "exposure": 0.0,
    "fixtures": 54,
    "label": "live",
-   "net": null,
-   "peak_after": 1000.4152,
+   "net": 3.29,
+   "peak_after": 1008.1512,
    "pick_results": [
     {
      "a": "Lille",
      "d": "F1",
-     "ft": null,
+     "ft": "2-0",
      "h": "Lorient",
-     "ht": null,
+     "ht": "0-0",
      "m": "GOAL_RANGE_1H:I0-1",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Volos NFC",
      "d": "G1",
-     "ft": null,
+     "ft": "4-0",
      "h": "AEK",
-     "ht": null,
+     "ht": "2-0",
      "m": "HALF_DC:I12",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Westerlo",
      "d": "B1",
-     "ft": null,
+     "ft": "2-1",
      "h": "Club Brugge",
-     "ht": null,
+     "ht": "2-0",
      "m": "HALF_DC:I12",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Genclerbirligi",
      "d": "T1",
-     "ft": null,
+     "ft": "2-1",
      "h": "Kocaelispor",
-     "ht": null,
+     "ht": "2-1",
      "m": "HTFT_DC:1X-1X",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Empoli",
      "d": "I2",
-     "ft": null,
+     "ft": "4-3",
      "h": "Avellino",
-     "ht": null,
+     "ht": "1-1",
      "m": "HTFT_DC:1X-1X",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Leverkusen",
      "d": "D1",
-     "ft": null,
+     "ft": "0-3",
      "h": "Werder Bremen",
-     "ht": null,
+     "ht": "0-1",
      "m": "GOAL_RANGE_FT:3+",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Man United",
      "d": "E0",
-     "ft": null,
+     "ft": "2-1",
      "h": "Crystal Palace",
-     "ht": null,
+     "ht": "1-0",
      "m": "HALF_DC:IX2",
-     "st": "pending"
+     "st": "lost"
     },
     {
      "a": "Den Haag",
      "d": "N1",
-     "ft": null,
+     "ft": "0-0",
      "h": "Willem II",
-     "ht": null,
+     "ht": "0-0",
      "m": "HALF_DC:IX2",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Burgos",
      "d": "SP2",
-     "ft": null,
+     "ft": "1-0",
      "h": "Mallorca",
-     "ht": null,
+     "ht": "1-0",
      "m": "TEAM_GOALS_HALF:I2 0",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Torino",
      "d": "I1",
-     "ft": null,
+     "ft": "3-3",
      "h": "Inter",
-     "ht": null,
+     "ht": "1-2",
      "m": "TEAM_GOALS_HALF:I2 0",
-     "st": "pending"
+     "st": "lost"
     },
     {
      "a": "Trabzonspor",
      "d": "T1",
-     "ft": null,
+     "ft": "3-1",
      "h": "Fenerbahce",
-     "ht": null,
+     "ht": "1-1",
      "m": "HALF_GOAL_COMBOS:I1+&II1+",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Getafe",
      "d": "SP1",
-     "ft": null,
+     "ft": "2-0",
      "h": "Sociedad",
-     "ht": null,
+     "ht": "1-0",
      "m": "TEAM_GOALS_HALF:I2 0",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Motherwell",
      "d": "SC0",
-     "ft": null,
+     "ft": "3-0",
      "h": "Hearts",
-     "ht": null,
+     "ht": "2-0",
      "m": "TEAM_GOALS_HALF:II1 1+",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Catanzaro",
      "d": "I2",
-     "ft": null,
+     "ft": "1-0",
      "h": "Modena",
-     "ht": null,
+     "ht": "1-0",
      "m": "TEAM_GOALS_HALF:II1 1+",
-     "st": "pending"
+     "st": "lost"
     },
     {
      "a": "Konyaspor",
      "d": "T1",
-     "ft": null,
+     "ft": "3-1",
      "h": "Goztep",
-     "ht": null,
+     "ht": "1-0",
      "m": "HTFT_DC:1X-1X",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Alverca",
      "d": "P1",
-     "ft": null,
+     "ft": "2-1",
      "h": "Guimaraes",
-     "ht": null,
+     "ht": "2-0",
      "m": "HTFT_DC:1X-1X",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Bournemouth",
      "d": "E0",
-     "ft": null,
+     "ft": "4-1",
      "h": "Arsenal",
-     "ht": null,
+     "ht": "1-1",
      "m": "HTFT_DC:1X-12",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Buyuksehyr",
      "d": "T1",
-     "ft": null,
+     "ft": "2-0",
      "h": "Rizespor",
-     "ht": null,
+     "ht": "1-0",
      "m": "DC_AND_GOALS:12&2+",
-     "st": "pending"
+     "st": "landed"
     },
     {
      "a": "Bayern Munich",
      "d": "D1",
-     "ft": null,
+     "ft": "3-1",
      "h": "Hoffenheim",
-     "ht": null,
+     "ht": "1-1",
      "m": "HTFT_DC:X2-X2",
-     "st": "pending"
+     "st": "lost"
     },
     {
      "a": "Castellon",
      "d": "SP2",
-     "ft": null,
+     "ft": "1-4",
      "h": "Cordoba",
-     "ht": null,
+     "ht": "1-1",
      "m": "SECOND_HALF_DC:II12",
-     "st": "pending"
+     "st": "landed"
     }
    ],
    "picks": {
     "expected": 14.0751,
-    "landed": 0,
-    "lost": 0,
-    "pending": 20,
-    "singles_return": 0.0,
+    "landed": 16,
+    "lost": 4,
+    "pending": 0,
+    "singles_return": 21.195161,
     "void": 0
    },
-   "returned": 0.0,
-   "settled_fixtures": 0,
+   "returned": 22.69,
+   "settled_fixtures": 54,
    "singles": [
     {
      "a": "Lille",
      "d": "F1",
      "h": "Lorient",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "GOAL_RANGE_1H:I0-1",
-     "profit": null,
-     "return": null,
+     "profit": 0.15628158000000003,
+     "return": 0.73628158,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Volos NFC",
      "d": "G1",
      "h": "AEK",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HALF_DC:I12",
-     "profit": null,
-     "return": null,
+     "profit": 0.14921428000000003,
+     "return": 0.72921428,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Westerlo",
      "d": "B1",
      "h": "Club Brugge",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HALF_DC:I12",
-     "profit": null,
-     "return": null,
+     "profit": 0.15728787999999994,
+     "return": 0.7372878799999999,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Genclerbirligi",
      "d": "T1",
      "h": "Kocaelispor",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-1X",
-     "profit": null,
-     "return": null,
+     "profit": 0.16164716,
+     "return": 0.74164716,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Empoli",
      "d": "I2",
      "h": "Avellino",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-1X",
-     "profit": null,
-     "return": null,
+     "profit": 0.16328217999999994,
+     "return": 0.7432821799999999,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Leverkusen",
      "d": "D1",
      "h": "Werder Bremen",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "GOAL_RANGE_FT:3+",
-     "profit": null,
-     "return": null,
+     "profit": 0.17440542000000003,
+     "return": 0.75440542,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Man United",
      "d": "E0",
      "h": "Crystal Palace",
      "leg_statuses": [
-      "pending"
+      "lost"
      ],
      "m": "HALF_DC:IX2",
-     "profit": null,
-     "return": null,
+     "profit": -0.58,
+     "return": 0.0,
      "stake": 0.58,
-     "status": "pending"
+     "status": "lost"
     },
     {
      "a": "Den Haag",
      "d": "N1",
      "h": "Willem II",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HALF_DC:IX2",
-     "profit": null,
-     "return": null,
+     "profit": 0.16636777999999997,
+     "return": 0.7463677799999999,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Burgos",
      "d": "SP2",
      "h": "Mallorca",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "TEAM_GOALS_HALF:I2 0",
-     "profit": null,
-     "return": null,
+     "profit": 0.1731415999999999,
+     "return": 0.7531415999999999,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Torino",
      "d": "I1",
      "h": "Inter",
      "leg_statuses": [
-      "pending"
+      "lost"
      ],
      "m": "TEAM_GOALS_HALF:I2 0",
-     "profit": null,
-     "return": null,
+     "profit": -0.58,
+     "return": 0.0,
      "stake": 0.58,
-     "status": "pending"
+     "status": "lost"
     },
     {
      "a": "Trabzonspor",
      "d": "T1",
      "h": "Fenerbahce",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HALF_GOAL_COMBOS:I1+&II1+",
-     "profit": null,
-     "return": null,
+     "profit": 0.23259392,
+     "return": 0.81259392,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Getafe",
      "d": "SP1",
      "h": "Sociedad",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "TEAM_GOALS_HALF:I2 0",
-     "profit": null,
-     "return": null,
+     "profit": 0.19178395999999998,
+     "return": 0.7717839599999999,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Motherwell",
      "d": "SC0",
      "h": "Hearts",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "TEAM_GOALS_HALF:II1 1+",
-     "profit": null,
-     "return": null,
+     "profit": 0.1925582600000001,
+     "return": 0.77255826,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Catanzaro",
      "d": "I2",
      "h": "Modena",
      "leg_statuses": [
-      "pending"
+      "lost"
      ],
      "m": "TEAM_GOALS_HALF:II1 1+",
-     "profit": null,
-     "return": null,
+     "profit": -0.58,
+     "return": 0.0,
      "stake": 0.58,
-     "status": "pending"
+     "status": "lost"
     },
     {
      "a": "Konyaspor",
      "d": "T1",
      "h": "Goztep",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-1X",
-     "profit": null,
-     "return": null,
+     "profit": 0.19993064000000005,
+     "return": 0.77993064,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Alverca",
      "d": "P1",
      "h": "Guimaraes",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-1X",
-     "profit": null,
-     "return": null,
+     "profit": 0.21067745999999998,
+     "return": 0.7906774599999999,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Bournemouth",
      "d": "E0",
      "h": "Arsenal",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "HTFT_DC:1X-12",
-     "profit": null,
-     "return": null,
+     "profit": 0.22065287999999994,
+     "return": 0.8006528799999999,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Buyuksehyr",
      "d": "T1",
      "h": "Rizespor",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "DC_AND_GOALS:12&2+",
-     "profit": null,
-     "return": null,
+     "profit": 0.22930242,
+     "return": 0.80930242,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     },
     {
      "a": "Bayern Munich",
      "d": "D1",
      "h": "Hoffenheim",
      "leg_statuses": [
-      "pending"
+      "lost"
      ],
      "m": "HTFT_DC:X2-X2",
-     "profit": null,
-     "return": null,
+     "profit": -0.58,
+     "return": 0.0,
      "stake": 0.58,
-     "status": "pending"
+     "status": "lost"
     },
     {
      "a": "Castellon",
      "d": "SP2",
      "h": "Cordoba",
      "leg_statuses": [
-      "pending"
+      "landed"
      ],
      "m": "SECOND_HALF_DC:II12",
-     "profit": null,
-     "return": null,
+     "profit": 0.23406596000000002,
+     "return": 0.81406596,
      "stake": 0.58,
-     "status": "pending"
+     "status": "landed"
     }
    ],
-   "singles_returned": 0.0,
+   "singles_returned": 12.29,
    "singles_staked": 11.6,
-   "stake_fraction": 0.019911,
+   "stake_fraction": 0.02,
    "stake_pool": 19.4997,
    "staked": 19.4,
-   "state": "active",
-   "terminal": false,
+   "state": "settled",
+   "terminal": true,
    "ticket_stakes": {
     "Lucky": 1.56,
     "Medium": 2.34,
@@ -2583,41 +2583,41 @@
    "tickets": {
     "Lucky": {
      "leg_statuses": [
-      "pending",
-      "pending",
-      "pending",
-      "pending"
+      "landed",
+      "landed",
+      "lost",
+      "landed"
      ],
-     "profit": null,
-     "return": null,
+     "profit": -1.56,
+     "return": 0.0,
      "stake": 1.56,
-     "status": "pending"
+     "status": "lost"
     },
     "Medium": {
      "leg_statuses": [
-      "pending",
-      "pending"
+      "landed",
+      "landed"
      ],
-     "profit": null,
-     "return": null,
+     "profit": 1.8274513010457598,
+     "return": 4.16745130104576,
      "stake": 2.34,
-     "status": "pending"
+     "status": "landed"
     },
     "Sure": {
      "leg_statuses": [
-      "pending",
-      "pending"
+      "landed",
+      "landed"
      ],
-     "profit": null,
-     "return": null,
+     "profit": 2.3245465657674003,
+     "return": 6.2245465657674,
      "stake": 3.9,
-     "status": "pending"
+     "status": "landed"
     }
    },
-   "tickets_returned": 0.0,
+   "tickets_returned": 10.39,
    "tickets_staked": 7.8,
-   "unresolved_after": 39.3,
-   "unresolved_before": 19.9
+   "unresolved_after": 0.0,
+   "unresolved_before": 0.0
   }
  ],
  "start_date": "2026-11-28"
