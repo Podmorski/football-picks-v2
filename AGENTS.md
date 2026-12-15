@@ -138,7 +138,7 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
 ## Schedule (`update.yml`, UTC)
 
 - Tue 10:00, 14:00, 16:00; Fri 15:00, 18:00, 21:00; Sat 05:00, 08:00; Sun 05:00, 08:00.
-- Sun 12:00, 18:00, Mon 06:00/12:00 and Wed 06:00/12:00 are settle-only retries; every run also
+- Sun 12:00, 18:00, Mon 06:00/12:00, Wed 06:00/12:00 and Thu 06:00 are settle-only retries; every run also
   attempts every eligible past round. Round days are Tuesday, Saturday and Sunday.
 
 ## Owner actions
