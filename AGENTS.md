@@ -80,18 +80,21 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
    A frozen decision is never overwritten. Stakes are computed from bankroll minus unresolved exposure.
    Live freeze only before the earliest kickoff minus 60 minutes; kickoff `HH:MM` is Europe/London.
 4. **Web** — `web/` reads only `engine/index.json`, `engine/rounds/<date>.json`, `engine/ledger.json`,
-   `engine/learning.json`, `rounds/<date>.json` (Markets), `markets.json`, and
-   `descriptive/<date>.json` (MatchStats). No selection, ticket or bank logic exists in TypeScript;
-   pages render frozen engine output. Phases come from `engine/index.json`, never a server-side today.
+   `engine/learning.json`, `rounds/<date>.json`, `markets.json`, and `descriptive/<date>.json`
+   (MatchStats). Markets reads the frozen focus ranking from `engine/rounds/<date>.json` and results
+   from `rounds/<date>.json`. No selection, ticket or bank logic exists in TypeScript; pages render
+   frozen engine output. Phases come from `engine/index.json`, never a server-side today.
 
 ## Engine rules and constants
 
 - Engine version `engine-v4` for rounds dated >= `2026-12-19` (`V4_FROM`), `engine-v3` from
   `2026-12-08` (`V3_FROM`) until then; earlier rounds (incl. the 5/6 Dec decisions) stay `engine-v2`.
   The 2026-11-28/29 decisions are frozen v1. Ledger and settlement handle v1-v4; a frozen decision is never rewritten.
-- v4 pool: straight RESULT, DOUBLE_CHANCE, BTTS, GOAL_RANGE_FT/1H/2H over/under codes and TEAM_GOALS;
-  raw `p` fair odds 1.80-3.20, other hard checks unchanged. Rank by strength; max 10 picks, 1 per fixture,
-  3 per league and 3 per family, no Upside cap. Singles are listed but unstaked.
+- v4 Focus: learn from landed/lost rows with fair odds 1.50-2.90; residual is `landed - p` and
+  score is residual sum / (n + 200). A bet type qualifies at n >= 60 and score > 0; candidate score
+  is type score + type-by-league score. Candidates have fair odds 1.80-2.90; select at most 20, one
+  per fixture. Seed from `pipeline/engine/focus_seed.json` (cutoff 2026-11-15); state adds rounds
+  dated > cutoff and < T. Old hard checks are display-only for v4. Singles are listed but unstaked.
 - v4 tickets: disjoint Double (2 legs, price 3.00-4.50), then Treble (3 legs, price 5.00-12.00),
   maximizing combined chance. Tickets-only bank: 3% of available bankroll at 0% drawdown, fading to 1%
   at >= 25%; split 60/40, unavailable share unbet. Settle at take-at price, product of `1/learned_pc`.

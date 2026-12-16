@@ -59,6 +59,27 @@ export type EngineForm = {
 
 export type EngineCheck = { pass: boolean } & Record<string, unknown>;
 
+export type EngineFocusPick = {
+  score: number;
+  type_n: number;
+  type_diff: number;
+  league_n: number;
+  league_diff: number;
+};
+
+export type EngineFocus = {
+  version: string;
+  fair_min: number;
+  fair_max: number;
+  learn_fair_min: number;
+  seed_cutoff: string;
+  history_rows: number;
+  types: { m: string; plain: string; n: number; diff: number; score: number }[];
+  ranked: { fields: string[]; rows: (string | number)[][] };
+};
+
+export type FocusRankedRow = { d: string; h: string; a: string; m: string; p: number; score: number };
+
 export type EnginePick = {
   d: string;
   h: string;
@@ -86,6 +107,7 @@ export type EnginePick = {
   dev_away: number | null;
   strength: number;
   min_price?: number | null;
+  focus?: EngineFocusPick;
   form: EngineForm;
   checks: Record<string, EngineCheck>;
   passing: boolean;
@@ -199,6 +221,7 @@ export type EngineDecision = {
   };
   bank_before: EngineBankBefore;
   selection: EngineSelection;
+  focus?: EngineFocus;
   picks: EnginePick[];
   singles?: EngineSingle[];
   singles_staked?: number;
@@ -384,6 +407,16 @@ export function readLeagues(): EngineLeague[] {
 export function leagueLabel(code: string, leagues: EngineLeague[] = readLeagues()): string {
   const league = leagues.find((item) => item.code === code);
   return league ? `${league.country} · ${league.name}` : code;
+}
+
+export function readFocusRanked(decision: EngineDecision): FocusRankedRow[] {
+  const ranked = decision.focus?.ranked;
+  if (!ranked) return [];
+  return ranked.rows.map((values) => {
+    const row: Record<string, string | number> = {};
+    ranked.fields.forEach((field, index) => { row[field] = values[index]; });
+    return row as FocusRankedRow;
+  });
 }
 
 export function readRoundRows(date: string): RoundRow[] | null {

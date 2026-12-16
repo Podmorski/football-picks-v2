@@ -43,12 +43,13 @@ MARKET_FAMILIES = (
 )
 
 # --- v4 rules ---------------------------------------------------------------
-V4_FAMILIES = ("RESULT", "DOUBLE_CHANCE", "BTTS", "GOAL_RANGE_FT", "GOAL_RANGE_1H", "GOAL_RANGE_2H", "TEAM_GOALS")
-V4_FAIR_MIN = 1.80
-V4_FAIR_MAX = 3.20
-V4_TOTAL_PICKS = 10
-V4_MAX_PER_LEAGUE = 3
-V4_MAX_PER_FAMILY = 3
+FOCUS_VERSION = "focus-v1"
+FOCUS_FAIR_MIN = 1.80
+FOCUS_FAIR_MAX = 2.90
+FOCUS_LEARN_FAIR_MIN = 1.50
+FOCUS_MIN_N = 60
+FOCUS_SHRINK = 200
+FOCUS_TOTAL_PICKS = 20
 V4_TICKET_TYPES = (
     {"name": "Double", "legs": 2, "price_min": 3.00, "price_max": 4.50},
     {"name": "Treble", "legs": 3, "price_min": 5.00, "price_max": 12.00},

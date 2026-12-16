@@ -11,13 +11,13 @@ import { readEngineBundles } from '@/lib/engine';
 const STEPS = [
   {
     icon: ListChecks,
-    title: '10 vetted picks',
-    line: 'Straight markets, fair odds 1.80–3.20, every check passed.',
+    title: 'Focus 20',
+    line: 'Best bet types by record, fair odds 1.80–2.90, one per match.',
   },
   {
     icon: Layers,
     title: 'Double + Treble',
-    line: 'Double ≈ 3.00–4.50, Treble ≈ 5.00–12.00, no shared legs.',
+    line: 'Focus picks form the Double ≈ 3.00–4.50 and Treble ≈ 5.00–12.00, with no shared legs.',
   },
   {
     icon: Wallet,

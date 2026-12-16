@@ -22,7 +22,7 @@ from .. import ranking
 from ..config import ROOT_DIR
 from ..markets import MARKET_BY_ID
 from ..settlement import TERMINAL_STATUSES
-from . import bank, config, learning, replay, selection, tickets
+from . import bank, config, focus, learning, replay, selection, tickets
 
 ENGINE_VERSION_V2 = "engine-v2"
 ENGINE_VERSION_V3 = "engine-v3"
@@ -210,7 +210,7 @@ def freeze_round(
         0.0, float(bank_state["bankroll"]) - float(bank_state["unresolved"]),
     )
     active = learning_active_for(learning_state, chosen["picks"])
-    if is_v3(round_date):
+    if is_v3(round_date) and not v4:
         for pick in chosen["picks"]:
             pick["min_price"] = round(1.0 / float(pick["pc"]), 6)
     if v4:
@@ -275,6 +275,7 @@ def freeze_round(
     }
     if v4:
         payload["rules"] = "v4"
+        payload["focus"] = chosen["focus"]
     if provenance is not None:
         payload["provenance"] = provenance
     return payload
@@ -434,7 +435,7 @@ def build_check_audit(
         if document is None:
             continue
         v4 = decision.get("engine") == ENGINE_VERSION_V4
-        round_pool = set(selection.v4_market_pool()) if v4 else pool_set
+        round_pool = set(selection.market_pool()) if v4 else pool_set
         prob_field = "p" if decision.get("engine") in (ENGINE_VERSION_V3, ENGINE_VERSION_V4) else "pc"
         sidecar_path = form_dir / f"{round_date}.json"
         sidecar = json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else None
@@ -457,7 +458,7 @@ def build_check_audit(
             if pc is None or not 0 < float(pc) < 1:
                 continue
             fixture = fixtures.get((row.get("d"), row.get("h"), row.get("a")))
-            options = {"fair_min": config.V4_FAIR_MIN, "fair_max": config.V4_FAIR_MAX} if v4 else {}
+            options = {"fair_min": config.FOCUS_FAIR_MIN, "fair_max": config.FOCUS_FAIR_MAX} if v4 else {}
             candidate = selection.evaluate_candidate(row, market, float(pc), fixture, prob_field=prob_field, **options)
             identity = (row.get("d"), row.get("h"), row.get("a"), market_id)
             status = bank.normalise_status(source.get("st"))
@@ -548,7 +549,8 @@ def run_engine(
             ht_divisions = selection.ht_divisions_from_form(sidecar)
             if is_v4(round_date):
                 learning_state = learning.build_state_v3(round_date, learning_docs, pool, seed)
-                chosen = selection.select(document, sidecar, learning_state, ht_divisions, prob_field="p", rules="v4")
+                focus_state = focus.build_state(round_date, learning_docs, focus.load_seed())
+                chosen = focus.select_focus(document, sidecar, focus_state, ht_divisions)
             elif is_v3(round_date):
                 learning_state = learning.build_state_v3(round_date, learning_docs, pool, seed)
                 chosen = selection.select(document, sidecar, learning_state, ht_divisions, prob_field="p")

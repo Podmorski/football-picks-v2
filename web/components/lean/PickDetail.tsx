@@ -21,6 +21,7 @@ export default function PickDetail({ pick, date }: { pick: EnginePick; date: str
   return (
     <div className="grid gap-4 pt-3 lg:grid-cols-2">
       <div className="space-y-3 text-xs">
+        {pick.focus ? <p className="font-medium text-foreground">Model checks (info only)</p> : null}
         <dl className="grid grid-cols-2 gap-x-4 gap-y-1">
           <dt className="text-muted-foreground">Chance</dt><dd className="tabular-nums">{pct(pick.pc)}</dd>
           <dt className="text-muted-foreground">Fair odds</dt><dd className="tabular-nums">{odds(pick.fair)}</dd>
@@ -35,6 +36,14 @@ export default function PickDetail({ pick, date }: { pick: EnginePick; date: str
           <dt className="text-muted-foreground">Away record</dt><dd className="tabular-nums">{pct(pick.ar)} · n={pick.an ?? '—'}</dd>
           <dt className="text-muted-foreground">Team estimate</dt><dd className="tabular-nums">{pct(pick.te)} (dev {num(pick.dev_team, 3)})</dd>
         </dl>
+        {pick.focus ? (
+          <div className="space-y-1 text-muted-foreground">
+            <p>Bet-type record: {pick.focus.type_diff >= 0 ? '+' : ''}{(pick.focus.type_diff * 100).toFixed(1)} pp over {pick.focus.type_n}</p>
+            <p>In this league: {pick.focus.league_n > 0
+              ? (pick.focus.league_diff >= 0 ? '+' : '') + (pick.focus.league_diff * 100).toFixed(1) + ' pp over ' + pick.focus.league_n
+              : 'no league history'}</p>
+          </div>
+        ) : null}
         <p className="text-muted-foreground">{pick.summary}</p>
       </div>
       <div className="space-y-2 rounded-lg border bg-muted/20 p-3 text-xs">

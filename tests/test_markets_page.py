@@ -1,4 +1,4 @@
-"""Markets page: one capped layout, preserved Show-more params and loading state."""
+"""Markets page: frozen Focus ranking, filtered fixture cap and loading state."""
 from __future__ import annotations
 
 import re
@@ -8,37 +8,53 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "web" / "app" / "markets" / "page.tsx"
 LOADING = ROOT / "web" / "app" / "markets" / "loading.tsx"
 QUERY = ROOT / "web" / "components" / "lean" / "QuerySelect.tsx"
-DEFAULT_LIMIT = 100
 
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def limits_from_source(source: str) -> tuple[int, ...]:
-    match = re.search(r"const LIMITS = \[([0-9, ]+)\] as const;", source)
-    assert match is not None
-    return tuple(int(value.strip()) for value in match.group(1).split(","))
-
-
-def test_markets_caps_after_filter_and_sort_and_renders_one_layout() -> None:
+def test_markets_caps_after_filter_and_first_per_fixture() -> None:
     source = read(PAGE)
-    assert limits_from_source(source) == (100, 250, 500)
-    assert "filtered.slice(0, limit)" in source
+    assert re.search(r"const MAX_VISIBLE = 20;", source)
+    assert "readFocusRanked(selected.decision)" in source
+    assert "readRoundRows(selected.date)" in source
+    assert "[row.d, row.h, row.a, row.m].join('|')" in source
+    assert "const filtered = rows.filter" in source
+    assert "const uniqueFixtures = filtered.filter" in source
+    assert "[row.d, row.h, row.a].join('|')" in source
+    assert "if (seenFixtures.has(fixture)) return false" in source
+    assert "seenFixtures.add(fixture)" in source
+    assert "uniqueFixtures.slice(0, MAX_VISIBLE)" in source
+    assert source.index("const filtered") < source.index("const uniqueFixtures") < source.index("const visible")
+    assert "Best {visible.length} of {filtered.length} qualifying" in source
+    assert "LIMITS" not in source
+    assert "Show more" not in source
+    assert 'param="min"' not in source
+
+
+def test_filters_preserved_and_one_row_layout() -> None:
+    source = read(PAGE)
+    for param in ("round", "league", "group", "market"):
+        assert f'param="{param}"' in source
+    assert "resetParams={['market']}" in source
+    assert "row.d !== league" in source
+    assert "meta?.group !== group" in source
+    assert "row.m !== market" in source
     assert source.count("visible.map") == 1
     assert "filtered.map" not in source
-    assert "Showing {visible.length} of {filtered.length}" in source
     assert "md:grid-cols-" in source
-    assert "md:hidden" in source  # mobile labels, not a second row list
+    assert "md:hidden" in source
+    assert "(1 / row.p).toFixed(2)" in source
+    assert "typeById.get(row.m)" in source
+    assert "Type record" in source
 
 
-def test_show_more_preserves_filters_and_advances_the_limit() -> None:
+def test_focus_empty_states() -> None:
     source = read(PAGE)
-    assert "for (const [key, value] of Object.entries(params))" in source
-    assert "key !== 'limit'" in source
-    assert "query.set('limit', String(limit))" in source
-    assert "limitHref(params, nextLimit)" in source
-    assert "href={showMoreHref}" in source
+    assert "!selected.decision.focus" in source
+    assert "The ranked list starts with the 19 Dec round. Pick a newer round." in source
+    assert "No bet in this selection passed the checks." in source
 
 
 def test_markets_loading_uses_the_existing_skeleton() -> None:
@@ -52,13 +68,3 @@ def test_filter_selects_can_shrink_to_their_grid_column() -> None:
     source = read(QUERY)
     assert "className={className ?? 'grid min-w-0 gap-1 text-xs font-medium text-muted-foreground'}" in source
     assert 'className="w-full min-w-0 max-w-full truncate' in source
-
-
-def test_synthetic_ten_thousand_rows_respect_each_limit() -> None:
-    limits = limits_from_source(read(PAGE))
-    rows = list(range(10_000))
-    for limit in limits:
-        visible = rows[:limit]
-        assert len(visible) <= limit
-        assert len(visible) == limit
-    assert limits[0] == DEFAULT_LIMIT

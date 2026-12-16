@@ -81,9 +81,27 @@ export default async function DailyPage({
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold">Picks</h3>
-          <span className="text-xs text-muted-foreground">Bet only at the take-at price or better</span>
+          <h3 className="text-base font-semibold">{decision.focus ? 'Focus 20 — best bets' : 'Picks'}</h3>
+          <span className="text-xs text-muted-foreground">
+            {decision.focus
+              ? decision.picks.length + ' of ' + decision.focus.ranked.rows.length + ' qualifying · fair odds 1.80–2.90 · bet only at the take-at price or better'
+              : 'Bet only at the take-at price or better'}
+          </span>
         </div>
+
+        {decision.focus ? (
+          <Card className="gap-3 py-4">
+            <CardHeader className="px-4"><CardTitle className="text-sm">Bet types in form</CardTitle></CardHeader>
+            <CardContent className="grid gap-2 px-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
+              {decision.focus.types.slice(0, 8).map((type) => (
+                <div key={type.m}>
+                  <span className="font-medium">{type.plain}</span>
+                  <span className="text-muted-foreground"> · {type.diff >= 0 ? '+' : ''}{(type.diff * 100).toFixed(1)} pp vs model · n={type.n}</span>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        ) : null}
 
         <Card className="hidden gap-3 py-4 md:block">
           <CardContent className="px-2">

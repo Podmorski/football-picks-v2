@@ -32,26 +32,6 @@ def market_pool() -> tuple[str, ...]:
     return _POOL_CACHE
 
 
-def v4_market(market) -> bool:
-    if market.family not in config.V4_FAMILIES:
-        return False
-    if market.family not in ("GOAL_RANGE_FT", "GOAL_RANGE_1H", "GOAL_RANGE_2H"):
-        return True
-    code = market.code
-    if code.startswith("II"):
-        code = code[2:]
-    elif code.startswith("I"):
-        code = code[1:]
-    return (
-        code == "0"
-        or (len(code) == 2 and code[0].isdigit() and code[1] == "+")
-        or (len(code) == 3 and code[:2] == "0-" and code[2].isdigit())
-    )
-
-
-def v4_market_pool() -> tuple[str, ...]:
-    return tuple(market.id for market in MARKETS if v4_market(market))
-
 
 def pool_family_counts() -> dict[str, int]:
     return dict(sorted(Counter(market.family for market in MARKETS).items()))
@@ -590,7 +570,7 @@ def select(
     *, rules: str = "v3",
 ) -> dict:
     """Run the hard checks and the single selection pass."""
-    pool = v4_market_pool() if rules == "v4" else market_pool()
+    pool = market_pool()
     pool_set = set(pool)
     fixtures = form_index(sidecar)
     if ht_divisions is None:
@@ -629,27 +609,15 @@ def select(
         adj = learning.adjustment(learning_state, market_id, raw_pc)
         pc = max(1e-6, min(1.0 - 1e-6, float(raw_pc) + adj))
         fixture = fixtures.get((row.get("d"), row.get("h"), row.get("a")))
-        candidate = evaluate_candidate(
-            row, market, pc, fixture, prob_field=prob_field,
-            fair_min=config.V4_FAIR_MIN if rules == "v4" else None,
-            fair_max=config.V4_FAIR_MAX if rules == "v4" else None,
-        )
+        candidate = evaluate_candidate(row, market, pc, fixture, prob_field=prob_field)
         for name, check in candidate["checks"].items():
             if not check["pass"]:
                 rejections[name] += 1
         if candidate["passing"]:
             passing.append(candidate)
 
-    if rules == "v4":
-        passing.sort(key=lambda c: (-c["strength"], -c["pc"], c["d"], c["h"], c["a"], c["m"]))
-        picks, skips, skip_counts = _choose(
-            passing, total_picks=config.V4_TOTAL_PICKS,
-            max_per_league=config.V4_MAX_PER_LEAGUE,
-            max_per_family=config.V4_MAX_PER_FAMILY, upside_cap=None,
-        )
-    else:
-        passing.sort(key=lambda c: (-c["pc"], -c["strength"], c["d"], c["h"], c["a"], c["m"]))
-        picks, skips, skip_counts = _choose(passing)
+    passing.sort(key=lambda c: (-c["pc"], -c["strength"], c["d"], c["h"], c["a"], c["m"]))
+    picks, skips, skip_counts = _choose(passing)
     tier_counts = {name: 0 for name in config.TIER_NAMES}
     for pick in picks:
         tier_counts[pick["tier"]] = tier_counts.get(pick["tier"], 0) + 1
@@ -671,6 +639,4 @@ def select(
         "skip_counts": skip_counts,
         "skips": skips,
     }
-    if rules == "v4":
-        result["rules"] = "v4"
     return result

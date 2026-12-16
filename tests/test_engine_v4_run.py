@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import pytest
 
 from pipeline import ranking
-from pipeline.engine import run as engine_run, selection
+from pipeline.engine import focus, run as engine_run, selection
 
 
 DATE = "2026-12-19"
@@ -38,7 +38,10 @@ def run_once(paths, round_date, hour=10):
     )
 
 
-def test_v4_freeze_and_settle_at_take_price(tmp_path):
+def test_v4_freeze_and_settle_at_take_price(tmp_path, monkeypatch):
+    monkeypatch.setattr(focus, "load_seed", lambda: {
+        "cutoff": "2026-11-15", "types": {market: [100, 10.0] for market in MARKETS}, "type_league": {},
+    })
     paths = setup_round(tmp_path)
     run_once(paths, DATE)
     decision_path = paths[2] / "rounds" / f"{DATE}.json"
@@ -46,8 +49,10 @@ def test_v4_freeze_and_settle_at_take_price(tmp_path):
     payload = json.loads(frozen_bytes)
     assert payload["engine"] == "engine-v4"
     assert payload["rules"] == "v4"
-    assert 5 <= len(payload["picks"]) <= 10
-    assert all(1.80 <= pick["fair"] <= 3.20 for pick in payload["picks"])
+    assert len(payload["picks"]) == 9
+    assert payload["focus"]["version"] == "focus-v1"
+    assert len(payload["focus"]["ranked"]["rows"]) == 9
+    assert all(1.80 <= pick["fair"] <= 2.90 for pick in payload["picks"])
     assert all(pick["min_price"] == round(1 / pick["pc"], 6) for pick in payload["picks"])
     assert payload["singles"] == [] and payload["singles_staked"] == 0.0
     assert payload["bank_before"]["stake_fraction"] == 0.03
@@ -82,7 +87,7 @@ def test_v4_freeze_and_settle_at_take_price(tmp_path):
     assert result["learning"]["check_audit"]["cumulative"]["picked"]["n"] == len(payload["picks"])
 
 
-def test_v4_audit_uses_v4_pool_and_fair_band(tmp_path):
+def test_v4_audit_uses_full_pool_and_focus_fair_band(tmp_path):
     paths = setup_round(tmp_path)
     document = paths[3]
     source = document["rows"][0]
@@ -96,7 +101,7 @@ def test_v4_audit_uses_v4_pool_and_fair_band(tmp_path):
         {DATE: "settled"}, paths[1], selection.market_pool(),
     )
     groups = audit["cumulative"]
-    assert groups["passed_not_picked"]["n"] == 1
+    assert groups["passed_not_picked"]["n"] == 2
     assert groups["passed_not_picked"]["mean_pc"] == 0.52
     assert groups["failed_fair_band"]["n"] == 1
 
