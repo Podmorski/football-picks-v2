@@ -1,6 +1,6 @@
 # football-picks-v2
 
-Private web app that picks football bets from statistical probability and tracks a ticket bank.
+Football Spark — private web app that picks football bets from statistical probability and tracks a ticket bank.
 
 - `pipeline/` downloads football-data.co.uk results (22 main divisions), fits the goals model,
   publishes rounds and runs the engine (picks, tickets, bank, learning).

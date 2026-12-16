@@ -1,6 +1,6 @@
-import { BadgeCheck, Layers, ListChecks, Wallet } from 'lucide-react';
+import { Asterisk, BadgeCheck, Layers, ListChecks, Wallet } from 'lucide-react';
 
-import BankChart from '@/components/lean/BankChart';
+import BankChart, { TicketOutcomeChart } from '@/components/lean/BankChart';
 import EmptyState from '@/components/lean/EmptyState';
 import MetricCard from '@/components/dashboard/MetricCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -68,15 +68,26 @@ export default function TicketsPage() {
     net: ledgerByDate.get(point.date)?.net ?? 0,
   }));
 
+  const ticketCounts = { landed: 0, lost: 0, void: 0, pending: 0 };
+  for (const round of ledger.rounds) {
+    for (const outcome of Object.values(round.tickets)) {
+      if (outcome.status === 'landed' || outcome.status === 'lost' || outcome.status === 'void' || outcome.status === 'pending') {
+        ticketCounts[outcome.status] += 1;
+      }
+    }
+  }
+
   return (
-    <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3">
+    <div className="space-y-6">
+      <div className="grid gap-6 sm:grid-cols-3">
         <MetricCard
           label="Bankroll"
           value={money(ledger.bank.bankroll)}
           delta={{ value: ledger.bank.bankroll - previousBankroll }}
+          spark={ledger.bank_series.map((point) => point.bankroll)}
         />
         <MetricCard
+          spark={ledger.bank_series.map((point) => point.bankroll - ledger.initial_bankroll)}
           label="Profit"
           value={`${net > 0 ? '+' : ''}${net.toFixed(2)}`}
           hint={`ROI ${pct(roi)}`}
@@ -88,20 +99,21 @@ export default function TicketsPage() {
         />
       </div>
 
-      <Card className="gap-3 py-4">
-        <CardHeader className="px-4"><CardTitle className="text-base">How it works</CardTitle></CardHeader>
-        <CardContent className="px-4">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <Card className="relative overflow-hidden border-0 bg-forest py-6 text-white dark:bg-[#0D2A1C]">
+        <Asterisk aria-hidden className="pointer-events-none absolute -bottom-12 -right-12 h-64 w-64 text-lime/10" strokeWidth={1} />
+        <CardHeader className="relative px-6"><CardTitle className="text-base">How it works</CardTitle></CardHeader>
+        <CardContent className="relative px-6">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => {
               const Icon = step.icon;
               return (
                 <div key={step.title} className="flex items-start gap-2.5">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-lime/10 text-lime">
                     <Icon className="h-4 w-4" aria-hidden />
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold leading-tight">{step.title}</p>
-                    <p className="text-xs text-muted-foreground">{step.line}</p>
+                    <p className="text-xs text-white/70">{step.line}</p>
                   </div>
                 </div>
               );
@@ -110,7 +122,13 @@ export default function TicketsPage() {
         </CardContent>
       </Card>
 
-      <BankChart points={chartPoints} />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <BankChart points={chartPoints} />
+        <Card className="gap-3 py-4">
+          <CardHeader className="px-4"><CardTitle className="text-base">Ticket outcomes</CardTitle></CardHeader>
+          <CardContent className="px-4"><TicketOutcomeChart counts={ticketCounts} /></CardContent>
+        </Card>
+      </div>
 
       <Card className="gap-3 py-4">
         <CardHeader className="px-4"><CardTitle className="text-base">Ticket history</CardTitle></CardHeader>

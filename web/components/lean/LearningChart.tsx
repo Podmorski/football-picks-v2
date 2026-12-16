@@ -25,10 +25,10 @@ export default function LearningChart({ points }: { points: LearningPoint[] }) {
     <div className="h-44 w-full text-muted-foreground">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-          <CartesianGrid stroke="currentColor" strokeOpacity={0.12} strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="tier" tick={{ fontSize: 11, fill: 'currentColor' }} tickLine={false} axisLine={false} />
+          <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
+          <XAxis dataKey="tier" tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} tickLine={false} axisLine={false} />
           <YAxis
-            tick={{ fontSize: 11, fill: 'currentColor' }}
+            tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }}
             tickLine={false}
             axisLine={false}
             width={56}
@@ -40,7 +40,7 @@ export default function LearningChart({ points }: { points: LearningPoint[] }) {
             {points.map((point) => (
               <Cell
                 key={point.tier}
-                fill={point.residual >= 0 ? 'var(--success)' : 'var(--destructive)'}
+                fill={point.residual >= 0 ? 'var(--chart-1)' : 'var(--chart-2)'}
               />
             ))}
           </Bar>

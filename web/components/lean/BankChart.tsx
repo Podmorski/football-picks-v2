@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 
 export type BankPoint = { date: string; label: string; bankroll: number; net: number };
@@ -30,16 +30,16 @@ export default function BankChart({ points }: { points: BankPoint[] }) {
           <AreaChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
               <linearGradient id="bankFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--chart-2)" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0.02} />
+                <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.35} />
+                <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid stroke="currentColor" strokeOpacity={0.12} strokeDasharray="3 3" vertical={false} />
+            <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
             <XAxis
               dataKey="label"
               tick={{ fontSize: 11, fill: 'currentColor' }}
               tickLine={false}
-              axisLine={{ strokeOpacity: 0.2 }}
+              axisLine={false}
               minTickGap={16}
             />
             <YAxis
@@ -70,5 +70,42 @@ export default function BankChart({ points }: { points: BankPoint[] }) {
         </ResponsiveContainer>
       </div>
     </figure>
+  );
+}
+
+export function TicketOutcomeChart({ counts }: { counts: { landed: number; lost: number; void: number; pending: number } }) {
+  const outcomes = [
+    { name: 'Landed', value: counts.landed, color: 'var(--chart-1)' },
+    { name: 'Lost', value: counts.lost, color: 'var(--chart-2)' },
+    { name: 'Void', value: counts.void, color: 'var(--chart-5)' },
+    { name: 'Pending', value: counts.pending, color: 'var(--chart-4)' },
+  ];
+  const total = outcomes.reduce((sum, outcome) => sum + outcome.value, 0);
+
+  return (
+    <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+      <div className="relative h-48 w-48 shrink-0" role="img" aria-label={String(total) + ' total tickets'}>
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie data={outcomes} dataKey="value" innerRadius="70%" outerRadius="90%" stroke="none" isAnimationActive={false}>
+              {outcomes.map((outcome) => <Cell key={outcome.name} fill={outcome.color} />)}
+            </Pie>
+          </PieChart>
+        </ResponsiveContainer>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-3xl font-bold tabular-nums">{total}</span>
+          <span className="text-xs text-muted-foreground">Total tickets</span>
+        </div>
+      </div>
+      <ul className="grid w-full grid-cols-2 gap-x-6 gap-y-2 text-sm sm:w-auto sm:grid-cols-1">
+        {outcomes.map((outcome) => (
+          <li key={outcome.name} className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: outcome.color }} aria-hidden />
+            <span className="text-muted-foreground">{outcome.name}</span>
+            <span className="ml-auto font-semibold tabular-nums">{outcome.value}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -3,16 +3,16 @@ import Skeleton, { SkeletonRows } from '@/components/lean/Skeleton';
 
 export default function MarketsLoading() {
   return (
-    <div className="space-y-4" role="status" aria-live="polite">
+    <div className="space-y-6" role="status" aria-live="polite">
       <span className="sr-only">Loading markets.</span>
       <div className="space-y-1">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-4 w-64" />
       </div>
       <Card className="gap-3 py-4">
-        <CardContent className="grid gap-3 px-4 sm:grid-cols-2 xl:grid-cols-5">
-          {Array.from({ length: 5 }, (_, index) => (
-            <Skeleton key={index} className="h-11 w-full sm:h-9" />
+        <CardContent className="grid gap-3 px-4 sm:grid-cols-2 xl:grid-cols-4">
+          {Array.from({ length: 4 }, (_, index) => (
+            <Skeleton key={index} className="h-10 w-full" />
           ))}
         </CardContent>
       </Card>

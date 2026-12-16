@@ -18,7 +18,7 @@ function Progress({ className, value, indicatorClassName, ...props }: ProgressPr
       className={cn('h-2 w-full overflow-hidden rounded-full bg-muted', className)}
       {...props}
     >
-      <div className={cn('h-full rounded-full bg-primary transition-[width]', indicatorClassName)} style={{ width: `${clamped}%` }} />
+      <div className={cn('h-full rounded-full bg-lime transition-[width]', indicatorClassName)} style={{ width: `${clamped}%` }} />
     </div>
   );
 }

@@ -140,7 +140,7 @@ def test_logout_clears_cookie_and_login_hides_app_chrome() -> None:
 def test_splash_copy_and_server_mode_boundary() -> None:
     page = read("web/app/login/page.tsx")
     form = read("web/app/login/LoginForm.tsx")
-    assert "Football stats app" in page
+    assert "Football Spark" in page
     assert "Model-based football probabilities" not in page
     assert "Predictions are probabilities, not certainties" not in page
     assert "Data: football-data.co.uk" not in page

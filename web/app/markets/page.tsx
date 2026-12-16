@@ -29,7 +29,7 @@ export default async function MarketsPage({
   if (!selected) {
     return (
       <Card>
-        <CardHeader><CardTitle>Markets</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-lg font-bold">Markets</CardTitle></CardHeader>
         <CardContent>
           <EmptyState title="No frozen round yet" description="The engine has not frozen a round decision yet, so there are no production markets to inspect." />
         </CardContent>
@@ -90,9 +90,9 @@ export default async function MarketsPage({
   }));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="space-y-1">
-        <h2 className="text-lg font-semibold tracking-tight">Markets</h2>
+        <h2 className="text-lg font-bold tracking-tight">Markets</h2>
         <p className="text-sm text-muted-foreground">{selected.roundLabel}</p>
       </div>
 
@@ -130,7 +130,7 @@ export default async function MarketsPage({
                   return (
                     <div
                       key={[row.d, row.h, row.a, row.m].join('|')}
-                      className={'grid gap-1.5 rounded-lg border bg-card p-3 text-sm md:items-center md:gap-3 md:rounded-none md:border-0 md:border-b md:bg-transparent md:px-2 md:py-2.5 ' + GRID}
+                      className={'grid gap-1.5 rounded-xl border bg-card p-3 text-sm md:items-center md:gap-3 md:rounded-none md:border-0 md:border-b md:bg-transparent md:px-2 md:py-2.5 ' + GRID}
                     >
                       <div className="min-w-0">
                         <p className="font-medium leading-tight">{row.h} v {row.a}</p>

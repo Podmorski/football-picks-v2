@@ -66,9 +66,9 @@ export default function RoundsPage() {
     .filter(([, values]) => Boolean(values));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="space-y-1">
-        <h2 className="text-lg font-semibold tracking-tight">Rounds</h2>
+        <h2 className="text-lg font-bold tracking-tight">Rounds</h2>
         <p className="text-sm text-muted-foreground">{newestFirst.length} frozen engine rounds, newest first.</p>
       </div>
 
@@ -91,7 +91,7 @@ export default function RoundsPage() {
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <CardTitle className="text-base">{round.roundLabel}</CardTitle>
+                          <CardTitle className="text-lg font-bold">{round.roundLabel}</CardTitle>
                           <StateBadge state={ledger?.state ?? 'frozen'} />
                         </div>
                         <p className="text-xs text-muted-foreground">{round.date} · {round.decisionLabel}</p>
@@ -109,8 +109,8 @@ export default function RoundsPage() {
                       </div>
                       <Progress
                         value={ratio}
-                        className="h-2"
-                        indicatorClassName={landed >= expected ? 'bg-success' : 'bg-primary'}
+                        className="h-2 rounded-full bg-muted"
+                        indicatorClassName={landed >= expected ? 'bg-lime' : 'bg-warning'}
                       />
                       <p className="tabular-nums text-xs text-muted-foreground">
                         {picks ? `${picks.lost} lost · ${picks.void} void · ${picks.pending} pending` : 'No ledger row'}
@@ -125,7 +125,7 @@ export default function RoundsPage() {
                         Details
                       </summary>
                       <div className="space-y-3 border-t px-3 py-3 text-xs">
-                        <p className="text-muted-foreground">
+                        <p className="tabular-nums text-muted-foreground">
                           {ledger ? `${ledger.settled_fixtures}/${ledger.fixtures} fixtures settled · bankroll ${ledger.bankroll_before.toFixed(2)} → ${ledger.bankroll_after.toFixed(2)}` : 'No ledger row.'}
                         </p>
                         <div>
@@ -166,7 +166,7 @@ export default function RoundsPage() {
 
       <Card className="gap-3 py-4">
         <CardHeader className="px-4">
-          <CardTitle className="text-base">Learning</CardTitle>
+          <CardTitle className="text-lg font-bold">Learning</CardTitle>
           <p className="text-xs text-muted-foreground">
             {learning ? `${learning.version} · cutoff ${learning.cutoff} · ${learning.rows} observations` : 'No learning state written yet.'}
           </p>

@@ -9,33 +9,33 @@ import { cn } from '@/lib/utils';
 
 const THEMES: Record<string, { border: string; icon: string; progress: string; iconNode: typeof ShieldCheck }> = {
   Sure: {
-    border: 'border-t-success',
-    icon: 'bg-success/15 text-success',
-    progress: 'bg-success',
+    border: 'border-t-lime',
+    icon: 'bg-lime/20 text-forest dark:text-lime',
+    progress: 'bg-lime',
     iconNode: ShieldCheck,
   },
   Medium: {
-    border: 'border-t-blue-500',
-    icon: 'bg-blue-500/15 text-blue-700 dark:text-blue-300',
-    progress: 'bg-blue-500',
+    border: 'border-t-lime',
+    icon: 'bg-lime/20 text-forest dark:text-lime',
+    progress: 'bg-lime',
     iconNode: Layers,
   },
   Lucky: {
-    border: 'border-t-amber-500',
-    icon: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
-    progress: 'bg-amber-500',
+    border: 'border-t-lime',
+    icon: 'bg-lime/20 text-forest dark:text-lime',
+    progress: 'bg-lime',
     iconNode: Sparkles,
   },
   Double: {
-    border: 'border-t-blue-500',
-    icon: 'bg-blue-500/15 text-blue-700 dark:text-blue-300',
-    progress: 'bg-blue-500',
+    border: 'border-t-lime',
+    icon: 'bg-lime/20 text-forest dark:text-lime',
+    progress: 'bg-lime',
     iconNode: Layers,
   },
   Treble: {
-    border: 'border-t-amber-500',
-    icon: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
-    progress: 'bg-amber-500',
+    border: 'border-t-lime',
+    icon: 'bg-lime/20 text-forest dark:text-lime',
+    progress: 'bg-lime',
     iconNode: Sparkles,
   },
 };

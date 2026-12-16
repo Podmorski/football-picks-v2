@@ -5,7 +5,7 @@ import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { GENERIC_LOGIN_ERROR, SIGN_IN_NOT_CONFIGURED } from '@/lib/auth/constants';
 
-const INPUT = 'min-h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground';
+const INPUT = 'h-11 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime';
 
 export default function LoginForm() {
   const [username, setUsername] = useState('');
@@ -68,7 +68,7 @@ export default function LoginForm() {
         {status === 'invalid' ? GENERIC_LOGIN_ERROR : null}
         {status === 'unconfigured' ? SIGN_IN_NOT_CONFIGURED : null}
       </p>
-      <Button type="submit" className="w-full" disabled={status === 'loading'}>
+      <Button type="submit" className="h-11 w-full rounded-xl" disabled={status === 'loading'}>
         {status === 'loading' ? 'Signing in…' : 'Sign in'}
       </Button>
     </form>

@@ -25,8 +25,8 @@ export default function PickRow({
   const betAt = pick.min_price ?? (pick.pc ? 1 / pick.pc : null);
   return (
     <>
-      <TableRow>
-        <TableCell className="align-top">
+      <TableRow className="hover:bg-muted/50">
+        <TableCell className="py-3 align-top">
           <div className="flex items-start gap-1">
             <button
               type="button"
@@ -38,14 +38,14 @@ export default function PickRow({
               {open ? <ChevronDown className="h-4 w-4" aria-hidden /> : <ChevronRight className="h-4 w-4" aria-hidden />}
             </button>
             <span className="min-w-0">
-              <span className="font-medium">{match}</span>
+              <span className="font-semibold">{match}</span>
               <span className="block text-xs tabular-nums text-muted-foreground">{leagueText} · {pick.k ?? '—'}</span>
             </span>
           </div>
         </TableCell>
-        <TableCell className="max-w-[22rem] whitespace-normal align-top">{pick.plain}</TableCell>
-        <TableCell className="text-right align-top"><BetAtPrice price={betAt} /></TableCell>
-        <TableCell className="align-top">
+        <TableCell className="max-w-[22rem] whitespace-normal py-3 align-top">{pick.plain}</TableCell>
+        <TableCell className="py-3 text-right align-top"><BetAtPrice price={betAt} /></TableCell>
+        <TableCell className="py-3 align-top">
           <ResultBadge status={result?.st} />
           <ScoreLine ht={result?.ht} ft={result?.ft} />
         </TableCell>

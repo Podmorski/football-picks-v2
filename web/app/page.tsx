@@ -1,3 +1,5 @@
+import { Asterisk } from 'lucide-react';
+
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -49,27 +51,51 @@ export default async function DailyPage({
     label: `${round.roundLabel}${round.decisionLabel === 'replayed' ? ' · Replayed' : ''}`,
   }));
 
+  const formTypes = decision.focus?.types.slice(0, 8) ?? [];
+  const maxFormDiff = Math.max(0, ...formTypes.map((type) => type.diff));
+
   return (
     <div className="space-y-4">
-      <Card className="overflow-hidden">
-        <CardContent className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-muted-foreground">Focus 20 — best bets, fair odds 1.80–2.90</p>
+        <QuerySelect param="round" value={selected.date} options={options} label="Round" />
+      </div>
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="relative overflow-hidden bg-forest text-white dark:bg-[#0D2A1C]">
+          <CardContent className="relative z-10 space-y-3 p-5">
+            <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-semibold text-forest">
+              {decision.focus ? 'Focus 20' : 'Picks'}
+            </span>
+            <h2 className="text-xl font-bold">{decision.round_label}</h2>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold tracking-tight">{decision.round_label}</h2>
               <StateBadge state={state} />
               {decision.label === 'replayed' ? <Badge variant="warning">Replayed</Badge> : null}
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
+            <div className="text-white/80">
               <KickoffCountdown date={selected.date} time={earliestKickoff} />
             </div>
-          </div>
-          <QuerySelect param="round" value={selected.date} options={options} label="Round" />
-        </CardContent>
-      </Card>
+          </CardContent>
+          <Asterisk className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 text-lime opacity-90" aria-hidden />
+        </Card>
+        <Card>
+          <CardContent className="space-y-2 p-5">
+            <p className="text-sm text-muted-foreground">Picks</p>
+            <p className="text-3xl font-bold tabular-nums">{decision.picks.length}</p>
+            {decision.focus ? <p className="text-xs text-muted-foreground">of {decision.focus.ranked.rows.length} qualifying</p> : null}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="space-y-2 p-5">
+            <p className="text-sm text-muted-foreground">Tickets</p>
+            <p className="text-3xl font-bold tabular-nums">{decision.tickets.length}</p>
+            <p className="text-xs text-muted-foreground">{decision.tickets.map((ticket) => ticket.type).join(' · ')}</p>
+          </CardContent>
+        </Card>
+      </div>
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold">Tickets</h3>
+          <h3 className="text-lg font-bold">Tickets</h3>
           <span className="text-xs text-muted-foreground">Play these</span>
         </div>
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -81,7 +107,7 @@ export default async function DailyPage({
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold">{decision.focus ? 'Focus 20 — best bets' : 'Picks'}</h3>
+          <h3 className="text-lg font-bold">{decision.focus ? 'Focus 20 — best bets' : 'Picks'}</h3>
           <span className="text-xs text-muted-foreground">
             {decision.focus
               ? decision.picks.length + ' of ' + decision.focus.ranked.rows.length + ' qualifying · fair odds 1.80–2.90 · bet only at the take-at price or better'
@@ -92,11 +118,16 @@ export default async function DailyPage({
         {decision.focus ? (
           <Card className="gap-3 py-4">
             <CardHeader className="px-4"><CardTitle className="text-sm">Bet types in form</CardTitle></CardHeader>
-            <CardContent className="grid gap-2 px-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
-              {decision.focus.types.slice(0, 8).map((type) => (
-                <div key={type.m}>
-                  <span className="font-medium">{type.plain}</span>
-                  <span className="text-muted-foreground"> · {type.diff >= 0 ? '+' : ''}{(type.diff * 100).toFixed(1)} pp vs model · n={type.n}</span>
+            <CardContent className="grid gap-4 px-4 text-xs sm:grid-cols-2">
+              {formTypes.map((type) => (
+                <div key={type.m} className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-medium">{type.plain}</span>
+                    <span className="text-right text-muted-foreground">{type.diff >= 0 ? '+' : ''}{(type.diff * 100).toFixed(1)} pp vs model · n={type.n}</span>
+                  </div>
+                  <div className="h-2 rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-lime" style={{ width: Math.min(100, Math.max(4, maxFormDiff > 0 ? type.diff / maxFormDiff * 100 : 0)) + '%' }} />
+                  </div>
                 </div>
               ))}
             </CardContent>

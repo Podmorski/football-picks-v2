@@ -19,8 +19,8 @@ export default function ChanceBar({
       <span className="tabular-nums w-12 text-right text-sm">{pct(value)}</span>
       <Progress
         value={value * 100}
-        className="h-1.5 w-14 shrink-0 sm:w-16"
-        indicatorClassName={indicatorClassName}
+        className="h-2 w-14 shrink-0 rounded-full bg-muted sm:w-16"
+        indicatorClassName={cn('rounded-full bg-lime', indicatorClassName)}
         aria-label={`Chance ${pct(value)}`}
       />
     </div>

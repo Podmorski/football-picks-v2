@@ -2,7 +2,7 @@
 
 ## Product
 
-Private web app that ranks football bets by statistical probability. Pipeline: download -> model -> engine.
+Football Spark is a private web app that ranks football bets by statistical probability. Pipeline: download -> model -> engine.
 Web: Daily, Markets, Tickets and Rounds behind a server-side login. The engine freezes one decision
 per round, settles it, keeps a bank ledger and a walk-forward learning state. No bookmaker prices,
 proposals, value, reports, backtests or preview apps are part of the product.

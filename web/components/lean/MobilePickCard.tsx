@@ -23,7 +23,7 @@ export default function MobilePickCard({
   const [open, setOpen] = useState(false);
   const betAt = pick.min_price ?? (pick.pc ? 1 / pick.pc : null);
   return (
-    <Card className="gap-3 py-3">
+    <Card className="gap-3 rounded-2xl border bg-card py-3">
       <CardContent className="space-y-3 px-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-start gap-1">
@@ -37,7 +37,7 @@ export default function MobilePickCard({
               {open ? <ChevronDown className="h-4 w-4" aria-hidden /> : <ChevronRight className="h-4 w-4" aria-hidden />}
             </button>
             <div>
-              <p className="font-medium leading-tight">{pick.h} v {pick.a}</p>
+              <p className="font-semibold leading-tight">{pick.h} v {pick.a}</p>
               <p className="text-xs tabular-nums text-muted-foreground">{leagueText} · {pick.k ?? '—'}</p>
             </div>
           </div>
