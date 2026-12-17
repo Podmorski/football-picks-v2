@@ -26,7 +26,7 @@ def fraction_for_drawdown(drawdown: float) -> float:
 
 
 def fraction_for_drawdown_v4(drawdown: float) -> float:
-    """3% at 0% drawdown, falling linearly to 1% at >= 25%."""
+    """1% at 0% drawdown, falling linearly to 0.5% at >= 25%."""
     drawdown = max(0.0, min(float(drawdown), config.V4_DRAWDOWN_FLOOR))
     span = config.V4_STAKE_FRACTION_MAX - config.V4_STAKE_FRACTION_MIN
     return config.V4_STAKE_FRACTION_MAX - span * (drawdown / config.V4_DRAWDOWN_FLOOR)

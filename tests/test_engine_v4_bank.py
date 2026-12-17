@@ -16,15 +16,15 @@ def pick(index, pc=0.5, price=None, strength=0.1):
 
 
 @pytest.mark.parametrize("drawdown, expected", [
-    (-0.1, 0.03), (0, 0.03), (0.125, 0.02), (0.25, 0.01), (0.5, 0.01),
+    (-0.1, 0.01), (0, 0.01), (0.125, 0.0075), (0.25, 0.005), (0.5, 0.005),
 ])
 def test_v4_drawdown_fraction(drawdown, expected):
     assert bank.fraction_for_drawdown_v4(drawdown) == pytest.approx(expected)
 
 
 def test_v4_round_stake_uses_available_bankroll():
-    assert bank.round_stake_v4(1000, 1000, 200) == pytest.approx(24)
-    assert bank.round_stake_v4(875, 1000, 75) == pytest.approx(16)
+    assert bank.round_stake_v4(1000, 1000, 200) == pytest.approx(8)
+    assert bank.round_stake_v4(875, 1000, 75) == pytest.approx(6)
     assert bank.round_stake_v4(1000, 1000, 1200) == 0
 
 
@@ -120,7 +120,7 @@ def test_v4_settlement_matches_shared_ticket_outcome(states, expected_return):
     assert expected["return"] == expected_return
     assert record["tickets"]["Double"]["return"] == expected["return"]
     assert record["tickets"]["Double"]["status"] == expected["status"]
-    assert record["stake_fraction"] == 0.02
+    assert record["stake_fraction"] == 0.0075
 
 
 def test_price_key_applies_to_singles_without_est_price():

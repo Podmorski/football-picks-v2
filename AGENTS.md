@@ -96,7 +96,7 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
   per fixture. Seed from `pipeline/engine/focus_seed.json` (cutoff 2026-11-15); state adds rounds
   dated > cutoff and < T. Old hard checks are display-only for v4. Singles are listed but unstaked.
 - v4 tickets: disjoint Double (2 legs, price 3.00-4.50), then Treble (3 legs, price 5.00-12.00),
-  maximizing combined chance. Tickets-only bank: 3% of available bankroll at 0% drawdown, fading to 1%
+  maximizing combined chance. Tickets-only bank: 1% of available bankroll at 0% drawdown, fading to 0.5%
   at >= 25%; split 60/40, unavailable share unbet. Settle at take-at price, product of `1/learned_pc`.
   Lab 2021-26 found no edge vs bookmaker prices, so "take at >= X" is a break-even guide, not a promise.
 - Daily pool: every production market in `pipeline/markets.py`; HT-dependent markets need historical

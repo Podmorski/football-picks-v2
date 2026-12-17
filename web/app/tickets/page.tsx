@@ -21,8 +21,8 @@ const STEPS = [
   },
   {
     icon: Wallet,
-    title: '3% of the bank',
-    line: '60% Double, 40% Treble; shrinks to 1% as drawdown reaches 25%.',
+    title: '1% of the bank',
+    line: '60% Double, 40% Treble; shrinks to 0.5% as drawdown reaches 25%.',
   },
   {
     icon: BadgeCheck,

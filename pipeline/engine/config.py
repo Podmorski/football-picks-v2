@@ -54,8 +54,8 @@ V4_TICKET_TYPES = (
     {"name": "Double", "legs": 2, "price_min": 3.00, "price_max": 4.50},
     {"name": "Treble", "legs": 3, "price_min": 5.00, "price_max": 12.00},
 )
-V4_STAKE_FRACTION_MAX = 0.03   # at 0% drawdown
-V4_STAKE_FRACTION_MIN = 0.01   # at >= 25% drawdown
+V4_STAKE_FRACTION_MAX = 0.01   # at 0% drawdown
+V4_STAKE_FRACTION_MIN = 0.005  # at >= 25% drawdown
 V4_DRAWDOWN_FLOOR = 0.25
 V4_SPLITS = {"Double": 0.60, "Treble": 0.40}
 

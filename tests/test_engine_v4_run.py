@@ -55,12 +55,12 @@ def test_v4_freeze_and_settle_at_take_price(tmp_path, monkeypatch):
     assert all(1.80 <= pick["fair"] <= 2.90 for pick in payload["picks"])
     assert all(pick["min_price"] == round(1 / pick["pc"], 6) for pick in payload["picks"])
     assert payload["singles"] == [] and payload["singles_staked"] == 0.0
-    assert payload["bank_before"]["stake_fraction"] == 0.03
-    assert payload["bank_before"]["stake_pool"] == 30.0
+    assert payload["bank_before"]["stake_fraction"] == 0.01
+    assert payload["bank_before"]["stake_pool"] == 10.0
     assert payload["bank_before"]["singles_budget"] == 0.0
-    assert payload["bank_before"]["tickets_budget"] == 30.0
+    assert payload["bank_before"]["tickets_budget"] == 10.0
     assert [ticket["type"] for ticket in payload["tickets"]] == ["Double", "Treble"]
-    windows = {"Double": (3.0, 4.5, 18.0), "Treble": (5.0, 12.0, 12.0)}
+    windows = {"Double": (3.0, 4.5, 6.0), "Treble": (5.0, 12.0, 4.0)}
     used = set()
     for ticket in payload["tickets"]:
         assert ticket["status"] == "available"
@@ -80,9 +80,9 @@ def test_v4_freeze_and_settle_at_take_price(tmp_path, monkeypatch):
     result = run_once(paths, DATE, hour=16)
     assert decision_path.read_bytes() == frozen_bytes
     expected_return = sum(round(ticket["stake"] * ticket["price"], 2) for ticket in payload["tickets"])
-    assert result["ledger"]["bank"]["bankroll"] == pytest.approx(1000 + expected_return - 30)
+    assert result["ledger"]["bank"]["bankroll"] == pytest.approx(1000 + expected_return - 10)
     record = result["ledger"]["rounds"][0]
-    assert record["stake_fraction"] == 0.03
+    assert record["stake_fraction"] == 0.01
     assert record["picks"]["singles_return"] == pytest.approx(sum(p["min_price"] for p in payload["picks"]))
     assert result["learning"]["check_audit"]["cumulative"]["picked"]["n"] == len(payload["picks"])
 
