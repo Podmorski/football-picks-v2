@@ -3,6 +3,9 @@ import path from 'node:path';
 
 const DATA_DIR = path.join(process.cwd(), 'public', 'data');
 
+// Bank and History stats start here; earlier rounds used a different model.
+export const STATS_FROM = '2026-11-29';
+
 function readJson<T>(relative: string): T {
   return JSON.parse(fs.readFileSync(path.join(DATA_DIR, relative), 'utf8')) as T;
 }

@@ -1,10 +1,10 @@
 'use client';
 
 import {
-  Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 
-export type BankPoint = { date: string; label: string; bankroll: number; net: number };
+export type BankPoint = { date: string; label: string; bankroll: number; net: number | null };
 
 function BankTooltip({ active, payload }: { active?: boolean; payload?: Array<{ payload: BankPoint }> }) {
   if (!active || !payload?.length) return null;
@@ -13,14 +13,16 @@ function BankTooltip({ active, payload }: { active?: boolean; payload?: Array<{ 
     <div className="rounded-lg border border-border bg-card p-2 text-xs shadow-sm">
       <p className="font-medium">{point.date}</p>
       <p className="tabular-nums text-muted-foreground">Bankroll {point.bankroll.toFixed(2)}</p>
-      <p className={point.net >= 0 ? 'tabular-nums text-success' : 'tabular-nums text-destructive'}>
-        Net {point.net > 0 ? '+' : ''}{point.net.toFixed(2)}
-      </p>
+      {point.net !== null ? (
+        <p className={point.net >= 0 ? 'tabular-nums text-success' : 'tabular-nums text-destructive'}>
+          Net {point.net > 0 ? '+' : ''}{point.net.toFixed(2)}
+        </p>
+      ) : null}
     </div>
   );
 }
 
-export default function BankChart({ points }: { points: BankPoint[] }) {
+export default function BankChart({ points, start }: { points: BankPoint[]; start: number | null }) {
   if (points.length < 2) return null;
 
   return (
@@ -51,12 +53,12 @@ export default function BankChart({ points }: { points: BankPoint[] }) {
               tickFormatter={(value: number) => value.toFixed(0)}
             />
             <Tooltip content={<BankTooltip />} cursor={{ stroke: 'var(--border)' }} />
-            <ReferenceLine
-              y={1000}
+            {start !== null ? <ReferenceLine
+              y={start}
               stroke="var(--muted-foreground)"
               strokeDasharray="4 4"
-              label={{ value: '1,000', position: 'insideTopLeft', fill: 'var(--muted-foreground)', fontSize: 11 }}
-            />
+              label={{ value: start.toFixed(2), position: 'insideTopLeft', fill: 'var(--muted-foreground)', fontSize: 11 }}
+            /> : null}
             <Area
               type="monotone"
               dataKey="bankroll"
@@ -67,6 +69,43 @@ export default function BankChart({ points }: { points: BankPoint[] }) {
               activeDot={{ r: 3 }}
             />
           </AreaChart>
+        </ResponsiveContainer>
+      </div>
+    </figure>
+  );
+}
+
+export type RoundNetPoint = { date: string; label: string; net: number };
+
+function RoundNetTooltip({ active, payload }: { active?: boolean; payload?: Array<{ payload: RoundNetPoint }> }) {
+  if (!active || !payload?.length) return null;
+  const point = payload[0].payload;
+  return (
+    <div className="rounded-lg border border-border bg-card p-2 text-xs shadow-sm">
+      <p className="font-medium">{point.date}</p>
+      <p className={point.net >= 0 ? 'tabular-nums text-success' : 'tabular-nums text-destructive'}>
+        Net {point.net > 0 ? '+' : ''}{point.net.toFixed(2)}
+      </p>
+    </div>
+  );
+}
+
+export function RoundNetChart({ points }: { points: RoundNetPoint[] }) {
+  return (
+    <figure className="rounded-2xl border border-border bg-card p-4" role="img" aria-label="Net per round">
+      <figcaption className="mb-3 text-base font-semibold">Net per round</figcaption>
+      <div className="h-60 w-full text-muted-foreground">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+            <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
+            <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'currentColor' }} tickLine={false} axisLine={false} minTickGap={16} />
+            <YAxis tick={{ fontSize: 11, fill: 'currentColor' }} tickLine={false} axisLine={false} width={48} />
+            <Tooltip content={<RoundNetTooltip />} cursor={{ fill: 'var(--muted)' }} />
+            <ReferenceLine y={0} stroke="var(--muted-foreground)" />
+            <Bar dataKey="net" isAnimationActive={false}>
+              {points.map((point) => <Cell key={point.date} fill={point.net >= 0 ? 'var(--chart-3)' : 'var(--destructive)'} />)}
+            </Bar>
+          </BarChart>
         </ResponsiveContainer>
       </div>
     </figure>

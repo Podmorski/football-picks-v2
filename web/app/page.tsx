@@ -1,4 +1,5 @@
 import { Asterisk } from 'lucide-react';
+import Link from 'next/link';
 
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,6 +10,8 @@ import KickoffCountdown from '@/components/lean/KickoffCountdown';
 import MobilePickCard from '@/components/lean/MobilePickCard';
 import PickRow from '@/components/lean/PickRow';
 import QuerySelect from '@/components/lean/QuerySelect';
+import { ResultBadge } from '@/components/lean/ResultBadge';
+import RoundRing from '@/components/lean/RoundRing';
 import StateBadge from '@/components/lean/StateBadge';
 import { defaultRoundDate, leagueLabel, pickResult, readEngineBundles, readLeagues } from '@/lib/engine';
 
@@ -51,8 +54,26 @@ export default async function DailyPage({
     label: `${round.roundLabel}${round.decisionLabel === 'replayed' ? ' · Replayed' : ''}`,
   }));
 
-  const formTypes = decision.focus?.types.slice(0, 8) ?? [];
-  const maxFormDiff = Math.max(0, ...formTypes.map((type) => type.diff));
+  const counts = { landed: 0, lost: 0, void: 0, pending: 0 };
+  let expected = 0;
+  let settledExpected = 0;
+  const groups = new Map<string | null, typeof decision.picks>();
+  for (const pick of decision.picks) {
+    const status = pickResult(ledger, pick)?.st;
+    const outcome = status === 'landed' || status === 'lost' || status === 'void' ? status : 'pending';
+    counts[outcome] += 1;
+    expected += pick.pc;
+    if (outcome === 'landed' || outcome === 'lost') settledExpected += pick.pc;
+    const group = groups.get(pick.k) ?? [];
+    group.push(pick);
+    groups.set(pick.k, group);
+  }
+  const kickoffGroups = [...groups.entries()].sort(([a], [b]) =>
+    a === null ? (b === null ? 0 : 1) : b === null ? -1 : a.localeCompare(b),
+  );
+  const settled = counts.landed + counts.lost;
+  const allSettled = decision.picks.length > 0 && counts.pending === 0;
+  const bankroll = ledger ? (ledger.terminal ? ledger.bankroll_after : ledger.bankroll_before) : null;
 
   return (
     <div className="space-y-4">
@@ -60,7 +81,7 @@ export default async function DailyPage({
         <p className="text-sm text-muted-foreground">Focus 20 — best bets, fair odds 1.80–2.90</p>
         <QuerySelect param="round" value={selected.date} options={options} label="Round" />
       </div>
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card className="relative overflow-hidden bg-forest text-white dark:bg-[#0D2A1C]">
           <CardContent className="relative z-10 space-y-3 p-5">
             <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-semibold text-forest">
@@ -78,17 +99,53 @@ export default async function DailyPage({
           <Asterisk className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 text-lime opacity-90" aria-hidden />
         </Card>
         <Card>
-          <CardContent className="space-y-2 p-5">
-            <p className="text-sm text-muted-foreground">Picks</p>
-            <p className="text-3xl font-bold tabular-nums">{decision.picks.length}</p>
-            {decision.focus ? <p className="text-xs text-muted-foreground">of {decision.focus.ranked.rows.length} qualifying</p> : null}
+          <CardContent className="flex h-full items-center justify-between gap-2 p-5">
+            <div className="min-w-0 space-y-2">
+              <p className="text-sm text-muted-foreground">Picks</p>
+              <p className="text-2xl font-bold tabular-nums">
+                {allSettled ? counts.landed + ' / ' + decision.picks.length + ' landed'
+                  : settled ? counts.landed + ' / ' + settled + ' landed' : decision.picks.length + ' picks'}
+              </p>
+              {allSettled ? (
+                <p className={counts.landed >= expected ? 'text-xs text-success' : 'text-xs text-warning'}>
+                  expected {expected.toFixed(1)}{counts.void > 0 ? ' · ' + counts.void + ' void' : ''}
+                </p>
+              ) : settled ? (
+                <p className="text-xs text-muted-foreground">{counts.pending} pending · expected ~{settledExpected.toFixed(1)} so far</p>
+              ) : (
+                <p className="text-xs text-muted-foreground">expect ~{expected.toFixed(1)} to land</p>
+              )}
+            </div>
+            <RoundRing {...counts} />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="space-y-3 p-5">
+            <p className="text-sm text-muted-foreground">Tickets</p>
+            {decision.tickets.map((ticket) => {
+              const outcome = ledger?.tickets[ticket.type];
+              const status = outcome?.status ?? (ticket.status === 'available' ? 'pending' : 'not placed');
+              return (
+                <div key={ticket.type} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span className="font-medium">{ticket.type}</span>
+                  <div className="flex items-center gap-2">
+                    {status === 'not placed' ? <Badge variant="outline">Not placed</Badge> : <ResultBadge status={status} />}
+                    {status === 'landed' ? <span className="tabular-nums text-success">{outcome?.return?.toFixed(2) ?? '—'}</span> : null}
+                    {status === 'lost' && outcome ? <span className="tabular-nums text-destructive">−{outcome.stake.toFixed(2)}</span> : null}
+                  </div>
+                </div>
+              );
+            })}
           </CardContent>
         </Card>
         <Card>
           <CardContent className="space-y-2 p-5">
-            <p className="text-sm text-muted-foreground">Tickets</p>
-            <p className="text-3xl font-bold tabular-nums">{decision.tickets.length}</p>
-            <p className="text-xs text-muted-foreground">{decision.tickets.map((ticket) => ticket.type).join(' · ')}</p>
+            <p className="text-sm text-muted-foreground">Bank</p>
+            <p className="text-3xl font-bold tabular-nums">{bankroll?.toFixed(2) ?? '—'}</p>
+            <p className={ledger?.net == null ? 'text-xs text-muted-foreground' : ledger.net >= 0 ? 'text-xs text-success' : 'text-xs text-destructive'}>
+              Round net {ledger?.net == null ? '—' : (ledger.net > 0 ? '+' : '') + ledger.net.toFixed(2)}
+            </p>
+            <Link href="/tickets" className="text-xs font-semibold underline underline-offset-4">Bank page →</Link>
           </CardContent>
         </Card>
       </div>
@@ -115,62 +172,49 @@ export default async function DailyPage({
           </span>
         </div>
 
-        {decision.focus ? (
-          <Card className="gap-3 py-4">
-            <CardHeader className="px-4"><CardTitle className="text-sm">Bet types in form</CardTitle></CardHeader>
-            <CardContent className="grid gap-4 px-4 text-xs sm:grid-cols-2">
-              {formTypes.map((type) => (
-                <div key={type.m} className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-medium">{type.plain}</span>
-                    <span className="text-right text-muted-foreground">{type.diff >= 0 ? '+' : ''}{(type.diff * 100).toFixed(1)} pp vs model · n={type.n}</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-lime" style={{ width: Math.min(100, Math.max(4, maxFormDiff > 0 ? type.diff / maxFormDiff * 100 : 0)) + '%' }} />
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        ) : null}
-
-        <Card className="hidden gap-3 py-4 md:block">
-          <CardContent className="px-2">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Match</TableHead>
-                  <TableHead>Bet</TableHead>
-                  <TableHead className="text-right">Take at</TableHead>
-                  <TableHead>Result</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {decision.picks.map((pick) => (
-                  <PickRow
-                    key={`${pick.d}|${pick.h}|${pick.a}|${pick.m}`}
+        {kickoffGroups.map(([kickoff, picks]) => (
+          <section key={kickoff ?? 'tbc'} className="space-y-2">
+            <h4 className="text-sm font-semibold">
+              {kickoff ?? 'Time TBC'} <span className="text-muted-foreground">· {picks.length} {picks.length === 1 ? 'bet' : 'bets'}</span>
+            </h4>
+            <Card className="gap-3 py-4">
+              <CardContent className="hidden px-2 md:block">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Match</TableHead>
+                      <TableHead>Bet</TableHead>
+                      <TableHead className="text-right">Take at</TableHead>
+                      <TableHead>Result</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {picks.map((pick) => (
+                      <PickRow
+                        key={pick.d + '|' + pick.h + '|' + pick.a + '|' + pick.m}
+                        pick={pick}
+                        date={selected.date}
+                        leagueText={leagueLabel(pick.d, leagues)}
+                        result={pickResult(ledger, pick)}
+                      />
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+              <CardContent className="space-y-5 px-4 md:hidden">
+                {picks.map((pick) => (
+                  <MobilePickCard
+                    key={pick.d + '|' + pick.h + '|' + pick.a + '|' + pick.m}
                     pick={pick}
                     date={selected.date}
                     leagueText={leagueLabel(pick.d, leagues)}
                     result={pickResult(ledger, pick)}
                   />
                 ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-
-        <div className="space-y-5 md:hidden">
-          {decision.picks.map((pick) => (
-            <MobilePickCard
-              key={`${pick.d}|${pick.h}|${pick.a}|${pick.m}`}
-              pick={pick}
-              date={selected.date}
-              leagueText={leagueLabel(pick.d, leagues)}
-              result={pickResult(ledger, pick)}
-            />
-          ))}
-        </div>
+              </CardContent>
+            </Card>
+          </section>
+        ))}
       </section>
     </div>
   );

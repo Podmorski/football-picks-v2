@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { CalendarDays, LineChart, ListChecks, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Ticket } from 'lucide-react';
+import { CalendarDays, LineChart, ListChecks, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Wallet } from 'lucide-react';
 
 import Logo from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 const NAV = [
   { href: '/', label: 'Today', icon: CalendarDays },
   { href: '/markets', label: 'Markets', icon: LineChart },
-  { href: '/tickets', label: 'Tickets', icon: Ticket },
+  { href: '/tickets', label: 'Bank', icon: Wallet },
   { href: '/rounds', label: 'History', icon: ListChecks },
 ];
 
