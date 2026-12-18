@@ -3,7 +3,7 @@
   "bankroll": 1008.1512,
   "drawdown": 0.0,
   "peak": 1008.1512,
-  "unresolved": 0.0
+  "unresolved": 20.06
  },
  "bank_series": [
   {
@@ -53,6 +53,22 @@
    "label": "live",
    "peak": 1008.1512,
    "unresolved": 0.0
+  },
+  {
+   "bankroll": 1008.1512,
+   "date": "2026-12-19",
+   "drawdown": 0.0,
+   "label": "live",
+   "peak": 1008.1512,
+   "unresolved": 10.08
+  },
+  {
+   "bankroll": 1008.1512,
+   "date": "2026-12-20",
+   "drawdown": 0.0,
+   "label": "live",
+   "peak": 1008.1512,
+   "unresolved": 20.06
   }
  ],
  "engine": "engine-v4",
@@ -2618,6 +2634,492 @@
    "tickets_staked": 7.8,
    "unresolved_after": 0.0,
    "unresolved_before": 0.0
+  },
+  {
+   "bankroll_after": 1008.1512,
+   "bankroll_before": 1008.1512,
+   "date": "2026-12-19",
+   "drawdown_after": 0.0,
+   "drawdown_before": 0.0,
+   "exposure": 10.08,
+   "fixtures": 106,
+   "label": "live",
+   "net": null,
+   "peak_after": 1008.1512,
+   "pick_results": [
+    {
+     "a": "Ross County",
+     "d": "SC2",
+     "ft": null,
+     "h": "Airdrie Utd",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Cove Rangers",
+     "d": "SC2",
+     "ft": null,
+     "h": "East Fife",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Alloa",
+     "d": "SC2",
+     "ft": null,
+     "h": "Hamilton",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "East Kilbride",
+     "d": "SC2",
+     "ft": null,
+     "h": "Montrose",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Peterhead",
+     "d": "SC2",
+     "ft": null,
+     "h": "Queen of Sth",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Kilmarnock",
+     "d": "SC0",
+     "ft": null,
+     "h": "Dundee United",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "St Johnstone",
+     "d": "SC0",
+     "ft": null,
+     "h": "Hibernian",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Dundee",
+     "d": "SC0",
+     "ft": null,
+     "h": "Motherwell",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Falkirk",
+     "d": "SC0",
+     "ft": null,
+     "h": "St Mirren",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Modena",
+     "d": "I2",
+     "ft": null,
+     "h": "Ascoli",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Pisa",
+     "d": "I2",
+     "ft": null,
+     "h": "Benevento",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Avellino",
+     "d": "I2",
+     "ft": null,
+     "h": "Carrarese",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Sampdoria",
+     "d": "I2",
+     "ft": null,
+     "h": "Empoli",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Mantova",
+     "d": "I2",
+     "ft": null,
+     "h": "Juve Stabia",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Cesena",
+     "d": "I2",
+     "ft": null,
+     "h": "Padova",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Sudtirol",
+     "d": "I2",
+     "ft": null,
+     "h": "Vicenza",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Portsmouth",
+     "d": "E1",
+     "ft": null,
+     "h": "Middlesbrough",
+     "ht": null,
+     "m": "TEAM_GOALS:I2 1+",
+     "st": "pending"
+    },
+    {
+     "a": "Coventry",
+     "d": "E0",
+     "ft": null,
+     "h": "Bournemouth",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Newcastle",
+     "d": "E0",
+     "ft": null,
+     "h": "Brentford",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Fulham",
+     "d": "E0",
+     "ft": null,
+     "h": "Leeds",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    }
+   ],
+   "picks": {
+    "expected": 9.6172,
+    "landed": 0,
+    "lost": 0,
+    "pending": 20,
+    "singles_return": 0.0,
+    "void": 0
+   },
+   "returned": 0.0,
+   "settled_fixtures": 0,
+   "singles": [],
+   "singles_returned": 0.0,
+   "singles_staked": 0.0,
+   "stake_fraction": 0.01,
+   "stake_pool": 10.0815,
+   "staked": 10.08,
+   "state": "frozen",
+   "terminal": false,
+   "ticket_stakes": {
+    "Double": 6.05,
+    "Treble": 4.03
+   },
+   "tickets": {
+    "Double": {
+     "leg_statuses": [
+      "pending",
+      "pending"
+     ],
+     "profit": null,
+     "return": null,
+     "stake": 6.05,
+     "status": "pending"
+    },
+    "Treble": {
+     "leg_statuses": [
+      "pending",
+      "pending",
+      "pending"
+     ],
+     "profit": null,
+     "return": null,
+     "stake": 4.03,
+     "status": "pending"
+    }
+   },
+   "tickets_returned": 0.0,
+   "tickets_staked": 10.08,
+   "unresolved_after": 10.08,
+   "unresolved_before": 0.0
+  },
+  {
+   "bankroll_after": 1008.1512,
+   "bankroll_before": 1008.1512,
+   "date": "2026-12-20",
+   "drawdown_after": 0.0,
+   "drawdown_before": 0.0,
+   "exposure": 9.98,
+   "fixtures": 52,
+   "label": "live",
+   "net": null,
+   "peak_after": 1008.1512,
+   "pick_results": [
+    {
+     "a": "Celtic",
+     "d": "SC0",
+     "ft": null,
+     "h": "Aberdeen",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Hearts",
+     "d": "SC0",
+     "ft": null,
+     "h": "Rangers",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Arezzo",
+     "d": "I2",
+     "ft": null,
+     "h": "Catanzaro",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Virtus Entella",
+     "d": "I2",
+     "ft": null,
+     "h": "Palermo",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Maritimo",
+     "d": "P1",
+     "ft": null,
+     "h": "Estrela",
+     "ht": null,
+     "m": "GOAL_RANGE_FT:3-4",
+     "st": "pending"
+    },
+    {
+     "a": "Man United",
+     "d": "E0",
+     "ft": null,
+     "h": "Arsenal",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Ipswich",
+     "d": "E0",
+     "ft": null,
+     "h": "Brighton",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Everton",
+     "d": "E0",
+     "ft": null,
+     "h": "Nott'm Forest",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Crystal Palace",
+     "d": "E0",
+     "ft": null,
+     "h": "Sunderland",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Elche",
+     "d": "SP1",
+     "ft": null,
+     "h": "Alaves",
+     "ht": null,
+     "m": "BTTS:GG",
+     "st": "pending"
+    },
+    {
+     "a": "Ath Madrid",
+     "d": "SP1",
+     "ft": null,
+     "h": "Celta",
+     "ht": null,
+     "m": "BTTS:GG",
+     "st": "pending"
+    },
+    {
+     "a": "Levante",
+     "d": "SP1",
+     "ft": null,
+     "h": "Getafe",
+     "ht": null,
+     "m": "BTTS:GG",
+     "st": "pending"
+    },
+    {
+     "a": "Real Madrid",
+     "d": "SP1",
+     "ft": null,
+     "h": "La Coruna",
+     "ht": null,
+     "m": "BTTS:GG",
+     "st": "pending"
+    },
+    {
+     "a": "Malaga",
+     "d": "SP1",
+     "ft": null,
+     "h": "Vallecano",
+     "ht": null,
+     "m": "BTTS:GG",
+     "st": "pending"
+    },
+    {
+     "a": "Moreirense",
+     "d": "P1",
+     "ft": null,
+     "h": "Nacional",
+     "ht": null,
+     "m": "GOAL_RANGE_FT:3-5",
+     "st": "pending"
+    },
+    {
+     "a": "Guimaraes",
+     "d": "P1",
+     "ft": null,
+     "h": "Santa Clara",
+     "ht": null,
+     "m": "GOAL_RANGE_FT:3-5",
+     "st": "pending"
+    },
+    {
+     "a": "AEK",
+     "d": "G1",
+     "ft": null,
+     "h": "Aris",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Kalamata",
+     "d": "G1",
+     "ft": null,
+     "h": "OFI Crete",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Panetolikos",
+     "d": "G1",
+     "ft": null,
+     "h": "Olympiakos",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    },
+    {
+     "a": "Iraklis",
+     "d": "G1",
+     "ft": null,
+     "h": "Panathinaikos",
+     "ht": null,
+     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "st": "pending"
+    }
+   ],
+   "picks": {
+    "expected": 9.6089,
+    "landed": 0,
+    "lost": 0,
+    "pending": 20,
+    "singles_return": 0.0,
+    "void": 0
+   },
+   "returned": 0.0,
+   "settled_fixtures": 0,
+   "singles": [],
+   "singles_returned": 0.0,
+   "singles_staked": 0.0,
+   "stake_fraction": 0.01,
+   "stake_pool": 9.9807,
+   "staked": 9.98,
+   "state": "frozen",
+   "terminal": false,
+   "ticket_stakes": {
+    "Double": 5.99,
+    "Treble": 3.99
+   },
+   "tickets": {
+    "Double": {
+     "leg_statuses": [
+      "pending",
+      "pending"
+     ],
+     "profit": null,
+     "return": null,
+     "stake": 5.99,
+     "status": "pending"
+    },
+    "Treble": {
+     "leg_statuses": [
+      "pending",
+      "pending",
+      "pending"
+     ],
+     "profit": null,
+     "return": null,
+     "stake": 3.99,
+     "status": "pending"
+    }
+   },
+   "tickets_returned": 0.0,
+   "tickets_staked": 9.98,
+   "unresolved_after": 20.06,
+   "unresolved_before": 10.08
   }
  ],
  "start_date": "2026-11-28"
