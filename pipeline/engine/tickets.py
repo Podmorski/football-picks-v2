@@ -7,6 +7,7 @@ ticket is ``unavailable`` with a precise reason.
 from __future__ import annotations
 
 from itertools import combinations
+from math import prod
 
 from . import config
 
@@ -118,6 +119,29 @@ def build_tickets(picks: list[dict], min_price: bool = False) -> list[dict]:
         if ticket["status"] == "available":
             for leg in ticket["legs"]:
                 used.add((leg["d"], leg["h"], leg["a"], leg["m"]))
+    return built
+
+
+def build_tickets_v5(picks: list[dict]) -> list[dict]:
+    """Build nested tickets from the highest learned probabilities."""
+    ordered = sorted(picks, key=lambda p: (-float(p["learned_pc"]), -float(p["p"]),
+                                            (p["d"], p["h"], p["a"], p["m"])))
+    built = []
+    for spec in config.V5_TICKET_TYPES:
+        size = spec["legs"]
+        if len(ordered) < size:
+            built.append({"type": spec["name"], "status": "unavailable",
+                          "reason": f"only {len(ordered)} pick(s), needs {size}"})
+            continue
+        legs = ordered[:size]
+        prices = [round(1.0 / float(leg["p"]), 6) for leg in legs]
+        payload_legs = [{**_leg_payload(leg), "min_price": round(price, 6), "price": round(price, 6)}
+                        for leg, price in zip(legs, prices)]
+        price = round(prod(prices), 6)
+        built.append({"type": spec["name"], "status": "available", "legs_count": size,
+                      "legs": payload_legs, "combined_chance": round(prod(float(leg["p"]) for leg in legs), 6),
+                      "combined_fair": round(prod(float(leg["fair"]) for leg in legs), 6),
+                      "price": price, "min_price": price})
     return built
 
 

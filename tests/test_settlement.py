@@ -141,8 +141,8 @@ def test_settle_only_cli_and_workflow_retries_use_normal_report_commit_deploy_pa
         "python -m pipeline.run_model --settle-only",
         "python -m pipeline.engine.run",
         "Commit changed data",
-        "Trigger Vercel deploy hook",
     )
+    assert "DEPLOY_HOOK" not in source  # git integration deploys bot commits; a hook doubled every build
     positions = [source.index(needle) for needle in ordered]
     assert positions == sorted(positions)
     for existing in ("0 10 * * 2", "0 15 * * 5", "0 5 * * 6", "0 8 * * 0"):

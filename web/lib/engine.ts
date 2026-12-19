@@ -117,6 +117,16 @@ export type EnginePick = {
   summary: string;
 };
 
+export type DisplayPick = Pick<EnginePick,
+  | 'd' | 'h' | 'a' | 'k' | 'plain' | 'tier' | 'pc' | 'fair' | 'est_price'
+  | 'lr' | 'lift' | 'hr' | 'hn' | 'ar' | 'an' | 'te' | 'dev_team'
+  | 'strength' | 'min_price' | 'summary'
+> & {
+  focus?: Pick<EngineFocusPick, 'type_n' | 'type_diff' | 'league_n' | 'league_diff'>;
+  form: Pick<EngineForm, 'sides' | 'ratio' | 'available' | 'under25_streak' | 'pass' | 'reason'>;
+  checks: { stand_out?: { pass: boolean } };
+};
+
 export type EngineTicketLeg = {
   d: string;
   h: string;

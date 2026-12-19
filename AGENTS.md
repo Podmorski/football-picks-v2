@@ -36,8 +36,8 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
 - Repo: `/home/nikola/code/Work/football-picks-v2` (GitHub `Podmorski/football-picks-v2`, PUBLIC, `main`).
 - Python venv: `/home/nikola/.venvs/picks-v2` (Python 3.12); interpreter `/home/nikola/.venvs/picks-v2/bin/python` (`python` is not on PATH). Node 24. Next.js app in `web/`.
 - Live: https://keciksdva.vercel.app — Vercel project `football-picks-v2`, Root Directory `web`.
-  Push to `main` deploys through Vercel's git integration. `VERCEL_DEPLOY_HOOK` is POSTed after
-  github-actions data commits. Never print secrets or tokens.
+  Push to `main` deploys through Vercel's git integration, including github-actions data commits
+  (no deploy hook: it doubled every build). Never print secrets or tokens.
 - v1 `/home/nikola/code/Work/Betting` is READ-ONLY reference. Never modify it.
 
 ## Environment quirks
@@ -77,7 +77,8 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
    are model artefacts read by the model runs.
 3. **Engine** — `python -m pipeline.engine.run` freezes `web/public/data/engine/rounds/<date>.json`,
    settles them from current round statuses, and rewrites `ledger.json`, `learning.json` and `index.json`.
-   A frozen decision is never overwritten. Stakes are computed from bankroll minus unresolved exposure.
+   Frozen decisions are not overwritten except for the owner-directed 2026-12-19/20 replays.
+   New rounds use engine-v5 from 2026-12-19. Stakes are computed from bankroll minus unresolved exposure.
    Live freeze only before the earliest kickoff minus 60 minutes; kickoff `HH:MM` is Europe/London.
 4. **Web** — `web/` reads only `engine/index.json`, `engine/rounds/<date>.json`, `engine/ledger.json`,
    `engine/learning.json`, `rounds/<date>.json`, `markets.json`, and `descriptive/<date>.json`
@@ -87,9 +88,17 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
 
 ## Engine rules and constants
 
-- Engine version `engine-v4` for rounds dated >= `2026-12-19` (`V4_FROM`), `engine-v3` from
+- Engine version `engine-v5` for rounds dated >= `2026-12-19` (`V5_FROM`), `engine-v3` from
   `2026-12-08` (`V3_FROM`) until then; earlier rounds (incl. the 5/6 Dec decisions) stay `engine-v2`.
-  The 2026-11-28/29 decisions are frozen v1. Ledger and settlement handle v1-v4; a frozen decision is never rewritten.
+  The 2026-11-28/29 decisions are frozen v1. Ledger and settlement handle v1-v5; v4 code remains for
+  settlement and tests, but no frozen v4 round exists. On the owner instruction, the 2026-12-19/20
+  v4 decisions were replaced by v5 replays, labelled `replayed` and provenance-checked against the Friday
+  snapshot. `REPLAY_DATES` includes 2026-11-28, 2026-11-29, 2026-12-19 and 2026-12-20.
+- v5 Focus: use the 116-market `pipeline/engine/allowed_markets.json` whitelist and fair odds
+  1.80-6.90 for learning and selection, seeded from `focus_seed_v5.json`. Type score adjusts
+  `learned_pc` by at most 0.05; ranking otherwise follows v4. Nested Double, Treble and 5-fold
+  use the top 2, 3 and 5 learned chances, with 50/30/20 of the v4 stake pool; unavailable share
+  is unbet. Tickets settle at the product of raw `1/p` prices. Singles remain unstaked.
 - v4 Focus: learn from landed/lost rows with fair odds 1.50-2.90; residual is `landed - p` and
   score is residual sum / (n + 200). A bet type qualifies at n >= 60 and score > 0; candidate score
   is type score + type-by-league score. Candidates have fair odds 1.80-2.90; select at most 20, one
@@ -148,4 +157,4 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
 
 - Set `APP_USERNAME`, `APP_PASSWORD` and `APP_SESSION_SECRET` (>= 32 random chars) in Vercel; verify
   the custom login. Vercel Authentication remains an independent safety net until then.
-- Keep `VERCEL_DEPLOY_HOOK` configured if bot data commits must trigger a deploy.
+- The `VERCEL_DEPLOY_HOOK` secret is unused and can be deleted from GitHub and Vercel.

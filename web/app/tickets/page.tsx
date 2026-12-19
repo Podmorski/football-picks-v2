@@ -12,17 +12,17 @@ const STEPS = [
   {
     icon: ListChecks,
     title: 'Focus 20',
-    line: 'Best bet types by record, fair odds 1.80–2.90, one per match.',
+    line: 'Best bet types by record from your 116 markets, fair odds 1.80–6.90, one per match.',
   },
   {
     icon: Layers,
-    title: 'Double + Treble',
-    line: 'Focus picks form the Double ≈ 3.00–4.50 and Treble ≈ 5.00–12.00, with no shared legs.',
+    title: 'Double · Treble · 5-fold',
+    line: 'Built from the top 2, 3 and 5 picks by learned chance (legs are shared).',
   },
   {
     icon: Wallet,
     title: '1% of the bank',
-    line: '60% Double, 40% Treble; shrinks to 0.5% as drawdown reaches 25%.',
+    line: '50% Double, 30% Treble, 20% 5-fold; shrinks to 0.5% as drawdown reaches 25%.',
   },
   {
     icon: BadgeCheck,
@@ -64,7 +64,7 @@ export default function TicketsPage() {
   const roi = profit !== null && startBank !== null && startBank > 0 ? profit / startBank : null;
   const previousBankroll = previous?.bankroll_after ?? startBank;
   const drawdown = ledger.bank.drawdown;
-  const nextStake = 0.03 - 0.02 * Math.min(drawdown, 0.25) / 0.25;
+  const nextStake = 0.01 - 0.005 * Math.min(drawdown, 0.25) / 0.25;
   const ledgerByDate = new Map(orderedRounds.map((round) => [round.date, round]));
   const chartPoints = ledger.bank_series.filter((point) => point.date >= STATS_FROM).map((point) => ({
     date: point.date,
@@ -97,7 +97,7 @@ export default function TicketsPage() {
     }
   }
   const recordRows = [...records.entries()].sort(([a], [b]) => {
-    const rank = (type: string) => type === 'Double' ? 0 : type === 'Treble' ? 1 : 2;
+    const rank = (type: string) => type === 'Double' ? 0 : type === 'Treble' ? 1 : type === '5-fold' ? 2 : 3;
     return rank(a) - rank(b) || a.localeCompare(b);
   });
   const settledTickets = ticketCounts.landed + ticketCounts.lost;

@@ -95,17 +95,3 @@ jobs:
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-
-      # Vercel's git integration cannot be relied on for commits authored by
-      # github-actions[bot], so fire the deploy hook explicitly when data changed.
-      - name: Trigger Vercel deploy hook
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
-        run: |
-          if [ -z "$DEPLOY_HOOK" ]; then
-            echo "No VERCEL_DEPLOY_HOOK secret set; skipping."
-            exit 0
-          fi
-          curl --fail --silent --show-error --request POST "$DEPLOY_HOOK"
-          echo "Deploy hook triggered."

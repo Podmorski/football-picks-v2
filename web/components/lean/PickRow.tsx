@@ -7,7 +7,7 @@ import { TableCell, TableRow } from '@/components/ui/table';
 import BetAtPrice from '@/components/lean/BetAtPrice';
 import PickDetail from '@/components/lean/PickDetail';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
-import type { EnginePick, EnginePickResult } from '@/lib/engine';
+import type { DisplayPick, EnginePickResult } from '@/lib/engine';
 
 export default function PickRow({
   pick,
@@ -15,10 +15,10 @@ export default function PickRow({
   leagueText,
   result,
 }: {
-  pick: EnginePick;
+  pick: DisplayPick;
   date: string;
   leagueText: string;
-  result: EnginePickResult | null;
+  result: Pick<EnginePickResult, 'st' | 'ht' | 'ft'> | null;
 }) {
   const [open, setOpen] = useState(false);
   const match = `${pick.h} v ${pick.a}`;

@@ -38,6 +38,12 @@ const THEMES: Record<string, { border: string; icon: string; progress: string; i
     progress: 'bg-lime',
     iconNode: Sparkles,
   },
+  '5-fold': {
+    border: 'border-t-lime',
+    icon: 'bg-lime/20 text-forest dark:text-lime',
+    progress: 'bg-lime',
+    iconNode: Sparkles,
+  },
 };
 
 function pct(value: number | null | undefined): string {

@@ -6,6 +6,8 @@ selection checks are never relaxed, so every threshold lives here once.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 # --- selection price band and stand-out / team-record checks -----------------
 FAIR_MIN = 1.35
 FAIR_MAX = 3.50
@@ -58,6 +60,18 @@ V4_STAKE_FRACTION_MAX = 0.01   # at 0% drawdown
 V4_STAKE_FRACTION_MIN = 0.005  # at >= 25% drawdown
 V4_DRAWDOWN_FLOOR = 0.25
 V4_SPLITS = {"Double": 0.60, "Treble": 0.40}
+
+# --- v5 rules ---------------------------------------------------------------
+FOCUS_V5_VERSION = "focus-v2"
+FOCUS_V5_FAIR_MIN = 1.80
+FOCUS_V5_FAIR_MAX = 6.90
+FOCUS_V5_ALLOWED_PATH = Path(__file__).resolve().parent / "allowed_markets.json"
+V5_TICKET_TYPES = (
+    {"name": "Double", "legs": 2},
+    {"name": "Treble", "legs": 3},
+    {"name": "5-fold", "legs": 5},
+)
+V5_SPLITS = {"Double": 0.50, "Treble": 0.30, "5-fold": 0.20}
 
 # --- form -------------------------------------------------------------------
 FORM_SHORT_WINDOW = 6

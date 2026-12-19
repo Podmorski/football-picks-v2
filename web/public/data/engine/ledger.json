@@ -58,7 +58,7 @@
    "bankroll": 1008.1512,
    "date": "2026-12-19",
    "drawdown": 0.0,
-   "label": "live",
+   "label": "replayed",
    "peak": 1008.1512,
    "unresolved": 10.08
   },
@@ -66,12 +66,12 @@
    "bankroll": 1008.1512,
    "date": "2026-12-20",
    "drawdown": 0.0,
-   "label": "live",
+   "label": "replayed",
    "peak": 1008.1512,
    "unresolved": 20.06
   }
  ],
- "engine": "engine-v4",
+ "engine": "engine-v5",
  "initial_bankroll": 1000.0,
  "rounds": [
   {
@@ -2643,107 +2643,17 @@
    "drawdown_before": 0.0,
    "exposure": 10.08,
    "fixtures": 106,
-   "label": "live",
+   "label": "replayed",
    "net": null,
    "peak_after": 1008.1512,
    "pick_results": [
-    {
-     "a": "Ross County",
-     "d": "SC2",
-     "ft": null,
-     "h": "Airdrie Utd",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Cove Rangers",
-     "d": "SC2",
-     "ft": null,
-     "h": "East Fife",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Alloa",
-     "d": "SC2",
-     "ft": null,
-     "h": "Hamilton",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "East Kilbride",
-     "d": "SC2",
-     "ft": null,
-     "h": "Montrose",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Peterhead",
-     "d": "SC2",
-     "ft": null,
-     "h": "Queen of Sth",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Kilmarnock",
-     "d": "SC0",
-     "ft": null,
-     "h": "Dundee United",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "St Johnstone",
-     "d": "SC0",
-     "ft": null,
-     "h": "Hibernian",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Dundee",
-     "d": "SC0",
-     "ft": null,
-     "h": "Motherwell",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Falkirk",
-     "d": "SC0",
-     "ft": null,
-     "h": "St Mirren",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Modena",
-     "d": "I2",
-     "ft": null,
-     "h": "Ascoli",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
     {
      "a": "Pisa",
      "d": "I2",
      "ft": null,
      "h": "Benevento",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "BTTS:GG",
      "st": "pending"
     },
     {
@@ -2752,7 +2662,7 @@
      "ft": null,
      "h": "Carrarese",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "BTTS:GG",
      "st": "pending"
     },
     {
@@ -2761,16 +2671,7 @@
      "ft": null,
      "h": "Empoli",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Mantova",
-     "d": "I2",
-     "ft": null,
-     "h": "Juve Stabia",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "BTTS:GG",
      "st": "pending"
     },
     {
@@ -2779,7 +2680,7 @@
      "ft": null,
      "h": "Padova",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "BTTS:GG",
      "st": "pending"
     },
     {
@@ -2788,48 +2689,147 @@
      "ft": null,
      "h": "Vicenza",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "BTTS:GG",
      "st": "pending"
     },
     {
-     "a": "Portsmouth",
-     "d": "E1",
+     "a": "Boreham Wood",
+     "d": "EC",
      "ft": null,
-     "h": "Middlesbrough",
+     "h": "Altrincham",
      "ht": null,
-     "m": "TEAM_GOALS:I2 1+",
+     "m": "GOAL_RANGE_2H:II1-2",
      "st": "pending"
     },
     {
-     "a": "Coventry",
+     "a": "Scunthorpe",
+     "d": "EC",
+     "ft": null,
+     "h": "Forest Green",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Gateshead",
+     "d": "EC",
+     "ft": null,
+     "h": "Worthing",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Modena",
+     "d": "I2",
+     "ft": null,
+     "h": "Ascoli",
+     "ht": null,
+     "m": "RESULT_AND_GOALS:X&2+",
+     "st": "pending"
+    },
+    {
+     "a": "Mantova",
+     "d": "I2",
+     "ft": null,
+     "h": "Juve Stabia",
+     "ht": null,
+     "m": "RESULT_AND_GOALS:X&2+",
+     "st": "pending"
+    },
+    {
+     "a": "Gil Vicente",
+     "d": "P1",
+     "ft": null,
+     "h": "Alverca",
+     "ht": null,
+     "m": "GOAL_RANGE_FT:3-4",
+     "st": "pending"
+    },
+    {
+     "a": "Casa Pia",
+     "d": "P1",
+     "ft": null,
+     "h": "Arouca",
+     "ht": null,
+     "m": "GOAL_RANGE_FT:3-4",
+     "st": "pending"
+    },
+    {
+     "a": "Espanol",
+     "d": "SP1",
+     "ft": null,
+     "h": "Valencia",
+     "ht": null,
+     "m": "BTTS:GG",
+     "st": "pending"
+    },
+    {
+     "a": "Sparta Rotterdam",
+     "d": "N1",
+     "ft": null,
+     "h": "For Sittard",
+     "ht": null,
+     "m": "DC_AND_GOALS:X2&2+",
+     "st": "pending"
+    },
+    {
+     "a": "Paderborn",
+     "d": "D1",
+     "ft": null,
+     "h": "Augsburg",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Ein Frankfurt",
+     "d": "D1",
+     "ft": null,
+     "h": "Leverkusen",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Dortmund",
+     "d": "D1",
+     "ft": null,
+     "h": "RB Leipzig",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Hull",
      "d": "E0",
      "ft": null,
-     "h": "Bournemouth",
+     "h": "Man City",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "GOAL_RANGE_2H:II1-2",
      "st": "pending"
     },
     {
-     "a": "Newcastle",
-     "d": "E0",
+     "a": "Cordoba",
+     "d": "SP2",
      "ft": null,
-     "h": "Brentford",
+     "h": "Sociedad B",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "GOAL_RANGE_2H:II1-2",
      "st": "pending"
     },
     {
-     "a": "Fulham",
-     "d": "E0",
+     "a": "Heerenveen",
+     "d": "N1",
      "ft": null,
-     "h": "Leeds",
+     "h": "Utrecht",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "GOAL_RANGE_2H:II1-2",
      "st": "pending"
     }
    ],
    "picks": {
-    "expected": 9.6172,
+    "expected": 9.4405,
     "landed": 0,
     "lost": 0,
     "pending": 20,
@@ -2847,10 +2847,24 @@
    "state": "active",
    "terminal": false,
    "ticket_stakes": {
-    "Double": 6.05,
-    "Treble": 4.03
+    "5-fold": 2.02,
+    "Double": 5.04,
+    "Treble": 3.02
    },
    "tickets": {
+    "5-fold": {
+     "leg_statuses": [
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending"
+     ],
+     "profit": null,
+     "return": null,
+     "stake": 2.02,
+     "status": "pending"
+    },
     "Double": {
      "leg_statuses": [
       "pending",
@@ -2858,7 +2872,7 @@
      ],
      "profit": null,
      "return": null,
-     "stake": 6.05,
+     "stake": 5.04,
      "status": "pending"
     },
     "Treble": {
@@ -2869,7 +2883,7 @@
      ],
      "profit": null,
      "return": null,
-     "stake": 4.03,
+     "stake": 3.02,
      "status": "pending"
     }
    },
@@ -2886,35 +2900,17 @@
    "drawdown_before": 0.0,
    "exposure": 9.98,
    "fixtures": 52,
-   "label": "live",
+   "label": "replayed",
    "net": null,
    "peak_after": 1008.1512,
    "pick_results": [
-    {
-     "a": "Celtic",
-     "d": "SC0",
-     "ft": null,
-     "h": "Aberdeen",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Hearts",
-     "d": "SC0",
-     "ft": null,
-     "h": "Rangers",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
     {
      "a": "Arezzo",
      "d": "I2",
      "ft": null,
      "h": "Catanzaro",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "BTTS:GG",
      "st": "pending"
     },
     {
@@ -2923,7 +2919,25 @@
      "ft": null,
      "h": "Palermo",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "BTTS:GG",
+     "st": "pending"
+    },
+    {
+     "a": "Aldershot",
+     "d": "EC",
+     "ft": null,
+     "h": "Carlisle",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Solihull",
+     "d": "EC",
+     "ft": null,
+     "h": "Halifax",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
      "st": "pending"
     },
     {
@@ -2936,39 +2950,21 @@
      "st": "pending"
     },
     {
-     "a": "Man United",
-     "d": "E0",
+     "a": "Moreirense",
+     "d": "P1",
      "ft": null,
-     "h": "Arsenal",
+     "h": "Nacional",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "GOAL_RANGE_FT:3-4",
      "st": "pending"
     },
     {
-     "a": "Ipswich",
-     "d": "E0",
+     "a": "Guimaraes",
+     "d": "P1",
      "ft": null,
-     "h": "Brighton",
+     "h": "Santa Clara",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Everton",
-     "d": "E0",
-     "ft": null,
-     "h": "Nott'm Forest",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Crystal Palace",
-     "d": "E0",
-     "ft": null,
-     "h": "Sunderland",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "GOAL_RANGE_FT:3-4",
      "st": "pending"
     },
     {
@@ -3017,21 +3013,66 @@
      "st": "pending"
     },
     {
-     "a": "Moreirense",
-     "d": "P1",
+     "a": "Groningen",
+     "d": "N1",
      "ft": null,
-     "h": "Nacional",
+     "h": "Cambuur",
      "ht": null,
-     "m": "GOAL_RANGE_FT:3-5",
+     "m": "DC_AND_GOALS:X2&2+",
      "st": "pending"
     },
     {
-     "a": "Guimaraes",
-     "d": "P1",
+     "a": "Twente",
+     "d": "N1",
      "ft": null,
-     "h": "Santa Clara",
+     "h": "Feyenoord",
      "ht": null,
-     "m": "GOAL_RANGE_FT:3-5",
+     "m": "DC_AND_GOALS:X2&2+",
+     "st": "pending"
+    },
+    {
+     "a": "Den Haag",
+     "d": "N1",
+     "ft": null,
+     "h": "Nijmegen",
+     "ht": null,
+     "m": "DC_AND_GOALS:X2&2+",
+     "st": "pending"
+    },
+    {
+     "a": "Hoffenheim",
+     "d": "D1",
+     "ft": null,
+     "h": "Union Berlin",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Man United",
+     "d": "E0",
+     "ft": null,
+     "h": "Arsenal",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Ajax",
+     "d": "N1",
+     "ft": null,
+     "h": "Go Ahead Eagles",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
+     "st": "pending"
+    },
+    {
+     "a": "Zwolle",
+     "d": "N1",
+     "ft": null,
+     "h": "PSV Eindhoven",
+     "ht": null,
+     "m": "GOAL_RANGE_2H:II1-2",
      "st": "pending"
     },
     {
@@ -3040,39 +3081,12 @@
      "ft": null,
      "h": "Aris",
      "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Kalamata",
-     "d": "G1",
-     "ft": null,
-     "h": "OFI Crete",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Panetolikos",
-     "d": "G1",
-     "ft": null,
-     "h": "Olympiakos",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
-     "st": "pending"
-    },
-    {
-     "a": "Iraklis",
-     "d": "G1",
-     "ft": null,
-     "h": "Panathinaikos",
-     "ht": null,
-     "m": "HALF_GOAL_COMBOS:I1-3&II1-3",
+     "m": "HALF_GOAL_COMBOS:I1+&II1+",
      "st": "pending"
     }
    ],
    "picks": {
-    "expected": 9.6089,
+    "expected": 9.6147,
     "landed": 0,
     "lost": 0,
     "pending": 20,
@@ -3090,10 +3104,24 @@
    "state": "frozen",
    "terminal": false,
    "ticket_stakes": {
-    "Double": 5.99,
-    "Treble": 3.99
+    "5-fold": 2.0,
+    "Double": 4.99,
+    "Treble": 2.99
    },
    "tickets": {
+    "5-fold": {
+     "leg_statuses": [
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending"
+     ],
+     "profit": null,
+     "return": null,
+     "stake": 2.0,
+     "status": "pending"
+    },
     "Double": {
      "leg_statuses": [
       "pending",
@@ -3101,7 +3129,7 @@
      ],
      "profit": null,
      "return": null,
-     "stake": 5.99,
+     "stake": 4.99,
      "status": "pending"
     },
     "Treble": {
@@ -3112,7 +3140,7 @@
      ],
      "profit": null,
      "return": null,
-     "stake": 3.99,
+     "stake": 2.99,
      "status": "pending"
     }
    },

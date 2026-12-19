@@ -138,10 +138,10 @@ def build_ticket_stakes(tickets: list[dict], stake_pool: float) -> tuple[list[di
     return tickets, stakes, round(sum(stakes.values()), 2)
 
 
-def build_ticket_stakes_v4(tickets: list[dict], stake_pool: float) -> tuple[list[dict], dict, float]:
+def build_ticket_stakes_v4(tickets: list[dict], stake_pool: float, *, splits: dict = config.V4_SPLITS) -> tuple[list[dict], dict, float]:
     budget = round(max(0.0, float(stake_pool)), 2)
     available = [ticket for ticket in tickets if ticket.get("status") == "available"]
-    raw = [budget * config.V4_SPLITS[ticket["type"]] for ticket in available]
+    raw = [budget * splits[ticket["type"]] for ticket in available]
     capped = _cap_to_budget(raw, budget)
     stakes = {ticket["type"]: 0.0 for ticket in tickets}
     for ticket, stake in zip(available, capped):

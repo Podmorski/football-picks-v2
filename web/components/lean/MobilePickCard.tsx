@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import BetAtPrice from '@/components/lean/BetAtPrice';
 import PickDetail from '@/components/lean/PickDetail';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
-import type { EnginePick, EnginePickResult } from '@/lib/engine';
+import type { DisplayPick, EnginePickResult } from '@/lib/engine';
 
 export default function MobilePickCard({
   pick,
@@ -15,10 +15,10 @@ export default function MobilePickCard({
   leagueText,
   result,
 }: {
-  pick: EnginePick;
+  pick: DisplayPick;
   date: string;
   leagueText: string;
-  result: EnginePickResult | null;
+  result: Pick<EnginePickResult, 'st' | 'ht' | 'ft'> | null;
 }) {
   const [open, setOpen] = useState(false);
   const betAt = pick.min_price ?? (pick.pc ? 1 / pick.pc : null);

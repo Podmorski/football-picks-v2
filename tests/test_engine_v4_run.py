@@ -39,6 +39,7 @@ def run_once(paths, round_date, hour=10):
 
 
 def test_v4_freeze_and_settle_at_take_price(tmp_path, monkeypatch):
+    monkeypatch.setattr(engine_run, "V5_FROM", "2099-01-01")
     monkeypatch.setattr(focus, "load_seed", lambda: {
         "cutoff": "2026-11-15", "types": {market: [100, 10.0] for market in MARKETS}, "type_league": {},
     })

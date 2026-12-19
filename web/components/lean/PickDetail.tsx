@@ -1,6 +1,6 @@
 import MatchStats from '@/components/MatchStats';
 import BetAtPrice from '@/components/lean/BetAtPrice';
-import type { EnginePick } from '@/lib/engine';
+import type { DisplayPick } from '@/lib/engine';
 
 function pct(value: number | null | undefined): string {
   return value === null || value === undefined ? '—' : `${(value * 100).toFixed(1)}%`;
@@ -14,8 +14,8 @@ function num(value: number | null | undefined, digits = 2): string {
   return value === null || value === undefined ? '—' : value.toFixed(digits);
 }
 
-export default function PickDetail({ pick, date }: { pick: EnginePick; date: string }) {
-  const checks = pick.checks as Record<string, Record<string, unknown>>;
+export default function PickDetail({ pick, date }: { pick: DisplayPick; date: string }) {
+  const checks = pick.checks;
   const form = pick.form;
   const betAt = pick.min_price ?? (pick.pc ? 1 / pick.pc : null);
   return (

@@ -5,7 +5,7 @@
   "peak": 1008.1512,
   "unresolved": 20.06
  },
- "engine": "engine-v4",
+ "engine": "engine-v5",
  "learning": {
   "cutoff": "2026-12-08",
   "version": "engine-learning-v3-seeded"
@@ -78,7 +78,7 @@
    "returned": null,
    "settled_fixtures": 21,
    "staked": null,
-   "state": "missed",
+   "state": "unfrozen",
    "tickets": null
   },
   {
@@ -114,28 +114,28 @@
    "date": "2026-12-19",
    "decision": true,
    "fixtures": 106,
-   "label": "live",
+   "label": "replayed",
    "net": null,
    "picks": 20,
    "returned": 0.0,
    "settled_fixtures": 0,
    "staked": 10.08,
    "state": "active",
-   "tickets": 2
+   "tickets": 3
   },
   {
    "bankroll_after": 1008.1512,
    "date": "2026-12-20",
    "decision": true,
    "fixtures": 52,
-   "label": "live",
+   "label": "replayed",
    "net": null,
    "picks": 20,
    "returned": 0.0,
    "settled_fixtures": 0,
    "staked": 9.98,
    "state": "frozen",
-   "tickets": 2
+   "tickets": 3
   }
  ],
  "start_date": "2026-11-28"

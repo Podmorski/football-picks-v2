@@ -122,7 +122,8 @@ def test_public_and_protected_route_coverage() -> None:
     assert "verifySessionToken" in proxy and "SESSION_COOKIE" in proxy
     assert "login.searchParams.set('next'" in proxy
     assert "matcher:" in proxy and "_next/static" in proxy and "api/login" in proxy
-    assert "data" not in proxy.split("matcher:", 1)[1]
+    # Static /data/** JSON is public (the repo is public); pages stay protected.
+    assert "data(?:/|$)" in proxy.split("matcher:", 1)[1]
     assert "Cache-Control" in proxy and "private, no-store" in proxy
 
 

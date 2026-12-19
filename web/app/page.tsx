@@ -14,6 +14,28 @@ import { ResultBadge } from '@/components/lean/ResultBadge';
 import RoundRing from '@/components/lean/RoundRing';
 import StateBadge from '@/components/lean/StateBadge';
 import { defaultRoundDate, leagueLabel, pickResult, readEngineBundles, readLeagues } from '@/lib/engine';
+import type { DisplayPick, EnginePick } from '@/lib/engine';
+
+function displayPick(pick: EnginePick): DisplayPick {
+  const { d, h, a, k, plain, tier, pc, fair, est_price, lr, lift, hr, hn, ar, an,
+    te, dev_team, strength, min_price, summary } = pick;
+  const { ratio, available, under25_streak, pass, reason } = pick.form;
+  const sides = pick.form.sides.map(({ side, n6, n12, value6, value12, ratio }) =>
+    ({ side, n6, n12, value6, value12, ratio }));
+  const focus = pick.focus ? {
+    type_n: pick.focus.type_n,
+    type_diff: pick.focus.type_diff,
+    league_n: pick.focus.league_n,
+    league_diff: pick.focus.league_diff,
+  } : undefined;
+  const standOut = pick.checks.stand_out;
+  return {
+    d, h, a, k, plain, tier, pc, fair, est_price, lr, lift, hr, hn, ar, an,
+    te, dev_team, strength, min_price, summary, focus,
+    form: { sides, ratio, available, under25_streak, pass, reason },
+    checks: { stand_out: standOut && { pass: standOut.pass } },
+  };
+}
 
 export default async function DailyPage({
   searchParams,
@@ -42,6 +64,9 @@ export default async function DailyPage({
   }
 
   const { decision, ledger } = selected;
+  const fairOdds = decision.focus
+    ? decision.focus.fair_min.toFixed(2) + '–' + decision.focus.fair_max.toFixed(2)
+    : '1.80–2.90';
   const indexRound = index?.rounds.find((round) => round.date === selected.date);
   const state = indexRound?.state ?? ledger?.state ?? 'frozen';
   const kickoffs = decision.picks
@@ -70,7 +95,15 @@ export default async function DailyPage({
   }
   const kickoffGroups = [...groups.entries()].sort(([a], [b]) =>
     a === null ? (b === null ? 0 : 1) : b === null ? -1 : a.localeCompare(b),
-  );
+  ).map(([kickoff, picks]) => [kickoff, picks.map((pick) => {
+    const result = pickResult(ledger, pick);
+    return {
+      key: [pick.d, pick.h, pick.a, pick.m].join('|'),
+      pick: displayPick(pick),
+      leagueText: leagueLabel(pick.d, leagues),
+      result: result && { st: result.st, ht: result.ht, ft: result.ft },
+    };
+  })] as const);
   const settled = counts.landed + counts.lost;
   const allSettled = decision.picks.length > 0 && counts.pending === 0;
   const bankroll = ledger ? (ledger.terminal ? ledger.bankroll_after : ledger.bankroll_before) : null;
@@ -78,7 +111,7 @@ export default async function DailyPage({
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">Focus 20 — best bets, fair odds 1.80–2.90</p>
+        <p className="text-sm text-muted-foreground">Focus 20 — best bets, fair odds {fairOdds}</p>
         <QuerySelect param="round" value={selected.date} options={options} label="Round" />
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -167,7 +200,7 @@ export default async function DailyPage({
           <h3 className="text-lg font-bold">{decision.focus ? 'Focus 20 — best bets' : 'Picks'}</h3>
           <span className="text-xs text-muted-foreground">
             {decision.focus
-              ? decision.picks.length + ' of ' + decision.focus.ranked.rows.length + ' qualifying · fair odds 1.80–2.90 · bet only at the take-at price or better'
+              ? decision.picks.length + ' of ' + decision.focus.ranked.rows.length + ' qualifying · fair odds ' + fairOdds + ' · bet only at the take-at price or better'
               : 'Bet only at the take-at price or better'}
           </span>
         </div>
@@ -189,26 +222,26 @@ export default async function DailyPage({
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {picks.map((pick) => (
+                    {picks.map(({ key, pick, leagueText, result }) => (
                       <PickRow
-                        key={pick.d + '|' + pick.h + '|' + pick.a + '|' + pick.m}
+                        key={key}
                         pick={pick}
                         date={selected.date}
-                        leagueText={leagueLabel(pick.d, leagues)}
-                        result={pickResult(ledger, pick)}
+                        leagueText={leagueText}
+                        result={result}
                       />
                     ))}
                   </TableBody>
                 </Table>
               </CardContent>
               <CardContent className="space-y-5 px-4 md:hidden">
-                {picks.map((pick) => (
+                {picks.map(({ key, pick, leagueText, result }) => (
                   <MobilePickCard
-                    key={pick.d + '|' + pick.h + '|' + pick.a + '|' + pick.m}
+                    key={key}
                     pick={pick}
                     date={selected.date}
-                    leagueText={leagueLabel(pick.d, leagues)}
-                    result={pickResult(ledger, pick)}
+                    leagueText={leagueText}
+                    result={result}
                   />
                 ))}
               </CardContent>
