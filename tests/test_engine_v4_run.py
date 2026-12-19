@@ -115,3 +115,45 @@ def test_pre_v4_round_remains_v3(tmp_path):
     assert payload["engine"] == "engine-v3"
     assert "rules" not in payload
     assert payload["learning"]["version"] == "engine-learning-v3-seeded"
+
+
+def test_ranked_results_only_update_status_without_changing_frozen_decision(tmp_path, monkeypatch):
+    monkeypatch.setattr(engine_run, "V5_FROM", "2099-01-01")
+    monkeypatch.setattr(focus, "load_seed", lambda: {
+        "cutoff": "2026-11-15", "types": {market: [100, 10.0] for market in MARKETS}, "type_league": {},
+    })
+    paths = setup_round(tmp_path)
+    document = paths[3]
+    document["rows"].append({**document["rows"][0], "h": "Excluded", "p": 0.9})
+    source_path = paths[0] / f"{DATE}.json"
+    source_path.write_text(json.dumps(ranking.encode(document), sort_keys=True) + "\n", encoding="utf-8")
+    run_once(paths, DATE)
+    decision_path = paths[2] / "rounds" / f"{DATE}.json"
+    frozen = decision_path.read_bytes()
+    decision = json.loads(frozen)
+    ranked = decision["focus"]["ranked"]
+    indexes = [ranked["fields"].index(field) for field in ("d", "h", "a", "m")]
+    keys = {tuple(row[index] for index in indexes) for row in ranked["rows"]}
+    result_path = paths[2] / "results" / f"{DATE}.json"
+    payload = json.loads(result_path.read_text(encoding="utf-8"))
+    assert payload["date"] == DATE
+    assert payload["fields"] == ["d", "h", "a", "m", "k", "lr", "st", "ht", "ft"]
+    assert [tuple(row[:4]) for row in payload["rows"]] == sorted(keys)
+    assert all(row[1] != "Excluded" for row in payload["rows"])
+    assert all(row[4] == "12:00" and row[5] is not None and row[6] == "pending" for row in payload["rows"])
+    assert b'\n ' not in result_path.read_bytes()
+
+    document["rows"][0].update(st="landed", ht="1-0", ft="2-1")
+    source_path.write_text(json.dumps(ranking.encode(document), sort_keys=True) + "\n", encoding="utf-8")
+    engine_run.run_engine(picks_dir=paths[0], form_dir=paths[1], engine_dir=paths[2],
+                          today="2026-12-22", now=datetime(2026, 12, 22, tzinfo=timezone.utc))
+    updated = json.loads(result_path.read_text(encoding="utf-8"))
+    first = next(row for row in updated["rows"] if row[1] == "Home0")
+    assert first[6:] == ["landed", "1-0", "2-1"]
+    assert any(row[6] == "void" for row in updated["rows"])
+    assert decision_path.read_bytes() == frozen
+    result_bytes = result_path.read_bytes()
+    engine_run.run_engine(picks_dir=paths[0], form_dir=paths[1], engine_dir=paths[2],
+                          today="2026-12-22", now=datetime(2026, 12, 22, tzinfo=timezone.utc))
+    assert result_path.read_bytes() == result_bytes
+    assert decision_path.read_bytes() == frozen

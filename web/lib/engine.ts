@@ -432,23 +432,20 @@ export function readFocusRanked(decision: EngineDecision): FocusRankedRow[] {
   });
 }
 
-export function readRoundRows(date: string): RoundRow[] | null {
+export function readRoundResults(date: string): RoundRow[] | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  const relative = `rounds/${date}.json`;
+  const relative = `engine/results/${date}.json`;
   if (!has(relative)) return null;
   const raw = readJson<{
     date: string;
     fields: string[];
-    fixture_list: { d: string; k: string | null; h: string; a: string }[];
     rows: unknown[][];
   }>(relative);
   return raw.rows.map((values) => {
-    const fixture = raw.fixture_list[values[0] as number];
-    const row: Record<string, unknown> = { d: fixture.d, k: fixture.k, h: fixture.h, a: fixture.a };
+    const row: Record<string, unknown> = {};
     raw.fields.forEach((name, index) => {
       if (index < values.length) row[name] = values[index];
     });
-    if (row.pc === undefined) row.pc = row.p;
     return row as RoundRow;
   });
 }

@@ -73,7 +73,7 @@ def test_repeated_settlement_is_idempotent_and_preserves_predictions_and_compani
     main_before = model_fields(picks / "2026-11-21.json")
     full_before = model_fields(picks / "2026-11-21.full.json")
 
-    first = settle_round_files(SAT, result(), SUN, picks, web)
+    first = settle_round_files(SAT, result(), SUN, picks)
     assert first and first["changed"] is True
     assert (first["main"]["landed"], first["main"]["lost"], first["main"]["void"]) == (1, 1, 0)
     assert (first["full"]["landed"], first["full"]["lost"], first["full"]["void"]) == (1, 0, 0)
@@ -83,7 +83,7 @@ def test_repeated_settlement_is_idempotent_and_preserves_predictions_and_compani
 
     main_bytes = (picks / "2026-11-21.json").read_bytes()
     full_bytes = (picks / "2026-11-21.full.json").read_bytes()
-    second = settle_round_files(SAT, result(), SUN, picks, web)
+    second = settle_round_files(SAT, result(), SUN, picks)
     assert second and second["changed"] is False
     assert (second["landed"], second["lost"], second["void"]) == (0, 0, 0)
     assert (picks / "2026-11-21.json").read_bytes() == main_bytes
@@ -95,7 +95,7 @@ def test_missing_source_stays_pending_but_available_ft_can_void_ht_market(tmp_pa
     web = tmp_path / "web"
     main = document([row("RESULT:1"), row("HALF_RESULT:I1"), row("RESULT:1", "C", "D")])
     ranking.publish(main, picks, web)
-    outcome = settle_round_files(SAT, result(ht=False), SUN, picks, web)
+    outcome = settle_round_files(SAT, result(ht=False), SUN, picks)
     assert outcome and outcome["changed"] is True
     assert (outcome["main"]["landed"], outcome["main"]["void"]) == (1, 1)
     assert outcome["pending_without_results"] == 1
@@ -113,7 +113,7 @@ def test_no_source_result_changes_nothing_and_never_marks_void(tmp_path: Path) -
     web = tmp_path / "web"
     ranking.publish(document([row("RESULT:1"), row("HALF_RESULT:I1")]), picks, web)
     before = (picks / "2026-11-21.json").read_bytes()
-    outcome = settle_round_files(SAT, {}, SUN, picks, web)
+    outcome = settle_round_files(SAT, {}, SUN, picks)
     assert outcome and outcome["changed"] is False
     assert outcome["void"] == 0
     assert outcome["pending_without_results"] == 2
@@ -125,7 +125,7 @@ def test_future_round_is_not_settled_even_if_a_result_key_exists(tmp_path: Path)
     picks = tmp_path / "picks"
     web = tmp_path / "web"
     ranking.publish(document([row()], date=SUN), picks, web)
-    outcome = settle_round_files(SUN, result(date=SUN), SUN, picks, web)
+    outcome = settle_round_files(SUN, result(date=SUN), SUN, picks)
     assert outcome == {"eligible": False, "changed": False}
     assert ranking.load(picks / "2026-11-22.json")["rows"][0]["st"] == "pending"
 
@@ -155,80 +155,23 @@ def test_data_refresh_preserves_upcoming_predictions_for_settle_only(tmp_path: P
     assert existing_upcoming(path) == [{"date": "2026-11-22"}]
 
 
-def test_settlement_updates_existing_web_copies(tmp_path: Path) -> None:
+def test_settlement_never_updates_or_creates_web_copies(tmp_path: Path) -> None:
     picks, web = tmp_path / "picks", tmp_path / "web"
     ranking.publish(document([row("RESULT:1"), row("RESULT:2")]), picks, web)
     ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, web)
+    names = ("2026-11-21.json", "2026-11-21.full.json")
+    before = [(web / name).read_bytes() for name in names]
+    outcome = settle_round_files(SAT, result(), SUN, picks)
+    assert outcome and outcome["changed"] is True
+    assert [(web / name).read_bytes() for name in names] == before
+    assert all((web / name).read_bytes() != (picks / name).read_bytes() for name in names)
 
-    outcome = settle_round_files(SAT, result(), SUN, picks, web)
-    assert outcome and outcome["web_synced"] is True
-    for name in ("2026-11-21.json", "2026-11-21.full.json"):
-        assert ranking.load(web / name)["rows"] == ranking.load(picks / name)["rows"]
-        assert (web / name).read_bytes() == (picks / name).read_bytes()
-
-
-def test_settlement_does_not_create_absent_web_copies(tmp_path: Path) -> None:
-    picks, web = tmp_path / "picks", tmp_path / "web"
+def test_settlement_dry_run_does_not_write_picks(tmp_path: Path) -> None:
+    picks = tmp_path / "picks"
     ranking.publish(document([row()]), picks, None)
     ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, None)
-
-    outcome = settle_round_files(SAT, result(), SUN, picks, web)
-    assert outcome and outcome["changed"] is True and outcome["web_synced"] is False
-    assert not web.exists()
-
-
-def test_settlement_repairs_stale_web_copies_idempotently(tmp_path: Path) -> None:
-    picks, web = tmp_path / "picks", tmp_path / "web"
-    main = document([row("RESULT:1"), row("RESULT:2")])
-    full = document([row("HALF_RESULT:I1")])
-    ranking.publish(main, picks, None)
-    ranking.publish_full(full, picks, None)
-    pending_full = (picks / "2026-11-21.full.json").read_bytes()
-    settle_round_files(SAT, result(), SUN, picks, web)
-    ranking.publish_web(main, web)
-    (web / "2026-11-21.full.json").write_bytes(pending_full)
-
-    outcome = settle_round_files(SAT, result(), SUN, picks, web)
-    assert outcome and outcome["changed"] is False and outcome["web_synced"] is True
     names = ("2026-11-21.json", "2026-11-21.full.json")
-    for name in names:
-        assert ranking.load(web / name)["rows"] == ranking.load(picks / name)["rows"]
-    web_bytes = [(web / name).read_bytes() for name in names]
-    second = settle_round_files(SAT, result(), SUN, picks, web)
-    assert second and second["changed"] is False and second["web_synced"] is False
-    assert [(web / name).read_bytes() for name in names] == web_bytes
-
-
-def test_settlement_dry_run_does_not_repair_stale_web_or_write_picks(tmp_path: Path) -> None:
-    picks, web = tmp_path / "picks", tmp_path / "web"
-    ranking.publish(document([row()]), picks, web)
-    ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, web)
-    names = ("2026-11-21.json", "2026-11-21.full.json")
-    before = [(directory / name).read_bytes() for directory in (picks, web) for name in names]
-
-    outcome = settle_round_files(SAT, result(), SUN, picks, web, write=False)
-    assert outcome and outcome["changed"] is True and outcome["web_synced"] is False
-    assert [(directory / name).read_bytes() for directory in (picks, web) for name in names] == before
-
-    settle_round_files(SAT, result(), SUN, picks, web)
-    ranking.publish_web(document([row()]), web)
-    before = [(directory / name).read_bytes() for directory in (picks, web) for name in names]
-    outcome = settle_round_files(SAT, result(), SUN, picks, web, write=False)
-    assert outcome and outcome["changed"] is False and outcome["web_synced"] is False
-    assert [(directory / name).read_bytes() for directory in (picks, web) for name in names] == before
-
-
-def test_web_main_and_full_existence_are_checked_independently(tmp_path: Path) -> None:
-    picks, web = tmp_path / "picks", tmp_path / "web"
-    ranking.publish(document([row()]), picks, web)
-    ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, None)
-    outcome = settle_round_files(SAT, result(), SUN, picks, web)
-    assert outcome and outcome["web_synced"] is True
-    assert not (web / "2026-11-21.full.json").exists()
-
-    (web / "2026-11-21.json").unlink()
-    ranking.publish_full(document([row("HALF_RESULT:I1")]), picks, web)
-    outcome = settle_round_files(SAT, result(), SUN, picks, web)
-    assert outcome and outcome["web_synced"] is True
-    assert not (web / "2026-11-21.json").exists()
-    assert (web / "2026-11-21.full.json").read_bytes() == (picks / "2026-11-21.full.json").read_bytes()
+    before = [(picks / name).read_bytes() for name in names]
+    outcome = settle_round_files(SAT, result(), SUN, picks, write=False)
+    assert outcome and outcome["changed"] is True
+    assert [(picks / name).read_bytes() for name in names] == before

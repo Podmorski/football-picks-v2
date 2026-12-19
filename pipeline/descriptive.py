@@ -317,7 +317,9 @@ def sidecar_text(payload: dict) -> str:
 
 
 def backfill_rounds(picks_dir: Path, matches_by_division: dict[str, list], out_dir: Path) -> list[dict]:
-    """Write deterministic sidecars for every indexed round, never touching picks."""
+    """Write deterministic sidecars for engine-era rounds, never touching picks."""
+    from .engine.run import START_DATE
+
     index = build_history(
         match
         for _code, matches in sorted(matches_by_division.items())
@@ -326,7 +328,7 @@ def backfill_rounds(picks_dir: Path, matches_by_division: dict[str, list], out_d
     out_dir.mkdir(parents=True, exist_ok=True)
     coverage = []
     for path in sorted(picks_dir.glob("*.json")):
-        if path.name.endswith(".full.json"):
+        if path.name.endswith(".full.json") or path.stem < START_DATE:
             continue
         document = ranking.load(path)
         if not document.get("rows"):

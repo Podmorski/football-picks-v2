@@ -3,7 +3,7 @@ import ChanceBar from '@/components/lean/ChanceBar';
 import EmptyState from '@/components/lean/EmptyState';
 import QuerySelect from '@/components/lean/QuerySelect';
 import { ResultBadge, ScoreLine } from '@/components/lean/ResultBadge';
-import { defaultRoundDate, leagueLabel, readEngineBundles, readFocusRanked, readLeagues, readMarkets, readRoundRows } from '@/lib/engine';
+import { defaultRoundDate, leagueLabel, readEngineBundles, readFocusRanked, readLeagues, readMarkets, readRoundResults } from '@/lib/engine';
 
 const MAX_VISIBLE = 20;
 const GRID = 'md:grid-cols-[minmax(13rem,1.3fr)_minmax(16rem,1.5fr)_10rem_7rem_8rem_8rem_10rem]';
@@ -40,7 +40,7 @@ export default async function MarketsPage({
   const markets = readMarkets();
   const leagues = readLeagues();
   const marketById = new Map(markets.map((market) => [market.id, market]));
-  const roundRows = readRoundRows(selected.date) ?? [];
+  const roundRows = readRoundResults(selected.date) ?? [];
   const roundByKey = new Map(roundRows.map((row) => [[row.d, row.h, row.a, row.m].join('|'), row]));
   const rows = readFocusRanked(selected.decision).map((row) => ({
     ...row,
@@ -51,7 +51,7 @@ export default async function MarketsPage({
   const group = typeof params.group === 'string' ? params.group : 'all';
   const market = typeof params.market === 'string' ? params.market : 'all';
 
-  const codesInRound = new Set(roundRows.map((row) => row.d));
+  const codesInRound = new Set(rows.map((row) => row.d));
   const leagueOptions = [
     { value: 'all', label: 'All leagues' },
     ...leagues.map((league) => ({

@@ -116,7 +116,7 @@ export default async function DailyPage({
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card className="relative overflow-hidden bg-forest text-white dark:bg-[#0D2A1C]">
-          <CardContent className="relative z-10 space-y-3 p-5">
+          <CardContent className="relative z-10 space-y-3 p-5 pb-20">
             <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-semibold text-forest">
               {decision.focus ? 'Focus 20' : 'Picks'}
             </span>
@@ -129,7 +129,7 @@ export default async function DailyPage({
               <KickoffCountdown date={selected.date} time={earliestKickoff} />
             </div>
           </CardContent>
-          <Asterisk className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 text-lime opacity-90" aria-hidden />
+          <Asterisk className="pointer-events-none absolute -bottom-6 -right-6 h-20 w-20 text-lime opacity-90" aria-hidden />
         </Card>
         <Card>
           <CardContent className="flex h-full items-center justify-between gap-2 p-5">

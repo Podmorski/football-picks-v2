@@ -51,11 +51,12 @@ export default function KickoffCountdown({ date, time }: { date: string; time: s
   const seconds = Math.floor((remaining % 60_000) / 1000);
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs">
-      <Clock3 className="h-3.5 w-3.5" aria-hidden />
-      <span className="tabular-nums">First pick kicks off in {hours}h {minutes}m {seconds}s</span>
-      <span aria-hidden>·</span>
-      <span className="tabular-nums">{time} London</span>
+    <span className="inline-flex items-start gap-1.5 text-xs">
+      <Clock3 className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      <span className="flex flex-col tabular-nums">
+        <span className="whitespace-nowrap">First pick kicks off in {hours > 0 ? `${hours}h ` : ''}{minutes}m {seconds}s</span>
+        <span className="whitespace-nowrap">{time} London</span>
+      </span>
     </span>
   );
 }

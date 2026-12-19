@@ -162,13 +162,38 @@ def round_state(document: dict, now: datetime, today: date | None = None) -> tup
     return "frozen", total, settled
 
 
-def _write_if_changed(path: Path, payload: dict) -> bool:
+def _write_if_changed(path: Path, payload: dict, *, compact: bool = False) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(payload, sort_keys=True, indent=1, ensure_ascii=False) + "\n"
+    options = {"separators": (",", ":")} if compact else {"indent": 1}
+    text = json.dumps(payload, sort_keys=True, ensure_ascii=False, **options) + "\n"
     if path.exists() and path.read_text(encoding="utf-8") == text:
         return False
     path.write_text(text, encoding="utf-8")
     return True
+
+
+def write_round_results(engine_dir: Path, decision: dict, document: dict, today: date) -> None:
+    ranked = decision.get("focus", {}).get("ranked")
+    if ranked is None:
+        return
+    key_fields = ("d", "h", "a", "m")
+    fields = [*key_fields, "k", "lr", "st", "ht", "ft"]
+    indexes = [ranked["fields"].index(field) for field in key_fields]
+    keys = {tuple(row[index] for index in indexes) for row in ranked["rows"]}
+    statuses = effective_statuses(document, today, keys)
+    rows_by_key = {
+        tuple(row.get(field) for field in key_fields): row
+        for row in document.get("rows", [])
+        if tuple(row.get(field) for field in key_fields) in keys
+    }
+    rows = []
+    for key in sorted(rows_by_key):
+        row = rows_by_key[key]
+        rows.append([row.get(field) if field != "st" else statuses[key] for field in fields])
+    _write_if_changed(
+        engine_dir / "results" / f"{decision['date']}.json",
+        {"date": decision["date"], "fields": fields, "rows": rows}, compact=True,
+    )
 
 
 def load_decision(engine_dir: Path, round_date: str) -> dict | None:
@@ -592,6 +617,7 @@ def run_engine(
             )
 
         decisions[round_date] = decision
+        write_round_results(engine_dir, decision, document, today_date)
         _record, bank_state, round_record = settle_decision(
             bank_state, decision, document, today_date, now,
         )

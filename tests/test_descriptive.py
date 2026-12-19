@@ -9,6 +9,7 @@ from typing import cast
 import pytest
 
 from pipeline import descriptive, ranking
+from pipeline.engine.run import START_DATE
 from pipeline.parse import Match
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -210,10 +211,11 @@ def test_sidecar_backfill_is_deterministic_and_never_touches_round_bytes(tmp_pat
     picks = tmp_path / "picks"
     rounds = tmp_path / "rounds"
     out = tmp_path / "descriptive"
-    date = START + dt.timedelta(days=4)
+    date = dt.date(2026, 11, 28)
     document = _document(date)
     ranking.publish(document, picks, rounds)
     ranking.publish_full(document, picks, rounds)
+    ranking.publish(_document(date - dt.timedelta(days=1)), picks, None)
     main = picks / f"{date.isoformat()}.json"
     full = picks / f"{date.isoformat()}.full.json"
     before = (main.read_bytes(), full.read_bytes())
@@ -221,13 +223,14 @@ def test_sidecar_backfill_is_deterministic_and_never_touches_round_bytes(tmp_pat
 
     first = descriptive.backfill_rounds(picks, {"E0": history}, out)
     assert first == [{"date": date.isoformat(), "fixtures": 1}]
+    assert not (out / "2026-11-27.json").exists()
     sidecar = out / f"{date.isoformat()}.json"
     first_bytes = sidecar.read_bytes()
     assert (main.read_bytes(), full.read_bytes()) == before
 
     later = history + [
-        match(4, "A", "B", 9, 0),  # same day
-        match(5, "A", "C", 8, 0),  # later
+        match(331, "A", "B", 9, 0),  # same day
+        match(332, "A", "C", 8, 0),  # later
     ]
     descriptive.backfill_rounds(picks, {"E0": later}, out)
     assert sidecar.read_bytes() == first_bytes
@@ -243,12 +246,15 @@ def test_sidecar_backfill_is_deterministic_and_never_touches_round_bytes(tmp_pat
         assert forbidden not in text
 
 
-def test_committed_sidecars_cover_every_indexed_round_and_fixture() -> None:
+def test_committed_sidecars_cover_engine_era_rounds_and_fixtures() -> None:
     picks = ROOT / "picks"
     out = ROOT / "web" / "public" / "data" / "descriptive"
     indexed = []
     for path in sorted(picks.glob("*.json")):
         if path.name.endswith(".full.json"):
+            continue
+        if path.stem < START_DATE:
+            assert not (out / path.name).exists()
             continue
         document = ranking.load(path)
         if not document.get("rows"):
@@ -267,7 +273,7 @@ def test_committed_sidecars_cover_every_indexed_round_and_fixture() -> None:
         for forbidden in ("mozzart", "correct_score", "b365", "odds", "probability"):
             assert forbidden not in text
     assert len(indexed) >= 3
-    assert {document["date"] for document in indexed} >= {"2026-11-14", "2026-11-21", "2026-11-22"}
+    assert all(document["date"] >= START_DATE for document in indexed)
 
 
 def test_run_model_generates_descriptive_sidecars_on_the_trusted_path() -> None:

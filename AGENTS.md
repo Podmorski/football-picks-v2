@@ -72,18 +72,19 @@ Python dependencies use `requirements.txt`; web uses npm and deploys to Vercel.
    never committed. The app covers these 22 main divisions only.
 2. **Model** — `python -m pipeline.run_model` fits the odds-anchored Dixon-Coles goals engine per half,
    prices all 178 markets from one half-score grid, publishes `picks/YYYY-MM-DD.json`, settles rounds
-   and writes `web/public/data/rounds/<date>.json`, `descriptive/<date>.json` and `markets.json`.
+   and writes `web/public/data/descriptive/<date>.json` and `markets.json`.
    `--settle-only` settles every eligible past round without publishing. `model.json` and `picker.json`
    are model artefacts read by the model runs.
 3. **Engine** — `python -m pipeline.engine.run` freezes `web/public/data/engine/rounds/<date>.json`,
-   settles them from current round statuses, and rewrites `ledger.json`, `learning.json` and `index.json`.
+   settles them from current round statuses, writes `engine/results/<date>.json` for ranked markets,
+   and rewrites `ledger.json`, `learning.json` and `index.json`.
    Frozen decisions are not overwritten except for the owner-directed 2026-12-19/20 replays.
    New rounds use engine-v5 from 2026-12-19. Stakes are computed from bankroll minus unresolved exposure.
    Live freeze only before the earliest kickoff minus 60 minutes; kickoff `HH:MM` is Europe/London.
 4. **Web** — `web/` reads only `engine/index.json`, `engine/rounds/<date>.json`, `engine/ledger.json`,
-   `engine/learning.json`, `rounds/<date>.json`, `markets.json`, and `descriptive/<date>.json`
+   `engine/learning.json`, `engine/results/<date>.json`, `markets.json`, and `descriptive/<date>.json`
    (MatchStats). Markets reads the frozen focus ranking from `engine/rounds/<date>.json` and results
-   from `rounds/<date>.json`. No selection, ticket or bank logic exists in TypeScript; pages render
+   from `engine/results/<date>.json`. No selection, ticket or bank logic exists in TypeScript; pages render
    frozen engine output. Phases come from `engine/index.json`, never a server-side today.
 
 ## Engine rules and constants

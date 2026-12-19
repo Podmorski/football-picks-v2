@@ -1,4 +1,4 @@
-"""Build the model, publish rounds in both views, settle them, refresh site data.
+"""Build the model, publish and settle rounds, and refresh site data.
 
 Usage: python -m pipeline.run_model [--today DATE] [--skip-backtest] [--no-publish] [--settle-only]
 """
@@ -23,7 +23,6 @@ MODEL_DIR = Path(__file__).resolve().parent / "model"
 DECISIONS_FILE = MODEL_DIR / "decisions.json"
 MODEL_JSON = WEB_DATA_DIR / "model.json"
 PICKER_JSON = WEB_DATA_DIR / "picker.json"
-ROUNDS_DIR = WEB_DATA_DIR / "rounds"
 
 PICK_CONFIG = {
     "max_probability": 0.65,
@@ -193,7 +192,7 @@ def settle_documents(document: dict, full: dict | None, results: dict, today: dt
 
 
 def settle_round_files(
-    round_date: dt.date, results: dict, today: dt.date, picks_dir: Path, web_dir: Path, *, write: bool = True,
+    round_date: dt.date, results: dict, today: dt.date, picks_dir: Path, *, write: bool = True,
 ) -> dict | None:
     """Load, settle and conditionally republish one round and its full companion."""
     path = picks_dir / f"{round_date.isoformat()}.json"
@@ -207,26 +206,12 @@ def settle_round_files(
     outcome = settle_documents(document, full, results, today)
     if not outcome["eligible"]:
         return outcome
-    outcome["web_synced"] = False
     if write:
         if outcome["main_changed"]:
             ranking.publish(document, picks_dir, None, fields=main_fields)
         if outcome["full_changed"] and full is not None:
             ranking.publish_full(full, picks_dir, None, fields=full_fields)
 
-        web_path = web_dir / f"{round_date.isoformat()}.json"
-        if web_path.exists():
-            text = json.dumps(ranking.encode(document, main_fields), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
-            if web_path.read_bytes() != text.encode("utf-8"):
-                ranking.publish_web(document, web_dir, fields=main_fields)
-                outcome["web_synced"] = True
-
-        web_full_path = web_dir / f"{round_date.isoformat()}.full.json"
-        if full is not None and web_full_path.exists():
-            text = json.dumps(ranking.encode(full, full_fields), ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
-            if web_full_path.read_bytes() != text.encode("utf-8"):
-                web_full_path.write_text(text, encoding="utf-8")
-                outcome["web_synced"] = True
     return outcome
 
 
@@ -360,7 +345,7 @@ def main(argv=None) -> int:
             iso = round_date.isoformat()
             results_count = sum(1 for key in results if key[0] == iso)
             outcome = settle_round_files(
-                round_date, results, today, PICKS_DIR, ROUNDS_DIR, write=not args.no_publish,
+                round_date, results, today, PICKS_DIR, write=not args.no_publish,
             )
             alert = alerts.stale_settle(
                 round_date, results_count, bool(outcome and outcome["changed"]),
@@ -379,7 +364,7 @@ def main(argv=None) -> int:
             document["market_bands"] = market_bands
             ranking.settle_document(document, results, today)
             if not args.no_publish:
-                ranking.publish(document, PICKS_DIR, ROUNDS_DIR)
+                ranking.publish(document, PICKS_DIR, None)
                 published_now = len(document["rows"])
             replaced = " (replaced an empty round file)" if existing is not None else ""
             print(f"round {round_date}: published {len(document['rows'])} rows{replaced}")
@@ -406,7 +391,7 @@ def main(argv=None) -> int:
         round_date = dt.date.fromisoformat(iso)
         results_count = sum(1 for key in results if key[0] == iso)
         outcome = settle_round_files(
-            round_date, results, today, PICKS_DIR, ROUNDS_DIR, write=not args.no_publish,
+            round_date, results, today, PICKS_DIR, write=not args.no_publish,
         )
         alert = alerts.stale_settle(
             round_date, results_count, bool(outcome and outcome["changed"]),

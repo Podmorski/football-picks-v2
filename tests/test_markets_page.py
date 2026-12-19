@@ -18,7 +18,8 @@ def test_markets_caps_after_filter_and_first_per_fixture() -> None:
     source = read(PAGE)
     assert re.search(r"const MAX_VISIBLE = 20;", source)
     assert "readFocusRanked(selected.decision)" in source
-    assert "readRoundRows(selected.date)" in source
+    assert "readRoundResults(selected.date)" in source
+    assert "new Set(rows.map((row) => row.d))" in source
     assert "[row.d, row.h, row.a, row.m].join('|')" in source
     assert "const filtered = rows.filter" in source
     assert "const uniqueFixtures = filtered.filter" in source
@@ -68,3 +69,11 @@ def test_filter_selects_can_shrink_to_their_grid_column() -> None:
     source = read(QUERY)
     assert "className={className ?? 'grid min-w-0 gap-1 text-xs font-medium text-muted-foreground'}" in source
     assert 'className="w-full min-w-0 max-w-full truncate' in source
+
+
+def test_round_results_decoder_reads_compact_sidecars() -> None:
+    source = read(ROOT / "web" / "lib" / "engine.ts")
+    assert "export function readRoundResults" in source
+    assert "`engine/results/${date}.json`" in source
+    assert "raw.fields.forEach" in source
+    assert "readRoundRows" not in source
